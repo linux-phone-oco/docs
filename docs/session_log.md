@@ -7811,3 +7811,27 @@ Rejected
 
 About
 : osfact-tables-one-reader
+
+---
+
+
+<a id="2026-11-28-lab-tools-builder-ask-author-direct"></a>
+### lab-tools-builder: ask_author through ntfy
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-28
+
+Done
+: lab-tools #523 landed: attended/src/notify.rs, LPOCO_ATTENDED_NOTIFY, tests/notify.rs with a stand-in ntfy server (seen failing first). Review fixes: header injection (Title one line, data-raw), poll errors said once, curl timeouts 2/5 s, token required, since from the server's stamp.
+
+Considered
+: Review items left: stale phone notification after a terminal answer or timeout; the http button posts without credentials, so the reply topic must be writable without auth or the button dropped; polling inside the wait loop blocks up to 5 s on a dead server.
+
+Rejected
+: Moving the poll to a thread now: the bound is small and the loop's stop flag is still read between calls.
+
+About
+: attended-ask-author-direct

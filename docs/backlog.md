@@ -10028,10 +10028,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Asked by the Top through walleye 2026-11-28: tonight's PON control read lost two asks that sat in a busy keeper's message queue, and the run was parked (google-walleye-lab #1346). Today a prompt is only filed (~/.cache/lpoco-attended/DEVICE/prompt, mode 600) and DIR/answer is polled, so it reaches the author only if a session relays it. The lab has no ntfy client, topic or secret yet. Shape to build (the builder records a decision with what it rejects): when a prompt is filed, lpoco-attended publishes it - step, what to do, what to check, until when - to the author's ntfy topic over HTTPS (no Python, no new daemon of ours if ntfy's own subscribe can do), and his reply on a reply topic, or an ntfy action button, becomes DIR/answer with who: ntfy and for: ID. The topic and any access token live in a mode-600 file on the lab, never in a repository or CI; with no such file the run says so at start and keeps today's way. The author creates the topic and installs the app (his hands); until then the item is proved against a stand-in server.
+: Built and landed (lab-tools #523); proved against a stand-in server. Left: the live proof - the author creates the ntfy topic and installs the app, writes ~/.config/lpoco-attended/notify (mode 600) on the lab; walleye's keeper witnesses a prompt reaching his phone and his reply the run. Follow-ups: clear the phone's notice when a prompt ends; the button needs an open reply topic.
 
 Opened
 : 2026-11-28

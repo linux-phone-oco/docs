@@ -3900,3 +3900,28 @@ Rejected
 
 About
 : agnostic-layer
+
+
+<a id="2026-11-28-ask-author-through-ntfy-by-curl"></a>
+### 2026-11-28-ask-author-through-ntfy-by-curl
+
+Brief
+: lpoco-attended publishes a pending prompt to the author's ntfy topic with curl; a reply starting with the prompt id is the answer
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-11-28
+
+Decision
+: A mode-600 notify file (server, topic, reply_topic, token - all required) says where the author is reached; ask_author publishes the prompt once and polls the reply topic every 3 s from the server's own stamp of the publish. A reply 'ID text' is the answer, who: ntfy; the button posts 'ID ok'. The calls are curl's, the config and token on its stdin. With no usable file the run says so at start and keeps the terminal and answer file.
+
+Why
+: Asked by the Top through walleye 2026-11-28: two asks sat in a busy keeper's queue and the run was parked (google-walleye-lab #1346). ntfy is plain HTTP, so no daemon and no new dependency but curl and serde_json.
+
+Rejected
+: A Rust HTTP client crate: heavy for two calls the lab already makes with curl. Our own daemon or ntfy subscribe stream: a second long-lived process to keep; polling from the run itself ends with the run. Token in curl's arguments: visible in ps. Notify file optional token: anyone could answer a hardware prompt on an open server. Lab clock for since=: skewed against the server's.
+
+About
+: attended-ask-author-direct
