@@ -7925,3 +7925,27 @@ Rejected
 
 About
 : bump-prs-land-in-the-release-chain
+
+---
+
+
+<a id="2026-11-28-osfact-check-shares-pack-s-refusals"></a>
+### osfact check shares pack's refusals
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-28
+
+Done
+: lab-tools #533: relations::packable, one function for what pack needs of a declaration, called by check --device and pack; tests first (arch, back_wait, partition_size, no [boot], mistyped [boot]), reviewed by the programmer agent.
+
+Considered
+: Naming the boot field in the refusal; a named tuple instead of (Arch, Boot) (kept: two callers).
+
+Rejected
+: Leaving check passing a declaration with no [boot] (pack refuses it).
+
+About
+: osfact-typed-data-and-check
