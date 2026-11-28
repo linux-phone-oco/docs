@@ -7856,3 +7856,27 @@ Considered
 
 About
 : attended-notify-token-optional
+
+---
+
+
+<a id="2026-11-28-osfact-schemas-and-check"></a>
+### osfact: schemas from the types and osfact check
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-28
+
+Done
+: Landed lab-tools #527 (read back from main e913bae): osfact::schema (draft-07 schema per file kind, committed, byte-equal test), osfact::relations and the schema and check commands; programmer review applied: check resolves image paths as install does, digests lowercase, --parts needs --device. Item stays in-progress, rest in its note.
+
+Considered
+: check sharing pack's declaration rules (arch, back_wait, partition_size): left as follow-up
+
+Rejected
+: Schema of [boot]: it keeps the lab's own keys, so additionalProperties false would flag them; a hand-written schema: one source is the types
+
+About
+: osfact-typed-data-and-check
