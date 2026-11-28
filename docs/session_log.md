@@ -7949,3 +7949,24 @@ Rejected
 
 About
 : osfact-typed-data-and-check
+
+---
+
+
+<a id="2026-11-28-author-agents-look-around-unprompted"></a>
+### The author: do agents now look around on their own, without a nudge?
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-11-28
+
+Done
+: Relayed by the Top Coordinator, the author's words verbatim (2026-11-28): "does agents now know to not dig themselves too much into a problem but look around, look how its done in the world, look similar setups, solutions, look at the big picture of the whole project and so on, we dont need to nodge them with this manually ? as we had this conversation before and did some measures for it". The Top's finding: the hindrance rule lives in ideal-agent's coordinator card and look-around-first, not in the keeper or builder cards, and nothing in the data enforces it - that day still took nudges (iommu passthrough, stock Android's SMMU, the shell stall at check 13 three times). Orchestration queued ideal-agent a-repeated-stop-gates-the-next-run (the cards' line and the general ready rule, grenudi/ideal-agent #128) and docs ready-gates-a-repeated-stop (the first instance, in docs' ready query), both after the current walleye cut.
+
+Considered
+: A reminder in each brief only: rejected - it is in the coordinator card already and did not hold; the gate must be read off the data so a third run cannot be queued blind.
+
+About
+: self-explaining-structure
