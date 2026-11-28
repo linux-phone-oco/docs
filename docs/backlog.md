@@ -10708,3 +10708,34 @@ Proof
 
 About
 : attended-step-groups
+
+
+<a id="ready-gates-a-repeated-stop"></a>
+### docs' ready query holds a phone item whose last two runs stopped at the same step until a look-wider research row newer than the stop exists, and says why
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: The first instance of ideal-agent's a-repeated-stop-gates-the-next-run (the author's turn, session log 2026-11-28-author-agents-look-around-unprompted). Orchestration's (queries/ are orchestration's: AGENTS.md); it reads the lanes' run records (test_runs / the device bases' runs) for the last two stops of an item at the same step, and a research row about that item or step newer than the last stop; tad q ready --for keeper lists such an item as not ready with 'two stops at STEP: research the stop first (look-around-first, At a stop)'. After the current walleye cut.
+
+Opened
+: 2026-11-28
+
+Waits
+: the current walleye cut (the osfact display run) ending - one agent at a time
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a fixture: an item with two runs stopped at the same step is not ready with that reason; a research row about it, dated after the last stop, makes it ready; a single stop does not gate
+
+About
+: self-explaining-structure
