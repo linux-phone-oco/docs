@@ -4068,3 +4068,40 @@ Rejected
 
 About
 : self-explaining-structure
+
+
+<a id="2026-11-28-test-image-boots-its-root-by-a-real-init"></a>
+### 2026-11-28-test-image-boots-its-root-by-a-real-init
+
+Brief
+: An osfact test image boots its pushed root by switch_root into the root's own init (OpenRC on Alpine), reached by ssh over USB; the bring-up ramdisk stays for a part's first light
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-11-28
+
+Decision
+: Amends 2026-11-28-osfact-enter-by-chroot and applies 2026-11-19-hardware-test-layer to walleye. Per piece: KEEP fastboot boot from RAM, osfact pack and its sha256s, lpoco-attended procedures, the declared way back, attended export to LAVA definitions, and the bring-up ramdisks for a part's first light. REPLACE for the test image: the ramdisk's long-lived init by a mount-and-switch_root ramdisk that sets up the USB gadget (as Nura's initramfs does) and hands over; the telnet shell by sshd in the root over the gadget's network; chroot entry by switch_root into the same checked tmpfs root; hand-run udevd and uevent replay by OpenRC's udev, udev-trigger and dbus services and ModemManager, rmtfs, pd-mapper, tqftpserv as services; walleye-nfc-up by neard and nfctool once measured on the phone. REPLACE NOW, before any of that: every image's self-reboot window is a declared fact the run's bounds are checked against (osfact and lpoco-attended), and one done line per vocabulary - walleye's first change, its failing test landed. CONTRIBUTE: what we lift goes to Alpine aports (missing services), neard and ModemManager upstream, and lab-tools; not to Nura (its AI ban closes agent-made give-back).
+
+Why
+: Measured on walleye (research walleye-osfact-check-13-is-the-harness-own-deadman): the three-run shell loss is the judge waiting for a line the image never says until the image's own deadman reboots it. The modem's chroot binds and udev-by-hand are what OpenRC already does when a root is booted. The chroot rejection of switch_root rested on the shell and the way back living in the ramdisk; a root with its own sshd and a fastboot-booted image whose reboot returns to Android removes that reason (research test-image-stack-whole-our-harness-vs-standard).
+
+Rejected
+: Keep the ramdisk harness and cut checks finer: each new part brings a new clock and a new vocabulary to mismatch; three runs went to one. Adopt Nura/pmbootstrap wholesale for walleye: walleye is not in pmaports, base-distro (2026-11-19-base-distro-any-arm-base) keeps any base, and its AI ban means we could not give back. LAVA's dispatcher as our runner: Python (practice 21); the export stays the bridge. systemd instead of OpenRC: Alpine is walleye's base, OpenRC is its init. Raising the deadman: hides the mismatch. Flashing the root to a partition now: osfact refuses writes until osfact-install-flash; the tmpfs root is enough to boot it.
+
+About
+: test-layer
+
+Research
+: test-image-stack-whole-our-harness-vs-standard
+
+Amends
+: 2026-11-28-osfact-enter-by-chroot
+
+Scope
+: lab-tools (osfact, lpoco-attended), google-walleye-lab, every lab's test image
+
+Tracked by
+: osfact-image-self-reboot-window

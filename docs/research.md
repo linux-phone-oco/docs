@@ -2830,3 +2830,31 @@ About
 
 Material
 : research/agent-folder/2026-11-28/
+
+
+<a id="test-image-stack-whole-our-harness-vs-standard"></a>
+### test-image-stack-whole-our-harness-vs-standard
+
+Brief
+: Today's walleye stops are our harness, not the phone: a bring-up ramdisk kept as PID 1 with its own deadman, a chroot root and hand-run udev - pieces a booted root with OpenRC and ssh already has
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-11-28
+
+Question
+: The author, 2026-11-28: 'maybe that problem should not exist at all ... maybe we reimplement a wheel'. How does a walleye run reach and drive the phone, which pieces have a well-known equivalent, and which stops would not exist in the standard setup?
+
+Found
+: Our stack (read from main): fastboot boot from RAM of an osfact-packed boot.img; a bespoke busybox init per image stays PID 1 for the whole run - banner, ACM command loop, ECM + udhcpd + telnetd at 172.16.43.1, and a watchdog petter that reboots the phone at ~180 s (other inits: 600 s hold, a hold file); the root pushed into a tmpfs and entered by chroot with named binds; ModemManager's udev started by hand in the chroot with uevents replayed; walleye-nfc-up for nfc0; lpoco-attended procedures judging over telnet. The world: Nura/pmOS's initramfs is the same gadget, network and telnet (172.16.42.1) but only as a debug hook - its normal path mounts the root and switch_roots, and the root's OpenRC brings udev, dbus, ModemManager and sshd over the gadget's network (configfs survives switch_root); LAVA keeps every timeout on the host and boots fastboot devices with the test shell inside the booted OS; Alpine has neard. Judged: (1) the check-13 shell loss - ours: walleye research walleye-osfact-check-13-is-the-harness-own-deadman (the judge waits 170 s for a done line the image never says, the init's own 180 s deadman reboots the phone); it cannot exist where no image reboots itself and the run's bounds are the lab's. (2) the dmesg stall of run 1/2 - the same event, ours. (3) the modem chroot binds and udevd-by-hand - ours, from entering a root instead of booting it; OpenRC's udev, udev-trigger and dbus services do it. The device's own stops (SMMU identity fix, NFC clock, IPA firmware) are not touched by this. Pieces kept: fastboot from RAM, osfact pack, procedures and the way back, the bring-up ramdisk for a part's first light. Table per piece in the material.
+
+Sources
+: nura-initramfs-debug-shell,alpine-neard-package,lava-fastboot-boot-method
+
+About
+: test-layer
+
+Material
+: research/test-layer/2026-11-28-stack-whole/

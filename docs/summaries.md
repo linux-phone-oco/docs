@@ -170,21 +170,6 @@ Condenses
 ### Row 12
 
 About
-: test-layer
-
-Date
-: 2026-11-19
-
-Says
-: Hardware tests in a layer with no phone shell, the shell a later layer tested on its own - the author's proposal (2026-11-10, surya-lab shell-free-base; again 2026-11-19). Recommended, waiting on his word: decision 2026-11-19-hardware-test-layer. Measured first (test-layer-sxmo-cost-measured): ~70 PRs, ~13 h surya unreachable, 3 author hands, ~17 lane-hours over ~27 h - a day and a night, not two days; most of it our response to sxmo (fork, series, apk, package swap, migration), not sxmo itself. Way (test-layer-landscape): surya boots the same Nura v26.06 image from a second entry at multi-user.target - no tinydm, so no sxmo; a fresh ui=console image is kept for new devices (walleye-rootfs-test-layer-first). The sxmo fork, its three upstream items and the sxmo-utils@lab apk retire; lpoco-awake stays as lab policy; sensors across suspend move into lpoco-health's cycle. Items (unranked): health-test-layer-quiet, surya-test-layer-entry, surya-test-layer-default, surya-sxmo-from-nura, sxmo-apk-retired, sxmo-fork-retired, awake-not-a-workaround, suspend-cycle-stops-services, steps-shell-stage-split. Test: test-layer-quiet. Where it stands in detail: test-layer-how-it-stands.
-
-Condenses
-: 2026-11-19-hardware-test-layer, 2026-11-19-research-test-layer, test-layer-how-it-stands, test-layer-landscape, test-layer-sxmo-cost-measured
-
-
-### Row 13
-
-About
 : base-distro
 
 Date
@@ -197,7 +182,7 @@ Condenses
 : 2026-11-19-base-distro, 2026-11-19-base-distro-any-arm-base, 2026-11-19-research-base-distro, base-distro-candidates, base-distro-device-layer, base-distro-how-it-stands
 
 
-### Row 14
+### Row 13
 
 About
 : agnostic-layer
@@ -212,7 +197,7 @@ Condenses
 : 2026-11-19-device-layer-declared-once, 2026-11-19-research-agnostic-layer, agnostic-layer-how-it-stands, device-layer-agnostic-prior-art
 
 
-### Row 15
+### Row 14
 
 About
 : agent-folder
@@ -225,3 +210,18 @@ Says
 
 Condenses
 : 2026-11-17-a-backlog-item-names-its-device, 2026-11-17-agent-folder, 2026-11-17-briefs-in-head-form-for-the-stored-starts, 2026-11-17-briefs-restored, 2026-11-17-ideal-agent-upstream, 2026-11-17-orchestration-3-start, 2026-11-18-briefs-name-intents, 2026-11-18-class-question-places, 2026-11-19-ready-is-the-go, 2026-11-19-research-stale-clones, 2026-11-19-roles-read-origin-main-not-shared-clones, 2026-11-19-running-is-not-moving, 2026-11-20-orchestration-pause, 2026-11-22-orchestration-pause-for-structure-review, 2026-11-25-docs-own-build-items-the-site-its-checks-go-to, 2026-11-28-a-hand-off-starts-on-the-report, 2026-11-28-bump-prs-land-without-a-session, coordinator-how-it-stands, flow-gaps-from-a-working-piece-to-the-phone, orchestration-2026-11-17-evening, orchestration-2026-11-17-late, orchestration-2026-11-17-night, orchestration-2026-11-18-morning, orchestration-how-it-stands, orchestration-renewed-2026-11-18-host-060, orchestration-renewed-2026-11-18-suspend-cycle, stale-clones-how-it-stands, stale-clones-where-roles-read, start-weight-measured
+
+
+### Row 15
+
+About
+: test-layer
+
+Date
+: 2026-11-28
+
+Says
+: Hardware tests run in a layer with no phone shell (decision 2026-11-19-hardware-test-layer, waiting the author's word for surya; measured cost test-layer-sxmo-cost-measured). 2026-11-28: walleye's osfact test image is to boot its root the same standard way (decision 2026-11-28-test-image-boots-its-root-by-a-real-init, research test-image-stack-whole-our-harness-vs-standard): switch_root into the pushed root's OpenRC, ssh over USB, udev/dbus/ModemManager/neard as services, the bring-up ramdisk kept only for a part's first light; its three-run shell loss was our own harness (the judge's done line and the init's 180 s deadman). Items: osfact-image-self-reboot-window (first), osfact-enter-by-switch-root, alpine-test-root-runs-its-services; surya's: health-test-layer-quiet, surya-test-layer-entry, surya-test-layer-default, surya-sxmo-from-nura, sxmo-apk-retired, sxmo-fork-retired, awake-not-a-workaround, suspend-cycle-stops-services, steps-shell-stage-split. Test: test-layer-quiet. Detail: test-layer-how-it-stands.
+
+Condenses
+: 2026-11-19-hardware-test-layer, 2026-11-19-research-test-layer, 2026-11-28-test-image-boots-its-root-by-a-real-init, test-image-stack-whole-our-harness-vs-standard, test-layer-how-it-stands, test-layer-landscape, test-layer-sxmo-cost-measured

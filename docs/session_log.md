@@ -7970,3 +7970,27 @@ Considered
 
 About
 : self-explaining-structure
+
+---
+
+
+<a id="2026-11-28-research-stack-whole"></a>
+### research-stack: the whole test stack against the standard one
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-11-28
+
+Done
+: Read walleye's osfact run, its init and judge, osfact install and the modem chroot from main and the kept runs (no phone touched). Found the check-13 shell loss is the harness (google-walleye-lab research walleye-osfact-check-13-is-the-harness-own-deadman, its failing test). Recorded research test-image-stack-whole-our-harness-vs-standard with 3 sources, decision 2026-11-28-test-image-boots-its-root-by-a-real-init, lab-tools items osfact-image-self-reboot-window, osfact-enter-by-switch-root, alpine-test-root-runs-its-services, and renewed the test-layer summary.
+
+Considered
+: cutting check 13 finer; Nura/pmbootstrap wholesale; LAVA's dispatcher
+
+Rejected
+: see the decision's rejected
+
+About
+: test-layer
