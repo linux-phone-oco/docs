@@ -10680,3 +10680,31 @@ Proof
 
 About
 : agent-folder
+
+
+<a id="attended-call-limit-test-flaky"></a>
+### lpoco-attended's 2 s call-limit test does not fail under CI load: the timing is asserted with margin or a fake clock
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen by the lab-tools builder 2026-11-28 (osfact-typed-data-and-check slice 2, lab-tools #533): the 2 s call-limit test failed once in CI under load and passed on re-run. Like walleye's mmcli ask test (google-walleye-lab #1399, now on a fake clock): give it a fake clock or a margin that load cannot eat, and prove it under stress.
+
+Opened
+: 2026-11-28
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: the test passes 100 runs under stress-ng (or the CI-like load), and still fails when the limit is broken
+
+About
+: attended-step-groups
