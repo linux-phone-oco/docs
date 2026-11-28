@@ -10739,3 +10739,75 @@ Proof
 
 About
 : self-explaining-structure
+
+
+<a id="osfact-image-self-reboot-window"></a>
+### osfact and lpoco-attended: an image declares its init's self-reboot window, and a run whose step bounds pass it is refused before the phone is touched
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-11-28-test-image-boots-its-root-by-a-real-init (replace now). Today each walleye procedure carries its own constant (modem_boot INIT_WINDOW_S, touch SELF_REBOOT_S) and display_smmu none, which cost three osfact runs. Lift the window to the image's declaration and one shared check.
+
+Opened
+: 2026-11-28
+
+Proof
+: a lab-tools test: a plan with an image window of 180 s and step bounds summing past it is refused naming the steps; one inside it passes; walleye's osfact display+nfc procedure (device_wait 170 s plus its NFC steps) is refused by it
+
+About
+: test-layer
+
+
+<a id="osfact-enter-by-switch-root"></a>
+### osfact install enters the pushed root by switch_root into its own init; the run reads it over ssh on the gadget's network
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-11-28-test-image-boots-its-root-by-a-real-init amends 2026-11-28-osfact-enter-by-chroot: how = switch-root is no longer refused once the plan names the root's connection (ssh, address, key) and its way back (reboot from the root). The ramdisk keeps the gadget configured (configfs survives switch_root), as Nura's initramfs does.
+
+Opened
+: 2026-11-28
+
+Blocked by
+: osfact-image-self-reboot-window
+
+Proof
+: an osfact test with a stand-in device: a switch-root plan pushes, checks the sha256, hands over, and its check answers over the declared ssh connection; a plan without a root connection is refused naming it
+
+About
+: osfact-root-to-ram
+
+
+<a id="alpine-test-root-runs-its-services"></a>
+### The Alpine test root osfact packs boots with OpenRC: usb0 address and DHCP, sshd, udev, udev-trigger, dbus, ModemManager, rmtfs, pd-mapper, tqftpserv, neard
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-11-28-test-image-boots-its-root-by-a-real-init. Which of the Qualcomm daemons Alpine packages for aarch64 is not known yet: check apk first, then package in aports what is missing (upstream first).
+
+Opened
+: 2026-11-28
+
+Blocked by
+: osfact-enter-by-switch-root
+
+Proof
+: osfact pack's root lists each service in its default runlevel (a pack test); then on walleye, rc-status shows them started over ssh
+
+About
+: test-layer

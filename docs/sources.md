@@ -8785,3 +8785,60 @@ By
 
 Takes
 : Start and last-activity of 62 launcher sessions and 24 waker runs; attempt 1 of #1416's check completed success at 12:26 with one job left in_progress; the gaps in research/agent-folder/2026-11-28/flow-gaps.md
+
+
+<a id="nura-initramfs-debug-shell"></a>
+### Initramfs/Inspecting - the debug shell (Nura, formerly postmarketOS, wiki)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://wiki.nura.eco/wiki/Initramfs/Inspecting
+
+Year
+: 2026
+
+By
+: Nura (postmarketOS)
+
+Takes
+: The initramfs brings up a USB gadget with a network function and an ACM serial, a telnet shell on 172.16.42.1:23 and a getty, and pmos_continue_boot goes on to the real root: the same pieces as our bring-up ramdisk (172.16.43.1), as a debug hook beside a normal boot
+
+
+<a id="alpine-neard-package"></a>
+### neard - Alpine Linux packages (edge/community)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://pkgs.alpinelinux.org/package/edge/community/x86_64/neard
+
+Year
+: 2026
+
+By
+: Alpine Linux
+
+Takes
+: neard 0.20 (the Linux NFC daemon, GPL-2.0-only) is packaged in Alpine community: the standard userspace for nfc0 that walleye-nfc-up stands in for; aarch64 and nfctool's subpackage not checked
+
+
+<a id="lava-fastboot-boot-method"></a>
+### Fastboot boot method - LAVA documentation
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://hub.linaro.com/library/lava/technical-references/job-definition/actions/boot/method-fastboot
+
+Year
+: 2026
+
+By
+: Linaro LAVA
+
+Takes
+: LAVA deploys and boots fastboot devices with every timeout on the host side (per action), power control by the lab, and the test shell inside the booted OS: no deadman inside the image under test
