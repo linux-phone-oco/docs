@@ -73,6 +73,7 @@ command: [rhizoid.md](rhizoid.md).
 
 ## Recording and the writes you may make
 
+- **End:** your report to your coordinator is your last act: send it, then end the turn at once - the report is what starts the next step (decision 2026-11-28-a-hand-off-starts-on-the-report-amended-the).
 - lab-tools-builder: change lab-tools (or device-template, or docs - there not the schema, records/, queries/ or the briefs, which are orchestration's: AGENTS.md; a change to them is asked of orchestration) and `land` it, read back from main; then in the docs worktree with
   ikb: the item done with its proof (`ikb backlog-status`), a session-log row, any decision with what was
   rejected. A follow-up whose work is in a device lab (google-walleye-lab, surya-lab) is not a lab-tools row: name it in your report, and that lane's coordinator records it in its own base.
