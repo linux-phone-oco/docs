@@ -7994,3 +7994,27 @@ Rejected
 
 About
 : test-layer
+
+---
+
+
+<a id="2026-11-28-image-self-reboot-window-manifest-half"></a>
+### Image self-reboot window: manifest half
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-28
+
+Done
+: lpoco-manifest: [images.NAME] self_reboot_window and Image::check_bounds (refuses bounds past the window, naming the steps; none declared refuses nothing; 0 refused at read); 5 tests, seen failing first; reviewed by programmer, findings fixed; landed as lab-tools #537, read back from main.
+
+Considered
+: Putting the check in lpoco-attended directly: it pins lpoco-manifest by released tag, so the field must be released first.
+
+Rejected
+: Hand-moving attended's pin: pins are moved by their mover only.
+
+About
+: osfact-image-self-reboot-window

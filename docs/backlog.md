@@ -10751,10 +10751,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Decision 2026-11-28-test-image-boots-its-root-by-a-real-init (replace now). Today each walleye procedure carries its own constant (modem_boot INIT_WINDOW_S, touch SELF_REBOOT_S) and display_smmu none, which cost three osfact runs. Lift the window to the image's declaration and one shared check.
+: First half landed (lab-tools #537): [images.NAME] self_reboot_window and Image::check_bounds in lpoco-manifest, tested. Next: after the lpoco-manifest release, move attended's pin (rhizoid bump) and make lpoco-attended refuse a run whose step bounds pass the booted image's window before the phone is touched; proof against walleye's display+nfc procedure. Walleye coordinator: declare self_reboot_window = 180 on walleye's test image in google-walleye-lab's device.toml.
 
 Opened
 : 2026-11-28
