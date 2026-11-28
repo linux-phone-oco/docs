@@ -10571,3 +10571,91 @@ Rank
 
 About
 : attended-step-groups
+
+
+<a id="land-reruns-a-completed-stuck-run"></a>
+### land re-runs a stuck check whose run is already completed, without the cancel GitHub refuses
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-11-28-land-reruns-a-completed-stuck-run. In grenudi/lab-machine bin/land cancel_and_rerun: read gh run view RUN --json status first; completed -> gh run rerun RUN directly. Seen on google-walleye-lab#1416 (122 min stall). Built by the lab-tools builder (as land-reruns-a-stuck-check was).
+
+Opened
+: 2026-11-28
+
+Proof
+: grenudi/lab-machine tests/land-stuck.sh gains a case: a run completed success with one check still IN_PROGRESS is re-run directly (no gh run cancel) and land merges; a run not completed is still cancelled then re-run; a second stall still refuses
+
+About
+: land-reruns-a-stuck-check
+
+
+<a id="bump-prs-land-in-the-release-chain"></a>
+### A lab-tools release's bump PRs in the labs land by themselves on green checks, the newer bump closing the older
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-11-28-bump-prs-land-without-a-session. Look first at how the bumps are opened today (release-plz and the labs' bump workflow) and land there; keep land's checks and read-back.
+
+Opened
+: 2026-11-28
+
+Proof
+: lab-tools test of the release chain (or its workflow's dry run): a release opens the labs' bump PRs and each is landed after its checks pass with no session; an older open bump is closed when a newer one opens; measured after: zero session turns on bump PRs over a day
+
+About
+: agent-folder
+
+
+<a id="flow-hand-off-on-the-report"></a>
+### The coordinators' briefs: start the next step in the turn a report is read back; archive after; wait on a turn's end with notify_when_idle, never on the waker
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: Decision 2026-11-28-a-hand-off-starts-on-the-report. Orchestration's (it owns the briefs in ideal-agent-linux-phone-oco/): the walleye coordinator's and orchestration's own lane steps, and the launchers' end (report as the last act, then end the turn at once). The method itself goes to ideal-agent (orchestrate-agents).
+
+Opened
+: 2026-11-28
+
+Proof
+: Measured from the launchers' run history over a day after it lands: median gap between one launcher's end and the next start under 5 min, none over 15 min outside author waits, no lane restarted by the lanes waker
+
+About
+: agent-folder
+
+
+<a id="flow-gap-measured-daily"></a>
+### The flow's gaps are measured every day: each lane's idle minutes and each gap over 15 min with its cause, from the launchers' run history
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: The 2026-11-18 patrol sign (keeper hand-off gap) exists but the patrol has been disabled since 2026-11-19. Either re-enable the patrol with this sign or give the lanes waker's end line the lane's idle minutes. Also split a coordinator turn-around (~10 min median, 18 gaps) into reading, recording and starting - not known yet.
+
+Opened
+: 2026-11-28
+
+Proof
+: A daily line to the Top Coordinator for a day of runs gives span, idle minutes, gaps over 15 min with what ended each (report, waker, author); it matches research/agent-folder/2026-11-28/flow-gaps.md when run on that day
+
+About
+: agent-folder

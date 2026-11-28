@@ -8697,3 +8697,91 @@ By
 
 Takes
 : landscape only: deviceinfo + device package = a device declaration, pmbootstrap flasher = an install command per boot format; Python, Alpine-only
+
+
+<a id="github-rerun-workflows"></a>
+### Re-running workflows and jobs (GitHub Docs)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/re-running-workflows-and-jobs
+
+Author
+: GitHub
+
+Year
+: 2026
+
+By
+: GitHub
+
+Takes
+: A completed run can be re-run whole or by its failed jobs; only a run not yet completed needs a cancel first - so a run GitHub calls completed while a job shows in_progress is re-run directly
+
+
+<a id="github-merge-queue"></a>
+### Managing a merge queue (GitHub Docs)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue
+
+Author
+: GitHub
+
+Year
+: 2026
+
+By
+: GitHub
+
+Takes
+: Merging is event-driven: a PR is merged when its checks pass, with no person or session polling; bot PRs (dependency bumps) land the same way
+
+
+<a id="poppendieck-lean-software-development"></a>
+### Lean Software Development: An Agile Toolkit
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://www.oreilly.com/library/view/lean-software-development/0321150783/
+
+Author
+: Mary and Tom Poppendieck
+
+Year
+: 2003
+
+By
+: Mary and Tom Poppendieck
+
+Takes
+: Waiting and hand-offs are the first wastes to see; map the whole flow gap by gap before optimising one step; pull the next piece when the last is done, not on a timer
+
+
+<a id="launcher-run-history-2026-11-28"></a>
+### Launcher and lanes-waker run history, 2026-11-27 19:24 to 2026-11-28 19:44, and google-walleye-lab#1416's check attempts
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/linux-phone-oco/google-walleye-lab/pull/1416
+
+Author
+: research-flow (research-lead)
+
+Year
+: 2026
+
+By
+: Claude desktop scheduled tasks, GitHub Actions
+
+Takes
+: Start and last-activity of 62 launcher sessions and 24 waker runs; attempt 1 of #1416's check completed success at 12:26 with one job left in_progress; the gaps in research/agent-folder/2026-11-28/flow-gaps.md

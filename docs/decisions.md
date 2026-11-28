@@ -3950,3 +3950,96 @@ Rejected
 
 About
 : attended-step-groups
+
+
+<a id="2026-11-28-a-hand-off-starts-on-the-report"></a>
+### 2026-11-28-a-hand-off-starts-on-the-report
+
+Brief
+: A coordinator starts the next step in the turn it reads a launcher's report back; archiving follows and never gates it; the hourly waker is only a safety net
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-11-28
+
+Decision
+: When a launcher (builder, keeper, research) reports done, its coordinator reads the result back from main and starts the next ready item in that same turn. Archiving the finished launcher comes after, or at the next turn - never before the start. Where a coordinator truly must wait for a session's turn to end, it sends with notify_when_idle and acts on the idle notice; it never ends a turn counting on the waker. The lanes waker stays hourly as the safety net for a lost report. Target: gap between one launcher's end and the next start under 5 min (median) and under 15 min (each, outside author waits); no step waits on the waker.
+
+Why
+: The author, 2026-11-28: 'we loose time on not necessary wait'. Measured: 252 of 454 min of long gaps ended only at the waker; the 17:34 case is the coordinator asking the builder to end its turn 'so I can archive you and start the notify guard', and nothing telling it when it ended. One agent at a time holds: a launcher that has reported and is ending runs no work.
+
+Rejected
+: A faster waker (every 10-15 min): ~4x the runs each reading the session list, and still up to 15 min per hand-off - polling where an event exists. One long-lived session taking every item of a lane: grows its context past keep-the-start-light, and a builder cannot run the phone anyway. Running the lanes in parallel to hide the gaps: the author's one-agent-at-a-time rule (2026-11-24).
+
+About
+: agent-folder
+
+Research
+: flow-gaps-from-a-working-piece-to-the-phone
+
+Tracked by
+: flow-hand-off-on-the-report
+
+
+<a id="2026-11-28-land-reruns-a-completed-stuck-run"></a>
+### 2026-11-28-land-reruns-a-completed-stuck-run
+
+Brief
+: land re-runs a stuck check whose run is already completed without cancelling it, and says each step; a stuck check is retried within 3x its usual time, about 15 min
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-11-28
+
+Decision
+: land's stuck-check path asks the run's status first: a run not completed is cancelled then re-run, as today; a run already completed (a job left in_progress by GitHub) is re-run directly. One re-run, then a second stall refuses, as today. Target: a stuck check is retried by land within 3x the repository's usual check time, no session or waker needed.
+
+Why
+: google-walleye-lab#1416: run completed success at 12:26 with one job in_progress; GitHub refuses to cancel a completed run, so land's cancel-then-rerun could not act and the lane stood 122 min. GitHub's docs: a completed run is re-run directly.
+
+Rejected
+: GitHub auto-merge on the PR: it would merge past land's read-back of main and its release chain. A fixed short timeout (5 min): the usual time differs per repository; 3x the median already adapts. Re-running every pending check blindly: hides a real hang the second-stall refusal exists to show.
+
+About
+: land-reruns-a-stuck-check
+
+Research
+: flow-gaps-from-a-working-piece-to-the-phone
+
+Tracked by
+: land-reruns-a-completed-stuck-run
+
+
+<a id="2026-11-28-bump-prs-land-without-a-session"></a>
+### 2026-11-28-bump-prs-land-without-a-session
+
+Brief
+: A release's dependency-bump PRs in the labs land by themselves when their checks pass, a newer bump closing the older; no session spends a turn on a release chain
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-11-28
+
+Decision
+: When a lab-tools release opens bump PRs in the labs, they are landed by the release chain itself (land, run where the release is cut, landing each bump it opened; or the bump workflow merging on green) and an older open bump is closed by the newer one. A session's change that needs the new release names the version and finds it landed. Target: zero session turns per release; no bump PR open more than 15 min after its checks pass.
+
+Why
+: 79 of 250 PRs in 24 h were release or bump PRs (lab-tools 38 of 58); 5 bumps closed superseded; the Top Coordinator named 'release chains per device.toml field' as a day's loss. osfact reading its own tables cut the cause for osfact; the landing still takes a turn.
+
+Rejected
+: Labs depending on lab-tools' main instead of releases: not reproducible, and breaks the pinned-tools rule. Fewer releases by batching tool changes: delays the piece the lab waits on - the release itself is cheap, the hand-landing is the waste.
+
+About
+: agent-folder
+
+Research
+: flow-gaps-from-a-working-piece-to-the-phone
+
+Tracked by
+: bump-prs-land-in-the-release-chain
