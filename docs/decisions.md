@@ -3925,3 +3925,28 @@ Rejected
 
 About
 : attended-ask-author-direct
+
+
+<a id="2026-11-28-a-test-never-reaches-the-authors-notify-file"></a>
+### 2026-11-28-a-test-never-reaches-the-authors-notify-file
+
+Brief
+: Every attended test spawn pins the notify file to nowhere (common::quiet); a sentinel-HOME test proves it
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-11-28
+
+Decision
+: All tests of lpoco-attended build their runs with tests/common::quiet, which sets LPOCO_ATTENDED_NOTIFY to a path nothing is at; a test wanting a notify file names it after. A test with a sentinel notify file under a temp HOME shows a bare run reads the default and a quiet run publishes nothing.
+
+Why
+: Making token optional (#525) made the author's real ~/.config/lpoco-attended/notify valid, so cargo test published fixture prompts to his phone (orchestration, 2026-11-28).
+
+Rejected
+: Setting HOME per test at each site: the same ~30 edits, and breaks cargo/rustup homes; refusing the default path when under test: a test-only branch in the program.
+
+About
+: attended-step-groups
