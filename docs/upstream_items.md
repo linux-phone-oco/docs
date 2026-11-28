@@ -1267,3 +1267,43 @@ Note
 
 Last update
 : 2026-11-27
+
+
+<a id="iommu-arm-smmu-qcom-msm8998-mdss-identity"></a>
+### iommu/arm-smmu-qcom: Add msm8998 MDSS to the identity clients
+
+Upstream
+: linux-arm-msm
+
+Form
+: patch
+
+State
+: draft
+
+From work
+: 2026-11-23-structure-kernel-topics-and-integration
+
+Domain
+: iommu
+
+Tags
+: kernel,arm-smmu-qcom,msm8998
+
+About
+: walleye-display-s6e3fa5
+
+Local ref
+: topic/iommu-arm-smmu-qcom-msm8998-mdss-identity (310884979b57 on v7.3, one line)
+
+Carried in
+: fork-linux/topic/iommu-arm-smmu-qcom-msm8998-mdss-identity
+
+Waits
+: the RAM try of image B-r5-smmu-id: the console passes 'Adding to iommu group 0' and the display stays clean
+
+Note
+: Made for walleye item walleye-display-identity-client-list-image (google-walleye-lab decision 2026-11-28-walleye-display-identity-client-list-first). One line; precedent sdm845-mdss and sdm670-mdss. Not sent: the author signs and sends.
+
+Last update
+: 2026-11-28
