@@ -10540,3 +10540,34 @@ Rank
 
 About
 : agnostic-layer
+
+
+<a id="attended-notify-token-optional"></a>
+### lpoco-attended's notify file takes no token line: token is optional, as its CLI says and ntfy.sh's public topics need
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Found in 0.46.15's first live run (the Top, 2026-11-28): attended/src/notify.rs Notify::read sets token: Some(need("token")?), so the author's file (server, topic, reply_topic; mode 600) was refused and the PON run's asks never published. Fix: token = get("token"), None when absent or empty, and curl then sends no Authorization header. URGENT - the author is at the phone. Release, then orchestration bumps walleye.
+
+Opened
+: 2026-11-28
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools test: a notify file with server, topic and reply_topic and no token line is read, and a prompt publishes to the stand-in server with no Authorization header; an empty token: line behaves the same; a file readable by others is still refused; released
+
+Rank
+: 1
+
+About
+: attended-step-groups
