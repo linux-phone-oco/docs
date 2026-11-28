@@ -10667,10 +10667,10 @@ Project
 : linux-phone-oco/docs
 
 Status
-: open
+: done
 
 Note
-: The 2026-11-18 patrol sign (keeper hand-off gap) exists but the patrol has been disabled since 2026-11-19. Either re-enable the patrol with this sign or give the lanes waker's end line the lane's idle minutes. Also split a coordinator turn-around (~10 min median, 18 gaps) into reading, recording and starting - not known yet.
+: The 2026-11-18 patrol sign (keeper hand-off gap) exists but the patrol has been disabled since 2026-11-19. Either re-enable the patrol with this sign or give the lanes waker's end line the lane's idle minutes. Also split a coordinator turn-around (~10 min median, 18 gaps) into reading, recording and starting - not known yet. Done 2026-11-28 by orchestration, the second way: the lanes waker (scheduled task lanes-waker, hourly) now ends each run with 'idle: walleye N min, lab-tools M min' read off the session list it already has; its run summaries (list_task_runs) are the day's gap record. Not done here: each gap's cause, and the split of a coordinator's turn-around into reading, recording and starting - not known yet; the patrol stays disabled.
 
 Opened
 : 2026-11-28
