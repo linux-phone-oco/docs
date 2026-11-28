@@ -9913,7 +9913,7 @@ Opened
 : 2026-11-28
 
 Blocked by
-: osfact-walleye-alpine-skeleton
+: land-reruns-a-completed-stuck-run,bump-prs-land-in-the-release-chain
 
 Needs
 : build
@@ -10035,6 +10035,9 @@ Note
 
 Opened
 : 2026-11-28
+
+Waits
+: the author's live proof: his notify file restored (paused 2026-11-28 after the test flood) and walleye's keeper's witnessed run
 
 Needs
 : build
