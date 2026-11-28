@@ -9913,7 +9913,7 @@ Opened
 : 2026-11-28
 
 Blocked by
-: land-reruns-a-completed-stuck-run,bump-prs-land-in-the-release-chain
+: alpine-test-root-runs-its-services
 
 Needs
 : build
