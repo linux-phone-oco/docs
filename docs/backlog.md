@@ -10726,7 +10726,7 @@ Opened
 : 2026-11-28
 
 Waits
-: the current walleye cut (the osfact display run) ending - one agent at a time
+: orchestration builds it (queries/ are orchestration's, not a builder's), after ideal-agent's a-repeated-stop-gates-the-next-run (the Top's order 2026-11-28)
 
 Needs
 : build
@@ -10736,6 +10736,9 @@ Device
 
 Proof
 : a fixture: an item with two runs stopped at the same step is not ready with that reason; a research row about it, dated after the last stop, makes it ready; a single stop does not gate
+
+Rank
+: 4
 
 About
 : self-explaining-structure
@@ -10756,8 +10759,17 @@ Note
 Opened
 : 2026-11-28
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : a lab-tools test: a plan with an image window of 180 s and step bounds summing past it is refused naming the steps; one inside it passes; walleye's osfact display+nfc procedure (device_wait 170 s plus its NFC steps) is refused by it
+
+Rank
+: 1
 
 About
 : test-layer
@@ -10781,8 +10793,17 @@ Opened
 Blocked by
 : osfact-image-self-reboot-window
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : an osfact test with a stand-in device: a switch-root plan pushes, checks the sha256, hands over, and its check answers over the declared ssh connection; a plan without a root connection is refused naming it
+
+Rank
+: 2
 
 About
 : osfact-root-to-ram
@@ -10806,8 +10827,17 @@ Opened
 Blocked by
 : osfact-enter-by-switch-root
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : osfact pack's root lists each service in its default runlevel (a pack test); then on walleye, rc-status shows them started over ssh
+
+Rank
+: 3
 
 About
 : test-layer
