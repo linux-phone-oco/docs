@@ -10614,10 +10614,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Decision 2026-11-28-bump-prs-land-without-a-session. Look first at how the bumps are opened today (release-plz and the labs' bump workflow) and land there; keep land's checks and read-back.
+: Built, lab-tools #531 (lpoco host releases: a user timer lands the waiting release PR with land --release; proof host/tests/releases.rs, seen failing first). Found: the labs' bump PRs already land without a session (rhizoid-bump.timer hourly, bump now --land, newer closing older; walleye bumps merged 4-5 min after opening); the turn that remained was the lab-tools release PR (release-plz's PR gets no checks, land --release needed; #530 waited 2 h). Left: lab-machine's lab.toml declares [releases] repos=[~/Projects/linux-phone-oco/lab-tools] every=5min, then lpoco host prepare now, once lpoco carries #531's release (lab-machine's owner); rhizoid-bump runs hourly, so a bump can wait up to 1 h after a release: make its timer faster (rhizoid/lab-machine). Done when a day shows zero session turns on release and bump PRs.
 
 Opened
 : 2026-11-28
