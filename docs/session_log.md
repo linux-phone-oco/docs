@@ -7880,3 +7880,24 @@ Rejected
 
 About
 : osfact-typed-data-and-check
+
+---
+
+
+<a id="2026-11-28-land-re-runs-a-completed-stuck-run-directly"></a>
+### land re-runs a completed stuck run directly
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-28
+
+Done
+: Test first (cases 8-9 failing), then rerun_stuck in lab-machine bin/land: completed run re-run with no cancel, otherwise cancel then re-run; one re-run, second stall refuses. Landed as lab-machine#161, read back from main. programmer review: no logic defect; anchored the re-run assertion.
+
+Considered
+: Fake gh built from the decision text of google-walleye-lab#1416, not captured GitHub output; first live stall confirms.
+
+About
+: land-reruns-a-stuck-check

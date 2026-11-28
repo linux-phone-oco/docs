@@ -10583,10 +10583,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-11-28-land-reruns-a-completed-stuck-run. In grenudi/lab-machine bin/land cancel_and_rerun: read gh run view RUN --json status first; completed -> gh run rerun RUN directly. Seen on google-walleye-lab#1416 (122 min stall). Built by the lab-tools builder (as land-reruns-a-stuck-check was).
+: Landed: grenudi/lab-machine#161. bin/land rerun_stuck re-runs a completed run directly, cancels first only when not completed; tests/land-stuck.sh cases 8-9 (seen failing, then passing). Live once lab.toml's pin moves and lpoco-host prepare has run; the first live stall confirms GitHub accepts the direct re-run.
 
 Opened
 : 2026-11-28
