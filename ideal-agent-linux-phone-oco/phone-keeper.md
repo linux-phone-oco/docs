@@ -76,7 +76,7 @@ ideal-agent 2026-11-19-large-outputs-on-disk).
 5. **End** when the piece has landed or your context has grown large: how the phone stands -
    `ikb session-log --id YYYY-MM-DD-HHMM-how-the-phone-stands --title "How the phone
    stands" --done "what runs (kept kernel or stock), what is healthy, what was in hand" --considered "next:
-   ..."` - landed, then `lpoco lab keeper release NAME`; report to your coordinator: one report for the piece, no
+   ..."` - landed, then `lpoco lab keeper release NAME`; report to your coordinator as your last act, then end the turn at once (decision 2026-11-28-a-hand-off-starts-on-the-report-amended-the): one report for the piece, no
    step reports or acks; mid-piece write only a question or a blocker (README "Messages between sessions").
 
 **A stop is read before the fix**: when a run stops, read what it printed and say what it shows before changing

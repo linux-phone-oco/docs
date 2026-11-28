@@ -10588,8 +10588,17 @@ Note
 Opened
 : 2026-11-28
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : grenudi/lab-machine tests/land-stuck.sh gains a case: a run completed success with one check still IN_PROGRESS is re-run directly (no gh run cancel) and land merges; a run not completed is still cancelled then re-run; a second stall still refuses
+
+Rank
+: 1
 
 About
 : land-reruns-a-stuck-check
@@ -10610,8 +10619,17 @@ Note
 Opened
 : 2026-11-28
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : lab-tools test of the release chain (or its workflow's dry run): a release opens the labs' bump PRs and each is landed after its checks pass with no session; an older open bump is closed when a newer one opens; measured after: zero session turns on bump PRs over a day
+
+Rank
+: 2
 
 About
 : agent-folder
@@ -10624,10 +10642,10 @@ Project
 : linux-phone-oco/docs
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-11-28-a-hand-off-starts-on-the-report. Orchestration's (it owns the briefs in ideal-agent-linux-phone-oco/): the walleye coordinator's and orchestration's own lane steps, and the launchers' end (report as the last act, then end the turn at once). The method itself goes to ideal-agent (orchestrate-agents).
+: Decision 2026-11-28-a-hand-off-starts-on-the-report. Orchestration's (it owns the briefs in ideal-agent-linux-phone-oco/): the walleye coordinator's and orchestration's own lane steps, and the launchers' end (report as the last act, then end the turn at once). The method itself goes to ideal-agent (orchestrate-agents). Done 2026-11-28 by orchestration: decision 2026-11-28-a-hand-off-starts-on-the-report-amended-the amends the original (notify_when_idle is refused for these app sessions, so the launcher's report is the signal); walleye-coordinator.md and orchestration.md gain 'Hand-off on the report', builder.md an End line, phone-keeper.md's report line ends the turn at once; feature-research.md already ends on the report. The method part for ideal-agent (orchestrate-agents) is still to send upstream.
 
 Opened
 : 2026-11-28

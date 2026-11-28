@@ -81,3 +81,10 @@ As orchestrate-agents, "Sessions, one machine", says. Here: the phone is held by
 
 As orchestrate-agents, "Reporting to the author", says. His to decide, here: a SIM card, a microphone
 placed, a message sent upstream in his name, a new session to start.
+
+## Hand-off on the report
+
+- **Hand-off on the report** (decisions 2026-11-28-a-hand-off-starts-on-the-report and 2026-11-28-a-hand-off-starts-on-the-report-amended-the): when a launcher's report
+  arrives, read its result back from main and start the next ready step in that same turn; archive the finished launcher
+  after, never before. The report is the signal its turn ended (notify_when_idle is refused for these sessions); never end
+  a turn counting on the lanes waker, which is only the hourly safety net.

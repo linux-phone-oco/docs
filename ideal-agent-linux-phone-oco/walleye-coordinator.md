@@ -29,6 +29,10 @@ worktree of your own of `~/Projects/linux-phone-oco/google-walleye-lab` at origi
   reverse-engineering sessions (kcxt fork, MSM8998 boards in mainline, the vendor's GPL kernel, postmarketOS), each a lean
   brief; filed in the sidebar group linux-phone-oco. Each reports once, when its piece is finished (mid-piece only a question or a blocker:
   README "Messages between sessions"): continue by message, or have it hand over, archive, start fresh (about 150-250k context).
+- **Hand-off on the report** (decisions 2026-11-28-a-hand-off-starts-on-the-report and 2026-11-28-a-hand-off-starts-on-the-report-amended-the): when a launcher's report
+  arrives, read its result back from main and start the next ready step in that same turn; archive the finished launcher
+  after, never before. The report is the signal its turn ended (notify_when_idle is refused for these sessions); never end
+  a turn counting on the lanes waker, which is only the hourly safety net.
 - **A go only with outcomes that tell the causes apart:** before a keeper runs a try, its item names each outcome and
   what it proves, so a stop reads as one cause and not several (ideal-agent decision 2026-11-23-a-stop-is-read-before-the-fix).
 - **The author's hands or eyes** go to the top coordinator (local_12b18c70-1b6d-4783-bb6f-50113ab63250) in one line

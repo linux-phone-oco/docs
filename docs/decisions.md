@@ -4043,3 +4043,28 @@ Research
 
 Tracked by
 : bump-prs-land-in-the-release-chain
+
+
+<a id="2026-11-28-a-hand-off-starts-on-the-report-amended-the"></a>
+### 2026-11-28-a-hand-off-starts-on-the-report-amended-the
+
+Brief
+: A hand-off starts on the report, amended: the launcher's report is the signal its turn ended; notify_when_idle is refused for these app sessions
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-11-28
+
+Decision
+: Amends 2026-11-28-a-hand-off-starts-on-the-report on one point. Its 'wait on a turn's end with notify_when_idle' does not work here: the app refuses notify_when_idle for scheduled-task and app-started sessions ('only supported for Claude sessions on this machine in this release'; tried by the walleye coordinator and by orchestration, 2026-11-28). So the working part is: a coordinator starts the next launch in the same turn it reads the launcher's report back from main, and archives after; where a turn's end must be waited on, the launcher's own report is the signal - a launcher sends its report as its last act and ends its turn at once. The waker stays hourly as the safety net; no step waits on it.
+
+Why
+: Seen 2026-11-28: notify_when_idle refused for every launcher session tried; the builders' reports always arrive and each came at the end of its turn, which is what made the hand-offs of that day work without the waker.
+
+Rejected
+: Polling the session list for isRunning to turn false: polling, and the list shows running for a turn's last seconds; waiting for the waker: the gap the research measured.
+
+About
+: self-explaining-structure
