@@ -10549,10 +10549,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Found in 0.46.15's first live run (the Top, 2026-11-28): attended/src/notify.rs Notify::read sets token: Some(need("token")?), so the author's file (server, topic, reply_topic; mode 600) was refused and the PON run's asks never published. Fix: token = get("token"), None when absent or empty, and curl then sends no Authorization header. URGENT - the author is at the phone. Release, then orchestration bumps walleye.
+: Landed lab-tools #525, released lpoco-attended 0.46.16 (#526): token optional (absent or empty = no Authorization header); proved by two stand-in tests. With it, every test spawn goes through tests/common::quiet (notify file pinned to nowhere) and a sentinel-HOME test proves a quiet run never reaches ~/.config/lpoco-attended/notify. Next: orchestration bumps walleye to 0.46.16, then the author's file may go back.
 
 Opened
 : 2026-11-28

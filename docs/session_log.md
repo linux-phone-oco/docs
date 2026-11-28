@@ -7835,3 +7835,24 @@ Rejected
 
 About
 : attended-ask-author-direct
+
+---
+
+
+<a id="2026-11-28-lab-tools-builder-notify-token-optional"></a>
+### lab-tools-builder: notify token optional, tests pinned off the author's file
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-11-28
+
+Done
+: attended-notify-token-optional built and released (0.46.16, #525/#526). Orchestration's urgent message: my first tests flooded the author's phone via the default notify file; added common::quiet to all 9 test files plus a sentinel-HOME proof, landed with the fix.
+
+Considered
+: Ordering: the token fix should have shipped with the pin; the default-file fallback was the trap.
+
+About
+: attended-notify-token-optional
