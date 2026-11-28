@@ -7901,3 +7901,27 @@ Considered
 
 About
 : land-reruns-a-stuck-check
+
+---
+
+
+<a id="2026-11-28-lpoco-host-releases-release-prs-land-by-timer"></a>
+### lpoco host releases: release PRs land by timer
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-28
+
+Done
+: Looked at the chain: change -> release-plz PR (needs land --release, no checks) -> tag -> rhizoid-bump (hourly, lands and supersedes bumps by itself) -> lpoco-host-follow. Built lpoco host releases [now] and the [releases] table in lab-tools (#531), proof test first seen failing, programmer review applied (first PR in gh order, trust land's own released line, recheck clean main before land, AGENT_NAME signed).
+
+Considered
+: A workflow merging the release PR: GITHUB_TOKEN merges start no release workflow, so no tag; a PAT secret is not mine to create.
+
+Rejected
+: Landing in rhizoid-bump: another repo's tool and hourly. Waiting on a session: the cost the decision removes.
+
+About
+: bump-prs-land-in-the-release-chain
