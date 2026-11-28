@@ -10754,7 +10754,7 @@ Status
 : in-progress
 
 Note
-: First half landed (lab-tools #537): [images.NAME] self_reboot_window and Image::check_bounds in lpoco-manifest, tested. Next: after the lpoco-manifest release, move attended's pin (rhizoid bump) and make lpoco-attended refuse a run whose step bounds pass the booted image's window before the phone is touched; proof against walleye's display+nfc procedure. Walleye coordinator: declare self_reboot_window = 180 on walleye's test image in google-walleye-lab's device.toml.
+: Both halves landed: manifest (lab-tools #537) and attended (#541: Step::within; boot_once opens the image's window with device_wait, bounded steps add to it, another reboot ends it; refused naming the steps, a dry run before the phone is touched, a real run at the step that would pass it; tested 170+5+20 vs 180). Left: the lpoco-attended release read back, then walleye's lane: self_reboot_window = 180 on [images.osfact-display-nfc] in device.toml and .within() on its procedure's steps (lab.timed), proof = its display+nfc procedure dry-run refused. Not a lab-tools row; walleye coordinator records it.
 
 Opened
 : 2026-11-28

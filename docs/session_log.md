@@ -8018,3 +8018,27 @@ Rejected
 
 About
 : osfact-image-self-reboot-window
+
+---
+
+
+<a id="2026-11-29-image-self-reboot-window-attended-half"></a>
+### Image self-reboot window: attended half
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-28
+
+Done
+: lpoco-attended: Step::within(secs); boot_once of a memory-booted image opens its window (device_wait counts), bounded steps add, a boot another way or back_to_known_good ends it; Image::check_bounds refuses, naming the steps. 2 tests seen failing first, full suite green; programmer review: reset on other reboots, boot keeps its bound, limits documented; landed as lab-tools #541, read back from main.
+
+Considered
+: A pre-pass over every step so a real run is refused before the boot: steps are Rust closures run in order, so the program has no plan before it runs.
+
+Rejected
+: Refusing in a real run before the boot: not knowable without a plan; the dry run (the keeper's first run) is the gate. Unbounded steps count 0 s (not known yet), not refused.
+
+About
+: osfact-image-self-reboot-window
