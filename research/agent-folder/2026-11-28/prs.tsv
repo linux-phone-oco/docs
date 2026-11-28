@@ -1,0 +1,253 @@
+== linux-phone-oco/google-walleye-lab
+1447	19:39	19:44	MERGED	walleye: osfact display+nfc run 1 - NFC passes, check 13 dme
+1446	19:29	19:34	MERGED	walleye: the one display+NFC run first; the identity-list re
+1445	19:23	19:29	MERGED	feat(osfact): one walleye image carries the display and NFC,
+1444	19:06	19:11	MERGED	chore(deps): osfact 0.4.1 -> 0.4.2
+1443	19:02	19:06	MERGED	chore(deps): lpoco-bringup 0.54.12 -> 0.54.13
+1442	18:40	18:54	MERGED	test: tests, checks and dry runs never reach the author's no
+1441	18:28	18:33	MERGED	walleye: proven parts join the osfact image in one build and
+1440	17:29	17:33	MERGED	feat(walleye-display): read the SMMU-on panel sign from sysf
+1439	17:17	17:21	MERGED	walleye: the author witnessed the SMMU-on display's console 
+1438	17:12	17:16	MERGED	walleye: no test reaches the author's notify file; the PON r
+1437	17:07	17:12	MERGED	walleye: the panel sign captures its sysfs text first, judge
+1436	17:04	17:08	MERGED	chore(deps): lpoco-attended 0.46.15 -> 0.46.16
+1435	17:02	17:06	MERGED	walleye: SMMU-on identity-client run 1 - signs clean, panel 
+1434	16:54	16:58	MERGED	walleye: the PON rerun waits on the notify file's restore an
+1433	16:53	16:58	MERGED	builder/display identity client list image
+1432	16:46	16:51	MERGED	docs: PON control read stopped at ask 4, ntfy notify has no 
+1431	16:34	16:39	MERGED	walleye: the author's go on the PON control read (one hour; 
+1430	16:27	16:31	MERGED	walleye: attended asks now reach the author's phone; the nex
+1429	15:55	16:00	MERGED	walleye: build the msm8998 MDSS identity-client image before
+1428	15:50	15:55	MERGED	docs: walleye splash item note after research
+1427	15:45	15:50	MERGED	docs: identity client list first for walleye SMMU-on display
+1426	15:39	15:43	MERGED	walleye: the SMMU-on try is measured (dies at the display's 
+1425	15:34	15:39	MERGED	walleye: SMMU-on run 2 dies at the display-subsystem's iommu
+1424	15:22	15:27	MERGED	walleye: the display try's console is read in an owed way ba
+1423	15:10	15:15	MERGED	walleye: the console is read on a failed run's way back befo
+1422	15:05	15:09	MERGED	walleye: B-r5-smmu's ramoops node takes stock Android's layo
+1421	15:03	15:08	MERGED	chore(deps): lpoco-attended 0.46.14 -> 0.46.15
+1420	14:50	14:54	MERGED	walleye: decision - the display try needs its console first
+1419	14:45	14:50	MERGED	walleye: the SMMU-on display try needs its console in ramoop
+1418	14:39	14:44	MERGED	walleye: SMMU-on display try, run 1: no gadget from b-r5-smm
+1417	14:29	14:33	MERGED	walleye: the SMMU-on try's waits held the word 'none' - clea
+1416	12:22	14:29	MERGED	walleye: the osfact display image follows the SMMU-on try's 
+1415	12:12	12:21	MERGED	builder/display smmu on procedure
+1414	11:56	12:01	MERGED	walleye: a procedure for the SMMU-on display image before it
+1413	11:51	11:56	MERGED	walleye: B-r5-smmu, b-r5 with the board's own command line
+1412	11:11	11:15	MERGED	docs: how stock Android and mainline map walleye's display t
+1411	10:59	11:05	MERGED	walleye: the SMMU stays on - per-device display fix, passthr
+1410	10:51	10:56	MERGED	walleye: read how Android and mainline map display and modem
+1409	10:48	10:53	MERGED	builder/osfact image nfc
+1408	10:37	10:40	MERGED	chore(deps): lpoco-attended 0.46.13 -> 0.46.14
+1407	10:37	10:41	MERGED	walleye: measure the modem's IPA path under iommu.passthroug
+1406	10:30	10:34	MERGED	walleye: the osfact display run waits on a per-image cmdline
+1405	10:26	10:30	MERGED	builder/osfact image display
+1404	10:22	10:27	MERGED	chore(deps): osfact 0.4.0 -> 0.4.1
+1403	10:17	10:22	MERGED	chore(deps): lpoco-bringup 0.54.11 -> 0.54.12
+1402	09:55	09:59	MERGED	walleye: the osfact modem part may add binds - readable on m
+1401	09:49	09:54	MERGED	chore(deps): lpoco-attended 0.46.12 -> 0.46.13
+1400	09:35	09:39	MERGED	chore(deps): lpoco-attended 0.46.11 -> 0.46.12
+1399	09:32	09:37	MERGED	walleye: the mmcli ask test runs on a fake clock, not wall t
+1398	09:29	09:34	MERGED	chore(deps): osfact 0.3.0 -> 0.4.0
+1397	09:25	09:29	MERGED	chore(deps): lpoco-bringup 0.54.10 -> 0.54.11
+1396	09:07	09:13	MERGED	walleye: the osfact image's display first; the author's look
+1395	09:01	09:06	MERGED	walleye: osfact image - NFC now (parts only), the modem afte
+1394	08:53	08:58	MERGED	walleye: decision - the osfact image is a proven walking ske
+1393	08:49	08:53	MERGED	walleye: the osfact image is a proven walking skeleton; mode
+1392	08:43	08:48	MERGED	walleye: run 4 of osfact install - install passes, health pa
+1391	08:34	08:43	MERGED	walleye: osfact pin to 0.3.0; the install test's stand-ins u
+1390	08:22	08:27	MERGED	walleye: osfact run 4 on 0.3.0 with lab-tools' Alpine profil
+1389	08:21	08:26	MERGED	chore(deps): lpoco-bringup 0.54.9 -> 0.54.10
+1388	07:57	08:01	MERGED	walleye: osfact install run 3 - the packed root has no /sbin
+1387	07:49	07:53	MERGED	walleye: [install.root] check_wait = 60 for osfact's enter; 
+1386	07:44	07:48	MERGED	chore(deps): lpoco-attended 0.46.10 -> 0.46.11
+1385	07:31	07:35	MERGED	chore(deps): osfact 0.1.1 -> 0.2.0
+1384	07:26	07:30	MERGED	chore(deps): lpoco-bringup 0.54.8 -> 0.54.9
+1383	07:08		CLOSED	chore(deps): osfact 0.1.1 -> 0.1.2
+1382	07:04	07:08	MERGED	chore(deps): lpoco-bringup 0.54.5 -> 0.54.8
+1381	06:45	06:50	MERGED	docs(walleye): osfact install run 2 - push passes, enter che
+1380	06:36	06:41	MERGED	walleye: retry the osfact image run on osfact 0.1.2
+1379	06:03		CLOSED	chore(deps): lpoco-bringup 0.54.5 -> 0.54.6
+1378	05:47	05:51	MERGED	docs(walleye): osfact install run 1 stops at the push, recor
+1377	05:20	05:25	MERGED	walleye: osfact pin to 0.1.1; the install test names no rele
+1376	05:14	05:19	MERGED	walleye: the osfact image run is runnable on osfact 0.1.1, U
+1375	05:05	05:10	MERGED	chore(deps): lpoco-bringup 0.54.4 -> 0.54.5
+1374	04:50	04:54	MERGED	walleye: the osfact run waits on osfact pack trusting Alpine
+1373	04:44	04:49	MERGED	walleye: bin/install-osfact.sh installs the pinned osfact, c
+1372	04:39	04:43	MERGED	walleye: the osfact install script is ready to build (osfact
+1371	04:29	04:34	MERGED	walleye: the osfact run waits only on the osfact install scr
+1370	04:24	04:29	MERGED	walleye: install osfact from its release before the osfact i
+1369	04:16	04:20	MERGED	walleye: the osfact run waits on an osfact release; net-port
+1368	04:11	04:15	MERGED	docs(walleye): keeper log, no runnable item, osfact install 
+1367	04:05	04:10	MERGED	walleye: the osfact image run first in the keeper queue (the
+1366	04:00	04:04	MERGED	walleye: [install.way_back] back_on for osfact; device.toml 
+1365	03:54	03:59	MERGED	chore(deps): lpoco-attended 0.46.9 -> 0.46.10
+1364	03:52	03:56	MERGED	walleye: the osfact image run waits only on device.toml's ba
+1363	03:48	03:54	MERGED	chore(deps): lpoco-bringup 0.54.3 -> 0.54.4
+1362	03:46	03:51	MERGED	builder/device arch declared
+1361	03:38	03:42	MERGED	walleye: device.toml item ready on lpoco-attended 0.46.9; th
+1360	03:32	03:37	MERGED	chore(deps): lpoco-attended 0.46.8 -> 0.46.9
+1359	03:25		CLOSED	chore(deps): lpoco-attended 0.46.8 -> 0.46.9
+1358	03:11	03:16	MERGED	chore(deps): lpoco-attended 0.46.7 -> 0.46.8
+1357	03:07	03:11	MERGED	chore(deps): lpoco-bringup 0.54.2 -> 0.54.3
+1356	03:02	03:06	MERGED	chore(deps): lpoco-attended 0.46.4 -> 0.46.7
+1355	02:50	02:54	MERGED	walleye: the device.toml item waits on lpoco-attended and se
+1354	02:45	02:49	MERGED	walleye: the device.toml item carries osfact's install table
+1353	02:45	02:49	MERGED	chore(deps): lpoco-bringup 0.54.1 -> 0.54.2
+1352	02:40	02:44	MERGED	walleye: declaring arch needs lpoco-attended's lock moved to
+1351	02:37		CLOSED	walleye: declare arch = aarch64 for osfact; lpoco-lab and lp
+1350	02:05	02:09	MERGED	chore(deps): lpoco-bringup 0.54.0 -> 0.54.1
+1349	01:55	02:00	MERGED	walleye: the modem boot takes osfact's root-to-RAM push; the
+1348	01:03	01:07	MERGED	docs: walleye keeper PON control read stopped twice at the a
+1347	01:01	01:05	MERGED	chore(deps): lpoco-bringup 0.53.9 -> 0.54.0
+1346	00:36	00:41	MERGED	docs: walleye keeper PON control read waited for the author,
+1345	00:26	00:30	MERGED	walleye: the author's go on the PON control read (one hour)
+1344	00:21	00:25	MERGED	walleye: the NFC tag poll waits - no tag in the lab; later s
+1343	00:16	00:20	MERGED	walleye: the osfact image run is unattended; the author's lo
+1342	00:10	00:15	MERGED	walleye: split the osfact image run - unattended first, the 
+1341	00:06	00:10	MERGED	walleye: osfact image run waits on osfact-walleye-alpine-ske
+1340	00:01	00:05	MERGED	walleye: how it stands, parked for osfact
+1339	00:01	00:05	MERGED	chore(deps): lpoco-bringup 0.53.8 -> 0.53.9
+1338	23:52	23:57	MERGED	walleye: the guard item's wait is cleared by the compressed-
+1337	23:46	23:51	MERGED	walleye: programmer review of #1306 and #1308 recorded, six 
+1336	23:37	23:41	MERGED	walleye: decision - push the modem rootfs compressed
+1335	23:33	23:37	MERGED	walleye: push the modem rootfs compressed so the guards can 
+1334	23:29	23:32	MERGED	docs(backlog): walleye-modem-guards-count-the-ask cannot fit
+1333	23:16	23:21	MERGED	docs(backlog): walleye-osfact-image-installs, an osfact imag
+1332	22:51	22:54	MERGED	walleye: the early guards count the mmcli ask's 45 s before 
+1331	22:45	22:50	MERGED	builder/mm ask waits for init
+1330	22:36	22:40	MERGED	walleye: the mmcli ask records its times against the modem's
+1329	22:31	22:36	MERGED	walleye: read why modem0 is made but not listed - the mmcli 
+1328	22:24	22:27	MERGED	walleye: read ModemManager's primary-port rule and the kept 
+1327	21:41	21:45	MERGED	walleye: modem run 10 - sysrq b ends the IPA run, gadget gon
+1326	21:30	21:34	MERGED	builder/modem image sysrq b
+1325	21:14	21:19	MERGED	walleye: the modem's DOG_HB crash comes with ModemManager, n
+1324	21:05	21:14	MERGED	walleye: modem reference is stock Android; without a SIM the
+1323	21:03	21:06	MERGED	docs(modem): IPA runs end late because reboot -f hangs with 
+1322	20:55	20:59	MERGED	walleye: the slow way back first - run 9 sat in fastboot, a 
+1321	20:49	20:54	MERGED	walleye: modem run 9 - rmnet_ipa0 is a candidate, modem0 cre
+1320	20:32	20:35	MERGED	walleye: mm-up replays the devices by uevent writes, image 4
+1319	20:19	20:23	MERGED	walleye: modem run 8 - the chroot's udevadm trigger refuses,
+1318	20:02	20:05	MERGED	builder/mm udev candidate
+1317	19:48	19:53	MERGED	walleye: the ModemManager net-port candidate item is a build
+1316	19:44	19:48	MERGED	walleye: research the modem's DOG_HB crash and the slow way 
+1315	19:39	19:43	MERGED	docs(walleye): modem try 7 - ipa bound, rmnet_ipa0 not candi
+== linux-phone-oco/lab-tools
+530	19:19		OPEN	chore(lpoco-attended): release v0.46.17
+529	19:13	19:18	MERGED	chore(deps): lpoco-manifest 0.56.8 -> 0.56.9
+528	18:34	18:37	MERGED	chore: release
+527	18:28	18:33	MERGED	feat(osfact): schemas generated from the types and osfact ch
+526	17:03	17:03	MERGED	chore(lpoco-attended): release v0.46.16
+525	16:54	17:02	MERGED	fix(attended): notify token optional; tests never reach the 
+524	14:44	14:47	MERGED	chore(lpoco-attended): release v0.46.15
+523	14:32	14:43	MERGED	feat(attended): ask_author also reaches the author through n
+522	11:06		CLOSED	builder/osfact cmdline by part
+521	10:35	10:36	MERGED	chore(lpoco-attended): release v0.46.14
+520	10:29	10:34	MERGED	chore(deps): lpoco-manifest 0.56.7 -> 0.56.8
+519	10:13	10:14	MERGED	chore: release
+518	10:05	10:11	MERGED	feat(manifest): osfact's tables are read by osfact alone
+517	09:48	09:48	MERGED	chore(lpoco-attended): release v0.46.13
+516	09:41	09:47	MERGED	chore(deps): lpoco-manifest 0.56.6 -> 0.56.7
+515	09:11	09:16	MERGED	feat(osfact): enter mounts the declared kernel filesystems (
+514	08:34	09:22	MERGED	chore: release
+513	08:28	08:33	MERGED	chore(deps): lpoco-manifest 0.56.5 -> 0.56.6
+512	08:18	08:19	MERGED	chore: release
+511	08:11	08:17	MERGED	feat(osfact): the root gets the links the packages' install 
+510	07:42	07:43	MERGED	chore(lpoco-attended): release v0.46.11
+509	07:37	07:42	MERGED	chore(deps): lpoco-manifest 0.56.1 -> 0.56.5
+508	07:15	07:16	MERGED	chore: release
+507	07:12		CLOSED	chore(deps): lpoco-manifest 0.56.1 -> 0.56.4
+506	07:09	07:14	MERGED	feat(osfact): enter logs the device's text, the dry run list
+505	06:33	06:34	MERGED	chore: release
+504	06:21	06:27	MERGED	chore: release v0.54.7
+503	06:14	06:20	MERGED	fix(release): every family member includes osfact, so a depe
+502	06:05		CLOSED	chore(deps): lpoco-manifest 0.56.1 -> 0.56.3
+501	05:57	06:32	MERGED	fix(osfact): the push receiver starts with its input closed,
+500	05:11		CLOSED	chore(deps): lpoco-manifest 0.56.1 -> 0.56.2
+499	05:07	05:08	MERGED	chore: release
+498	05:01	05:07	MERGED	fix(osfact): a relative --out gave apk a relative keys dir, 
+497	04:34	04:38	MERGED	chore: release
+496	04:27	04:33	MERGED	feat(osfact): first release osfact-v0.1.0 with binary and sh
+495	03:47	03:48	MERGED	chore(lpoco-attended): release v0.46.10
+494	03:41	03:46	MERGED	chore(deps): lpoco-manifest 0.56.0 -> 0.56.1
+493	03:34	03:38	MERGED	chore: release
+492	03:27	03:32	MERGED	feat(osfact): confirm the install way back by back_on and qu
+491	03:24	03:24	MERGED	chore(lpoco-attended): release v0.46.9
+490	03:19	03:23	MERGED	chore(deps): lpoco-manifest 0.55.0 -> 0.56.0
+489	03:02	03:04	MERGED	chore: release
+488	02:57	03:02	MERGED	chore(lpoco-attended): release v0.46.8
+487	02:56	03:00	MERGED	feat(manifest): read [device] serial_env from osfact's own I
+486	02:52	02:56	MERGED	chore(deps): lpoco-manifest 0.54.0 -> 0.55.0
+485	02:33	02:33	MERGED	chore: release
+484	02:25	02:31	MERGED	feat(manifest): read [device] arch and the [install] tables 
+483	02:02	02:08	MERGED	feat(osfact): pack writes the RAM root plan: gzipped root, p
+482	01:46	01:51	MERGED	feat(osfact): install now boots, pushes the root image compr
+481	01:18	01:34	MERGED	feat(osfact): pack now joins the root image, boot image and 
+480	01:13	01:36	MERGED	chore: release
+479	01:06	01:12	MERGED	chore(deps): lpoco-manifest 0.52.0 -> 0.54.0
+478	01:02	01:08	MERGED	feat(osfact): rootfs now, a rootless apk root tree and ext4 
+477	00:46	00:49	MERGED	chore: release v0.54.0
+476	00:38	00:45	MERGED	feat(osfact): the boot-format interface and its android-boot
+475	00:06	00:11	MERGED	feat(osfact): install now --dry-run lists fastboot boot and 
+474	23:14	23:25	MERGED	chore: release v0.53.9
+473	23:08	23:13	MERGED	test(osfact): the home of os-factory and its failing test - 
+== linux-phone-oco/docs
+1009	18:35	18:36	MERGED	docs(lab-tools): osfact schemas and check landed (#527); ite
+1008	17:04	17:04	MERGED	docs: attended-notify-token-optional done; tests never reach
+1007	16:48	16:49	MERGED	docs: upstream item iommu-arm-smmu-qcom-msm8998-mdss-identit
+1006	16:47	16:48	MERGED	docs(backlog): attended-notify-token-optional, a token-less 
+1005	14:44	14:45	MERGED	docs: record lab-tools ask_author through ntfy
+1004	11:06	11:07	MERGED	docs(backlog): osfact-cmdline-by-part dropped, its one case 
+1003	10:35	10:36	MERGED	docs(backlog): osfact-cmdline-by-part, command-line pieces o
+1002	10:17	10:18	MERGED	docs(backlog): the schema flags unknown [device] keys again,
+1001	10:15	10:16	MERGED	chore(lab-tools): osfact-tables-one-reader done, session log
+1000	09:27	09:28	MERGED	docs(decision): osfact's tables have one reader, osfact; no 
+999	09:24	09:25	MERGED	docs: osfact-enter-binds done, its decision and session log
+998	08:59	09:00	MERGED	docs(backlog): osfact's walleye skeleton proven on the phone
+997	08:20	08:21	MERGED	docs(lab-tools): osfact root links item done, released as os
+996	08:02	08:03	MERGED	docs(backlog): osfact-root-applies-package-scripts, busybox'
+995	07:25	07:25	MERGED	docs(lab-tools): osfact-enter-observable done, decision and 
+994	06:53	06:54	MERGED	docs(lab-tools): osfact-receiver-job-control done, released 
+993	06:51	06:52	MERGED	docs(backlog): osfact-enter-observable, device output kept a
+992	06:26	06:27	MERGED	docs: release-family-version-group-skipped-members done, dec
+991	06:04	06:05	MERGED	docs(backlog): lab-tools main's red CI first, then the osfac
+990	06:02	06:03	MERGED	docs(lab-tools): osfact receiver job control built; the red 
+989	05:52	05:53	MERGED	docs(backlog): osfact-receiver-job-control, the push receive
+988	05:11	05:12	MERGED	docs(lab-tools): osfact-pack-trusts-the-profile-keys done, o
+987	04:55	04:56	MERGED	docs/osfact edge and keys
+986	04:36	04:37	MERGED	docs(lab-tools): osfact-first-release done, osfact-v0.1.0 re
+985	04:24	04:25	MERGED	docs(backlog): osfact-first-release cites its decision by th
+984	04:22	04:23	MERGED	docs(decision): osfact is first released with the walking sk
+983	03:42	03:42	MERGED	docs(backlog): attended-pin-manifest-0-53 dropped, carried b
+982	03:40	03:41	MERGED	docs(backlog): the osfact skeleton's lab-tools slices are do
+981	03:33	03:34	MERGED	docs: osfact way back confirmed and quoted (lab-tools #492)
+980	03:02	03:03	MERGED	docs: manifest-device-serial-env done (lab-tools #487)
+979	02:58	02:59	MERGED	chore(rhizoid): walleye's lpoco-attended pin is procedures/s
+978	02:37	02:38	MERGED	docs(backlog): manifest-device-serial-env, a key osfact read
+977	02:34	02:35	MERGED	docs(lab-tools): manifest-device-arch done, released in lpoc
+976	02:11	02:12	MERGED	docs(backlog): manifest-device-arch also reads osfact's [ins
+975	02:09	02:10	MERGED	docs: record osfact pack writes the RAM root plan (lab-tools
+974	01:54	01:55	MERGED	docs(backlog): osfact install's two open review findings as 
+973	01:52	01:53	MERGED	docs: osfact-root-to-ram done (lab-tools #482), decision ent
+972	01:42	01:43	MERGED	docs(backlog): manifest-device-arch, lpoco-manifest's [devic
+971	01:40	01:41	MERGED	docs(backlog): osfact's first phone run is unattended under 
+970	01:37	01:38	MERGED	docs(backlog): osfact-root-to-ram, the skeleton's root image
+969	01:34	01:35	MERGED	docs(lab-tools): osfact pack landed - item done, decision, s
+968	01:10	01:11	MERGED	docs(backlog): osfact-pack-alpine-walleye proves an aarch64 
+967	01:08	01:09	MERGED	docs(lab-tools): osfact-root-tree-apk done, follow-up pins p
+966	00:55	00:56	MERGED	docs(backlog): attended-ask-author-direct, a prompt reaches 
+965	00:50	00:51	MERGED	docs(backlog): osfact-boot-adapter's two follow-ups go to th
+964	00:47	00:48	MERGED	docs(lab-tools): osfact-boot-adapter done, session log
+963	00:20	00:21	MERGED	docs(backlog): the skeleton closes with its last slice, osfa
+962	00:18	00:19	MERGED	docs(backlog): the skeleton's slices are build items, so the
+961	00:16	00:17	MERGED	docs(backlog): the skeleton's three slices rank right after 
+960	00:14	00:15	MERGED	docs: osfact skeleton slice 1 landed; three follow-up items,
+959	00:09	00:10	MERGED	docs(backlog): osfact-typed-data-and-check names osfact chec
+958	00:07	00:08	MERGED	docs(backlog): osfact's data intelligible - typed, schema-pi
+957	00:02	00:03	MERGED	docs(backlog): osfact as a walking skeleton, walleye's Alpin
+956	23:34	23:34	MERGED	docs(decision): osfact's decision reads accepted by the auth
+955	23:32	23:33	MERGED	docs(decision): the author accepts osfact; its build chain s
+954	23:27	23:27	MERGED	docs(backlog): osfact chain waits on the author's word; atte
+953	23:21	23:24	MERGED	docs(osfact): os-factory decided - own Rust in lab-tools com
+952	22:28	22:29	MERGED	docs(backlog): os-factory scope, any device and grown as osf
+951	21:46	21:47	MERGED	docs(backlog): the author's image factory turn, one research

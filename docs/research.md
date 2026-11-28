@@ -2794,3 +2794,39 @@ Found
 
 About
 : image-factory-any-distro-any-phone
+
+
+<a id="flow-gaps-from-a-working-piece-to-the-phone"></a>
+### flow-gaps-from-a-working-piece-to-the-phone
+
+Brief
+: In 24 h the lanes stood idle 515 of 1460 min (35%); 55% of the long gaps waited on the hourly waker (three hand-offs, one stuck check land could not re-run); 32% of PRs are release chains
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-11-28
+
+Question
+: Where is time lost between a piece working and it being in the image on the phone, and how is each cause fixed at its root? (the author, 2026-11-28)
+
+Found
+: Measured over 2026-11-27 19:24 to 2026-11-28 19:44 from the launchers' and the lanes waker's run history and the PRs of google-walleye-lab, lab-tools and docs (material: research/agent-folder/2026-11-28/flow-gaps.md).
+(1) Idle: launchers worked 945 min, nothing of the lanes worked 515 min (35%) in 52 gaps; 22 gaps of 5+ min hold 454 min.
+(2) The hourly waker is on the critical path: 252 of those 454 min (55%) ended only when the waker ran - three hand-offs (42, 38, 50 min) where the coordinator read a launcher's report back and then waited for the launcher's turn to end before archiving it and starting the next, with nothing telling it when that turn ended; and the 122-min stall of google-walleye-lab#1416.
+(3) #1416: the check run completed success at 12:26 but one job kept status in_progress, so the PR stayed pending. land (lab-machine bin/land, since 2026-11-24) re-runs a stuck check by cancelling the run first; GitHub refuses to cancel a completed run, so land most likely stopped "not merged" and the lane stood until the waker (land's own output for #1416 not read).
+(4) Coordinator turn-arounds between sessions: ~200 min over 18 gaps (median ~10 min); how they split (reading, recording, starting) is not known yet.
+(5) Release chains: 79 of 250 PRs (32%) are release or dependency-bump PRs, 5 bumps closed superseded; each bump still costs a session's turn to land.
+(6) Empty starts: 4 launcher sessions under 2 min; one builder built an item dropped while it worked (16 min).
+PR open-to-merge is not the problem: median 4 min, p90 6 min.
+Others: lean flow says waiting and hand-offs are the first waste and the next piece is pulled when the last is done, not on a timer; GitHub's merge queue and bot PRs land on an event with no one polling; a completed run is re-run directly, without a cancel.
+
+Sources
+: launcher-run-history-2026-11-28,github-rerun-workflows,github-merge-queue,poppendieck-lean-software-development
+
+About
+: agent-folder
+
+Material
+: research/agent-folder/2026-11-28/
