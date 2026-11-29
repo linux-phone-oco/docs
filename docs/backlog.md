@@ -10943,10 +10943,10 @@ Project
 : linux-phone-oco/docs
 
 Status
-: open
+: done
 
 Note
-: The author's words (2026-11-29, via the Top Coordinator): "can we have our upstream coordinator to research them discussions and lists on lore.kernel.org and can we setup regular scheduled tracking for it, so it checks respective discussions that are relative to us, suggests trying patches, monitors new open discussions relative to us and so on ? and when i sent formed patches they will appear on discussions there ?" Not started.
+: Done: research lore-relevant-work-2026-11-29 (material research/upstream-forks/2026-11-29/lore-relevant-work.md). The try proposals go to the walleye lane.
 
 Opened
 : 2026-11-29
@@ -10965,10 +10965,10 @@ Project
 : linux-phone-oco/docs
 
 Status
-: open
+: done
 
 Note
-: Answers the author's 2026-11-29 ask (his words in lore-research-relevant-work). Yes to his last question: a series he sends appears on lore under its message-id, which the tracking then follows. His second turn (2026-11-29, via the Top Coordinator): "for other coordinators they would need awareness and a regular habit of checking tracked upstreaming work and to check if there is no new threads that are related to what we are currently doing ... if they are working on something in the kernel its essential to always check up-to-date state of that direction, and work with it". So the design makes no agent remember: (1) the daily tracking writes each relevant new thread or reply as a record --about the subject or backlog item it touches, so tad q about / tad q next --about show it at every task start (records: docs and each lab base, written by the tracking); (2) a ready rule like the repeated-stop gate: a kernel or bring-up item whose subject has an upstream thread newer than the item's last look is not ready until a short look is recorded - adopt, try by message-id, or not relevant, with why (the rule: ideal-agent, in tad q ready and the briefs; the looks: the lane that owns the subject); (3) bring-up-a-part's others' work step names these records as its first read (ideal-agent). Not started: waits on the slot.
+: Designed: research lore-tracking-design-2026-11-29. Carried out by lore-watch-list (upstreams), lore-upstream-thread-record (orchestration), lore-watch-reader (lab-tools), and the ideal-agent rule and skill step (sent to orchestration for ideal-agent); the Top Coordinator creates the daily task.
 
 Opened
 : 2026-11-29
@@ -10978,6 +10978,63 @@ Waits
 
 Blocked by
 : lore-research-relevant-work
+
+About
+: upstream-forks
+
+
+<a id="lore-watch-list"></a>
+### upstream/lore-watch.toml: the watched lore searches (about, query, lane) seeded from lore-relevant-work-2026-11-29, dfn: lines for each topic's files, and the message-ids of sent and carried series on their items
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: Upstreams lane. Design: research lore-tracking-design-2026-11-29.
+
+Opened
+: 2026-11-29
+
+About
+: upstream-forks
+
+
+<a id="lore-upstream-thread-record"></a>
+### A record and table upstream-thread (msgid key, list, title, author, date, about, kind, link, look, why) and a ready clause: a kernel or bring-up item is not ready while its subject has a thread newer than its last look
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: For orchestration (schema, records/, queries/). Design: research lore-tracking-design-2026-11-29. Until it lands, the tracking writes ikb research rows 'lore: TITLE'.
+
+Opened
+: 2026-11-29
+
+About
+: upstream-forks
+
+
+<a id="lore-watch-reader"></a>
+### lpoco upstream watch: read docs upstream/lore-watch.toml and the items' message-ids, fetch lore Atom feeds since the last run, print new entries as JSON for ikb (Rust, no Python, no shell parsing)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Design: docs research lore-tracking-design-2026-11-29. Until built, the daily run is an agent with its own web tools.
+
+Opened
+: 2026-11-29
 
 About
 : upstream-forks
