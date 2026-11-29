@@ -8180,3 +8180,24 @@ Rejected
 
 About
 : alpine-test-root-runs-its-services
+
+---
+
+
+<a id="2026-11-29-usb0-network-of-the-test-root"></a>
+### usb0 network of the test root
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-29
+
+Done
+: Test first (osfact/tests/network.rs, seen failing), the [[file]] table, the profile's usb0 files and services, review by the programmer subagent applied (dnsmasq user, router/DNS options, bind-dynamic, symlink handling), landed as lab-tools #555 and read back from main.
+
+Considered
+: Whether networking finds usb0 at boot: assumed the switch_root init binds the gadget first; the on-phone run proves it.
+
+About
+: alpine-test-root-usb0-network
