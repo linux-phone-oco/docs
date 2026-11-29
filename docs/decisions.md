@@ -4147,3 +4147,28 @@ Scope
 
 Tracked by
 : kernel-proven-list-gate
+
+
+<a id="2026-11-29-established-python-tools-b4-patatt"></a>
+### 2026-11-29-established-python-tools-b4-patatt
+
+Brief
+: Send kernel series with b4 and patatt (upstream Python tools): allowed because proven, their failure cannot stop us (git send-email fallback), and we need not develop them
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-11-29
+
+Decision
+: The author sends kernel patch series with b4 (prep/send) and signs them with patatt, the kernel's standard tools, installed from the distribution's packages. This bounds the practice 'no Python of our own, our work never depends on it' rather than replacing it: an established upstream tool written in Python may be used when (1) it is proven to work well, (2) its failure cannot stop our flows - sending stays possible with git send-email (Perl) and the same patches, so b4 is a convenience, not a dependency - and (3) we need not take part in developing it or upstreaming changes to it ourselves. We still write no Python of our own.
+
+Why
+: The author, 2026-11-29, through the Top Coordinator: "its alright to use those tools in python if they are proven to work well, and if their failures will not hinder our flows, and if there is not much need to participate in their improvements upstreaming them own tools". b4 is what kernel maintainers use and expect (base-commit, change-ids, --reflect, the kernel.org web endpoint needing no SMTP); CachyOS packages b4 0.15.2 and patatt 0.8.0; git send-email already worked for the sxmo send on 2026-11-17.
+
+Rejected
+: git send-email only (Perl, no Python): works and stays the fallback, but leaves cover-letter versioning, recipient collection, attestation and resend by hand - more steps for the author each send. Writing our own sender in Rust: duplicates b4, which the kernel community maintains; against 'build on what exists'. Refusing b4 under the no-Python practice: the practice is about our own code and our flows depending on Python; with the fallback, neither holds.
+
+About
+: upstream-forks
