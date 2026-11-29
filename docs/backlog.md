@@ -10850,10 +10850,10 @@ Project
 : linux-phone-oco/docs
 
 Status
-: open
+: done
 
 Note
-: The author's turn 2026-11-29 (session log 2026-11-29-author-kernel-is-the-result): the result is one working kernel and its drivers, not workarounds; our work feels smeared among instruments. Look at how the kernel world does it: lore.kernel.org and b4 (series as mail, picked by message id), maintainer trees (the qcom arm64 tree: Bjorn Andersson's for-next), linux-next (the daily merge of every tree, conflicts found before the merge window), KernelCI (boot and test on real boards per tree), the mainline phone trees (msm8998-mainline, sdm845-mainline, postmarketOS's kernels). Compare with ours: kernel/topics.toml lists, rhizoid assemble's int/ tags (decisions 2026-11-23-structure-kernel-topics-and-integration, 2026-11-23-structure-git-flows-run-on-rhizoid, 2026-11-27-topic-lists-made-before-kernel-assemble-s-record), dts and config fragments kept in the lab repo, per-part test images. Say where gaps and overlaps are. End in a decision (with what was rejected): where kernel work lives (topics in the fork, dts and config inside them), a rolling walleye list built and boot-tested on every proven change (conflicts between features caught, as linux-next does), and the upstream path (b4, lore, the qcom tree); plus backlog rows and a failing test. Walleye's rolling list item waits on it. One research lead, the capable model, after the running osfact builder.
+: Done 2026-11-29 (research-kernel-org): research walleye-kernel-work-what-is-2026-11-29 and kernel-world-organises-one-tested-kernel, decision 2026-11-29-walleye-kernel-work-in-topics-one-proven-list (amends 2026-11-23-structure-kernel-topics-and-integration). Backlog: lab-tools kernel-proven-list-gate; google-walleye-lab walleye-board-topic, walleye-parts-into-topics, walleye-carried-series-by-message-id, walleye-proven-list. Failing test: google-walleye-lab tests/health/base/kernel-from-proven-list.sh.
 
 Opened
 : 2026-11-29
@@ -10906,3 +10906,25 @@ Rank
 
 About
 : attended-step-groups
+
+
+<a id="kernel-proven-list-gate"></a>
+### lpoco bringup kernel propose: a topic change enters a device's proven list only when the list assembles, builds (dtbs_check, W=1) and the keeper's boot passes every proven part's health check; else refused naming topics and check
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-11-29-walleye-kernel-work-in-topics-one-proven-list (point 2). Calls rhizoid assemble for the list with the topic at its new commit in a scratch tag; on a conflict or build failure refuses before any phone; on pass queues the boot for the device's keeper (osfact's image of that kernel), and on every proven check passing writes the entry's state known-good with the run id, tags int/DEVICE/proven/BASE/N+1 and names it in [images]. Builds on kernel assemble's record checks (decision 2026-11-27-topic-lists-made-before-kernel-assemble-s-record). Walleye first (google-walleye-lab walleye-proven-list).
+
+Opened
+: 2026-11-29
+
+Proof
+: its selftest: two fake topics editing the same board-dts line are refused naming both, a topic that breaks the build is refused naming the error, a fake failing health result keeps the list at N, a good topic is tagged N+1 with state known-good and the run id
+
+About
+: self-explaining-structure

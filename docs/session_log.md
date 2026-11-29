@@ -8084,3 +8084,27 @@ Done
 
 About
 : self-explaining-structure
+
+---
+
+
+<a id="2026-11-29-research-kernel-org"></a>
+### research-kernel-org: kernel work organised like the kernel world
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-11-29
+
+Done
+: Read walleye's topics, lists, int/ tags, dt/ and build/ from main and the kernel world (lore and b4, the qcom tree, linux-next, qcom-next premerge, KernelCI, sdm845/msm8998-mainline, pmOS's msm8998 kernel). Decided: all walleye kernel work in topics with board dts and defconfig inside, one proven list re-built and boot-tested on every topic change and refusing a conflict, sends only from a proven tag. Backlog in lab-tools (kernel-proven-list-gate) and google-walleye-lab; the failing check kernel-from-proven-list in walleye's health suite.
+
+Considered
+: per-release flattened branch, overlays, own KernelCI, linux-next base, daily timer
+
+Rejected
+: as in the decision's rejected
+
+About
+: self-explaining-structure
