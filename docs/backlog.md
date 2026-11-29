@@ -11169,6 +11169,9 @@ Note
 Opened
 : 2026-11-29
 
+Waits
+: walleye's own profile taking the same [[file]]/[[enable]] entries, then its keeper's on-phone ssh-over-USB proof (host part landed, lab-tools #555)
+
 Needs
 : build
 
@@ -11183,3 +11186,34 @@ Rank
 
 About
 : test-layer
+
+
+<a id="osfact-file-paths-checked"></a>
+### osfact checks a profile's [[file]] paths when it reads the profile, and rootfs_apk asserts the files it wrote (etc/network/interfaces first)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by alpine-test-root-usb0-network's host part (lab-tools #555): [[file]] paths are not checked at read (a relative, escaping or duplicate path should be refused naming it), and the real-build test does not assert etc/network/interfaces is in the tree.
+
+Opened
+: 2026-11-29
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools tests: a [[file]] path that is absolute-outside, escapes with .., or repeats is refused at read naming it; the ignored real build asserts etc/network/interfaces with its content
+
+Rank
+: 8
+
+About
+: agnostic-layer
