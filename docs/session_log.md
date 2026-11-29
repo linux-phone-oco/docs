@@ -8066,3 +8066,21 @@ Rejected
 
 About
 : osfact-enter-by-switch-root
+
+---
+
+
+<a id="2026-11-29-author-kernel-is-the-result"></a>
+### The author: the result is one working kernel and its drivers; how does the kernel world organise this?
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-11-29
+
+Done
+: Relayed by the Top Coordinator, the author's words verbatim (2026-11-29): "i just get a feeling that our work is too smeared among instruments, when most of the work is the kernel, drivers ... the result of our work is one working kernel, and its drivers, not a bunch of workarounds ... i recently learned there is lore.kernel.org, and maybe there is a sense on researching this looking at how all this is organized with a perspective on how we do it, where gaps and overlaps are ... how we discover kernel topics/features and how we assemble it as a whole, one resulting complete kernel and test it, make sure there are no conflicts between features". Orchestration queued one research lead (capable model), kernel-work-organised-like-the-kernel-world, right after the running osfact builder, one agent at a time; walleye's rolling list item waits on its decision.
+
+About
+: self-explaining-structure
