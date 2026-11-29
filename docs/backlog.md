@@ -10824,6 +10824,12 @@ Note
 Opened
 : 2026-11-28
 
+Waits
+: walleye's own profile taking [[enable]] and its on-phone rc-status proof
+
+Blocked by
+: alpine-test-root-usb0-network,alpine-pd-mapper-packaged,alpine-neard-packaged
+
 Needs
 : build
 
@@ -11080,7 +11086,7 @@ Proof
 : lab-tools test on the stand-in: a step bounded at 20 s whose shell call would take 40 s fails at about 20 s naming its bound, and the way back runs; an unbounded step keeps today's timeouts; released
 
 Rank
-: 4
+: 5
 
 About
 : attended-step-groups
@@ -11096,13 +11102,10 @@ Status
 : open
 
 Note
-: Not in Alpine v3.24 main/community aarch64 (checked 2026-11-29 on APKINDEX). walleye builds it static from pinned sources today (research walleye-pd-mapper-static-from-source); contribute an aports APKBUILD upstream.
+: Not in Alpine v3.24 main/community aarch64 (checked 2026-11-29 on APKINDEX). walleye builds it static from pinned sources today (research walleye-pd-mapper-static-from-source); contribute an aports APKBUILD upstream. Packaged in our own apk repository through the conveyor (lpoco layer pack, decision 2026-11-24-plain-alpine-not-nura); sending an APKBUILD to Alpine's aports is the author's word, not this item's.
 
 Opened
 : 2026-11-29
-
-Blocked by
-: alpine-test-root-runs-its-services
 
 Needs
 : build
@@ -11112,6 +11115,9 @@ Device
 
 Proof
 : apk search finds pd-mapper in a repo (or the build item's own pinned source) and osfact's root lists its service in default
+
+Rank
+: 6
 
 About
 : test-layer
@@ -11127,13 +11133,10 @@ Status
 : open
 
 Note
-: Not in Alpine v3.24 aarch64 repos (checked 2026-11-29); libnfc is. Decision 2026-11-28 says neard once measured on the phone.
+: Not in Alpine v3.24 aarch64 repos (checked 2026-11-29); libnfc is. Decision 2026-11-28 says neard once measured on the phone. Packaged in our own apk repository through the conveyor (lpoco layer pack, decision 2026-11-24-plain-alpine-not-nura); sending an APKBUILD to Alpine's aports is the author's word, not this item's.
 
 Opened
 : 2026-11-29
-
-Blocked by
-: alpine-test-root-runs-its-services
 
 Needs
 : build
@@ -11143,6 +11146,9 @@ Device
 
 Proof
 : neard in a repo and osfact's root lists its service in default
+
+Rank
+: 7
 
 About
 : test-layer
@@ -11163,9 +11169,6 @@ Note
 Opened
 : 2026-11-29
 
-Blocked by
-: alpine-test-root-runs-its-services
-
 Needs
 : build
 
@@ -11174,6 +11177,9 @@ Device
 
 Proof
 : a pack test lists /etc/network/interfaces (or dhcpcd) for usb0 and its service in a runlevel; then ssh over USB on walleye
+
+Rank
+: 4
 
 About
 : test-layer
