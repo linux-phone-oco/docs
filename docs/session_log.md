@@ -8132,3 +8132,27 @@ Rejected
 
 About
 : kernel-proven-list-gate
+
+---
+
+
+<a id="2026-11-29-lab-tools-builder-attended-window-bounds"></a>
+### lab-tools-builder: attended window bounds fit the image
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-29
+
+Done
+: Two stages because attended pins a released lpoco-manifest: manifest boot_wait (#549, 0.58.0), rhizoid bump of the pin, then attended boot_once and check_from_within (#551, 0.46.22). Programmer review's three findings applied (at-most wording, edge test, sourced figure).
+
+Considered
+: One PR for both: impossible, the attended crate builds against the pinned tag.
+
+Rejected
+: Editing the pin by hand: rhizoid bump moved it.
+
+About
+: attended-window-bounds-fit-the-image
