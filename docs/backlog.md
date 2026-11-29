@@ -11161,10 +11161,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Candidates: busybox ifupdown with the networking service, or dhcpcd-openrc (shipped, v3.24); the choice and what the host side expects is the design step.
+: Host part landed (lab-tools #555): osfact's profile has a [[file]] table; the Alpine fixture profile writes /etc/network/interfaces (usb0 172.16.43.1/24, networking in boot) and a dnsmasq lease of 172.16.43.2 (no router, no DNS, runs as root: no install script adds its user), dnsmasq in default. Left: (1) walleye's own profile in google-walleye-lab takes the same [[file]]/[[enable]] entries, its coordinator's; (2) the on-phone proof, ssh over USB, for the keeper; (3) the ignored live build rootfs_apk should assert etc/network/interfaces, and the profile's [[file]] paths be checked at read (review of #555, not done).
 
 Opened
 : 2026-11-29

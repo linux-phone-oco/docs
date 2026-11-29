@@ -4247,3 +4247,28 @@ Rejected
 
 About
 : upstream-forks
+
+
+<a id="2026-11-29-the-test-root-s-usb0-is-a-static-address-from"></a>
+### 2026-11-29-the-test-root-s-usb0-is-a-static-address-from
+
+Brief
+: The test root's usb0 is a static address from OpenRC networking plus a dnsmasq lease, written by the profile's [[file]] table
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-11-29
+
+Decision
+: osfact's distro profile gets a [[file]] table (path, content, mode), written after the install. The Alpine test root enables networking (boot) with /etc/network/interfaces giving usb0 172.16.43.1/24, and dnsmasq (default) leasing 172.16.43.2 on usb0 only: no DNS, no router or DNS option, user root because no install script adds the dnsmasq user.
+
+Why
+: The host expects the phone at the fixed 172.16.43.1 (device.toml addresses; the bring-up init did the same with udhcpd). Alpine v3.24 ships networking in openrc and dnsmasq-openrc (captured 2026-11-29); a script-less root has no other way to carry the files. Programmer review of #555 found the missing user and the default-route risk.
+
+Rejected
+: dhcpcd-openrc as client: the phone must be the fixed address, not a lease taker. busybox udhcpd: no init script in any Alpine package. The address in device data: the profile is walleye's today, surya takes its own (172.16.42.1); a templated value was more than this item.
+
+About
+: alpine-test-root-usb0-network
