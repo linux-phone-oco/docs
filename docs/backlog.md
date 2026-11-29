@@ -10968,7 +10968,7 @@ Status
 : open
 
 Note
-: Answers the author's 2026-11-29 ask (his words in lore-research-relevant-work). Yes to his last question: a series he sends appears on lore under its message-id, which the tracking then follows.
+: Answers the author's 2026-11-29 ask (his words in lore-research-relevant-work). Yes to his last question: a series he sends appears on lore under its message-id, which the tracking then follows. His second turn (2026-11-29, via the Top Coordinator): "for other coordinators they would need awareness and a regular habit of checking tracked upstreaming work and to check if there is no new threads that are related to what we are currently doing ... if they are working on something in the kernel its essential to always check up-to-date state of that direction, and work with it". So the design makes no agent remember: (1) the daily tracking writes each relevant new thread or reply as a record --about the subject or backlog item it touches, so tad q about / tad q next --about show it at every task start (records: docs and each lab base, written by the tracking); (2) a ready rule like the repeated-stop gate: a kernel or bring-up item whose subject has an upstream thread newer than the item's last look is not ready until a short look is recorded - adopt, try by message-id, or not relevant, with why (the rule: ideal-agent, in tad q ready and the briefs; the looks: the lane that owns the subject); (3) bring-up-a-part's others' work step names these records as its first read (ideal-agent). Not started: waits on the slot.
 
 Opened
 : 2026-11-29
