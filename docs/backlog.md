@@ -10785,10 +10785,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Decision 2026-11-28-test-image-boots-its-root-by-a-real-init amends 2026-11-28-osfact-enter-by-chroot: how = switch-root is no longer refused once the plan names the root's connection (ssh, address, key) and its way back (reboot from the root). The ramdisk keeps the gadget configured (configfs survives switch_root), as Nura's initramfs does. Unblocked 2026-11-29 on the Top's word: it is built now, while walleye's self-reboot proof travels; only closing it waits on osfact-image-self-reboot-window's proof.
+: Built and landed 2026-11-29 (lab-tools #543): a switch-root plan names [install.root_connection] (ssh) and way_back.root_command; the check and the way back go over ssh after the handover; stand-in tests pass (install_run.rs). Closing waits, as the item says, on osfact-image-self-reboot-window's proof. Open for the walleye lane: switch_root must run as PID 1, so the ramdisk's init must perform the handover the plan's line asks for - unproven until a phone run; the key path in the fixture is a stand-in.
 
 Opened
 : 2026-11-28
