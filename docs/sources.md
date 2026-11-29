@@ -8842,3 +8842,147 @@ By
 
 Takes
 : LAVA deploys and boots fastboot devices with every timeout on the host side (per action), power control by the lab, and the test shell inside the booted OS: no deadman inside the image under test
+
+
+<a id="lore-kernel-org"></a>
+### lore.kernel.org: the public-inbox archive of the kernel's mailing lists (lei queries)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://lore.kernel.org/
+
+By
+: kernel.org
+
+Takes
+: a feature is a series on a list, found and carried by its message-id
+
+
+<a id="b4-shazam"></a>
+### b4 documentation: am, shazam, trailers, prep
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://b4.docs.kernel.org/en/latest/
+
+By
+: Konstantin Ryabitsev
+
+Takes
+: b4 shazam MSGID applies a series exactly from lore with its trailers: a carried series reproducible from its message-id
+
+
+<a id="qcom-arm64-tree"></a>
+### The qcom tree: qcom/linux.git (arm64-for-X.Y, drivers-for-X.Y, arm64-defconfig-for-X.Y, for-next)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git/
+
+By
+: Bjorn Andersson, Konrad Dybcio
+
+Takes
+: a board dts and its defconfig enables go in as patches through the qcom tree, beside the driver going through its subsystem
+
+
+<a id="linux-next-daily"></a>
+### linux-next: every tree of Next/Trees merged onto Linus' tip each working day, built, conflicts mailed, a breaking tree dropped for the day
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://www.kernel.org/doc/html/latest/process/2.Process.html
+
+By
+: Stephen Rothwell
+
+Takes
+: a rolling integration of all work, re-made daily, catches conflicts between features before they ship
+
+
+<a id="qcom-kernel-topics-premerge"></a>
+### qualcomm-linux/kernel-topics and kernel-config: qcom-next from tech topic branches, with a premerge job on each topic PR
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/qualcomm-linux/kernel-config
+
+By
+: Qualcomm
+
+Takes
+: a topic change is tried against the others (merge and build) before it is taken
+
+
+<a id="kernelci-org"></a>
+### KernelCI: build and boot each tree's tips on lab boards, bisect and report regressions
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://kernelci.org/
+
+By
+: KernelCI project (Linux Foundation)
+
+Takes
+: every tip is boot-tested on real boards; a result is per tree, commit and board
+
+
+<a id="sdm845-mainline-linux"></a>
+### sdm845-mainline/linux: one branch per release with every phone's board dts, tags pinned by pmaports
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://gitlab.com/sdm845-mainline/linux
+
+By
+: sdm845-mainline
+
+Takes
+: the board lives in the tree; per-release flattening loses series homes
+
+
+<a id="pmaports-linux-qcom-msm8998"></a>
+### pmaports linux-postmarketos-qcom-msm8998: one kernel and one config for the MSM8998 family
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://gitlab.postmarketos.org/postmarketOS/pmaports/-/tree/master/device/testing/linux-postmarketos-qcom-msm8998
+
+By
+: postmarketOS
+
+Takes
+: one kernel per SoC family, each device its own dtb; config in the package, checked by pmbootstrap kconfig check
+
+
+<a id="intel-lkp-0day"></a>
+### Intel LKP 0-day: builds series from the lists and answers by mail
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/intel/lkp-tests
+
+By
+: Intel
+
+Takes
+: every series is built before review, off its message-id

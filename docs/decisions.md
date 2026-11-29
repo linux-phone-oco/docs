@@ -4105,3 +4105,45 @@ Scope
 
 Tracked by
 : osfact-image-self-reboot-window
+
+
+<a id="2026-11-29-walleye-kernel-work-in-topics-one-proven-list"></a>
+### 2026-11-29-walleye-kernel-work-in-topics-one-proven-list
+
+Brief
+: Walleye's kernel work all in topics (board dts, defconfig inside); one proven list re-built and boot-tested on every topic change, refusing a conflict; send only what a proven tag held
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-11-29
+
+Decision
+: Amends 2026-11-23-structure-kernel-topics-and-integration for walleye; the other phones follow when their lane takes it.
+1. Where the work lives: all of walleye's kernel work is topic branches of linux-phone-oco/linux, each a series in the form it goes upstream - binding, driver, SoC dtsi, the board dts nodes it needs, and its 'arm64: defconfig: Enable X' (=m) patch. A new topic/walleye-board carries msm8998-google-walleye.dts (from the lab's dt/msm8998-google-walleye.dts: UFS off, only what v7.3 supports), home the qcom tree (arm64-for); it is first in every walleye list, and each part's topic adds its own node on it (display: the panel; NFC: nfc@28; modem: remoteproc_mss; UFS: ufs-match-android enables the host). The lab keeps topics.toml, one image-shape fragment (=y for what a module-less boot needs, debug) and its tries; each dt/ variant, overlay and per-part fragment retires once its part's node and enable are in its topic and the image from the tag passes that part's health check.
+2. One proven list: [lists.proven] in walleye's kernel/topics.toml, base v7.3, topic/walleye-board first, then every topic whose part is proven, each state known-good naming its test-run; tag int/walleye/proven/v7.3/N, built with LOCALVERSION -proven-N so the running kernel names it. On every change to a topic in it, or a topic asking to enter, lab-tools assembles the list with the change, builds kernel and dtbs (dtbs_check, W=1), and the keeper boots osfact's walleye image of it and runs every proven part's health check. All pass: tag N+1, and that image is walleye's one image. A textual conflict (rhizoid stops), a build or dtbs_check failure, or any proven part's check failing refuses the change: the list stays at N and the refusal names the topics and the check (linux-next drops the tree for the day; qcom-next's premerge refuses the topic). Per-part lists stay for tries and frozen lists for reproduction; a part is proven on walleye only once it is in proven.
+3. Discovering: another's series is carried by its message-id - the topic made with b4 shazam MSGID onto the base, its upstream-item row naming the lore message-id and version; a new version remakes the topic and re-runs proven. b4 as a reader is welcome; sending stays as decided.
+4. Upstream: as 2026-11-23 decided (rebase onto the target tree's for-next, format-patch --base, the author signs and sends), plus: a topic is sent only from a commit that was in a passing proven tag, its SEND-NOTES naming the tag; the qcom tree is the home of the board and defconfig patches, the subsystems of the drivers; the board goes first, so each part follows as a small patch on an accepted board. Nothing is sent without the author's go.
+The list's word is "proven": it says what the list holds.
+
+Why
+: The author, 2026-11-29 (session log 2026-11-29-author-kernel-is-the-result): the result is one working kernel and its drivers, not a bunch of workarounds; make sure there are no conflicts between features. Research walleye-kernel-work-what-is-2026-11-29: twelve topics exist, but the board lives in six lab variants and ten fragments, every list entry is 'trying', and display, NFC, touch, modem and UFS have never been in one kernel. Research kernel-world-organises-one-tested-kernel: in the kernel world the board dts and defconfig are patches in the tree (the qcom tree), all work is integrated continuously (linux-next daily, qcom-next per topic PR) and every tip is boot-tested (KernelCI). Per change rather than daily: our changes are a few a day and one at a time names the culprit at once. The base stays a tagged mainline so a failure is ours.
+
+Rejected
+: Board dts and fragments kept in the lab (as now): nothing to send, each image its own board, no one kernel. One long-lived walleye branch per release (msm8998-mainline, sdm845-mainline, pmOS): one kernel but series flattened and their upstream homes lost. Overlays (.dtso) as a part's form: upstream takes no board overlays, and overlays hide conflicts between parts until boot. A list per part as the result (as now): conflicts between features are never looked for. Our own KernelCI or LAVA: a lab daemon for one phone; keeper + osfact + health suite is that loop at our size (KernelCI when a board of ours can sit in a lab). linux-next as the base: it moves daily, a failure could be anyone's; next only to prepare a send (pmic-wdt-next-prep). A daily timer: a few changes a day; per change is cheaper and names the culprit. Words: 'rolling' (how it moves, not what it holds), 'next' (in the kernel world: queued, not proven), 'main'/'all' (say nothing of proof).
+
+About
+: self-explaining-structure
+
+Research
+: walleye-kernel-work-what-is-2026-11-29,kernel-world-organises-one-tested-kernel
+
+Amends
+: 2026-11-23-structure-kernel-topics-and-integration
+
+Scope
+: google-walleye-lab,lab-tools
+
+Tracked by
+: kernel-proven-list-gate

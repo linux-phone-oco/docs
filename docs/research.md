@@ -2858,3 +2858,56 @@ About
 
 Material
 : research/test-layer/2026-11-28-stack-whole/
+
+
+<a id="walleye-kernel-work-what-is-2026-11-29"></a>
+### walleye-kernel-work-what-is-2026-11-29
+
+Brief
+: walleye's kernel work 2026-11-29: 12 topics, but the board dts in 6 lab variants, config in 10 lab fragments, 7 lists all 'trying', no list with every proven part
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-11-29
+
+Question
+: Where does walleye's kernel work live today, how is it assembled and tested, and what is one kernel of it?
+
+Found
+: Read 2026-11-29 from main (linux-phone-oco/linux origin, google-walleye-lab origin/main 37b13ac0, docs 5bda356). 12 topic branches on v7.3 for walleye (pmic-wdt-wake-in-suspend, pmic-wdt-s2-type, ufs-match-android, walleye-fuel-gauge-rfc, iommu-arm-smmu-qcom-msm8998-mdss-identity, walleye-mdss-reset, walleye-panel-s6e3fa5, walleye-drv2624, walleye-audio-adsp-q6, walleye-tas2557-v3; pmic-wdt-next-prep on next-20261118); 4 of them without TAG(item) subjects yet. No topic holds msm8998-google-walleye.dts (only archive/walleye-dts-polish): the lab's dt/ keeps six board variants and four overlays, each image picking its own; the NFC node, the modem's remoteproc and the panel node live only there. Config: ten per-part fragments in build/ and 17 build scripts. kernel/topics.toml: 7 lists with int/walleye/LIST/v7.3/1 tags, every entry state "trying" - none known-good naming a run although display (SMMU on), NFC, touch, modem and UFS are proven; no list holds every proven part (display-smmu-id takes the watchdog from an archive ref, the modem list has no display). One image per part; osfact's display+NFC image is the first with two parts, NFC as an overlay. rhizoid assemble stops at a textual conflict; nothing re-runs it, builds or boots when a topic moves. 14 carried upstream items, none sent. The 2026-11-23 decision already moved the board .dts to topics; it was not done.
+
+About
+: self-explaining-structure
+
+Material
+: research/self-explaining-structure/2026-11-29/
+
+
+<a id="kernel-world-organises-one-tested-kernel"></a>
+### kernel-world-organises-one-tested-kernel
+
+Brief
+: Kernel world: series by message-id on lore; board dts and defconfig as patches in the tree; linux-next/qcom-next integrate all daily or per topic change; KernelCI boots every tip
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-11-29
+
+Question
+: How does the kernel world discover features, assemble them into one kernel, test it and keep features from conflicting - and where are our gaps and overlaps?
+
+Found
+: Discovering: every patch is mail archived on lore.kernel.org; a feature is a series (cover, version, base-commit, change-id) found and applied by its message-id (b4 am/shazam with trailers), tracked by patchwork, built by 0-day and KernelCI off the list. Assembling per maintainer: the qcom tree takes board dts (arm64-for-X.Y) and 'arm64: defconfig: Enable X' (=m) as patches next to the driver going through its subsystem - board and config live in the tree, never in a side repository. Assembling all: linux-next merges every tree of Next/Trees onto Linus' tip each working day, builds it, mails conflicts to both maintainers (rerere), drops a breaking tree for the day; a shared prerequisite is an immutable topic branch. qcom-next does it for one vendor from tech topic branches, and a premerge job on each topic PR refuses a topic that no longer merges or builds with the others. Testing: KernelCI builds and boots every tree tip on lab boards (LAVA), bisects and reports per tree, commit and board; dtbs_check validates boards. Phone trees (msm8998-mainline, sdm845-mainline) keep one branch per release with every phone's board dts; pmOS builds one kernel and one config per SoC family (linux-postmarketos-qcom-msm8998) and each device takes its dtb - one kernel, but series flattened and homes lost. Gaps of ours against it: board and config outside the tree; no integration of all proven parts; known-good never written; no build or boot follows a topic change; no premerge; carried others' series not fetched by message-id. Fits: topic per series, assembly re-made from a list, rerere, the send path. Overlap: per-part kernels, configs and images doing what one kernel with every part's check would.
+
+Sources
+: lore-kernel-org,b4-shazam,qcom-arm64-tree,linux-next-daily,qcom-kernel-topics-premerge,kernelci-org,intel-lkp-0day,sdm845-mainline-linux,pmaports-linux-qcom-msm8998,linux-next-trees,qcom-next-kernel-config,b4-prep
+
+About
+: self-explaining-structure
+
+Material
+: research/self-explaining-structure/2026-11-29/
