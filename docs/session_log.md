@@ -8042,3 +8042,27 @@ Rejected
 
 About
 : osfact-image-self-reboot-window
+
+---
+
+
+<a id="2026-11-29-osfact-enter-by-switch-root"></a>
+### osfact enters a pushed root by switch-root
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-29
+
+Done
+: Landed lab-tools #543: Install.root_connection (ssh), WayBack.root_command, Device::connect_root/root_shell with defaults, Phase tracking so the way back goes over ssh after a handover (and also from the ramdisk shell when ssh ends non-zero); check required over ssh; binds and later steps refused with switch-root. Review by programmer fixed: lost handover answer is not a failure, ssh runs with -F /dev/null and no agent/control path, pipes drained, root_command is a raw shell line like command.
+
+Considered
+: A fixed handover line setsid switch_root ROOT CMD; a declared handover command per plan.
+
+Rejected
+: A declared handover command: its contract belongs to the ramdisk item, not guessed here. Treating ssh status 255 as a clean send: a refused connection gives the same code.
+
+About
+: osfact-enter-by-switch-root
