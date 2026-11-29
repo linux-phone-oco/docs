@@ -8201,3 +8201,27 @@ Considered
 
 About
 : alpine-test-root-usb0-network
+
+---
+
+
+<a id="2026-11-29-lab-tools-builder-attended-bounds-enforced-at"></a>
+### lab-tools-builder: attended bounds enforced at run time
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-29
+
+Done
+: lpoco-attended: a step's within bound is its deadline; each devlab call gets the time left (or --call-limit if less), the step fails naming its bound, way backs run (not held to it), no call is started with no time left. lab-tools #559, release v0.46.24 #560.
+
+Considered
+: Review (programmer): host-command calls, boot steps and string-matching of the call-limit error are not covered or are coupled; nested run_step clears the outer deadline (as step.clear already does).
+
+Rejected
+: Typed error from run_limited and a Deadline/Allowance newtype: left for a follow-up, the string match is local to one call site.
+
+About
+: attended-bounds-enforced-at-run-time
