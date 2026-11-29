@@ -10872,3 +10872,37 @@ Rank
 
 About
 : self-explaining-structure
+
+
+<a id="attended-window-bounds-fit-the-image"></a>
+### lpoco-attended's self-reboot window fits real procedures: a boot wait per image below its window, and a bounded check_from
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Found by walleye 2026-11-29 (google-walleye-lab #1481, its research walleye-osfact-window-bound-boot-wait-counts-170) while declaring self_reboot_window = 180: (1) boot_once counts [boot] device_wait (170 s) inside the image's 180 s window, so a dry run with one 30 s step bound is refused at 200 s - an image needs its own boot wait, below its window, used by boot_once for that image; (2) check_from takes no bound, and Step::within needs the private needs_source, so a procedure cannot bound its checks - add a bounded check_from (or make within usable on it). Closes osfact-image-self-reboot-window with walleye's proof. After the kernel-organisation research reports (the Top's hold).
+
+Opened
+: 2026-11-29
+
+Waits
+: the kernel-organisation research (kernel-work-organised-like-the-kernel-world) reporting - the Top's hold, one agent at a time
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools tests: an image with boot_wait = 60 and self_reboot_window = 180 lets a procedure with a 30 s check pass the dry run, and one whose bounds sum past 180 is refused naming the steps; check_from with a bound counts it; released
+
+Rank
+: 1
+
+About
+: attended-step-groups
