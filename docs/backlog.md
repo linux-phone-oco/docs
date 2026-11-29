@@ -10785,13 +10785,10 @@ Status
 : open
 
 Note
-: Decision 2026-11-28-test-image-boots-its-root-by-a-real-init amends 2026-11-28-osfact-enter-by-chroot: how = switch-root is no longer refused once the plan names the root's connection (ssh, address, key) and its way back (reboot from the root). The ramdisk keeps the gadget configured (configfs survives switch_root), as Nura's initramfs does.
+: Decision 2026-11-28-test-image-boots-its-root-by-a-real-init amends 2026-11-28-osfact-enter-by-chroot: how = switch-root is no longer refused once the plan names the root's connection (ssh, address, key) and its way back (reboot from the root). The ramdisk keeps the gadget configured (configfs survives switch_root), as Nura's initramfs does. Unblocked 2026-11-29 on the Top's word: it is built now, while walleye's self-reboot proof travels; only closing it waits on osfact-image-self-reboot-window's proof.
 
 Opened
 : 2026-11-28
-
-Blocked by
-: osfact-image-self-reboot-window
 
 Needs
 : build
