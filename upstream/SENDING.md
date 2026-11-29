@@ -34,14 +34,15 @@ In `~/kernel-send`, on a `b4/ITEM` branch made with `b4 prep -n ITEM -f BASE` fr
 3. **Recipients.** `b4 prep --auto-to-cc`, which runs `get_maintainer.pl`. Read the result against the SEND-NOTES.
 4. **Checks.** `b4 prep --check` (checkpatch --strict). Also `lpoco-bringup dt-check binding|dtbs` for dt patches,
    and a W=1 build. Each must be clean, apart from what SEND-NOTES explains.
-5. **Look.** `b4 send -o DIR`, then read every message: From, Signed-off-by, To/Cc, `base-commit:`, `change-id:`.
-6. **His dry run.** `b4 send --reflect`, so the series reaches only his inbox.
+5. **Look.** `git format-patch --cover-letter -o DIR BASE..` of the b4 branch (agents may not run any `b4 send`, not even `-o`), then read every message: From, Signed-off-by, To/Cc, `base-commit:`, `change-id:`.
+6. **His dry run.** He runs `b4 send --reflect`, so the series reaches only his inbox.
 7. **The record.** The SEND-NOTES of the item name the branch and the command. After the send, record the
    message-id and lore link with `ikb upstream-state`.
 
-Until the guard allows agents to run b4 (ideal-agent item practice-21-bounded-for-established-tools), the
-agents do steps 1, 4 (checkpatch and dt-check directly) and 5 (with `git format-patch`). He runs the `b4 prep`
-steps and the send.
+Agents run b4 and patatt for everything except sending: `prep`, `prep --check`, `prep --auto-to-cc`, `trailers`,
+`am`, `shazam`, `diff`, `mbox`. The guard refuses `b4 send` with any options, `b4 ty -S` and `b4 pr -s` (ideal-agent
+0.3.72, decision 2026-11-30-b4-patatt-for-agents-never-send, on the author's word: "yes, allow b4 and patatt for
+agents, never b4 send"). He sends.
 
 ## His part
 
