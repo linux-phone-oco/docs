@@ -10841,3 +10841,34 @@ Rank
 
 About
 : test-layer
+
+
+<a id="kernel-work-organised-like-the-kernel-world"></a>
+### Research: how the kernel world organises kernel work into one complete tested kernel, compared with ours - where our kernel work lives, one rolling walleye kernel, the upstream path
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: The author's turn 2026-11-29 (session log 2026-11-29-author-kernel-is-the-result): the result is one working kernel and its drivers, not workarounds; our work feels smeared among instruments. Look at how the kernel world does it: lore.kernel.org and b4 (series as mail, picked by message id), maintainer trees (the qcom arm64 tree: Bjorn Andersson's for-next), linux-next (the daily merge of every tree, conflicts found before the merge window), KernelCI (boot and test on real boards per tree), the mainline phone trees (msm8998-mainline, sdm845-mainline, postmarketOS's kernels). Compare with ours: kernel/topics.toml lists, rhizoid assemble's int/ tags (decisions 2026-11-23-structure-kernel-topics-and-integration, 2026-11-23-structure-git-flows-run-on-rhizoid, 2026-11-27-topic-lists-made-before-kernel-assemble-s-record), dts and config fragments kept in the lab repo, per-part test images. Say where gaps and overlaps are. End in a decision (with what was rejected): where kernel work lives (topics in the fork, dts and config inside them), a rolling walleye list built and boot-tested on every proven change (conflicts between features caught, as linux-next does), and the upstream path (b4, lore, the qcom tree); plus backlog rows and a failing test. Walleye's rolling list item waits on it. One research lead, the capable model, after the running osfact builder.
+
+Opened
+: 2026-11-29
+
+Needs
+: research
+
+Device
+: google-walleye
+
+Proof
+: a decision with rejected alternatives, backlog rows, and a failing test: the rolling walleye list assembles every proven topic into one kernel tag and boot-tests it, refusing a list whose topics conflict
+
+Rank
+: 1
+
+About
+: self-explaining-structure
