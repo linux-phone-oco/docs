@@ -11017,6 +11017,12 @@ Note
 Opened
 : 2026-11-29
 
+Waits
+: orchestration builds it with ready-gates-a-repeated-stop (same shape: a ready clause read off the data; schema, records/ and queries/ are orchestration's), after ideal-agent's a-repeated-stop-gates-the-next-run
+
+Rank
+: 5
+
 About
 : upstream-forks
 
@@ -11035,6 +11041,18 @@ Note
 
 Opened
 : 2026-11-29
+
+Blocked by
+: lore-upstream-thread-record
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Rank
+: 6
 
 About
 : upstream-forks
