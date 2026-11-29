@@ -183,14 +183,24 @@ file = "procedures/steps/Cargo.toml"
 table = "dependencies"
 git_only = true
 
-# A read-only reference the bring-up reads before a fix (rhizoid v0.3.13; decision 2026-11-23-reference-edge in git-rhizoid/rhizoid,
-# reuse by google-walleye-lab decision 2026-11-23-walleye-reuse-android-kernel-gpl): the
-# kernel the Pixel 2 runs, pinned by commit and kept as a tag in grenudi/linux; never merged.
+# Read-only references the bring-up reads before a fix, never merged (rhizoid v0.3.13; decision 2026-11-23-reference-edge in
+# git-rhizoid/rhizoid). The clean-room reference is stock Android, not LineageOS (the author's rule 2026-11-27); LineageOS
+# is kept as an extra. Not known yet: whether 52750b8f is exactly the kernel of walleye's final stock factory image -
+# google-walleye-lab matches it offline from that image's boot.img and moves commit and tag if it differs.
 [[reference]]
 repo = "grenudi/linux"
-name = "android-walleye"
+name = "android-walleye-stock"
+url = "https://android.googlesource.com/kernel/msm"
+ref = "android-msm-wahoo-4.4-android11"
+commit = "52750b8f2138c6e15cdd6c54ac8d2929ee696b95"
+tag = "reference/android-walleye-stock/android11-52750b8f"
+why = "PRIMARY: Google's stock kernel for the Pixel 2 (author's rule 2026-11-27: stock, not LineageOS); read before a fix; GPL-2.0"
+
+[[reference]]
+repo = "grenudi/linux"
+name = "android-walleye-lineage"
 url = "https://github.com/LineageOS/android_kernel_google_wahoo"
 ref = "lineage-22.1"
 commit = "113bd1cfa6f5a688e605307df2cb3c0ae49c0b6b"
 tag = "reference/android-walleye/4.4.302-g113bd1cfa6f5"
-why = "the kernel the Pixel 2 runs (/proc/version); read before a fix; GPL-2.0, reuse per 2026-11-23-walleye-reuse-android-kernel-gpl"
+why = "EXTRA, not primary: the LineageOS kernel the Pixel 2 runs now (/proc/version); the author found its modem unstable"
