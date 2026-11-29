@@ -10793,6 +10793,9 @@ Note
 Opened
 : 2026-11-28
 
+Waits
+: closing only: osfact-image-self-reboot-window's proof (walleye), then walleye's phone run of the switch_root handover by its ramdisk init (PID 1)
+
 Needs
 : build
 
@@ -10819,13 +10822,10 @@ Status
 : open
 
 Note
-: Decision 2026-11-28-test-image-boots-its-root-by-a-real-init. Which of the Qualcomm daemons Alpine packages for aarch64 is not known yet: check apk first, then package in aports what is missing (upstream first).
+: Decision 2026-11-28-test-image-boots-its-root-by-a-real-init. Which of the Qualcomm daemons Alpine packages for aarch64 is not known yet: check apk first, then package in aports what is missing (upstream first). Unblocked 2026-11-29 the same way as osfact-enter-by-switch-root (the Top's word): built now while the proofs travel; only its close waits on theirs.
 
 Opened
 : 2026-11-28
-
-Blocked by
-: osfact-enter-by-switch-root
 
 Needs
 : build
