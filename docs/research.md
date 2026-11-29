@@ -2911,3 +2911,167 @@ About
 
 Material
 : research/self-explaining-structure/2026-11-29/
+
+
+<a id="lore-relevant-work-2026-11-29"></a>
+### lore-relevant-work-2026-11-29
+
+Brief
+: lore 2026-11-29: try Baryshkov's msm8998 clocks and interconnect and TAS2557 v4 on walleye; adopt the DSI graph endpoint; nobody posts s6e3fa5, drv2624, IPA v3.1
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-11-29
+
+Question
+: What work on lore.kernel.org touches our subjects (msm8998, Pixel 2, s6e3fa5, PMI8998 FG, nxp-nci, IPA, arm-smmu mdss, our topics' files), who does it, and which series should we try instead of writing our own?
+
+Found
+: # lore.kernel.org: others' work relevant to us (2026-11-29)
+
+This is a read-only search of lore.kernel.org/all for the subjects in lore-research-relevant-work: who works on each, where their series stands, and which ones a lane should try on a phone (`b4 shazam MESSAGE-ID` in the author's clone, or `git am` of the lore mbox) before writing its own. Queries were made through lore's Atom search (`?q=…&x=A`), and threads were read through `MESSAGE-ID/t.atom`. Nothing was sent, and no account was used.
+
+**How to read the states.** "Reviewed" and "replies" are counts read off the thread on 2026-11-29. No thread was read whole. A claim about a thread's content is quoted from its cover letter or from one reply.
+
+## Try on a phone: these touch what we are bringing up now
+
+| Subject | Series (message-id) | Who | Where it stands | Why for us |
+|---|---|---|---|---|
+| MSM8998 clocks | `20261019-msm8998-fix-clocks-v1-1-370949e4d8a0@oss.qualcomm.com` (10 patches, MSM8998/8996 Pro/SDM660 clocks) | Dmitry Baryshkov | v1, 28 messages, Konrad Dybcio reviewing each patch on 2026-10-20 | The cover letter says MSM8998 resets shortly after unused clocks are turned off when booted without `clk_ignore_unused`, and again while the modem starts. Walleye boots on msm8998 v7.3: if our cmdline carries `clk_ignore_unused`, this is the upstream fix for why. **Try** on walleye (patches 01–03 are msm8998's). |
+| MSM8998 interconnect | `20261019-msm8998-icc-v1-0-c2da3934b6c8@oss.qualcomm.com` (8 patches: binding, provider, dtsi nodes, consumer paths) | Dmitry Baryshkov | v1, 18 messages; Konrad replied; an AI review bot flagged sdhc2 | The cover letter: with no consumer voting, "masters such as MDSS or UFS run o[n boot rates]". This bears directly on walleye's UFS gear and OPP work (ufs-match-android, the UFS OPP table) and the display. **Try** on walleye before the UFS OPP dtsi is written. |
+| Pixel 2 panel graph | `20261114-display-msm-of-graph-v4-0-b8de044c6c1b@oss.qualcomm.com` | Krzysztof Kozlowski | v4, Reviewed-by Baryshkov | The bindings will require a DSI→panel OF graph endpoint. walleye-board-dts and walleye-panel-s6e3fa5 must describe the panel with a graph endpoint, or dtbs_check fails once it lands. **Adopt**: change our dts, no try needed. |
+| TAS2557 (walleye amp) | `20261120004414.1686884-1-morf3089@gmail.com` (v4, 2 patches) | Gianluca Boiano | v4, 2026-11-20; David Heidelberg replied | Walleye's amplifiers. We already carry Boiano's v3 as decided (chip-series-in-fork-linux). **Rebase onto v4** and give a Tested-by if it plays. |
+| q6afe clock vote | `20261016063536.598610-1-val@packett.cool` (RESEND v2) | Val Packett | resend 2026-10-16, after v2 in May | A response-type mismatch in the q6afe clock vote that walleye-audio-adsp-q6 runs through. **Try** with the ADSP series. |
+| MSM8998 UFS, Hynix quirks | `20261004-b4-ufs-sony-v1-0-54e71c95ba62@protonmail.com` (u-boot, 8 patches) | Petr Hodina | u-boot v1, 27 messages, Neil Armstrong and David Heidelberg reviewing | Sony Yoshino (MSM8998) with the same Hynix needs as our ufs-hynix-quirks topic: extended HS sync length, NO_PURGE, restricted TX lanes. It is u-boot, not Linux, so there is nothing to apply. Its quirk table and the reviewers' replies are evidence for our decision 2026-11-19-walleye-ufs-no-sync-length-quirk. **Read it** before ufs-hynix-quirks is dropped or sent; Petr is the person to compare notes with. |
+
+## Watch: relevant, nothing to try yet
+
+| Subject | Thread | Who | Note |
+|---|---|---|---|
+| PMI8998 fuel gauge | `20251124-pmi8998_fuel_gauge-v1-0-dd3791f61478@ixit.cz` (RFC 8 patches) | David Heidelberg for Joel Selvaraj and others | 34 messages, last reply 2025-11-27 (Konrad), Baryshkov and Rob Herring review. **No v2 in a year.** Our walleye-fuel-gauge-rfc carries patches 1–3. A Tested-by from walleye is worth more if a v2 comes, so watch for it. |
+| Qualcomm QGauge | `20261112…` 0/5 (Val Packett, 2026-11-12) | Val Packett | A newer-generation fuel gauge (qcom_qg), not PMI8998. Not ours; it shows who is active on power-supply for Qualcomm. |
+| pm8916_wdt | `20260914085451.891675-7-triet.hoang.dev@gmail.com` (v2 6/8) | Triet Hoang | DEFINE_SIMPLE_DEV_PM_OPS conversion of pm8916_wdt.c, the file our pmic-wdt-gen2 and pmic-wdt-wake-in-suspend series change. If it lands first, our suspend patch rebases onto `pm_ptr()` ops. **Re-check our series' base** when the hold lifts. |
+| MSM8998 PCIe root port | `20260611-wake-v2-20-2744251b1181@oss.qualcomm.com` | Krishna Chaitanya Chundru | Moves the PCIe PHY and GPIOs in msm8998.dtsi. Our dts patches that touch msm8998.dtsi rebase over it. |
+| Pixel 2 XL board | `20210305213235.398252-1-caleb@connolly.tech` | Caleb Connolly | The only Pixel 2 board dts ever posted (taimen, 2021). It was not merged. Prior art for walleye-board-dts: cite it, and ask Caleb (now Casey Connolly) to review ours. |
+| MSM8998 NFC | `20220225215642.3916-1-jami.kettunen@somainline.org` | Jami Kettunen | nxp-nci on msm8998 OnePlus 5/5T (2022). The pattern for walleye's NFC node. The nxp-nci driver had a CVE fix in 2026 ("allow GPIOs to sleep"), already in mainline. |
+| Yoshino dts fixes | `20260610-topic-june26_dts_fixes-v1-1-…` | Konrad Dybcio | Konrad maintains msm8998 boards. He is the likely reviewer of walleye-board-dts. |
+
+## Not found
+
+- **s6e3fa5:** no thread. Nobody has posted this panel; our driver would be the first.
+- **drv2624:** no driver thread. It is only named in a SHIFTphone 8 dts (Caleb Connolly, 2024). Ours would be the first driver.
+- **msm8998 IPA (v3.1):** nothing. Recent IPA work is sc8180x (v4.1, Robert Ijtsma, 2026-11-26) and a netdev cleanup (Willem de Bruijn, 2026-11-29). IPA v3.1 is not in mainline, and nobody is posting it.
+- **arm-smmu msm8998-mdss identity:** no thread since Marc Gonzalez's LPASS context-bank work (2024-08). There is no upstream answer for the MDSS SMMU identity.
+- **Google walleye/taimen/wahoo:** nothing since 2021 apart from the above.
+
+## Who to know
+
+- Dmitry Baryshkov: msm8998 clocks and interconnect, a reviewer everywhere.
+- Konrad Dybcio: Qualcomm dts maintainer side.
+- Krzysztof Kozlowski: bindings.
+- David Heidelberg: fuel gauge, TAS2557 replies, Xiaomi boards.
+- Petr Hodina: MSM8998 UFS in u-boot.
+- Gianluca Boiano: TAS2557.
+- Val Packett: q6afe, QGauge.
+- Caleb/Casey Connolly: Pixel 2 XL, msm8998 OnePlus.
+
+Sources
+: https://lore.kernel.org/all/20261019-msm8998-fix-clocks-v1-1-370949e4d8a0@oss.qualcomm.com/,https://lore.kernel.org/all/20261019-msm8998-icc-v1-0-c2da3934b6c8@oss.qualcomm.com/,https://lore.kernel.org/all/20261114-display-msm-of-graph-v4-0-b8de044c6c1b@oss.qualcomm.com/,https://lore.kernel.org/all/20261120004414.1686884-1-morf3089@gmail.com/,https://lore.kernel.org/all/20261004-b4-ufs-sony-v1-0-54e71c95ba62@protonmail.com/
+
+About
+: upstream-forks
+
+Material
+: research/upstream-forks/2026-11-29/
+
+
+<a id="lore-tracking-design-2026-11-29"></a>
+### lore-tracking-design-2026-11-29
+
+Brief
+: Daily read-only lore tracking: watch list plus sent and carried threads, records --about each subject, a ready gate until a look is recorded, report to the Top Coordinator
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-11-29
+
+Question
+: How should lore be tracked regularly, read-only and without a mail account, so that no agent has to remember to check it?
+
+Found
+: # Regular lore tracking: the design (2026-11-29)
+
+This is daily, read-only tracking of lore.kernel.org for what touches our work. It needs no mail account. It writes each relevant thread as a record about the subject it touches, so every agent sees it where it already looks at a task's start, and a rule keeps a kernel item from starting until someone has looked. It answers the author's two turns of 2026-11-29 (in lore-research-relevant-work and lore-tracking-design).
+
+## What is watched
+
+1. **Our searches.** There is one line per subject in `upstream/lore-watch.toml`, a docs file kept by the upstreams lane:
+   - `about`: the subject or backlog item it touches, e.g. `walleye-ufs-match-android-z`;
+   - `query`: a lore search string, e.g. `s:msm8998 s:interconnect`, `dfn:drivers/watchdog/pm8916_wdt.c`, `tas2557`;
+   - `lane`: the lane that owns the subject.
+
+   `dfn:PATH` (a diff touching that file) is how "anything touching our topics' files" is watched: each topic's changed files become `dfn:` lines when the topic is made. The first set comes from lore-relevant-work.md.
+2. **Our sent series.** Each upstream item that is sent carries its cover letter's message-id (`--forwarded <msgid>`). Its thread `https://lore.kernel.org/all/MSGID/t.atom` is read every day until the item is landed, rejected or withdrawn.
+3. **Others' series we carry or tried.** Each item that carries an RFC or another person's series (walleye-fuel-gauge-rfc, TAS2557, the clock and interconnect series once tried) has the thread's message-id in `--bug`, and its thread is followed the same way.
+
+The reads are `https://lore.kernel.org/all/?q=QUERY+d:LAST..&x=A`, the Atom feed. There is no lei and no local index, so nothing needs Python (lei is Perl, but it needs a local public-inbox store that we would have to keep). `d:LAST..` limits each search to what is new since the last run.
+
+## What it writes
+
+There are three kinds, all through ikb and landed with `land`:
+- **A new thread on a watched subject.** A record `--about <subject>`: the thread title, author, date, message-id link, and one line on why it matched. It goes into the base that owns the subject (docs, google-walleye-lab, surya-lab). It shows in `tad q about --subject S` and `tad q next --about S` at every task start.
+- **A reply on our own or a carried series.** `ikb upstream-state` on the item: `--reviewed-by` for acks and reviews, `--state changes-requested` or `accepted` or `landed`, and the note quoting the reply in one line.
+- **A series worth trying.** A backlog item in the owning lane's base: `try-lore-<short>`, `--about <subject>`, note `b4 shazam <msgid>` or `git am` of its mbox. It is proposed, not run: the lane decides.
+
+A message-id already recorded is never written again; the record's id is made from it.
+
+## The record kind
+
+Today the nearest record is `ikb research` (one row per thread is heavy) or a backlog note. It needs a small new table, **upstream-thread**: msgid (key), list, title, author, date, about, kind (new, reply, applied), link, looked (adopt, try, not-relevant, or none) and why. That is a schema change, so it goes to orchestration (tables.toml and records/). Until it exists, the tracking writes `ikb research --about S --brief "lore: TITLE" --sources <msgid link>`.
+
+## The ready rule (the gate)
+
+A kernel or bring-up item whose subject has an upstream-thread newer than the item's last recorded look is not ready (`tad q ready` shows "an upstream thread waits for a look"). It becomes ready when the lane records a look on that thread, with the why:
+- adopt (change ours);
+- try (a try item is made);
+- not relevant.
+
+This is the repeated-stop gate's shape: the agent does not have to remember, because the picking query refuses until the look is there.
+
+## Who owns what
+
+| Piece | Owner |
+|---|---|
+| `upstream/lore-watch.toml`, the follow list of sent and carried series, the daily run and its report | upstreams lane (this lane) |
+| the upstream-thread table and record; the ready query's new clause in `queries/` | orchestration (docs schema and queries) |
+| the ready rule in the role briefs and `ideal-agent` practice; bring-up-a-part's "others' work" step naming these records as its first read | ideal-agent |
+| looks on their subjects' threads; the try items | each lane (walleye, surya) |
+| the reader as a tool: `lpoco upstream watch` in lab-tools (Rust: reads lore-watch.toml and the items, fetches the Atom feeds, prints new entries as JSON for ikb), so no agent parses Atom in shell | lab-tools builder |
+
+Until the lab-tools reader exists, the scheduled run is an agent that fetches the feeds with its own web tools and records through ikb. No shell parsing goes into our tooling.
+
+## How often, and the report
+
+The run is daily, at 06:00 lab time, while the lanes are quiet. For a sent series under review, the same run is enough: lists answer in days, not hours.
+
+The report goes to the Top Coordinator, one message per run:
+- the number of new threads per lane, each with its subject and title;
+- replies on our items, with any state change;
+- the tries proposed;
+- anything that needs the author: a reply asking him something, or a series of ours that changes are requested on.
+
+A quiet day is one line ("lore: nothing new"). The report never says something was tested or adopted. Only the lanes' looks say that.
+
+## The author's question
+
+When the author sends a series it appears on lore under its message-id, usually within minutes. Recording that message-id on the item (`ikb upstream-state --state sent --forwarded MSGID`) is the one manual step, and it can be read off the sent cover letter. From then on the daily run follows every reply.
+
+About
+: upstream-forks
+
+Material
+: research/upstream-forks/2026-11-29/
