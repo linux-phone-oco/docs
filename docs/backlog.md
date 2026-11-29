@@ -10759,6 +10759,9 @@ Note
 Opened
 : 2026-11-28
 
+Waits
+: walleye's proof: self_reboot_window = 180 on [images.osfact-display-nfc] and .within() on the display+nfc steps, its dry run refused (walleye main has lpoco-attended 0.46.20, #1474)
+
 Needs
 : build
 
