@@ -1307,3 +1307,40 @@ Note
 
 Last update
 : 2026-11-28
+
+
+<a id="walleye-board"></a>
+### arm64: dts: qcom: msm8998: Add Google Pixel 2 (walleye), with its dt-bindings compatible
+
+Upstream
+: linux-arm-msm
+
+Form
+: patch
+
+State
+: draft
+
+From work
+: 2026-11-29-walleye-kernel-work-in-topics-one-proven-list
+
+Domain
+: devicetree
+
+About
+: walleye-bootimage
+
+Local ref
+: linux-phone-oco/linux topic/walleye-board @083057777db5 on v7.3
+
+Carried in
+: fork-linux/topic/walleye-board
+
+Waits
+: a passing proven tag holding it (decision point 4), then the author's go; the qcom tree (arm64-for-next) is its home, the binding patch rides with it
+
+Note
+: Two patches on v7.3: the qcom.yaml compatible and the board dts (reserved memory as the phone runs it, UFS described and off, the charger, the tps61099 supply). Touch, NFC, sensor hub, vibrator, fuel gauge and the PMIC watchdog are left to their own topics; the bootloader-overlay stubs stay in the lab. dtbs_check clean. OURS(walleye-board).
+
+Last update
+: 2026-11-29
