@@ -10751,16 +10751,13 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: in-progress
+: done
 
 Note
-: Both halves landed: manifest (lab-tools #537) and attended (#541: Step::within; boot_once opens the image's window with device_wait, bounded steps add to it, another reboot ends it; refused naming the steps, a dry run before the phone is touched, a real run at the step that would pass it; tested 170+5+20 vs 180). Left: the lpoco-attended release read back, then walleye's lane: self_reboot_window = 180 on [images.osfact-display-nfc] in device.toml and .within() on its procedure's steps (lab.timed), proof = its display+nfc procedure dry-run refused. Not a lab-tools row; walleye coordinator records it.
+: Both halves landed: manifest (lab-tools #537) and attended (#541: Step::within; boot_once opens the image's window with device_wait, bounded steps add to it, another reboot ends it; refused naming the steps, a dry run before the phone is touched, a real run at the step that would pass it; tested 170+5+20 vs 180). Left: the lpoco-attended release read back, then walleye's lane: self_reboot_window = 180 on [images.osfact-display-nfc] in device.toml and .within() on its procedure's steps (lab.timed), proof = its display+nfc procedure dry-run refused. Not a lab-tools row; walleye coordinator records it. Done 2026-11-29 on walleye's proof (google-walleye-lab #1502): boot_wait = 10 beside self_reboot_window = 180 on osfact-display-nfc, the osfact procedure's steps bounded with within/check_from_within (170 s of 180); the real dry run passes and boot_wait 100 is refused at check 13. Left as its own item: the bounds are declared, not enforced at run time (attended-bounds-enforced-at-run-time).
 
 Opened
 : 2026-11-28
-
-Waits
-: walleye's proof: self_reboot_window = 180 on [images.osfact-display-nfc] and .within() on the display+nfc steps, its dry run refused (walleye main has lpoco-attended 0.46.20, #1474)
 
 Needs
 : build
@@ -10794,7 +10791,7 @@ Opened
 : 2026-11-28
 
 Waits
-: closing only: osfact-image-self-reboot-window's proof (walleye), then walleye's phone run of the switch_root handover by its ramdisk init (PID 1)
+: closing only: walleye's phone run of the switch_root handover by its ramdisk init (PID 1); the self-reboot proof is done (google-walleye-lab #1502)
 
 Needs
 : build
@@ -11056,3 +11053,34 @@ Rank
 
 About
 : upstream-forks
+
+
+<a id="attended-bounds-enforced-at-run-time"></a>
+### lpoco-attended enforces a step's declared bound at run time: a shell call inside a bounded step is cut at the step's bound, not its own 60 s
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen by walleye 2026-11-29 (google-walleye-lab #1502): self_reboot_window bounds are checked in the dry run (within, check_from_within), but at run time each shell call keeps its own 60 s timeout, so a step can still overrun its bound and the image reboots under it. Make the bound the step's deadline: every call in a bounded step gets the time left, the step fails naming its bound when it passes it, and the way back runs.
+
+Opened
+: 2026-11-29
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools test on the stand-in: a step bounded at 20 s whose shell call would take 40 s fails at about 20 s naming its bound, and the way back runs; an unbounded step keeps today's timeouts; released
+
+Rank
+: 4
+
+About
+: attended-step-groups
