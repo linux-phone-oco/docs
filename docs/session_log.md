@@ -8156,3 +8156,27 @@ Rejected
 
 About
 : attended-window-bounds-fit-the-image
+
+---
+
+
+<a id="2026-11-29-alpine-test-root-services-part-1"></a>
+### osfact enables services in the test root (part 1)
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-29
+
+Done
+: Built [[enable]] (path, target) in osfact's distro profile, refusing a path wired elsewhere; fixture profile installs and enables the Alpine-packaged services; init scripts checked against captured package listings; a real root builds twice to the same bytes with the links read back. Landed lab-tools #553, read back from main; programmer review applied.
+
+Considered
+: A [[service]] name+runlevel table (osfact would know OpenRC); sysinit vs default runlevels follow Alpine's habit.
+
+Rejected
+: [[service]] with init knowledge in code: osfact names a package format, never a distro or init. pd-mapper and neard packaged here: not in Alpine, split into items.
+
+About
+: alpine-test-root-runs-its-services
