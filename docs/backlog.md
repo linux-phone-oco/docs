@@ -11068,10 +11068,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Seen by walleye 2026-11-29 (google-walleye-lab #1502): self_reboot_window bounds are checked in the dry run (within, check_from_within), but at run time each shell call keeps its own 60 s timeout, so a step can still overrun its bound and the image reboots under it. Make the bound the step's deadline: every call in a bounded step gets the time left, the step fails naming its bound when it passes it, and the way back runs.
+: Landed lab-tools #559, released lpoco-attended v0.46.24 (#560). Proof: tests/groups.rs a_call_in_a_bounded_step_is_cut_at_the_steps_bound_naming_it_and_the_way_backs_run (3 s bound, 40 s call) and an_unbounded_step_keeps_its_calls_unlimited. Not covered, by design: host commands (run_argv, ensure_image), the boot wait and a step that returns Ok after overrunning.
 
 Opened
 : 2026-11-29
