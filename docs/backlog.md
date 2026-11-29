@@ -10934,3 +10934,50 @@ Rank
 
 About
 : self-explaining-structure
+
+
+<a id="lore-research-relevant-work"></a>
+### Research lore.kernel.org read-only for work relevant to us (msm8998, walleye/taimen/wahoo, s6e3fa5, PMI8998 fuel gauge, nxp-nci, IPA/modem, arm-smmu msm8998-mdss, our topics' files): who works on it, which series to try by b4 shazam instead of writing our own
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: The author's words (2026-11-29, via the Top Coordinator): "can we have our upstream coordinator to research them discussions and lists on lore.kernel.org and can we setup regular scheduled tracking for it, so it checks respective discussions that are relative to us, suggests trying patches, monitors new open discussions relative to us and so on ? and when i sent formed patches they will appear on discussions there ?" Not started.
+
+Opened
+: 2026-11-29
+
+Waits
+: the author's one-agent-at-a-time slot, given by the Top Coordinator after the running walleye builder
+
+About
+: upstream-forks
+
+
+<a id="lore-tracking-design"></a>
+### Design regular read-only lore tracking (no mail account): lei or lore Atom/query URLs for our searches and our sent series' message-ids, new threads and replies into upstream items (ikb upstream-state), try-patch items proposed; cadence and report to the Top Coordinator, who creates the scheduled task
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: Answers the author's 2026-11-29 ask (his words in lore-research-relevant-work). Yes to his last question: a series he sends appears on lore under its message-id, which the tracking then follows.
+
+Opened
+: 2026-11-29
+
+Waits
+: the same slot
+
+Blocked by
+: lore-research-relevant-work
+
+About
+: upstream-forks
