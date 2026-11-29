@@ -8225,3 +8225,27 @@ Rejected
 
 About
 : attended-bounds-enforced-at-run-time
+
+---
+
+
+<a id="2026-11-30-kernel-send-setup-with-author"></a>
+### Kernel send setup with the author
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-11-29
+
+Done
+: With the author, step by step: send clone ~/kernel-send (push disabled, his name and grenudi@gmail.com local); OpenPGP brain key BE108B810C249539A73700B0B81624403236590D derived with passphrase2pgp 1.3.0 (re-derivation proven with -c), his name as primary uid, salt uid revoked, 2y expiry, signing subkey 253706E0A9839D12 kept, identity key removed from the machine (sec#), revocation certificate and public key in ~/signing-tools, a self-contained passphrase2pgp source copy proven to rebuild offline; key on keys.openpgp.org with email verified; b4 0.15.2/patatt from distro packages, patatt sign|validate PASS; kernel.org web endpoint authorised for grenudi@gmail.com; b4 send --reflect delivered a test patch to his inbox only (test branch deleted). How-to in upstream/SENDING.md. Nothing sent to any list or maintainer.
+
+Considered
+: patatt-only ed25519 key; standard gpg key with offline Certify on USB; Gmail SMTP as the main route; a Yubico Security Key C NFC
+
+Rejected
+: patatt-only and file-based gpg: core in files, not in his memory; Gmail SMTP main: app password and rate limits, kept as fallback; Security Key C NFC: FIDO only, no OpenPGP. The first --reflect tries failed (no destination; endpoint wants a recognised list) - the how-to carries the working form.
+
+About
+: upstream-forks
