@@ -4197,3 +4197,53 @@ Rejected
 
 About
 : attended-step-groups
+
+
+<a id="2026-11-29-real-name-not-hidden-from-github"></a>
+### 2026-11-29-real-name-not-hidden-from-github
+
+Brief
+: The author's real name is no longer kept out of GitHub: it goes where needed (Signed-off-by, maintainers lines, MAINTAINERS); nothing is built just to hide it
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-11-29
+
+Decision
+: The author's real name may appear on GitHub wherever the work needs it: Signed-off-by, maintainers lines, MAINTAINERS entries. Nothing is built or kept only to hide it. The send-only clone ~/kernel-send stays, as the place sends are made from (local name and list address, push disabled), not as a hiding measure.
+
+Why
+: The author, 2026-11-29, through the Top Coordinator: "more work in trying to avoid it then its worth ... its gonna be open on the kernel lore, so not much point in hiding it anyway". The DCO makes the name public on the lists and lore permanently, so hiding it on GitHub protects little.
+
+Rejected
+: Keep the name out of every GitHub commit, adding the sign-off only at send time in a separate clone (the earlier brief): it doubles the identity handling for every series and hides nothing that lore does not already show.
+
+About
+: upstream-forks
+
+
+<a id="2026-11-29-kernel-send-identity-and-brain-key"></a>
+### 2026-11-29-kernel-send-identity-and-brain-key
+
+Brief
+: Kernel sends as the author's real name with grenudi@gmail.com; the signing identity is an OpenPGP brain key (passphrase2pgp), signing subkeys on machines or a Nitrokey only for convenience
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-11-29
+
+Decision
+: List identity: Signed-off-by and From are the author's real name with grenudi@gmail.com, the address he already used for sxmo, set in ~/kernel-send's local git config. Signing identity: an OpenPGP ed25519 primary key derived by passphrase2pgp 1.3.0 (Go, Argon2id) from a random 8-word passphrase, a neutral salt string and a chosen creation date, kept in his memory with a hidden paper copy; the derivation program (source and binary) is kept on a USB stick and the lab machine. Name and email are user IDs added in gpg and changeable at any time; the fingerprint is the identity. A separate signing subkey lives on the lab machine (and later on a Nitrokey 3C NFC) for convenience; the primary key is removed from machines after use. Losing a machine or token means: re-derive the primary, revoke that subkey, issue a new one. The same key signs patches (b4/patatt via user.signingKey), git tags and the kernel.org web endpoint authorization. Expiry 2 years, extended from the primary. A revocation certificate is kept private alongside the paper.
+
+Why
+: The author, 2026-11-29: he wants the core of his signing identity to live in his head ("i can remember any sequence (reasonable size) in my head as a main living home for this signing business, but use hardware key or on machine setup just for convenience"), never relying on not losing a file or token; paper for now, memorized later. PGP rather than a patatt-only key because a PGP key is a lasting identity that survives email changes and also signs tags and serves kernel.org. Sources: b4 send docs (b4.docs.kernel.org, web endpoint needs patatt-signed b4 prep series), the kernel's maintainer-pgp-guide.rst (ed25519, separate signing subkey, offline certify key, smartcards), passphrase2pgp README (Argon2id 1 GB, salt is the user ID, epoch-0 date triggers a GnuPG expiry bug).
+
+Rejected
+: patatt ed25519 key only: simplest and enough for the web endpoint, but a bare key file with no lasting identity and lost with the file. Standard gpg key with an offline certify key on USB and paperkey: the kernel guide's way, but its core lives in files. Yubico Security Key C NFC: FIDO only, no OpenPGP. idunerg@gmail.com for the lists: the author chose grenudi@gmail.com. Using name and email as the passphrase2pgp salt: would tie the key to them; a neutral salt keeps them changeable.
+
+About
+: upstream-forks
