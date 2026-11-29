@@ -8108,3 +8108,27 @@ Rejected
 
 About
 : self-explaining-structure
+
+---
+
+
+<a id="2026-11-29-kernel-propose-gates-the-proven-list"></a>
+### kernel propose gates a topic into the proven list
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-29
+
+Done
+: Built lpoco-bringup kernel propose (lab-tools #547): record checks, rhizoid assemble into N+1, --build in its worktree, the keeper's health csv (check,result,run,tag); any refusal or error deletes the tag N+1 and leaves lists and device.toml; a pass writes known-good with test_run and tested_commit and names the tag in [images.NAME]. Found with real rhizoid 0.3.13: it rejects a run key and requires test_run plus tested_commit on known-good; rhizoid --done does not delete the tag; fixtures are its captured reports.
+
+Considered
+: A programmer review found a refusal could delete an existing proven tag (rhizoid returns unchanged:true), errors after the tag left N+1 behind, and health results not tied to the tag: all fixed in the landed commit.
+
+Rejected
+: Queueing the boot inside propose: the keeper and walleye lane own that; propose takes the results as a file. A scratch tag name: rhizoid names tags by count, so a refused tag is deleted instead.
+
+About
+: kernel-proven-list-gate

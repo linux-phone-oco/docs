@@ -10912,10 +10912,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-11-29-walleye-kernel-work-in-topics-one-proven-list (point 2). Calls rhizoid assemble for the list with the topic at its new commit in a scratch tag; on a conflict or build failure refuses before any phone; on pass queues the boot for the device's keeper (osfact's image of that kernel), and on every proven check passing writes the entry's state known-good with the run id, tags int/DEVICE/proven/BASE/N+1 and names it in [images]. Builds on kernel assemble's record checks (decision 2026-11-27-topic-lists-made-before-kernel-assemble-s-record). Walleye first (google-walleye-lab walleye-proven-list).
+: Landed lab-tools #547 (feat(bringup): kernel propose). Proof: bringup/tests/propose.rs, 8 tests: conflict names both topics, build error named, failing or stale health keeps the list at N (tag N+1 deleted, worktree ended), good topic tagged N+1 known-good with test_run and tested_commit and named in [images]. Not built here: queueing the boot for the keeper and producing the health csv (check,result,run,tag) - walleye lane, google-walleye-lab walleye-proven-list. Not yet released (release PR left).
 
 Opened
 : 2026-11-29
