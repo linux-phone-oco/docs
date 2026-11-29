@@ -11217,3 +11217,34 @@ Rank
 
 About
 : agnostic-layer
+
+
+<a id="attended-bounds-cover-host-commands"></a>
+### A bounded step's deadline also cuts its host commands (run_argv, ensure_image) and the boot wait, with a typed call-limit error
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by attended-bounds-enforced-at-run-time (lab-tools #559, lpoco-attended 0.46.24): within is now the run-time deadline of a step's shell calls, but host commands (run_argv, ensure_image) and the boot wait keep their own limits, so a step can still overrun through them; a typed call-limit error (rather than a message) lets a caller tell a deadline from a failure.
+
+Opened
+: 2026-11-29
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools tests on the stand-in: a bounded step whose host command would outlast the bound is cut at the bound naming it; the boot wait inside a bounded step uses the time left; the error is a typed call-limit kind; released
+
+Rank
+: 9
+
+About
+: attended-step-groups
