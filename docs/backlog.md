@@ -10828,7 +10828,7 @@ Waits
 : walleye's own profile taking [[enable]] and its on-phone rc-status proof
 
 Blocked by
-: alpine-test-root-usb0-network,alpine-pd-mapper-packaged,alpine-neard-packaged
+: alpine-test-root-usb0-network,alpine-neard-packaged
 
 Needs
 : build
@@ -11099,10 +11099,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: dropped
 
 Note
-: Not in Alpine v3.24 main/community aarch64 (checked 2026-11-29 on APKINDEX). walleye builds it static from pinned sources today (research walleye-pd-mapper-static-from-source); contribute an aports APKBUILD upstream. Packaged in our own apk repository through the conveyor (lpoco layer pack, decision 2026-11-24-plain-alpine-not-nura); sending an APKBUILD to Alpine's aports is the author's word, not this item's.
+: Not in Alpine v3.24 main/community aarch64 (checked 2026-11-29 on APKINDEX). walleye builds it static from pinned sources today (research walleye-pd-mapper-static-from-source); contribute an aports APKBUILD upstream. Packaged in our own apk repository through the conveyor (lpoco layer pack, decision 2026-11-24-plain-alpine-not-nura); sending an APKBUILD to Alpine's aports is the author's word, not this item's. Dropped 2026-11-29 (the Top's check, read back): the userspace pd-mapper is not needed - decision 2026-11-24-plain-alpine-not-nura says pd-mapper is the kernel's (CONFIG_QCOM_PD_MAPPER, in-kernel since 6.12), google-walleye-lab build/walleye.config sets CONFIG_QCOM_PD_MAPPER=y, and its CI check fails any fragment that loses it (item walleye-kernel-pd-mapper, done). The test root installs no pd-mapper.
 
 Opened
 : 2026-11-29
