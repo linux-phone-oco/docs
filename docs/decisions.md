@@ -4172,3 +4172,28 @@ Rejected
 
 About
 : upstream-forks
+
+
+<a id="2026-11-29-an-image-names-its-own-boot-wait"></a>
+### 2026-11-29-an-image-names-its-own-boot-wait
+
+Brief
+: An image declares boot_wait (its own gadget wait, at most its self_reboot_window); boot_once uses it before the device's device_wait
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-11-29
+
+Decision
+: [images.NAME] boot_wait is the seconds the boot waits for that image's gadget and the first bound inside its self_reboot_window; none says [boot] device_wait applies. check_from_within is check_from with a bound.
+
+Why
+: walleye 2026-11-29 (google-walleye-lab #1481): device_wait 170 inside a 180 s window refused every procedure with a 30 s step.
+
+Rejected
+: Lowering [boot] device_wait: it is the device's wait for any test image, and a slower image needs it. Counting no boot wait in the window: the phone does reboot at the window, so the wait is real time inside it.
+
+About
+: attended-step-groups

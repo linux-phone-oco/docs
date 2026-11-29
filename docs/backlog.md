@@ -10881,10 +10881,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Found by walleye 2026-11-29 (google-walleye-lab #1481, its research walleye-osfact-window-bound-boot-wait-counts-170) while declaring self_reboot_window = 180: (1) boot_once counts [boot] device_wait (170 s) inside the image's 180 s window, so a dry run with one 30 s step bound is refused at 200 s - an image needs its own boot wait, below its window, used by boot_once for that image; (2) check_from takes no bound, and Step::within needs the private needs_source, so a procedure cannot bound its checks - add a bounded check_from (or make within usable on it). Closes osfact-image-self-reboot-window with walleye's proof. After the kernel-organisation research reports (the Top's hold).
+: Done 2026-11-29: lpoco-manifest 0.58.0 (#549: [images.NAME] boot_wait, refused at read when 0 or past self_reboot_window) and lpoco-attended 0.46.22 (#551: boot_once waits the image's boot_wait, else device_wait; check_from_within bounds a check). Proof: tests an_images_own_boot_wait_replaces_the_devices_in_the_window_and_a_bounded_check_counts, an_images_boot_wait_is_the_wait_for_its_gadget, manifest/tests/self_reboot_window.rs; released and read back from main. Left for walleye's lane: declare boot_wait in google-walleye-lab device.toml and use check_from_within in its procedure.
 
 Opened
 : 2026-11-29
