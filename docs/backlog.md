@@ -10816,10 +10816,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Decision 2026-11-28-test-image-boots-its-root-by-a-real-init. Which of the Qualcomm daemons Alpine packages for aarch64 is not known yet: check apk first, then package in aports what is missing (upstream first). Unblocked 2026-11-29 the same way as osfact-enter-by-switch-root (the Top's word): built now while the proofs travel; only its close waits on theirs.
+: Part 1 landed (lab-tools #553): a profile's [[enable]] links services into runlevels; the fixture profile installs and enables udev, udev-trigger, udev-settle, udev-postmount, dbus, sshd, modemmanager, rmtfs, tqftpserv (real root built twice, same bytes, links read with debugfs). Remaining, own items: alpine-pd-mapper-packaged, alpine-neard-packaged, alpine-test-root-usb0-network; then walleye's own profile takes the same [[enable]] (its lane) and the on-phone rc-status proof.
 
 Opened
 : 2026-11-28
@@ -11084,3 +11084,96 @@ Rank
 
 About
 : attended-step-groups
+
+
+<a id="alpine-pd-mapper-packaged"></a>
+### pd-mapper packaged for Alpine (aports, upstream first) with its OpenRC script, enabled in the test root profile
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Not in Alpine v3.24 main/community aarch64 (checked 2026-11-29 on APKINDEX). walleye builds it static from pinned sources today (research walleye-pd-mapper-static-from-source); contribute an aports APKBUILD upstream.
+
+Opened
+: 2026-11-29
+
+Blocked by
+: alpine-test-root-runs-its-services
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: apk search finds pd-mapper in a repo (or the build item's own pinned source) and osfact's root lists its service in default
+
+About
+: test-layer
+
+
+<a id="alpine-neard-packaged"></a>
+### neard packaged for Alpine (aports) with its OpenRC script, enabled in the test root profile
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Not in Alpine v3.24 aarch64 repos (checked 2026-11-29); libnfc is. Decision 2026-11-28 says neard once measured on the phone.
+
+Opened
+: 2026-11-29
+
+Blocked by
+: alpine-test-root-runs-its-services
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: neard in a repo and osfact's root lists its service in default
+
+About
+: test-layer
+
+
+<a id="alpine-test-root-usb0-network"></a>
+### The test root brings usb0 up with an address and DHCP by its own OpenRC networking
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Candidates: busybox ifupdown with the networking service, or dhcpcd-openrc (shipped, v3.24); the choice and what the host side expects is the design step.
+
+Opened
+: 2026-11-29
+
+Blocked by
+: alpine-test-root-runs-its-services
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a pack test lists /etc/network/interfaces (or dhcpcd) for usb0 and its service in a runlevel; then ssh over USB on walleye
+
+About
+: test-layer
