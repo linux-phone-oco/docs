@@ -8986,3 +8986,57 @@ By
 
 Takes
 : every series is built before review, off its message-id
+
+
+<a id="b4-send"></a>
+### b4 send: sending in your work
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://b4.docs.kernel.org/en/latest/contributor/send.html
+
+Author
+: Konstantin Ryabitsev
+
+Year
+: 2026
+
+Takes
+: Web endpoint lkml.kernel.org/_b4_submit needs patatt-signed b4 prep series and a recognised list even in --reflect; sendemail config wins over the endpoint; web-auth-new/verify; selector on key change
+
+
+<a id="kernel-maintainer-pgp-guide"></a>
+### Kernel Maintainer PGP guide
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://docs.kernel.org/process/maintainer-pgp-guide.html
+
+Year
+: 2026
+
+Takes
+: ed25519, separate signing subkey, Certify key offline, expiry and extension, smartcards (Nitrokey, YubiKey)
+
+
+<a id="passphrase2pgp"></a>
+### passphrase2pgp: predictable, passphrase-based PGP key generator
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/skeeto/passphrase2pgp
+
+Author
+: Christopher Wellons
+
+Year
+: 2023
+
+Takes
+: Argon2id (1 GB, t=8) derivation of an ed25519 OpenPGP key from passphrase and user ID salt; fixed creation time needed; epoch 0 triggers a GnuPG expiry bug; -c checks the Key ID

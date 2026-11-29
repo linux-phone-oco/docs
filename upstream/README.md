@@ -6,3 +6,5 @@ evidence, recipients, the command), the cover letter, the prepared unsigned `vN-
 branch `topic/ITEM` with `git format-patch`) and, once the author has signed and sent it, `vN/` from his signed
 branch - never edited by hand (decision 2026-11-23-structure-kernel-topics-and-integration). `ikb upstream-item
 --file auto` makes the folder; any other place is refused. Only the author signs and sends.
+
+How the author sends a kernel series - the send clone, his signing key, the agents' steps before and his one command - is [`SENDING.md`](SENDING.md).
