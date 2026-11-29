@@ -15,6 +15,7 @@ salt or private key. They stay with him, on paper, or in files that only he can 
 | Public key | keys.openpgp.org, email verified; `~/signing-tools/public-BE108B81.asc` | |
 | Revocation certificate | `~/signing-tools/revoke-BE108B81.asc` (mode 600), and his USB stick | private: it can cancel the key |
 | Key rebuild tool | `~/signing-tools/passphrase2pgp-1.3.0/` (binary plus Go module sources; rebuilt offline 2026-11-30), and his USB stick | |
+| His procedure | `~/signing-tools/kernel-signing.sh check\|setup\|restore\|extend` (asks before each step; builds the tool from git or the offline copy) and `passphrase2pgp-algorithm.md` (the derivation, with check values), also in his KeePass | no secret in either |
 | Sending | b4 0.15.2, patatt 0.8.0 (distro packages). `b4.send-endpoint-web = https://lkml.kernel.org/_b4_submit` | web auth verified for grenudi@gmail.com 2026-11-30 |
 
 Proven on 2026-11-30:
