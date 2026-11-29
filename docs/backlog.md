@@ -10889,9 +10889,6 @@ Note
 Opened
 : 2026-11-29
 
-Waits
-: the kernel-organisation research (kernel-work-organised-like-the-kernel-world) reporting - the Top's hold, one agent at a time
-
 Needs
 : build
 
@@ -10902,7 +10899,7 @@ Proof
 : lab-tools tests: an image with boot_wait = 60 and self_reboot_window = 180 lets a procedure with a 30 s check pass the dry run, and one whose bounds sum past 180 is refused naming the steps; check_from with a bound counts it; released
 
 Rank
-: 1
+: 2
 
 About
 : attended-step-groups
@@ -10923,8 +10920,17 @@ Note
 Opened
 : 2026-11-29
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : its selftest: two fake topics editing the same board-dts line are refused naming both, a topic that breaks the build is refused naming the error, a fake failing health result keeps the list at N, a good topic is tagged N+1 with state known-good and the run id
+
+Rank
+: 1
 
 About
 : self-explaining-structure
