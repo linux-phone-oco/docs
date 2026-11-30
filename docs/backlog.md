@@ -11322,10 +11322,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Builds decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (accepted by the author 2026-11-30, section 9 as recommended), by the words of the design note lab-tools osfact/docs/design.md (#584): the part type, its schema and osfact check for it (a device part named by its component id where the device base lists one, refused where it does not), the tree and osfact init, and osfact pack --distro --device with the composing rules (lists add, a single value set two ways refused naming both parts, needs pulled once). In the same change: osfact's --parts becomes --built; what still says "profile" or "parts" is updated - lab-tools' README osfact row, osfact/README.md's src/, schema/ and tests/fixtures/ rows, the usage line in osfact/docs/README.md; and lab-tools' README Map gains "one crate per folder, and parts/: osfact parts shared by many phones" (the steward placed shared parts in parts/, reference distributions in osfact/distributions/). The other uses of "part" are item part-word-renames. A qcom-modem-userland part shared by Qualcomm phones is the first shared one.
+: Landed lab-tools #590 (osfact: part, tree, compose, init, check of parts trees, schema part, --parts is --built, parts/qcom/modem-userland). Proof tests/parts.rs passes: walleye's core, display, modem and lab/usb-access with the shared alpine compose to today's profile (packages, links, files equal as sets); two parts setting one value differ -> refused naming both; unknown need and loop refused. NOT measured: a real root build from the composed profile equal file for file to today's (the profile it reads is equal; the ignored build test was not run). nfc is refused by design until neard is packaged (distro unpackaged = neard). Follow-ups: osfact-part-variants-and-repeated-device, osfact-part-checks-against-bases.
 
 Opened
 : 2026-11-30
@@ -11813,6 +11813,50 @@ Proof
 
 Rank
 : 2
+
+About
+: agnostic-layer
+
+
+<a id="osfact-part-variants-and-repeated-device"></a>
+### osfact: variants/ (parts, without) of a distribution and --device repeated for one image per device
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Design section 7, left out of osfact-part-unit (its item words do not name them). A variant adds parts or leaves out the distribution's own; without of a part another kept part needs is refused; pack with several --device writes OUT/DISTRIBUTION@DEVICE/.
+
+Opened
+: 2026-11-30
+
+Proof
+: lab-tools osfact tests: a variant adding lab/usb-access equals the lab image; without of a needed part is refused naming both; two --device give two folders
+
+About
+: agnostic-layer
+
+
+<a id="osfact-part-checks-against-bases"></a>
+### osfact check: a device part named by its component id, topics in the device's kernel list, health ids in the suite, proven run exists
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Design sections 3 and 9, left out of osfact-part-unit because they read other bases: docs' component list, the lab's kernel/topics.toml, health/suite/checks, test_results. Give osfact check these as files or lists it is handed (no docs dependency in osfact).
+
+Opened
+: 2026-11-30
+
+Proof
+: lab-tools osfact tests: a part naming a topic outside the list, an unknown health id, a component the device lacks are each refused naming it
 
 About
 : agnostic-layer
