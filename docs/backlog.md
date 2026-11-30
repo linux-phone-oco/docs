@@ -11947,3 +11947,22 @@ Rank
 
 About
 : agent-folder
+
+
+<a id="osfact-commons-readme-refused"></a>
+### osfact 0.16.0 refuses lab-tools' own parts/README.md as a commons part; a parts folder's README is read as its map, not a part
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's builder (google-walleye-lab #1627, 2026-11-30): walleye's osfact host tests copy lab-tools' parts/ without README.md per run to work around it; the test comment names this id.
+
+Opened
+: 2026-11-30
+
+Proof
+: osfact pack --commons on lab-tools' parts/ at its tag (README.md in place) passes; a test fails on 0.16.0 and passes after; google-walleye-lab's tests/host/osfact-pack-env.sh can drop its copy-without-README step
