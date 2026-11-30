@@ -10793,6 +10793,9 @@ Opened
 Waits
 : closing only: walleye's phone run of the switch_root handover by its ramdisk init (PID 1); the self-reboot proof is done (google-walleye-lab #1502)
 
+Blocked by
+: osfact-pack-writes-switch-root-plans
+
 Needs
 : build
 
@@ -11496,3 +11499,34 @@ Proof
 
 About
 : agnostic-layer
+
+
+<a id="osfact-pack-writes-switch-root-plans"></a>
+### osfact: the device declaration takes the switch-root enter and pack writes switch-root plans, checked at /sbin/init
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Asked by the walleye coordinator 2026-11-30 from walleye-osfact-switch-root-handover (google-walleye-lab #1522, research/osfact/2026-11-30-switch-root-handover/). The install plan reads a switch-root enter (lab-tools #543: [install.root_connection], way_back.root_command), but osfact 0.7.2's device declaration refuses [install.root_connection], how and root_command, and osfact pack writes only chroot plans. After switch_root the root is / : the plan's check must look at /sbin/init, not /mm/sbin/init. walleye's ramdisk half (PID 1 hands over to switch_root) has landed; its phone run waits on this release. Engine work under decision 2026-11-27-osfact-own-rust-in-lab-tools, not gated by osfact-part-unit-design-note (it adds no part shape). Then osfact-enter-by-switch-root closes on walleye's run.
+
+Opened
+: 2026-11-30
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools osfact tests: a device declaration with how = switch-root, [install.root_connection] and root_command reads and packs into a switch-root plan whose check is /sbin/init, and that plan runs on the stand-in; a chroot declaration packs as today; a switch-root declaration without root_connection is refused naming it
+
+Rank
+: 1
+
+About
+: osfact-root-to-ram
