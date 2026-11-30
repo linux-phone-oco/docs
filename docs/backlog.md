@@ -11558,10 +11558,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Seen by walleye's keeper 2026-11-30 (google-walleye-lab #1528): after the switch-root install succeeded, osfact did not run the way back, so the phone stayed in the root; the keeper took it back by hand through lpoco lab phone root with a scratch ssh manifest, since the guard refuses plain ssh. Look first at whether staying is the intent for an install (a real install stays; a test run returns): a plan field or a verb that says which, the way back run over the root connection, its back_on confirmed. Not gated by osfact-part-unit-design-note (install engine).
+: Landed lab-tools #570: plan field [install] after = stay (default) | way-back; proof tests in osfact/tests/install_run.rs (way-back runs over the root connection and back_on confirms; stay says the root stays). Released by the next release PR.
 
 Opened
 : 2026-11-30

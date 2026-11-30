@@ -8357,3 +8357,27 @@ Rejected
 
 About
 : osfact-root-to-ram
+
+---
+
+
+<a id="2026-11-30-osfact-way-back-after-success"></a>
+### osfact install: a way back after a good run (after = way-back)
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: Failing tests first, then the plan field after (stay default, way-back): after every step the way back is sent (root ssh first after a switch-root) and confirmed by back_on; stay says the root stays in the report. Programmer review: a send that fails (ssh 255, ramdisk shell gone) must still be confirmed by back_on - go_back now shared with the failure path; tests added for that and for the ramdisk plan. Landed #570 (PR title fixed after the kind check), read back from main.
+
+Considered
+: A verb on the command line instead of a plan field: the plan is what the keeper edits and what pack writes.
+
+Rejected
+: Running the way back always after success: a real install stays in the root.
+
+About
+: osfact-root-to-ram
