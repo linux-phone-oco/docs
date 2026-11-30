@@ -11508,10 +11508,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Asked by the walleye coordinator 2026-11-30 from walleye-osfact-switch-root-handover (google-walleye-lab #1522, research/osfact/2026-11-30-switch-root-handover/). The install plan reads a switch-root enter (lab-tools #543: [install.root_connection], way_back.root_command), but osfact 0.7.2's device declaration refuses [install.root_connection], how and root_command, and osfact pack writes only chroot plans. After switch_root the root is / : the plan's check must look at /sbin/init, not /mm/sbin/init. walleye's ramdisk half (PID 1 hands over to switch_root) has landed; its phone run waits on this release. Engine work under decision 2026-11-27-osfact-own-rust-in-lab-tools, not gated by osfact-part-unit-design-note (it adds no part shape). Then osfact-enter-by-switch-root closes on walleye's run.
+: Done: lab-tools #566, released as osfact 0.8.0 (#567). The declaration reads [install.root] how, [install.root_connection], way_back root_command; pack writes the switch-root plan; refused naming the key: no root_connection, root_command or check, a chroot declaration with the switch-root keys, a check that names the old root path. Next: walleye's phone run, which closes osfact-enter-by-switch-root.
 
 Opened
 : 2026-11-30

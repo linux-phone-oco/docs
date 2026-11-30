@@ -8333,3 +8333,27 @@ Done
 
 About
 : agnostic-layer
+
+---
+
+
+<a id="2026-11-30-osfact-pack-switch-root"></a>
+### osfact pack writes switch-root plans (0.8.0)
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: Failing tests first (4), then the declaration types and pack; the programmer review's points fixed (path match not substring, refusals name the declaration's keys, no expect); CI caught manifest/device.schema.json stale, regenerated; landed #566, released 0.8.0 (#567), read back from main.
+
+Considered
+: Putting the cross-field rules into declaration::check (the review's point): left to pack and install::read, which already hold them; moving them is a later cleanup.
+
+Rejected
+: A substring test for the old-root check: it misses 'test -d /mm' and hits /var/mm/x.
+
+About
+: osfact-root-to-ram
