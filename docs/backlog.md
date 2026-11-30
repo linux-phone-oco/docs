@@ -11699,6 +11699,9 @@ Device
 Proof
 : lab-tools osfact/tests/root_scripts.rs (cargo test -p osfact --test root_scripts -- --ignored) passes, un-ignored
 
+Rank
+: 1
+
 About
 : agnostic-layer
 
