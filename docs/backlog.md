@@ -11975,3 +11975,22 @@ Proof
 
 Rank
 : 1
+
+
+<a id="osfact-machine-id-absent-for-openrc"></a>
+### osfact's Alpine (OpenRC) root leaves /etc/machine-id absent, not empty, so dbus-uuidgen --ensure makes it on first boot; empty stays for systemd distributions
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From the author's look 2026-11-30 (google-walleye-lab research walleye-osfact-0-16-root-login-witnessed): dbus failed with 'UUID file /etc/machine-id should contain a hex string of length 32, not length 0', so polkit and ModemManager did not start. osfact 0.11's reproducibility step empties the file; the distribution file decides absent (OpenRC/dbus) or empty (systemd).
+
+Opened
+: 2026-11-30
+
+Proof
+: a packed Alpine root has no /etc/machine-id and packs twice equal; a systemd distribution's root keeps it empty; on walleye, dbus starts (google-walleye-lab walleye-root-messagebus-user)
