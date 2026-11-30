@@ -8429,3 +8429,27 @@ Rejected
 
 About
 : agnostic-layer
+
+---
+
+
+<a id="2026-11-30-osfact-runs-package-scripts-in-a-user-namespace"></a>
+### osfact runs package scripts in a user namespace
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: Built osfact-scripts-in-user-namespace: osfact re-executes itself (osfact tree now) as root of unshare --map-auto --map-root-user --mount --kill-child; namespace binfmt_misc + pinned qemu-user (F flag) for a foreign arch; tar inside the namespace; tidy (backups, records, per_machine, shadow day); fixed umask and env. Programmer review found 8 points; fixed umask/env, tree-now guard, kill-child, strict tidy errors, dry-run shows the real command. Landed lab-tools #579.
+
+Considered
+: Failure leaves subuid-owned trees: kept, with the removal command in the error. Same-arch roots register nothing.
+
+Rejected
+: Keeping fakeroot for owners (a script's chown is in no database); a shell wrapper for umask (rustix umask instead).
+
+About
+: osfact-scripts-in-user-namespace
