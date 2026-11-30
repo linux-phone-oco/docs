@@ -8549,3 +8549,27 @@ Rejected
 
 About
 : osfact-parts-root-measured-equal
+
+---
+
+
+<a id="2026-11-30-part-keeps-one-meaning"></a>
+### part keeps one meaning
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: Renamed [part_builds] to [static_builds], the boot hook parts to inputs, attended --part to --stage, 85-parts.sh to 85-components.sh in lab-tools #597; each old word refused naming the new, tests per refusal; programmer review fixed README, the suite migration and --part=.
+
+Considered
+: Renaming attended's public part()/unknown_part too (done, so a lab bump renames in one change).
+
+Rejected
+: Keeping the old words as aliases: the item says refused, naming the new one.
+
+About
+: part-word-renames
