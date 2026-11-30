@@ -11736,3 +11736,34 @@ Proof
 
 About
 : agnostic-layer
+
+
+<a id="osfact-scripts-on-ci-and-older-hosts"></a>
+### osfact's script-running build measured on CI runners, and a host-binfmt way for kernels before 6.7
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left not known by osfact-scripts-in-user-namespace (lab-tools #579, 2026-11-30): its proof root_scripts passes on the lab host but stays #[ignore]; whether GitHub's Ubuntu 24.04 runners allow unprivileged user namespaces (the apparmor userns sysctl) is not measured, and the fallback for hosts before Linux 6.7 (no binfmt_misc per user namespace: the host's registered qemu-user binfmt) is not built. Measure first on a runner; build the fallback only if a host we use needs it.
+
+Opened
+: 2026-11-30
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a lab-tools CI job runs root_scripts un-ignored and passes, or the run's measured refusal is recorded with the way chosen; on a host without per-namespace binfmt_misc, a build either uses the host's registered binfmt or is refused naming what is missing
+
+Rank
+: 4
+
+About
+: agnostic-layer
