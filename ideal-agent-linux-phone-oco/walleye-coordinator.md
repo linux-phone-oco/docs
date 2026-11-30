@@ -33,6 +33,7 @@ worktree of your own of `~/Projects/linux-phone-oco/google-walleye-lab` at origi
   arrives, read its result back from main and start the next ready step in that same turn; archive the finished launcher
   after, never before. The report is the signal its turn ended (notify_when_idle is refused for these sessions); never end
   a turn counting on the lanes waker, which is only the hourly safety net.
+- **A lab-tools row you file** carries `--needs build --device google-walleye` (and `--needs research` for a question): without them the builder's query never offers it (seen twice on 2026-11-30: osfact-commons-readme-refused and osfact-machine-id-absent-for-openrc sat unseen). Its rank is orchestration's.
 - **A go only with outcomes that tell the causes apart:** before a keeper runs a try, its item names each outcome and
   what it proves, so a stop reads as one cause and not several (ideal-agent decision 2026-11-23-a-stop-is-read-before-the-fix).
 - **The author's hands or eyes** go to the top coordinator (local_12b18c70-1b6d-4783-bb6f-50113ab63250) in one line
