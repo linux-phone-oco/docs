@@ -8405,3 +8405,27 @@ Rejected
 
 About
 : osfact-pack-declares-after
+
+---
+
+
+<a id="2026-11-30-research-install-scripts-under-qemu"></a>
+### Research: osfact install scripts under qemu-user
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: research-install-scripts (research-lead): looked at how apk/alpine-make-rootfs, pmbootstrap, mmdebstrap, debos, mkosi, Yocto, sysusers/rpm and NixOS get the packages' script effects; tried on the lab host an aarch64 Alpine root with apk.static as root of a user namespace with its own binfmt_misc and static qemu-aarch64 - every script ran, messagebus/klogd/dnsmasq/shadow and /sbin/init present, two builds differ only in machine-id and apk's log. Recorded research osfact-install-scripts-under-qemu, decision 2026-11-30-osfact-runs-package-scripts-under-qemu-user-in-a-user-namespace, items osfact-scripts-in-user-namespace and walleye-profile-drops-script-glue; failing test lab-tools osfact/tests/root_scripts.rs; item osfact-install-scripts-under-qemu done.
+
+Considered
+: declared effects (sysusers-like data), first-boot deferral, a VM per build, PRoot, a host binfmt entry
+
+Rejected
+: see the decision's rejected: each is unbounded, incomplete until boot, heavy, or needs root on the host
+
+About
+: agnostic-layer

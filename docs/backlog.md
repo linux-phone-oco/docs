@@ -11415,10 +11415,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro point 6: mmdebstrap, debos and pmbootstrap run the real scripts under emulation; osfact copies each script's effect by hand ([[link_list]], [[enable]]). Measure: the root with scripts run vs the hand-glued root, file by file; what qemu-user/binfmt the lab host and CI need. Keep hand glue only where the try fails. Raised 2026-11-30 at the Top Coordinator's word: walleye's switched root has no messagebus user, so dbus and modemmanager stay stopped (google-walleye-lab #1534) - dbus's pre-install (adduser messagebus) never ran, as osfact skips the packages' scripts; the earlier missing /sbin/init links were the same class. The answer covers every package's users, groups and links at once (the scripts run, or their declared equivalent), not one user added by hand in a profile. Engine work under decision point 6, not gated by osfact-part-unit-design-note; that note takes its result into what makes a distribution (users).
+: Done 2026-11-30: the scripts ran rootless under qemu-user in a user namespace with its own binfmt_misc on the lab host (research osfact-install-scripts-under-qemu, compared with today's hand-glued root); decision 2026-11-30-osfact-runs-package-scripts-under-qemu-user-in-a-user-namespace; build item osfact-scripts-in-user-namespace with failing test lab-tools osfact/tests/root_scripts.rs; then walleye-profile-drops-script-glue.
 
 Opened
 : 2026-11-30
@@ -11673,3 +11673,62 @@ Rank
 
 About
 : osfact-root-to-ram
+
+
+<a id="osfact-scripts-in-user-namespace"></a>
+### osfact runs the packages' install scripts: the package tool as root of a user namespace with its own binfmt_misc and the profile's pinned static qemu-user
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-11-30-osfact-runs-package-scripts-under-qemu-user-in-a-user-namespace points 1-4. Steps: the profile's [[emulator]] (arch, package, repository, program) and per_machine keys, schema and check; fetch the emulator pin for the host arch (it is in community, not the first repository); the namespace (unshare --map-auto --map-root-user --mount, or the same by clone in Rust), its binfmt_misc and F-flag entry when arch differs; apk without --usermode/--no-scripts; after the scripts: build records and -backups removed, per_machine emptied, etc/shadow last-change set to the fixed day; tar inside the namespace replaces fakeroot and the database owner replay; the dry run says each step. CI: Ubuntu 24.04 runners may need kernel.apparmor_restrict_unprivileged_userns=0 - NOT KNOWN YET. Then remove the fixture alpine.toml's [[link_list]] and the ignore. The try's commands and results: docs research osfact-install-scripts-under-qemu.
+
+Opened
+: 2026-11-30
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools osfact/tests/root_scripts.rs (cargo test -p osfact --test root_scripts -- --ignored) passes, un-ignored
+
+About
+: agnostic-layer
+
+
+<a id="walleye-profile-drops-script-glue"></a>
+### walleye's Alpine profile drops the glue that copied install scripts: [[link_list]] and dnsmasq's user=root; repacked root has messagebus and dbus runs
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-11-30-osfact-runs-package-scripts-under-qemu-user-in-a-user-namespace point 5, in google-walleye-lab rootfs/osfact-alpine.toml (or the parts it is split into by osfact-part-unit), after osfact-scripts-in-user-namespace is released; the pack and the phone run are the walleye keeper's.
+
+Opened
+: 2026-11-30
+
+Blocked by
+: osfact-scripts-in-user-namespace
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: on walleye's switched root: getent passwd messagebus answers and rc-service dbus status says started (google-walleye-lab #1534)
+
+About
+: agnostic-layer

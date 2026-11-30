@@ -9131,3 +9131,93 @@ Url
 
 Takes
 : -openrc subpackages install themselves when openrc is present
+
+
+<a id="linux-binfmt-misc-sandboxed-mounts"></a>
+### binfmt_misc: enable sandboxed mounts (execve pull for v6.7-rc1)
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://lkml.iu.edu/2310.3/07188.html
+
+Author
+: Christian Brauner; Kees Cook (pull)
+
+Year
+: 2023
+
+Takes
+: binfmt_misc mounts once per user namespace from Linux 6.7: an ordinary user registers qemu-user for its own namespace, nothing on the host
+
+
+<a id="mmdebstrap-manual"></a>
+### mmdebstrap(1): modes unshare, root, fakechroot, chrootless; foreign architectures by qemu-user
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://manpages.debian.org/testing/mmdebstrap/mmdebstrap.1.en.html
+
+Author
+: Johannes Schauer Marin Rodrigues
+
+Takes
+: runs the real maintainer scripts in a user namespace with subordinate ids (unshare mode); foreign arch through a host binfmt entry; chrootless runs scripts on the host with DPKG_ROOT
+
+
+<a id="yocto-postinst-ontarget"></a>
+### Yocto: pkg_postinst at rootfs time under qemuwrapper, postinst intercepts, deferral to first boot (run-postinsts)
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://lore.kernel.org/all/17939.1585301216508919705@lists.yoctoproject.org/T/
+
+Takes
+: scripts run at rootfs time under qemu-user; what cannot is deferred to first boot, leaving the image incomplete until it boots
+
+
+<a id="rpm-sysusers"></a>
+### rpm-sysusers(7): native sysusers.d user and group creation (rpm 4.19)
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://rpm.org/docs/latest/man/rpm-sysusers.7
+
+Takes
+: users and groups declared as sysusers.d lines, made by the package manager without scripts; only users and groups
+
+
+<a id="fedora-rpm-sysusers-change"></a>
+### Fedora change: RPM support for systemd sysusers.d
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://www.fedoraproject.org/wiki/Changes/RPMSuportForSystemdSysusers
+
+Takes
+: hard user dependencies reverted: too many packages still make users in scripts - a declared-only way misses part of a package set
+
+
+<a id="alpine-make-rootfs"></a>
+### alpine-make-rootfs: make a customized Alpine rootfs (apk --root, run as root, qemu binfmt for foreign arch)
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://github.com/alpinelinux/alpine-make-rootfs
+
+Author
+: Jakub Jirutka
+
+Takes
+: Alpine's own root builder runs apk with scripts chrooted, as root
