@@ -4406,3 +4406,28 @@ Scope
 
 Tracked by
 : osfact-part-unit
+
+
+<a id="2026-11-30-osfact-systemd-services-are-one-preset-file"></a>
+### 2026-11-30-osfact-systemd-services-are-one-preset-file
+
+Brief
+: On systemd osfact enables a part's services by one preset file, on OpenRC by runlevel links
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-11-30
+
+Decision
+: The init adapter (osfact/src/initsys.rs) turns a neutral service into what the init's own tool says: OpenRC the link etc/runlevels/LEVEL/NAME and the -openrc package; systemd one image preset file etc/systemd/system-preset/50-osfact.preset with 'enable UNIT.service' lines, no level (a base service at a level other than default is refused). A neutral name with no entry in the distribution's [names.packages] / [names.services] is its own name.
+
+Why
+: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro point 4 says presets for systemd; one file keeps the tree reproducible and a path with one owner (a part placing it is refused). Lands lab-tools #607.
+
+Rejected
+: Per-unit wants links (multi-user.target.wants/X.service): assume every unit is WantedBy multi-user.target, which the unit's own [Install] says, not osfact. A trait object for inits: two inits do not need it (reviewer's point; an enum is smaller if a third is added).
+
+About
+: agnostic-layer

@@ -11390,10 +11390,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro point 4. Replaces [[enable]] runlevel paths; the token map of decision 2026-11-19-device-layer-declared-once is the map's seed.
+: Landed lab-tools #607 (197b288): osfact/src/initsys.rs (openrc: runlevel link + -openrc package; systemd: one preset file etc/systemd/system-preset/50-osfact.preset), [names.packages]/[names.services] in the distribution; proof osfact/tests/services_by_init.rs (modem part in Alpine = links, in Debian fixture = preset, qrtr -> qrtr-tools). Not built as a real Debian root: that waits for the deb adapter (osfact-root-deb); osfact/distributions/debian is not written yet. Left: a mapped name is not yet checked against the distribution's index (osfact-part-checks-against-bases); unpackaged and the base-set check still test the neutral name, not the mapped one.
 
 Opened
 : 2026-11-30
