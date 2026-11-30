@@ -11642,3 +11642,34 @@ Rank
 
 About
 : osfact-root-to-ram
+
+
+<a id="osfact-check-form-is-said"></a>
+### osfact's declared check says its form: a list of words run as one command, or one shell line run by sh -c
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen by walleye's keeper 2026-11-30 (google-walleye-lab #1534): osfact quotes each word of a check, so a check with && works only when wrapped in sh -c by hand. Look around first (how systemd ExecStart, Docker CMD exec vs shell form, and our own root_command, one shell line, say it), then one form chosen, said in the schema's description and refused at read when it does not fit; the field built end to end from device.toml (builder brief).
+
+Opened
+: 2026-11-30
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools osfact tests from a device.toml: a check in the chosen form with && runs as written on the stand-in; a check that does not fit the form is refused at read naming it
+
+Rank
+: 3
+
+About
+: osfact-root-to-ram
