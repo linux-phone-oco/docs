@@ -11463,6 +11463,9 @@ Note
 Opened
 : 2026-11-30
 
+Waits
+: closing only: walleye adopts it in its base (its parts' [ramdisk], display-load reads /early-modules.list, build from the generated spec, the hand ramdisks retired) on the osfact release after lab-tools #609
+
 Blocked by
 : osfact-part-unit
 
