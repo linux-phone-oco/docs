@@ -11791,10 +11791,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: The author's section 9 choice (2026-11-30, design note lab-tools osfact/docs/design.md): "part" is osfact's declared unit, and its other uses in lab-tools are renamed by their owners: lab-tools' [part_builds] to [static_builds] and a boot image recipe's parts to inputs, lpoco-attended's --part to --stage, the health suite's 85-parts.sh to 85-components.sh. Each with its readers in the same change (old name refused with the new one named, not kept as an alias); the labs that call them (walleye's procedures and health runs) are named in the report for their coordinators. docs' chips part number and a device base's parts table stay (the same nature, design note section 9).
+: Landed lab-tools #597 (2026-11-30): static_builds, [boot.hooks] inputs, attended --stage (stage(), unknown_stage()), 85-components.sh; old words refused naming the new. Labs to rename on their next pin: surya-lab procedures/attended-session.rs (part, unknown_part, --part); walleye's procedures and health runs. Phones holding 85-parts.sh: devlab suite migration removes it.
 
 Opened
 : 2026-11-30
