@@ -11530,3 +11530,25 @@ Rank
 
 About
 : osfact-root-to-ram
+
+
+<a id="release-public-once-its-assets-serve"></a>
+### A lab-tools release is public only once its assets serve, so a bump never fetches a 404
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen 2026-11-30: rhizoid-bump moved walleye to lpoco-bringup 0.55.10 (google-walleye-lab #1525) as soon as the release was listed, and the lab's land-check stopped with curl Error 22, a 404 on the asset not yet uploaded; on a rerun minutes later it served and the walleye coordinator landed it. The sign is a gap between the release being listed and its binary being attached. Look around first: release-plz's own options (a draft release published by the upload job, or the upload in the same job before publishing) against rhizoid taking a release only once its named asset is attached (that half is grenudi/rhizoid's, nothing upstream without the author's word).
+
+Opened
+: 2026-11-30
+
+Proof
+: a lab-tools release workflow test or run: the release turns public (not draft) only after its binary asset is attached; a bump run right after a release finds the asset
+
+About
+: agent-folder
