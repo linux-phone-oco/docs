@@ -8693,3 +8693,27 @@ Rejected
 
 About
 : osfact-commons-readme-refused
+
+---
+
+
+<a id="2026-11-30-osfact-per-machine-files-absent-for-openrc"></a>
+### osfact: per-machine files absent for OpenRC
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: per_machine_form in the distribution (empty default, alpine absent), settle_per_machine, schema, fixtures, docs; landed #617, released 0.17.0 (#618).
+
+Considered
+: A per-file form, a bool 'remove'; the author's look: dbus fails on an empty machine-id, systemd takes empty.
+
+Rejected
+: A per-file form or a bool: the form is the distribution's one fact, not each file's. Testing absence on debugfs stderr text: CI's real build showed stdout is empty for a missing path, so the check stats a known file first.
+
+About
+: osfact-machine-id-absent-for-openrc

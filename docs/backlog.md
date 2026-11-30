@@ -11984,10 +11984,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: From the author's look 2026-11-30 (google-walleye-lab research walleye-osfact-0-16-root-login-witnessed): dbus failed with 'UUID file /etc/machine-id should contain a hex string of length 32, not length 0', so polkit and ModemManager did not start. osfact 0.11's reproducibility step empties the file; the distribution file decides absent (OpenRC/dbus) or empty (systemd).
+: Landed lab-tools #617, released osfact 0.17.0 (#618): the distribution's per_machine_form (empty by default, absent for alpine); proof: osfact/tests/rootfs_units.rs (settle_per_machine both forms, defaults), rootfs_apk dry run, and CI's real build root_scripts asserts /etc/machine-id absent. The walleye part (dbus starts on the repacked root, google-walleye-lab walleye-root-messagebus-user) is that lane's: it pins osfact 0.17.0 and repacks.
 
 Opened
 : 2026-11-30
