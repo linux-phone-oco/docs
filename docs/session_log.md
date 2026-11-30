@@ -8273,3 +8273,21 @@ Rejected
 
 About
 : alpine-neard-packaged
+
+---
+
+
+<a id="2026-11-30-author-osfact-design-review"></a>
+### The author: explain osfact's design to me - is it elegant, does it beat one-off Python builders?
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-11-30
+
+Done
+: Relayed by the Top Coordinator, the author's words verbatim (2026-11-30): "when it comes down to osfact i dont feel much confident with it yet, as it touches a lot of domains that im not yet familiar with and i dont really know the design our builders chose, i mean to understand how elegant it is, so that it really is what we aimed it to be, and really does gives advantages over making a bunch of oneoffs with python how its mostly done in the world and in the end all their work contributes to only their distribution". Orchestration queued one research lead, osfact-design-review-for-the-author, after walleye's running builder; the Top starts the session.
+
+About
+: agnostic-layer
