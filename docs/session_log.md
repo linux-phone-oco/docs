@@ -8621,3 +8621,27 @@ Rejected
 
 About
 : osfact-scripts-on-ci-and-older-hosts
+
+---
+
+
+<a id="2026-11-30-builder-osfact-services-and-names-neutral"></a>
+### Builder: osfact services and names neutral
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: Built osfact's init adapter (openrc, systemd) and the distribution's [names] maps; proof test first seen failing, then green with the Debian fixture; programmer review applied (base-service wiring keeps its package, one service at two OpenRC levels allowed, empty/unsafe mapped names refused, preset path has one owner); landed lab-tools #607, read back from main.
+
+Considered
+: Making the real Debian root: needs the deb adapter (osfact-root-deb).
+
+Rejected
+: Index check of mapped names here: it is osfact-part-checks-against-bases'.
+
+About
+: osfact-services-and-names-neutral
