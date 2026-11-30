@@ -11683,10 +11683,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-11-30-osfact-runs-package-scripts-under-qemu-user-in-a-user-namespace points 1-4. Steps: the profile's [[emulator]] (arch, package, repository, program) and per_machine keys, schema and check; fetch the emulator pin for the host arch (it is in community, not the first repository); the namespace (unshare --map-auto --map-root-user --mount, or the same by clone in Rust), its binfmt_misc and F-flag entry when arch differs; apk without --usermode/--no-scripts; after the scripts: build records and -backups removed, per_machine emptied, etc/shadow last-change set to the fixed day; tar inside the namespace replaces fakeroot and the database owner replay; the dry run says each step. CI: Ubuntu 24.04 runners may need kernel.apparmor_restrict_unprivileged_userns=0 - NOT KNOWN YET. Then remove the fixture alpine.toml's [[link_list]] and the ignore. The try's commands and results: docs research osfact-install-scripts-under-qemu.
+: Landed in lab-tools #579 (release PR follows by release-plz). Proof: cargo test -p osfact --test root_scripts -- --ignored passes on the lab host (built twice, equal; messagebus, dnsmasq, klogd, group shadow 42, setuid helper 4750 root:messagebus, /sbin/init, empty machine-id); stays #[ignore] like the repo's other real builds (network, Linux>=6.7). Next: walleye-profile-drops-script-glue (walleye's profile needs [[emulator]], else a foreign arch is refused). Not known yet: CI runners' apparmor_restrict_unprivileged_userns; host F-flag fallback for kernels <6.7 not built; only aarch64 has a binary header.
 
 Opened
 : 2026-11-30
