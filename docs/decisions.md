@@ -4317,3 +4317,47 @@ Scope
 
 Tracked by
 : osfact-part-unit
+
+
+<a id="2026-11-30-osfact-runs-package-scripts-under-qemu-user-in-a-user-namespace"></a>
+### 2026-11-30-osfact-runs-package-scripts-under-qemu-user-in-a-user-namespace
+
+Brief
+: osfact runs the packages' own install scripts: package tool as root of a user namespace with its own binfmt_misc and a pinned static qemu-user; hand glue for script effects goes
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-11-30
+
+Decision
+: Carries out point 6 of 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro: the try succeeded, so osfact runs the packages' own install scripts and triggers, and drops the hand glue that copies their effects.
+1. The root is built inside one user namespace of the build: the user's subordinate id range mapped (unshare --map-auto --map-root-user, as mmdebstrap's unshare mode), a mount namespace, the package tool run as that namespace's root with its scripts (for apk: no --usermode, no --no-scripts).
+2. When the root's arch is not the host's, the namespace mounts its own binfmt_misc (Linux >= 6.7) and registers the profile's pinned static user-mode emulator with flag F; nothing is registered on the host. The emulator is data: a [[pin]] and an [[emulator]] entry (arch, package, repository, program) in the profile; the arch's ELF magic and mask are an arch fact in osfact (as qemu's qemu-binfmt-conf.sh). Same arch: no emulator.
+3. Owners come from the namespace: the tar the image is made from is written inside it (--numeric-owner), replacing fakeroot and the replay of the package database's owners (a script's chown is in no database).
+4. Reproducible as before, built twice and compared: after the scripts, osfact removes the format's build records (as today) and the tools' backup files (etc/passwd-, etc/group-, etc/shadow-), empties the profile's per_machine files (etc/machine-id: made at first boot by the distro's init), and sets the last-change field of etc/shadow to the build's fixed day - Unix file formats, no distro named in code.
+5. What stays declared: [[enable]] (a service switched on is the image's choice, not a package script's - the init adapter of point 4) and [[file]]. [[link_list]] and every hand-written user or work-around for a missing one (walleye's dnsmasq user="root") go once the item lands. A script that needs a running system fails quietly and does its work at first boot, as on any install.
+6. A part may still declare a user its own files need when no package makes it, in sysusers.d lines (the neutral format systemd and rpm read), applied after the scripts - only when a part needs it; the design note's "users" section takes this.
+Failing test: lab-tools osfact/tests/root_scripts.rs (ignored until the item lands).
+
+Why
+: Research osfact-install-scripts-under-qemu: on the lab host (Linux 7.3.4), apk.static 3.0.9 as root of a user namespace with its own binfmt_misc and Alpine's static qemu-aarch64 ran every script of alpine-base, dbus, openssh, dnsmasq for aarch64, rootless, and the root got messagebus, dnsmasq, klogd, group shadow on /etc/shadow, /sbin/init and the setuid helper's group - what walleye's root lacks (google-walleye-lab #1534) and what the hand glue never covered; two builds differed only in machine-id and apk's log, both handled by point 4. The builders that serve any package set (mmdebstrap, apk, mkosi, debos) run the real scripts; declared-only ways cover users alone and need every package to declare them (Fedora reverted hard sysusers dependencies). The per-namespace binfmt_misc (Linux 6.7) removes the one root step everyone else keeps. The author's rules hold: rootless, reproducible, Rust, no distro named in code.
+
+Rejected
+: Hand glue grown per package (today): unbounded, misses what nobody read (messagebus, klogd, shadow's group), copies each distro's knowledge into profiles. Effects declared as data per package (a users/links table osfact writes): the same knowledge copied again, only users and links, never owners and triggers. Parse the scripts in Rust (recognize adduser/addgroup/ln): shell is not data; one unforeseen line breaks it silently. Defer scripts to first boot (Yocto's run-postinsts, an apk fix at first boot): the image is incomplete and untestable until it boots, and a root taken into RAM would redo it every boot. A whole VM per build (debos' fakemachine, qemu-system): a kernel and minutes per build where qemu-user takes seconds. PRoot with qemu: ptrace-slow, owners faked again, a tool of its own. A host binfmt_misc entry (pmbootstrap, mmdebstrap, mkosi): root once on every build host and CI; kept only as the fallback on a kernel older than 6.7, when a host F-flag entry for the arch already exists. mkosi: Python (practice 21).
+
+About
+: agnostic-layer
+
+Research
+: osfact-install-scripts-under-qemu
+
+Amends
+: 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro
+
+Scope
+: lab-tools,google-walleye-lab
+
+Tracked by
+: osfact-scripts-in-user-namespace

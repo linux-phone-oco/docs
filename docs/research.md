@@ -3108,3 +3108,32 @@ About
 
 Material
 : research/agnostic-layer/2026-11-30/
+
+
+<a id="osfact-install-scripts-under-qemu"></a>
+### osfact-install-scripts-under-qemu
+
+Brief
+: Install scripts run rootless for a foreign root: apk as root of a user namespace with its own binfmt_misc (Linux 6.7) and static qemu-aarch64 made messagebus, /sbin/init, shadow
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-11-30
+
+Question
+: How should osfact get what packages' install scripts make (users, groups, owners, links) in a root built rootless for another machine kind - run them under qemu-user, declare their effects as data, or a mix - and what does each cost?
+
+Found
+: Builders that serve any package set run the real scripts in the target's userland (apk via alpine-make-rootfs/pmbootstrap as root, mmdebstrap's unshare mode, mkosi, debos in a VM); all but debos need qemu-user registered in the host's binfmt_misc, which needs root. Declared ways (systemd-sysusers, rpm >= 4.19, NixOS, Yocto's useradd.bbclass) reach only users and groups and need every package to declare them - Fedora reverted hard user dependencies because many packages still use scripts. Since Linux 6.7 binfmt_misc mounts per user namespace, so an ordinary user registers qemu-user for its own namespace only.
+Measured on the lab host (Linux 7.3.4) 2026-11-30: inside `unshare --map-auto --map-root-user --mount`, binfmt_misc mounted and took an F-flag aarch64 entry pointing at Alpine's qemu-aarch64 11.0.3-r0 (static-pie, one package, pinned sha256 64715ab0...); apk.static 3.0.9 as namespace root, without --usermode and --no-scripts, installed alpine-base dbus openssh dnsmasq for aarch64 and ran every script and trigger. The root had messagebus, dnsmasq, klogd, group shadow (42) owning /etc/shadow, /sbin/init -> /bin/busybox, the dbus launch helper 4750 root:messagebus - what walleye's root lacks (google-walleye-lab #1534). Two builds differed only in /etc/machine-id (random, from dbus's post-install) and var/log/apk.log; /etc/shadow's last-change day is the build's day (busybox adduser ignores SOURCE_DATE_EPOCH). So a reproducible script-run root needs: per-machine files emptied, shadow days fixed to the build epoch, the tools' `-` backups dropped, and owners taken from the namespace (tar inside it), since script-set owners are in no package database. Not known yet: GitHub's Ubuntu 24.04 runners restrict unprivileged user namespaces (AppArmor).
+
+Sources
+: linux-binfmt-misc-sandboxed-mounts,mmdebstrap-manual,yocto-postinst-ontarget,rpm-sysusers,fedora-rpm-sysusers-change,alpine-make-rootfs
+
+About
+: agnostic-layer
+
+Material
+: research/agnostic-layer/2026-11-30/
