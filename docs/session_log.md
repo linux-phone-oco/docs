@@ -8453,3 +8453,27 @@ Rejected
 
 About
 : osfact-scripts-in-user-namespace
+
+---
+
+
+<a id="2026-11-30-osfact-design-note"></a>
+### osfact design note: words, data, distribution x device
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: Wrote lab-tools osfact/docs/design.md (backlog osfact-part-unit-design-note): the words, what makes a distribution, each fact's one home, walleye modem and NFC for Alpine and Debian, TOML vs a Rust program, a known shape, one distribution for every device, the canon principles, and the word 'part' left to the author (§9). Reviewed by the canon's programmer (15 findings: invalid TOML in examples, a false NFC claim, pd-mapper forced on walleye, contradicting merge rules, the Rust door's price, the usb0 address as a computed value today) and steward (9: home confirmed, 'part'/'image'/'try' collisions, commons homes, the brief first); all applied. Recorded research osfact-part-unit-design, decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (proposed, amends the parts decision), 15 concept rows, 18 sources.
+
+Considered
+: A Rust program as the declaration's source (the author's question); based_on with value overrides; a syn shape check now; top-level distributions/ in lab-tools.
+
+Rejected
+: See the decision's rejected: program-only, two doors now, a config language, templates in TOML, image.toml, value-overriding variants, a program shape check before its first user.
+
+About
+: agnostic-layer

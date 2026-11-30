@@ -3137,3 +3137,28 @@ About
 
 Material
 : research/agnostic-layer/2026-11-30/
+
+
+<a id="osfact-part-unit-design"></a>
+### osfact-part-unit-design
+
+Brief
+: What a thing is stays data any tool reads; logic is a program that emits that data. osfact's parts, distributions and devices stay TOML; a Rust program waits for a computed value
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-11-30
+
+Question
+: Before any code of the part (backlog osfact-part-unit-design-note): the domain words; what makes a distribution; how parts fit what exists; worked examples; and the author's points 6-8 - TOML or a Rust program as the declaration's source, a known shape, distribution x device without copying.
+
+Found
+: The note is lab-tools osfact/docs/design.md. (1) Words: device, part (unproven without a proving run), distribution (key distro; profile retired - five meanings elsewhere), variant (only adds or leaves out parts), image (DISTRIBUTION@DEVICE, no file declares it), package and service by neutral name, firmware, file, health check, needs, core part; "part" has six other uses in our places - kept or not is the author's choice (§9). (2) A distribution holds format, names (one rule for an unmapped name: its own name, checked against the index), init and base services by runlevel, layout, release, mirror, keys, per-machine files, its own parts and variants; the init adapter adds -openrc subpackages and links. (3) Each fact one home: dtb and [boot] stay in device.toml; the device names one kernel list of kernel/topics.toml and a part's topics are members of it; fragments ordered by needs then name; [layer.firmware] moves into parts; the lab's usb0 access, provision packages and rootfs/ move into parts/lab. (4) walleye modem = modemmanager + needs qcom/modem-userland (qrtr, rmtfs, tqftpserv); pd-mapper is its own part, not walleye's (QCOM_PD_MAPPER in v7.3); NFC = neard + nfc-device check, stops on Alpine (no neard) and resolves on Debian (qrtr-tools, ModemManager.service). (5) PEP 518/621, Cargo+build.rs/xtask, Zig build.zig+build.zig.zon: what a thing is is data, logic is code; CDK/cdk8s/argenv: code works when it emits the data that others read. TOML chosen for leaf values (porters need no Rust, readers run nothing, outside parts run no code); the Rust program is the named way for computed values, price Serialize + a public API, first candidate the lab's usb0 address typed three times. (6) osfact init writes a tree found by place (parts/NAME.toml, variants/), osfact check holds the shape; the program's shape check waits for its first user. (7) Yocto DISTRO x MACHINE, pmOS device x UI, mkosi profiles: data covers distribution x device and variants; composing rules: lists add, a value set in one place only, needs cycles and bad withouts refused, orders derived. Reviewed by the canon's programmer (15 findings) and steward (9), all applied.
+
+Sources
+: pep-518,pep-621,cargo-target-auto-discovery,cargo-build-scripts,cargo-xtask,zig-build-system,aws-cdk,cdk8s,argenv-readme,nixos-modules,yocto-variables,mkosi-man,toml-includes,rails-generators,nextjs-routing,bevy-plugin,dylint,debian-qcom-modem-packages
+
+About
+: agnostic-layer

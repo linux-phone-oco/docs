@@ -4361,3 +4361,48 @@ Scope
 
 Tracked by
 : osfact-scripts-in-user-namespace
+
+
+<a id="2026-11-30-osfact-declarations-stay-data-distribution-x-device"></a>
+### 2026-11-30-osfact-declarations-stay-data-distribution-x-device
+
+Brief
+: Proposed by the design note, binding once the author reads it and chooses its §9: osfact's declarations stay TOML; an image is distribution x device; profile becomes distribution
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-11-30
+
+Decision
+: Proposed in lab-tools osfact/docs/design.md (backlog osfact-part-unit-design-note); it binds once the author has read the note and chosen its §9 (keep "part" for the declared unit and rename the other uses, or another word). Amends 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro in words and details, not in kind:
+1. The source of parts, distributions and devices is TOML in a known tree (osfact init writes it; parts/NAME.toml named by place; variants/), read into osfact's Rust types, schemas generated, osfact check holding references and the shape. A Rust program using osfact as a library is the named way for computed values only, emitting the same TOML; its first candidate is the lab's usb0 address; its price is Serialize types and a public API.
+2. An image is a distribution (or variant) x a device, named DISTRIBUTION@DEVICE; no image.toml. osfact pack --distro D --device X [--device Y ...]; osfact keeps no device registry.
+3. "profile" is retired: a distribution is a tree - format, names, init and its base services by runlevel, layout, release, mirror, keys, per_machine, its own parts and variants. A variant only adds or leaves out its distribution's parts; a value change is a new distribution.
+4. Composing: lists add (duplicates dropped); a value is set in one place only (parts and distributions share no single-valued key; two parts setting one path refused unless byte-equal); needs pulled once, cycles refused; without only of the distribution's own parts, said only in a variant; every order derived (kernel list, then needs and name).
+5. The dtb and [boot] stay in device.toml; the device names one kernel list of kernel/topics.toml and a part's topics are members of it; the core part holds the base config.
+6. A part with no proving run is unproven (proven: Option<RunId>) and enters only when named; names unmapped by a distribution are its own names, checked against its index.
+7. qcom/pd-mapper is a part of its own, not taken by kernels with QCOM_PD_MAPPER; osfact pack --parts becomes --built.
+8. Homes: reference distributions in lab-tools osfact/distributions/; shared parts in lab-tools parts/; a lab's own in its parts/ (parts/lab/ for the lab's access and provision).
+
+Why
+: The author's condition (2026-11-30-author-approves-osfact-parts-on-a-condition) and his points 6-8. Research osfact-part-unit-design: PEP 518/621, Cargo with build.rs and xtask, and Zig's build.zig.zon all keep what a thing is as data and logic as code; CDK, cdk8s and argenv show code works when the data it emits is the contract. Parts and distributions are leaf values: data says them whole, porters of other devices and distributions write them without Rust, readers run nothing, an outside part runs no code on our host. Yocto (DISTRO x MACHINE), postmarketOS (device x UI) and mkosi profiles show distribution x device and variants need no program. Reviews by the canon's programmer and steward, all findings applied in the note.
+
+Rejected
+: A Rust program as the only source now: every porter pays a toolchain and Rust for leaf data, osfact a public API before any outside user, and an outside part becomes code we run - for gains the schema and osfact check already give. Both TOML and a program as equal doors from the start: two ways and two shapes before the first computed value. A configuration language (Nix, Nickel, Dhall, CUE, Pkl, KCL): the author's no. Conditions or templates in TOML: the same language grown by accident. image.toml per image: an image is the pair, a file per pair is N x M copies. Variants overriding values (based_on, nearer wins): inheritance, and it contradicts "a value set in one place". A shape check for a program now (syn, dylint, clippy, proc-macro, build.rs): designed with its first user (yagni). Top-level distributions/ in lab-tools: one crate per folder; the reference distributions leave with osfact.
+
+About
+: agnostic-layer
+
+Research
+: osfact-part-unit-design
+
+Amends
+: 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro
+
+Scope
+: lab-tools,google-walleye-lab
+
+Tracked by
+: osfact-part-unit
