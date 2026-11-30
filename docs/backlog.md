@@ -11925,10 +11925,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: dropped
 
 Note
-: The author said yes in principle (relayed by the Top Coordinator, 2026-11-30) to requiring the new check "osfact builds a foreign root (scripts in a user namespace)" (lab-tools #603). Snag: release-plz opens its release PRs as github-actions with GITHUB_TOKEN (e.g. #602), which triggers no workflows, so any required check would block every release PR; lab-tools' main has no branch protection today, and land already refuses failing checks. First: release PRs run the checks - release-plz opens its PR with a GitHub App token or a fine-grained token scoped to lab-tools contents and pull requests (never the lab's own admin token, which stays in its mode-600 file and out of CI secrets); creating the App or token and its secret is the author's. Then a ruleset requiring the three checks, written ready; turning it on stays the author's. Not urgent.
+: Dropped 2026-11-30 by the author: the project has one person, he checks CI green himself and never merges by the GitHub button, so a required-check rule has no use yet; not on the radar until someone else can merge. Was: The author said yes in principle (relayed by the Top Coordinator, 2026-11-30) to requiring the new check "osfact builds a foreign root (scripts in a user namespace)" (lab-tools #603). Snag: release-plz opens its release PRs as github-actions with GITHUB_TOKEN (e.g. #602), which triggers no workflows, so any required check would block every release PR; lab-tools' main has no branch protection today, and land already refuses failing checks. First: release PRs run the checks - release-plz opens its PR with a GitHub App token or a fine-grained token scoped to lab-tools contents and pull requests (never the lab's own admin token, which stays in its mode-600 file and out of CI secrets); creating the App or token and its secret is the author's. Then a ruleset requiring the three checks, written ready; turning it on stays the author's. Not urgent.
 
 Opened
 : 2026-11-30
