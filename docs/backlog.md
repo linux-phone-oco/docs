@@ -10782,16 +10782,13 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: in-progress
+: done
 
 Note
-: Built and landed 2026-11-29 (lab-tools #543): a switch-root plan names [install.root_connection] (ssh) and way_back.root_command; the check and the way back go over ssh after the handover; stand-in tests pass (install_run.rs). Closing waits, as the item says, on osfact-image-self-reboot-window's proof. Open for the walleye lane: switch_root must run as PID 1, so the ramdisk's init must perform the handover the plan's line asks for - unproven until a phone run; the key path in the fixture is a stand-in.
+: Built in lab-tools #543 and #566 (osfact 0.8.0: the declaration and pack write switch-root plans, checked at /sbin/init). Proven on walleye 2026-11-30 (google-walleye-lab #1528): the image's ramdisk handed PID 1 to switch_root, the root's sshd took the lab's test key at 41 s, and /sbin/init was checked over ssh with no oops. Left as follow-ups: osfact-way-back-after-success, osfact-install-from-android.
 
 Opened
 : 2026-11-28
-
-Waits
-: closing only: walleye's phone run of the switch_root handover by its ramdisk init (PID 1); the self-reboot proof is done (google-walleye-lab #1502)
 
 Blocked by
 : osfact-pack-writes-switch-root-plans
@@ -11552,3 +11549,65 @@ Proof
 
 About
 : agent-folder
+
+
+<a id="osfact-way-back-after-success"></a>
+### osfact install runs the declared way back after a successful install when the plan asks, so a test run leaves the phone where it started
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen by walleye's keeper 2026-11-30 (google-walleye-lab #1528): after the switch-root install succeeded, osfact did not run the way back, so the phone stayed in the root; the keeper took it back by hand through lpoco lab phone root with a scratch ssh manifest, since the guard refuses plain ssh. Look first at whether staying is the intent for an install (a real install stays; a test run returns): a plan field or a verb that says which, the way back run over the root connection, its back_on confirmed. Not gated by osfact-part-unit-design-note (install engine).
+
+Opened
+: 2026-11-30
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools osfact tests on the stand-in: a plan that asks for the way back after success runs it over the root connection and confirms back_on; a plan that stays leaves the root running and says so in its report
+
+Rank
+: 1
+
+About
+: osfact-root-to-ram
+
+
+<a id="osfact-install-from-android"></a>
+### osfact install starts from a phone in Android: it brings the phone to fastboot first (adb reboot bootloader) instead of stopping at step 1
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen by walleye's keeper 2026-11-30 (google-walleye-lab #1528): a run started with the phone in Android stops at step 1 (boot-from-ram needs fastboot) unless the phone is first put in fastboot by hand. The plan's first step reads where the phone is (adb or fastboot) and, from adb, reboots to the bootloader and waits for fastboot within a bound; the declaration says how the device reaches fastboot. Not gated by osfact-part-unit-design-note (install engine).
+
+Opened
+: 2026-11-30
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools osfact tests on the stand-in: a run whose device answers adb reboots it to the bootloader and goes on once fastboot answers; one that never reaches fastboot within the bound stops naming it
+
+Rank
+: 2
+
+About
+: osfact-root-to-ram
