@@ -8381,3 +8381,27 @@ Rejected
 
 About
 : osfact-root-to-ram
+
+---
+
+
+<a id="2026-11-30-osfact-declares-after"></a>
+### osfact declares after
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: osfact's declaration reader takes [install] after, pack writes it into the plan, both schemas regenerated (osfact's and lpoco-manifest's device.schema.json, which embeds it); tests start from a device.toml (lab-tools #572, osfact 0.10.0, read back from main). CI once failed on the known flaky attended call-limit test (item attended-call-limit-test-flaky) and passed on re-run.
+
+Considered
+: Refusing after = way-back with a fastboot way back at read in install::read, so hand-written plans are covered too, not only pack.
+
+Rejected
+: A refusal in pack only: weaker, hand-written plans would still fail at run time after a good run, with the device already out of fastboot.
+
+About
+: osfact-pack-declares-after

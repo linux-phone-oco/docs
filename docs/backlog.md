@@ -11620,10 +11620,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Asked by the walleye coordinator 2026-11-30 (google-walleye-lab #1533): osfact 0.9.0 reads after = stay | way-back in a plan (lab-tools #570), but its declaration reader refuses device.toml's [install] after = "way-back" and pack always writes after = stay, so walleye cannot declare it; its keeper sends the way back by hand until then. The same gap as the switch-root enter (#543 then #566); the builder brief now asks for a declared field end to end in one change.
+: Done in lab-tools #572 (osfact 0.10.0): [install] after = stay | way-back is read, packed into the plan and in the declaration schema; proof: osfact/tests/pack_walleye.rs after tests from a device.toml, install_run.rs refusal. after = way-back needs a way back via shell (a boot-only plan is refused at read: found by the programmer review). The walleye lane may now declare after in its device.toml.
 
 Opened
 : 2026-11-30
