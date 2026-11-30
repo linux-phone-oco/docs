@@ -11956,10 +11956,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: From walleye's builder (google-walleye-lab #1627, 2026-11-30): walleye's osfact host tests copy lab-tools' parts/ without README.md per run to work around it; the test comment names this id.
+: Landed lab-tools #613 (osfact tree skips a folder's README.md; tests in osfact/tests/parts.rs failed before, pass after; read back from main 031d1fc). osfact release is the conveyor's release PR. Follow-up for google-walleye-lab: drop the copy-without-README step in tests/host/osfact-pack-env.sh once osfact releases (walleye coordinator records).
 
 Opened
 : 2026-11-30
