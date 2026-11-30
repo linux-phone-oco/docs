@@ -11138,6 +11138,9 @@ Note
 Opened
 : 2026-11-29
 
+Blocked by
+: osfact-own-apk-repository
+
 Needs
 : build
 
@@ -11260,13 +11263,10 @@ Status
 : open
 
 Note
-: Part 2 of alpine-neard-packaged. osfact has only mirror+repositories of the distro (apk.rs root_tree), so neard (published at the lab-tools pages, https://linux-phone-oco.github.io/lab-tools/alpine/v3.24/lab-tools, key packaging/alpine/linux-phone-oco-lab-tools-20261117.rsa.pub) cannot be installed yet. Add [[repository]] url+key to the profile, then neard and neard-openrc to packages and the [[enable]]. Confirm the pages URL from the conveyor's front page first.
+: Part 2 of alpine-neard-packaged. osfact has only mirror+repositories of the distro (apk.rs root_tree), so neard (published at the lab-tools pages, https://linux-phone-oco.github.io/lab-tools/alpine/v3.24/lab-tools, key packaging/alpine/linux-phone-oco-lab-tools-20261117.rsa.pub) cannot be installed yet. Add [[repository]] url+key to the profile, then neard and neard-openrc to packages and the [[enable]]. Confirm the pages URL from the conveyor's front page first. First step: neard-v0.20 is delivered by the conveyor's own Packages run on main for that tag (the github-pages environment is main-only), as alpine-neard-packaged part 1 left it (lab-tools #561, #563); then the profile's extra repository and key, and the test root installs and enables neard.
 
 Opened
 : 2026-11-30
-
-Blocked by
-: alpine-neard-packaged
 
 Needs
 : build
@@ -11276,6 +11276,9 @@ Device
 
 Proof
 : lab-tools tests: a profile's extra repository is passed to apk as -X with its key in the keys dir, a missing key refuses naming it; the profile lists neard and enables etc/runlevels/default/neard (services.rs, with neard-openrc's init-script path captured from the published apk); the ignored real build holds neard
+
+Rank
+: 7
 
 About
 : test-layer
