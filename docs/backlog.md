@@ -11325,7 +11325,7 @@ Status
 : open
 
 Note
-: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro points 1-2, accepted by the author on a condition: the design note osfact-part-unit-design-note comes first, and this item builds on it (key names follow its words). The part type with its generated schema and osfact check; osfact pack --image IMAGE.toml merging parts NixOS-style: lists add, a single value set two ways refused naming both parts, needs pulled once. A qcom-modem-userland part shared by Qualcomm phones is the first shared one. The design note landed 2026-11-30 (lab-tools #584, docs #1078); this item starts only after the author reads it and chooses its section 9. When it starts: lab-tools' README Map gains the line "one crate per folder, and parts/: osfact parts shared by many phones" (the steward placed the shared parts in parts/ and the reference distributions in osfact/distributions/). If the author keeps the word "part", renames go to their owners then, not before: [part_builds] to [static_builds], recipe parts to inputs, attended --part to --stage, 85-parts.sh to 85-components.sh.
+: Builds decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (accepted by the author 2026-11-30, section 9 as recommended), by the words of the design note lab-tools osfact/docs/design.md (#584): the part type, its schema and osfact check for it (a device part named by its component id where the device base lists one, refused where it does not), the tree and osfact init, and osfact pack --distro --device with the composing rules (lists add, a single value set two ways refused naming both parts, needs pulled once). In the same change: osfact's --parts becomes --built; what still says "profile" or "parts" is updated - lab-tools' README osfact row, osfact/README.md's src/, schema/ and tests/fixtures/ rows, the usage line in osfact/docs/README.md; and lab-tools' README Map gains "one crate per folder, and parts/: osfact parts shared by many phones" (the steward placed shared parts in parts/, reference distributions in osfact/distributions/). The other uses of "part" are item part-word-renames. A qcom-modem-userland part shared by Qualcomm phones is the first shared one.
 
 Opened
 : 2026-11-30
@@ -11341,6 +11341,9 @@ Device
 
 Proof
 : lab-tools osfact tests: walleye's image packs from its parts (board, display, nfc, modem, lab-usb-access) and one shared alpine.toml, its root tree file-for-file equal to today's profile build; two parts setting one value differently fail naming both; a part naming an unknown part fails
+
+Rank
+: 1
 
 About
 : agnostic-layer
@@ -11373,6 +11376,9 @@ Device
 Proof
 : a lab-tools test refuses a profile carrying a device or lab value (an address, a device package, a service link); walleye packs with the shared alpine.toml
 
+Rank
+: 3
+
 About
 : agnostic-layer
 
@@ -11403,6 +11409,9 @@ Device
 
 Proof
 : lab-tools test: one modem part enables its services in an Alpine root (runlevel links) and in a Debian root (systemd preset), its packages resolved per profile
+
+Rank
+: 4
 
 About
 : agnostic-layer
@@ -11465,6 +11474,9 @@ Device
 
 Proof
 : walleye's display and NFC images pack from one generated ramdisk whose module list is the parts' union; the hand ramdisks retired
+
+Rank
+: 5
 
 About
 : agnostic-layer
@@ -11673,7 +11685,7 @@ Proof
 : lab-tools osfact tests from a device.toml: a check in the chosen form with && runs as written on the stand-in; a check that does not fit the form is refused at read naming it
 
 Rank
-: 3
+: 6
 
 About
 : osfact-root-to-ram
@@ -11767,6 +11779,40 @@ Proof
 
 Rank
 : 4
+
+About
+: agnostic-layer
+
+
+<a id="part-word-renames"></a>
+### "part" keeps one meaning: [part_builds] to [static_builds], recipe parts to inputs, attended --part to --stage, 85-parts.sh to 85-components.sh
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: The author's section 9 choice (2026-11-30, design note lab-tools osfact/docs/design.md): "part" is osfact's declared unit, and its other uses in lab-tools are renamed by their owners: lab-tools' [part_builds] to [static_builds] and a boot image recipe's parts to inputs, lpoco-attended's --part to --stage, the health suite's 85-parts.sh to 85-components.sh. Each with its readers in the same change (old name refused with the new one named, not kept as an alias); the labs that call them (walleye's procedures and health runs) are named in the report for their coordinators. docs' chips part number and a device base's parts table stay (the same nature, design note section 9).
+
+Opened
+: 2026-11-30
+
+Blocked by
+: osfact-part-unit
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools tests and checks pass under the new names; a grep of lab-tools for part_builds, --part and 85-parts finds none; each old name is refused naming the new one
+
+Rank
+: 2
 
 About
 : agnostic-layer
