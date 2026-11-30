@@ -10689,10 +10689,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Seen by the lab-tools builder 2026-11-28 (osfact-typed-data-and-check slice 2, lab-tools #533): the 2 s call-limit test failed once in CI under load and passed on re-run. Like walleye's mmcli ask test (google-walleye-lab #1399, now on a fake clock): give it a fake clock or a margin that load cannot eat, and prove it under stress.
+: Cause read from CI (runs 46483303205, 46484273125, failing every time, not only under load): the 45 s bound counted rust-script's compile of the example, which outlasts it on a runner. The test now times the 600 s hang from the second its stand-in wrote (lab-tools #603). Not run 100 times under stress-ng; watch CI.
 
 Opened
 : 2026-11-28
@@ -11760,10 +11760,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Left not known by osfact-scripts-in-user-namespace (lab-tools #579, 2026-11-30): its proof root_scripts passes on the lab host but stays #[ignore]; whether GitHub's Ubuntu 24.04 runners allow unprivileged user namespaces (the apparmor userns sysctl) is not measured, and the fallback for hosts before Linux 6.7 (no binfmt_misc per user namespace: the host's registered qemu-user binfmt) is not built. Measure first on a runner; build the fallback only if a host we use needs it.
+: Measured 2026-11-30 (lab-tools #603, runs 46480338350, 46481360444, 46483303205): GitHub's ubuntu-24.04 runner (kernel 7.0.0-1020-azure) has subordinate ids, newuidmap and debugfs but refuses unshare until kernel.apparmor_restrict_unprivileged_userns=0 (sudo sysctl), and its mke2fs 1.47.0 refuses a tar for -d, so CI builds e2fsprogs 1.47.2 (checksummed). The CI job 'osfact-scripts' runs root_scripts un-ignored and passes (34 s). The host-binfmt fallback for kernels before 6.7 is not built: no host we use needs it (kernel 6.7+ on the lab and the runner); build it when one does.
 
 Opened
 : 2026-11-30
