@@ -8525,3 +8525,27 @@ Rejected
 
 About
 : osfact-part-unit
+
+---
+
+
+<a id="2026-11-30-osfact-parts-root-measured-equal-to-today-s"></a>
+### osfact parts root measured equal to today's
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: Wrote the ignored real-build test parts_root.rs (lab-tools #594) comparing the roots of walleye's composed parts and today's profile; passes, 2044 entries equal. A first run failed on a missing [[emulator]], a second on /etc/machine-id (random per build) until per_machine was given to both.
+
+Considered
+: Review by the programmer agent: hashing moved into Rust, a pure difference function with a fast negative-control test, multiplicity kept, unreadable files named. A shared tests/common module is due on the third copy of fixtures() and scratch() (not done here).
+
+Rejected
+: Comparing the root image ext4 files: they differ by build time ids; the tar is the tree. Taking the profile as captured: it cannot build an aarch64 root with scripts on this host.
+
+About
+: osfact-parts-root-measured-equal

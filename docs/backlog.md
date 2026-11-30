@@ -11869,10 +11869,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Left not measured by osfact-part-unit (lab-tools #590, osfact 0.13.0): its proof checks that the composed profile equals today's, but the ignored real build test was not run, so the root tree's equality is not known yet. Run it on the lab host (it needs the network and the user-namespace build); a difference found is the next fix, named by its files.
+: Measured equal: osfact/tests/parts_root.rs (lab-tools #594, ignored real build, 111 s on the lab host) builds the root from walleye's composed parts and from today's profile and finds 2044 entries (listing and content sums) equal. Both profiles were given the emulator, its pin and per_machine of fixtures alpine.toml, since neither captured profile has them: without per_machine the builds differ in /etc/machine-id only. Not proven from parts: that glue, which walleye-profile-drops-script-glue still carries.
 
 Opened
 : 2026-11-30
