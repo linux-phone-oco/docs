@@ -11596,10 +11596,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Seen by walleye's keeper 2026-11-30 (google-walleye-lab #1528): a run started with the phone in Android stops at step 1 (boot-from-ram needs fastboot) unless the phone is first put in fastboot by hand. The plan's first step reads where the phone is (adb or fastboot) and, from adb, reboots to the bootloader and waits for fastboot within a bound; the declaration says how the device reaches fastboot. Not gated by osfact-part-unit-design-note (install engine).
+: Landed lab-tools #587 (read back from main): [install.from_android] (probe, reboot, fastboot argv naming {serial}, wait) in device.toml, carried by pack into the plan; run reaches fastboot before step 1, stops naming the bound. Proof: osfact/tests/install_from_android.rs (9 tests, from a device.toml, stand-in). Not yet released (release PR waits). The real phone run is walleye's keeper's: google-walleye-lab's device.toml still needs the [install.from_android] table (walleye coordinator records it in its own base).
 
 Opened
 : 2026-11-30
