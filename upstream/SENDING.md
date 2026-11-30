@@ -88,6 +88,24 @@ cd ~/kernel-send/replies && git -c sendemail.smtpServer=smtp.gmail.com -c sendem
 Then the same without `--dry-run`. The To, Cc and In-Reply-To come from the file's headers. Afterwards the
 item is recorded sent with its date: `ikb upstream-state --id ITEM --state sent --sent-on DATE`.
 
+**Every send command given to him is dry-run first, and its `RCPT` lines are read**: they must name exactly
+the recipients meant, nobody else.
+
+**A self-test copy to himself** must strip the file's To: and Cc: headers first. git send-email always adds
+the file's To: header, and `--suppress-cc` drops only Cc. On 2026-11-30 a self-test with `--to=self
+--suppress-cc=all` on the unstripped icc-rpm reply reached Konrad Dybcio privately. Strip, then send:
+
+```
+sed '/^To:/d;/^Cc:/,/^[A-Z][a-zA-Z-]*:/{/^Cc:/d;/^[[:space:]]/d}' NAME.eml > /tmp/self.eml
+git -c sendemail.smtpServer=smtp.gmail.com -c sendemail.smtpServerPort=587 \
+  -c sendemail.smtpEncryption=tls -c sendemail.smtpUser=grenudi@gmail.com \
+  send-email --from='Vladimir Kanishchev <grenudi@gmail.com>' --to=grenudi@gmail.com \
+  --suppress-cc=all --dry-run /tmp/self.eml
+```
+
+Its dry run must show one `RCPT`: him. Then he sends it without `--dry-run`. The Gmail path was proven
+on 2026-11-30 (250).
+
 ## Keeping the identity alive
 
 - **Rebuild the identity key** when it is needed (to extend expiry, or to replace a subkey):
