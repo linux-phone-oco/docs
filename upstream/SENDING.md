@@ -59,12 +59,34 @@ When the endpoint is down, or the list is not kernel.org's (sxmo: `~/sxmo-send`)
 with the same patches:
 
 ```
-git send-email -c sendemail.smtpServer=smtp.gmail.com -c sendemail.smtpServerPort=587 \
-  -c sendemail.smtpEncryption=tls -c sendemail.smtpUser=grenudi@gmail.com --to=... --cc=... DIR/*.eml
+git -c sendemail.smtpServer=smtp.gmail.com -c sendemail.smtpServerPort=587 \
+  -c sendemail.smtpEncryption=tls -c sendemail.smtpUser=grenudi@gmail.com \
+  send-email --from='Vladimir Kanishchev <grenudi@gmail.com>' --suppress-cc=misc-by \
+  --to=... --cc=... DIR/*.eml
 ```
 
-Gmail asks for an app password, and he types it at the prompt. Keep the `sendemail.*` settings out of
-`~/kernel-send`'s config: b4 prefers SMTP whenever a `sendemail` section is present.
+The `-c` options go before `send-email`; git refuses them after it. `--from` is explicit because agent
+shells set `GIT_AUTHOR_*`, and a dry run without it showed a wrong From. `--suppress-cc=misc-by` stops
+his own Tested-by/Reviewed-by lines from cc'ing him. Gmail asks for an app password, and he types it at the
+prompt. Keep the `sendemail.*` settings out of `~/kernel-send`'s config: b4 prefers SMTP whenever a
+`sendemail` section is present.
+
+## Replies (Tested-by, Reviewed-by) to others' threads
+
+A reply is not a series, so it goes by git send-email, not `b4 send`. Agents prepare one file per thread in
+`~/kernel-send/replies/NAME.eml`: From his identity, To the series' author, Cc the thread's lists and
+maintainers, `Subject: Re: <the cover letter's subject>`, and `In-Reply-To:` and `References:` naming the
+cover letter's message-id. The body is the trailer and only what the phone run showed. Its upstream item stays
+`draft` until he sends it. He dry-runs, then sends, each file on its own:
+
+```
+cd ~/kernel-send/replies && git -c sendemail.smtpServer=smtp.gmail.com -c sendemail.smtpServerPort=587 \
+  -c sendemail.smtpEncryption=tls -c sendemail.smtpUser=grenudi@gmail.com \
+  send-email --from='Vladimir Kanishchev <grenudi@gmail.com>' --suppress-cc=misc-by --dry-run NAME.eml
+```
+
+Then the same without `--dry-run`. The To, Cc and In-Reply-To come from the file's headers. Afterwards the
+item is recorded sent with its date: `ikb upstream-state --id ITEM --state sent --sent-on DATE`.
 
 ## Keeping the identity alive
 
