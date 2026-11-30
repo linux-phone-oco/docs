@@ -11418,13 +11418,10 @@ Status
 : open
 
 Note
-: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro point 6: mmdebstrap, debos and pmbootstrap run the real scripts under emulation; osfact copies each script's effect by hand ([[link_list]], [[enable]]). Measure: the root with scripts run vs the hand-glued root, file by file; what qemu-user/binfmt the lab host and CI need. Keep hand glue only where the try fails.
+: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro point 6: mmdebstrap, debos and pmbootstrap run the real scripts under emulation; osfact copies each script's effect by hand ([[link_list]], [[enable]]). Measure: the root with scripts run vs the hand-glued root, file by file; what qemu-user/binfmt the lab host and CI need. Keep hand glue only where the try fails. Raised 2026-11-30 at the Top Coordinator's word: walleye's switched root has no messagebus user, so dbus and modemmanager stay stopped (google-walleye-lab #1534) - dbus's pre-install (adduser messagebus) never ran, as osfact skips the packages' scripts; the earlier missing /sbin/init links were the same class. The answer covers every package's users, groups and links at once (the scripts run, or their declared equivalent), not one user added by hand in a profile. Engine work under decision point 6, not gated by osfact-part-unit-design-note; that note takes its result into what makes a distribution (users).
 
 Opened
 : 2026-11-30
-
-Blocked by
-: osfact-part-unit-design-note
 
 Needs
 : research
@@ -11434,6 +11431,9 @@ Device
 
 Proof
 : a comparison of the two roots of walleye's Alpine image recorded as research, and a decision
+
+Rank
+: 1
 
 About
 : agnostic-layer
