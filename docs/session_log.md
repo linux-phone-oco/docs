@@ -8249,3 +8249,27 @@ Rejected
 
 About
 : upstream-forks
+
+---
+
+
+<a id="2026-11-30-neard-packaged-part-1"></a>
+### neard packaged and delivered (part 1)
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: packaging/neard (APKBUILD from upstream 0.20, OpenRC script run with -n, conveyor.toml), a neard job in packages.yml, osfact/tests/packaged_neard.rs (seen failing first); alpine:3.24 abuild gave neard, -openrc, -doc, -dev; conveyor built, signed and installed it on aarch64. Landed #561 and #563.
+
+Considered
+: github tag tarball vs kernel.org snapshot: byte-equal sha512; a tag in the github-pages environment policy
+
+Rejected
+: kernel.org snapshot as source (check-apk-origin wants a public tag URL); a pushed tag as trigger (pages environment is main-only; loosening it is the repo owner's setting); -p as neard's default option (it takes a plugin list, caught in review)
+
+About
+: alpine-neard-packaged

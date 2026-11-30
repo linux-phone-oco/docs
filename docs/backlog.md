@@ -11130,10 +11130,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Not in Alpine v3.24 aarch64 repos (checked 2026-11-29); libnfc is. Decision 2026-11-28 says neard once measured on the phone. Packaged in our own apk repository through the conveyor (lpoco layer pack, decision 2026-11-24-plain-alpine-not-nura); sending an APKBUILD to Alpine's aports is the author's word, not this item's.
+: Part 1 landed (lab-tools #561, #563): neard 0.20 + OpenRC script in packaging/neard, built, signed and really installed by the conveyor on aarch64 (run 46327336555, tag neard-v0.20, delivered by a manual Packages run on main: the github-pages environment takes main only, a pushed tag is refused). Part 2 open: see osfact-own-apk-repository.
 
 Opened
 : 2026-11-29
@@ -11248,3 +11248,34 @@ Rank
 
 About
 : attended-step-groups
+
+
+<a id="osfact-own-apk-repository"></a>
+### osfact: a profile names one more apk repository of ours with its public key, and the test root installs neard from it and enables it in default
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Part 2 of alpine-neard-packaged. osfact has only mirror+repositories of the distro (apk.rs root_tree), so neard (published at the lab-tools pages, https://linux-phone-oco.github.io/lab-tools/alpine/v3.24/lab-tools, key packaging/alpine/linux-phone-oco-lab-tools-20261117.rsa.pub) cannot be installed yet. Add [[repository]] url+key to the profile, then neard and neard-openrc to packages and the [[enable]]. Confirm the pages URL from the conveyor's front page first.
+
+Opened
+: 2026-11-30
+
+Blocked by
+: alpine-neard-packaged
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools tests: a profile's extra repository is passed to apk as -X with its key in the keys dir, a missing key refuses naming it; the profile lists neard and enables etc/runlevels/default/neard (services.rs, with neard-openrc's init-script path captured from the published apk); the ignored real build holds neard
+
+About
+: test-layer
