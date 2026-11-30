@@ -9221,3 +9221,211 @@ Author
 
 Takes
 : Alpine's own root builder runs apk with scripts chrooted, as root
+
+
+<a id="pep-518"></a>
+### PEP 518: Specifying minimum build system requirements for Python projects
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://peps.python.org/pep-0518/
+
+Takes
+: build needs in setup.py could only be known by running it; they moved to static data
+
+
+<a id="pep-621"></a>
+### PEP 621: Storing project metadata in pyproject.toml
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://peps.python.org/pep-0621/
+
+Takes
+: what a project is, as static data any tool reads without running code
+
+
+<a id="cargo-target-auto-discovery"></a>
+### The Cargo Book: target auto-discovery
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://doc.rust-lang.org/cargo/reference/cargo-targets.html#target-auto-discovery
+
+Takes
+: things found by place, no declaration: the shape osfact's tree takes
+
+
+<a id="cargo-build-scripts"></a>
+### The Cargo Book: build scripts
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://doc.rust-lang.org/cargo/reference/build-scripts.html
+
+Takes
+: logic beside a data manifest, compiled and run per build
+
+
+<a id="zig-build-system"></a>
+### Zig build system (build.zig and build.zig.zon)
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://ziglang.org/learn/build-system/
+
+Takes
+: a build in code, its package metadata kept as data
+
+
+<a id="aws-cdk"></a>
+### AWS CDK developer guide
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://docs.aws.amazon.com/cdk/v2/guide/home.html
+
+Takes
+: a typed program synthesizes the data document others read
+
+
+<a id="cdk8s"></a>
+### cdk8s
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://cdk8s.io/docs/latest/
+
+Takes
+: code that emits Kubernetes YAML: the emitted data is the contract
+
+
+<a id="nixos-modules"></a>
+### NixOS manual: writing NixOS modules
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://nixos.org/manual/nixos/stable/#sec-writing-modules
+
+Takes
+: merged modules: lists add, conflicts refused
+
+
+<a id="yocto-variables"></a>
+### Yocto reference manual: variables (MACHINE, DISTRO, BBMULTICONFIG)
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://docs.yoctoproject.org/ref-manual/variables.html
+
+Takes
+: machine and distro kept apart, combined per build
+
+
+<a id="mkosi-man"></a>
+### mkosi(1): Include=, [Match], mkosi.profiles
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://github.com/systemd/mkosi/blob/main/mkosi/resources/man/mkosi.1.md
+
+Takes
+: layered config and profiles as variants
+
+
+<a id="toml-includes"></a>
+### toml-lang/toml issues 36 and 1014: includes
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://github.com/toml-lang/toml/issues/1014
+
+Takes
+: a TOML parser reads only the file it is given: no includes
+
+
+<a id="rails-generators"></a>
+### Rails guides: generators
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://guides.rubyonrails.org/generators.html
+
+Takes
+: a generator writes the known shape
+
+
+<a id="nextjs-routing"></a>
+### Next.js: file-based routing
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://nextjs.org/docs/app/building-your-application/routing
+
+Takes
+: the path is the name
+
+
+<a id="bevy-plugin"></a>
+### Bevy: the Plugin trait
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://docs.rs/bevy/latest/bevy/app/trait.Plugin.html
+
+Takes
+: one value that adds itself to the app: a part's shape in code
+
+
+<a id="dylint"></a>
+### dylint: Rust lints from dynamic libraries
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://github.com/trailofbits/dylint
+
+Takes
+: outside lints need nightly and a driver: rejected for the shape check
+
+
+<a id="debian-qcom-modem-packages"></a>
+### Debian: qrtr-tools, rmtfs, tqftpserv, protection-domain-mapper
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://packages.debian.org/sid/qrtr-tools
+
+Takes
+: Debian's names for the Qualcomm modem userland

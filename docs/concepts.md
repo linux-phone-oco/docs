@@ -179,3 +179,288 @@ Why
 
 Rests on
 : 13,22,32,45
+
+
+<a id="osfact-device"></a>
+### device (osfact)
+
+Project
+: linux-phone-oco/lab-tools
+
+Summary
+: One product model that runs an image (google-walleye): its arch, [boot] with the dtb, [install], its kernel list, and the parts proven on it.
+
+Why
+: Word choice of decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (osfact/docs/design.md §1). Rejected: board (the chips base's word for the product), machine (Yocto's), host (NixOS's).
+
+Rests on
+: 23
+
+About
+: agnostic-layer
+
+
+<a id="osfact-part"></a>
+### part (osfact)
+
+Project
+: linux-phone-oco/lab-tools
+
+Summary
+: One declared unit of an image: what one piece of the system needs, listed once - kernel topics and fragments, overlays, firmware, packages and services by neutral name, files, health checks, needs, the proving run. Named by its place under parts/.
+
+Why
+: Word choice of decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (osfact/docs/design.md §1). Rejected: module (the kernel's), feature (docs' features; Yocto's switches), layer (lpoco's and Yocto's collections), component (docs' measured thing), unit, bundle, piece. Six other uses of part in our places: the author's choice, design note §9.
+
+Rests on
+: 23
+
+About
+: agnostic-layer
+
+
+<a id="osfact-unproven-part"></a>
+### unproven part
+
+Project
+: linux-phone-oco/lab-tools
+
+Summary
+: A part with no proving run (proven: Option<RunId> absent); it enters an image only when named.
+
+Why
+: Word choice of decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (osfact/docs/design.md §1). Rejected: try (in the labs a try is one attempt on the phone).
+
+Rests on
+: 23
+
+About
+: agnostic-layer
+
+
+<a id="osfact-core-part"></a>
+### core part
+
+Project
+: linux-phone-oco/lab-tools
+
+Summary
+: The part every image of a device takes: the base kernel config (the dtb stays in [boot]).
+
+Why
+: Word choice of decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (osfact/docs/design.md §1). Rejected: board (the chips base's word for the product), base (the distribution's base set).
+
+Rests on
+: 23
+
+About
+: agnostic-layer
+
+
+<a id="osfact-distribution"></a>
+### distribution (osfact)
+
+Project
+: linux-phone-oco/lab-tools
+
+Summary
+: An operating system as others make it, as one tree: format, names, init and base services, layout, release, mirror, keys, per-machine files, its own parts and variants. Written distro in keys and flags.
+
+Why
+: Word choice of decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (osfact/docs/design.md §1). Rejected: profile (OpenWrt: a device; mkosi: a variant; Gentoo: a policy; Nix: a user environment; sxmo-deviceprofiles), distro as the word (kept as the key only).
+
+Rests on
+: 23
+
+About
+: agnostic-layer
+
+
+<a id="osfact-variant"></a>
+### variant (osfact)
+
+Project
+: linux-phone-oco/lab-tools
+
+Summary
+: A distribution's variant: adds or leaves out its parts only, sets no value (variants/NAME.toml, named DISTRIBUTION/NAME).
+
+Why
+: Word choice of decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (osfact/docs/design.md §1). Rejected: profile (mkosi), flavour, based_on with overrides (inheritance).
+
+Rests on
+: 23
+
+About
+: agnostic-layer
+
+
+<a id="osfact-image"></a>
+### image (osfact)
+
+Project
+: linux-phone-oco/lab-tools
+
+Summary
+: One distribution (or variant) built for one device, named DISTRIBUTION@DEVICE: boot image, root, install.toml, the health checks to run. No file declares it.
+
+Why
+: Word choice of decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (osfact/docs/design.md §1). Rejected: build, target; not device.toml [images.NAME] (one boot image file, lpoco bringup's).
+
+Rests on
+: 23
+
+About
+: agnostic-layer
+
+
+<a id="osfact-neutral-name"></a>
+### neutral name
+
+Project
+: linux-phone-oco/lab-tools
+
+Summary
+: The word a part uses for a package or a service (usually upstream's project name), mapped by each distribution; unmapped, it is the distribution's own name, checked against its index.
+
+Why
+: Word choice of decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (osfact/docs/design.md §1). Rejected: token (lpoco-layer's map, folded into the distribution's names), any one distribution's name.
+
+Rests on
+: 23
+
+About
+: agnostic-layer
+
+
+<a id="osfact-service"></a>
+### service (osfact)
+
+Project
+: linux-phone-oco/lab-tools
+
+Summary
+: A long-running program the init starts, named neutrally; the distribution's init adapter enables it (OpenRC: the -openrc subpackage and a runlevel link; systemd: a preset).
+
+Why
+: Word choice of decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (osfact/docs/design.md §1). Rejected: an init script path (etc/runlevels/..., today's profile's form).
+
+Rests on
+: 23
+
+About
+: agnostic-layer
+
+
+<a id="osfact-firmware"></a>
+### firmware (osfact)
+
+Project
+: linux-phone-oco/lab-tools
+
+Summary
+: A blob the hardware loads, by its source: the device's own partitions (never packaged), a distribution's package, or a part's file.
+
+Why
+: Word choice of decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (osfact/docs/design.md §1). Rejected: blob, binary (no source said).
+
+Rests on
+: 23
+
+About
+: agnostic-layer
+
+
+<a id="osfact-file"></a>
+### file (osfact)
+
+Project
+: linux-phone-oco/lab-tools
+
+Summary
+: A file a part places in the root, by path, mode and content or source.
+
+Why
+: Word choice of decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (osfact/docs/design.md §1). Rejected: overlay (the lab's older word for a tree of files), conffile (Debian's, a package's).
+
+Rests on
+: 23
+
+About
+: agnostic-layer
+
+
+<a id="osfact-health-check"></a>
+### health check (osfact)
+
+Project
+: linux-phone-oco/lab-tools
+
+Summary
+: One check of lab-tools' health suite by its id, run after the install for every part of the image: a part's proof.
+
+Why
+: Word choice of decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (osfact/docs/design.md §1). Rejected: test (osfact's own tests), probe.
+
+Rests on
+: 23
+
+About
+: agnostic-layer
+
+
+<a id="osfact-needs"></a>
+### needs (osfact)
+
+Project
+: linux-phone-oco/lab-tools
+
+Summary
+: A part's list of the parts it pulls in, once each; a cycle is refused.
+
+Why
+: Word choice of decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (osfact/docs/design.md §1). Rejected: depends (packages' word), imports (NixOS), requires.
+
+Rests on
+: 23
+
+About
+: agnostic-layer
+
+
+<a id="osfact-built"></a>
+### built files (--built)
+
+Project
+: linux-phone-oco/lab-tools
+
+Summary
+: The kernel, ramdisk and dtb files an image is packed with, given as osfact pack --built DIR.
+
+Why
+: Word choice of decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (osfact/docs/design.md §1). Rejected: parts (the declared unit's word), artifacts.
+
+Rests on
+: 23
+
+About
+: agnostic-layer
+
+
+<a id="osfact-package"></a>
+### package (osfact)
+
+Project
+: linux-phone-oco/lab-tools
+
+Summary
+: A distribution's unit of installation in its format (apk, deb); a part names packages by neutral name, the distribution maps each to its own.
+
+Why
+: Word choice of decision 2026-11-30-osfact-declarations-stay-data-distribution-x-device (osfact/docs/design.md §1). Rejected: a part as a package (a part may later be packed as one; it is not one).
+
+Rests on
+: 23
+
+About
+: agnostic-layer
