@@ -11611,3 +11611,34 @@ Rank
 
 About
 : osfact-root-to-ram
+
+
+<a id="osfact-pack-declares-after"></a>
+### osfact's device declaration takes [install] after and pack writes it into the plan
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Asked by the walleye coordinator 2026-11-30 (google-walleye-lab #1533): osfact 0.9.0 reads after = stay | way-back in a plan (lab-tools #570), but its declaration reader refuses device.toml's [install] after = "way-back" and pack always writes after = stay, so walleye cannot declare it; its keeper sends the way back by hand until then. The same gap as the switch-root enter (#543 then #566); the builder brief now asks for a declared field end to end in one change.
+
+Opened
+: 2026-11-30
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools osfact tests from a device.toml: [install] after = "way-back" reads and packs into a plan with after = way-back; no after packs as stay; an unknown value is refused naming the field
+
+Rank
+: 1
+
+About
+: osfact-root-to-ram

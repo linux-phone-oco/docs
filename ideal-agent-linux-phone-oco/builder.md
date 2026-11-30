@@ -41,6 +41,7 @@ Your coordinator placed it before starting you. **If the query returns nothing, 
   (`tad q row --id ID` names it in `project`; the query has no place filter yet).
   Read its decision and research first (`tad q about --subject ...`, `tad q find --text ...`); for the
   lpoco roof, decision 2026-11-17-bringup-in-lab-tools.
+  A field a device declares is built end to end in one change: osfact's declaration reader takes it from device.toml, `osfact pack` writes it into the plan, and the test starts from a device.toml, not from a hand-written plan (seen twice: the switch-root enter and `after` were read in the plan only, lab-tools #543 and #570, so walleye could not declare them, google-walleye-lab #1522 and #1533).
 - surya-builder, in the surya-lab worktree: the item your coordinator placed, `tad q ready --for builder --show ready --format csv` (its first row; surya-lab's own base). Read the item's note first (`tad q row --id ID`): it carries the spec. You never touch the phone; queue each real run for the keeper with `ikb backlog-needs --id ... --needs phone --proof TEST`.
 - walleye-builder, in the walleye worktree: `tad q ready --for builder --show ready --format csv` (its first row). Read walleye's
   standing decisions first: `tad q recent --format csv` and
