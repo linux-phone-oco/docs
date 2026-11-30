@@ -8597,3 +8597,27 @@ Rejected
 
 About
 : osfact-profile-is-only-the-distro
+
+---
+
+
+<a id="2026-11-30-osfact-script-build-measured-on-a-ci-runner-call"></a>
+### osfact script build measured on a CI runner; call-limit test timing fixed
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: Added CI job osfact-scripts (lab-tools #603, landed, read back from main): what the runner says, apparmor userns sysctl lifted, e2fsprogs 1.47.2 built, root_scripts un-ignored passes. Fixed attended's call-limit test, whose bound counted the example's compile.
+
+Considered
+: Making the job continue-on-error (used only while measuring); a source of Alpine's mke2fs.
+
+Rejected
+: Building the host-binfmt fallback now: no host needs it. A fake clock for the call-limit test: the flaw was the clock's start, not the clock.
+
+About
+: osfact-scripts-on-ci-and-older-hosts
