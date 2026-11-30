@@ -11325,10 +11325,13 @@ Status
 : open
 
 Note
-: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro points 1-2, accepted by the author on a condition: the design note osfact-part-unit-design-note comes first, and this item builds on it (key names follow its words). The part type with its generated schema and osfact check; osfact pack --image IMAGE.toml merging parts NixOS-style: lists add, a single value set two ways refused naming both parts, needs pulled once. A qcom-modem-userland part shared by Qualcomm phones is the first shared one.
+: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro points 1-2, accepted by the author on a condition: the design note osfact-part-unit-design-note comes first, and this item builds on it (key names follow its words). The part type with its generated schema and osfact check; osfact pack --image IMAGE.toml merging parts NixOS-style: lists add, a single value set two ways refused naming both parts, needs pulled once. A qcom-modem-userland part shared by Qualcomm phones is the first shared one. The design note landed 2026-11-30 (lab-tools #584, docs #1078); this item starts only after the author reads it and chooses its section 9. When it starts: lab-tools' README Map gains the line "one crate per folder, and parts/: osfact parts shared by many phones" (the steward placed the shared parts in parts/ and the reference distributions in osfact/distributions/). If the author keeps the word "part", renames go to their owners then, not before: [part_builds] to [static_builds], recipe parts to inputs, attended --part to --stage, 85-parts.sh to 85-components.sh.
 
 Opened
 : 2026-11-30
+
+Waits
+: the author: reads the osfact design note (lab-tools #584) and chooses its section 9
 
 Blocked by
 : osfact-part-unit-design-note
