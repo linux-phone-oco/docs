@@ -11891,3 +11891,28 @@ Rank
 
 About
 : agnostic-layer
+
+
+<a id="surya-attended-part-to-stage"></a>
+### surya-lab's procedures say stage, not part, on its next lpoco-attended bump
+
+Project
+: linux-phone-oco/surya-lab
+
+Status
+: open
+
+Note
+: lab-tools part-word-renames (lab-tools #597, 2026-11-30): lpoco-attended's --part is --stage (part() is stage(), unknown_part is unknown_stage) and the old words are refused. surya-lab's procedures/attended-session.rs uses part(), unknown_part and --part, so the bump that moves surya's attended pin past #597 renames them in the same change. surya is paused by the author; this waits with it.
+
+Opened
+: 2026-11-30
+
+Waits
+: surya is paused by the author (2026-11-22)
+
+Proof
+: surya-lab's procedures build against the bumped lpoco-attended, and a grep of procedures/ for part( and --part finds none
+
+About
+: agnostic-layer
