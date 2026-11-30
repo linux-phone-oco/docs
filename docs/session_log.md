@@ -8573,3 +8573,27 @@ Rejected
 
 About
 : part-word-renames
+
+---
+
+
+<a id="2026-11-30-osfact-the-distribution-holds-only-the"></a>
+### osfact: the distribution holds only the distribution
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: Built and landed lab-tools #601 (read back from main). Moved the shared Alpine fixture to osfact/distributions/alpine/distribution.toml and made it the script-running Alpine (emulator pin, per_machine, no link_list); added distro::only_the_distro and compose's base-package rule; pointed pack/check/schema tests at it. Canon review: two points; the second (pack not exercised by CLI test) fixed, the first kept.
+
+Considered
+: Rule over every part of the tree vs only the selected parts: the distribution serves every device, so every part of the tree.
+
+Rejected
+: Refusing at distro::read: the root-build stage reads the composed profile, which legitimately carries files and links. A device-package list in the distribution: the parts already say what is a part's package.
+
+About
+: osfact-profile-is-only-the-distro

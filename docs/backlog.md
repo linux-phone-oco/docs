@@ -11356,10 +11356,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro points 3 and 5. One alpine.toml in lab-tools for every device, with the neutral-name map; google-walleye-lab rootfs/osfact-alpine.toml retired into parts; -openrc subpackages left to install_if.
+: Landed lab-tools #601: osfact/distributions/alpine/distribution.toml is the one Alpine (base set, base services, pins, qemu emulator; packages' own scripts run, no hand link_list). distro::only_the_distro refuses a [[file]] or [[enable]] in a distribution (osfact check, pack, compose), compose refuses a base package a part wants, each naming it. Proof tests/distribution_only.rs (7 tests, seen failing first): walleye's usb0/modem profile refused, walleye packs (dry run) with the shared Alpine. NOT built: the neutral-name map (item osfact-services-and-names-neutral). Lane follow-up, not a lab-tools row: google-walleye-lab retires rootfs/osfact-alpine.toml and packs with this file (walleye-profile-drops-script-glue).
 
 Opened
 : 2026-11-30
