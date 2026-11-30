@@ -11291,10 +11291,10 @@ Project
 : linux-phone-oco/docs
 
 Status
-: open
+: done
 
 Note
-: The author's turn 2026-11-30 (session log 2026-11-30-author-osfact-design-review). Scope: osfact as it is on lab-tools main - its inputs and outputs, and how the device declaration, the distro profile and the parts fit - compared point by point with NixOS modules, Yocto/OpenEmbedded layers and machine features, postmarketOS device packages, mkosi, and Debian's tooling (debos, mmdebstrap). A plain verdict: does it meet the aim (decision 2026-11-27-osfact-own-rust-in-lab-tools: anyone builds their own distribution for a device from one neutral description, rather than one-off Python builders whose work serves one distribution), and what to change. How 'one proven part = one declared unit' should look. Delivered as a plain-language explainer for the author with diagrams, no assumed background (published as an artifact or doc, its link in the research row). One research lead, the capable model; the Top starts it after walleye's running builder. The part-as-unit item waits on its verdict.
+: Done 2026-11-30 by research-osfact-review: explainer research/agnostic-layer/2026-11-30/osfact-explained.md (link in research osfact-design-review, lab-tools); verdict: the engine meets the aim, the description not yet; decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro (a recommendation for the author's word); change rows in lab-tools: osfact-part-unit (the part-as-unit item), osfact-profile-is-only-the-distro, osfact-services-and-names-neutral, osfact-install-scripts-under-qemu, osfact-ramdisk-from-parts; osfact-root-deb and osfact-walleye-two-distros are the neutrality proof - for orchestration to rank up.
 
 Opened
 : 2026-11-30
@@ -11310,6 +11310,155 @@ Proof
 
 Rank
 : 1
+
+About
+: agnostic-layer
+
+
+<a id="osfact-part-unit"></a>
+### osfact: the part - one proven part = one declared unit (kernel topics, early modules, firmware, packages, services, files, health checks, proving run, needs) and image.toml = device + distro + parts
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro points 1-2 (the shape: research/agnostic-layer/2026-11-30/osfact-explained.md section 6). The part type with its generated schema and osfact check; osfact pack --image IMAGE.toml merging parts NixOS-style: lists add, a single value set two ways refused naming both parts, needs pulled once. Waits on the author's word on the decision. Key names are the builder's to settle; a qcom-modem-userland part shared by Qualcomm phones is the first shared one.
+
+Opened
+: 2026-11-30
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools osfact tests: walleye's image packs from its parts (board, display, nfc, modem, lab-usb-access) and one shared alpine.toml, its root tree file-for-file equal to today's profile build; two parts setting one value differently fail naming both; a part naming an unknown part fails
+
+About
+: agnostic-layer
+
+
+<a id="osfact-profile-is-only-the-distro"></a>
+### osfact: the distro profile holds only the distro; walleye's profile split into its parts and the lab's part (usb0, dnsmasq, sshd)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro points 3 and 5. One alpine.toml in lab-tools for every device, with the neutral-name map; google-walleye-lab rootfs/osfact-alpine.toml retired into parts; -openrc subpackages left to install_if.
+
+Opened
+: 2026-11-30
+
+Blocked by
+: osfact-part-unit
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a lab-tools test refuses a profile carrying a device or lab value (an address, a device package, a service link); walleye packs with the shared alpine.toml
+
+About
+: agnostic-layer
+
+
+<a id="osfact-services-and-names-neutral"></a>
+### osfact: services enabled by name through an init adapter (openrc, systemd) and packages by neutral name through the profile's map
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro point 4. Replaces [[enable]] runlevel paths; the token map of decision 2026-11-19-device-layer-declared-once is the map's seed.
+
+Opened
+: 2026-11-30
+
+Blocked by
+: osfact-part-unit
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools test: one modem part enables its services in an Alpine root (runlevel links) and in a Debian root (systemd preset), its packages resolved per profile
+
+About
+: agnostic-layer
+
+
+<a id="osfact-install-scripts-under-qemu"></a>
+### osfact: try the packages' own install scripts under qemu-user in the build's namespace, against today's hand glue
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro point 6: mmdebstrap, debos and pmbootstrap run the real scripts under emulation; osfact copies each script's effect by hand ([[link_list]], [[enable]]). Measure: the root with scripts run vs the hand-glued root, file by file; what qemu-user/binfmt the lab host and CI need. Keep hand glue only where the try fails.
+
+Opened
+: 2026-11-30
+
+Needs
+: research
+
+Device
+: google-walleye
+
+Proof
+: a comparison of the two roots of walleye's Alpine image recorded as research, and a decision
+
+About
+: agnostic-layer
+
+
+<a id="osfact-ramdisk-from-parts"></a>
+### osfact: the ramdisk generated from the listed parts' early modules, not hand-made per part combination
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro point 2. Retires google-walleye-lab build/initramfs-osfact-display, -nfc, -display-nfc as the parts' modules lists take their place.
+
+Opened
+: 2026-11-30
+
+Blocked by
+: osfact-part-unit
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: walleye's display and NFC images pack from one generated ramdisk whose module list is the parts' union; the hand ramdisks retired
 
 About
 : agnostic-layer

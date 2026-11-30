@@ -4272,3 +4272,48 @@ Rejected
 
 About
 : alpine-test-root-usb0-network
+
+
+<a id="2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro"></a>
+### 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro
+
+Brief
+: Recommended for the author's word: osfact gains the part (one proven part = one declared unit) and image = device + distro + parts; the profile is only the distro
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-11-30
+
+Decision
+: A recommendation for the author's word (his turn 2026-11-30-author-osfact-design-review). Amends 2026-11-27-osfact-own-rust-in-lab-tools in its inputs; the engine (format adapters, boot adapters, rootless reproducible root, install plan, schemas, boundary) stays as it is.
+1. One proven part = one declared unit: a part file (osfact's type and schema, osfact check) lists once what one proven piece of hardware needs - kernel topics (in the proven list), early modules, firmware sources, packages by neutral name, services by name, files, health check ids (lab-tools health suite), the run that proved it, and the parts it needs. A part shared by a SoC family (qcom-modem-userland: rmtfs, qrtr, tqftpserv, pd-mapper) is one part named by each device's part. A part without a proving run is a try, not proven.
+2. An image is a device, a distro and a list of parts (image.toml; osfact pack --image). Parts merge as NixOS modules do: lists add up, a single value set two ways is refused naming both parts, needs are pulled once. The kernel is the proven list of the parts' topics; the ramdisk is generated from the parts' early modules (no hand ramdisk per combination); after an install the listed parts' health checks run.
+3. The distro profile is only the distro: format, release, mirror, keys, init, base set, and a map from neutral package names to its own. One alpine.toml in lab-tools serves every device; walleye's rootfs/osfact-alpine.toml is split into its parts and the lab's part.
+4. Services by name through an init adapter (openrc runlevel links, systemd presets); -openrc subpackages left to the distro (install_if).
+5. The lab's test access (usb0 address, dnsmasq lease, sshd and key) is the lab's own part, listed only in test images.
+6. The hand glue for skipped install scripts is tried against running the scripts under qemu-user in the build's namespace (as mmdebstrap and pmbootstrap do); the hand list stays only where that fails.
+7. Neutrality is proven by a Debian image of the same parts (osfact-root-deb, osfact-walleye-two-distros), ranked up.
+8. Later, when a distribution wants us natively: a part is also packed as a package per format (lpoco-layer's nfpm), so an installed phone upgrades through its package manager.
+
+Why
+: The author (2026-11-30): not confident osfact is what was aimed for - one neutral description of a device from which anyone builds their own distribution - rather than one-offs that serve one distribution. Research osfact-design-review (explainer research/agnostic-layer/2026-11-30/osfact-explained.md): the engine is right and lean, but no part exists as a unit (walleye's modem spread over a kernel topic, lab ramdisk scripts, the distro profile, [layer.firmware] and lab health checks), the profile mixes distro, device parts and lab access (walleye owns "its own" Alpine profile: N devices x M distros), services are OpenRC paths and packages Alpine names, and only apk is built. Every compared tool has the unit osfact lacks: NixOS a merged module, Yocto a kernel feature (.scc) and packagegroup with machine/distro/image apart, postmarketOS a package (msm-modem), OpenWrt DEVICE_PACKAGES - each bound to one distro; a part file keeps their unit and stays neutral. Nothing built is thrown away.
+
+Rejected
+: Keep as it is: each new device copies a distro profile and hand ramdisks per part combination - the one-off pattern in TOML. Parts as distro packages first (postmarketOS's way): binds each part to one format; kept as a later output of the part file (point 8), not its source. Adopt NixOS modules or Yocto layers as the description: their unit is right but their language and build serve one OS (NixOS) or a source-built OS of its own (Yocto). mkosi drop-ins with [Match]: Python (practice 21), no part unit, no device side. A part inside device.toml as more tables: a part shared by a SoC family needs its own file; device.toml already mixes lab tables. Hand glue grown per package: unbounded; tried against qemu-user first.
+
+About
+: agnostic-layer
+
+Research
+: osfact-design-review
+
+Amends
+: 2026-11-27-osfact-own-rust-in-lab-tools
+
+Scope
+: lab-tools,google-walleye-lab
+
+Tracked by
+: osfact-part-unit

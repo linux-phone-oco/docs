@@ -3075,3 +3075,36 @@ About
 
 Material
 : research/upstream-forks/2026-11-29/
+
+
+<a id="osfact-design-review"></a>
+### osfact-design-review
+
+Brief
+: osfact's engine meets the aim, its description not yet: no part as a unit, the distro profile carries device and lab, OpenRC paths and Alpine names; fix: part files
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-11-30
+
+Question
+: Is osfact one neutral description of a device from which anyone builds their own distribution, compared with NixOS, Yocto, postmarketOS, mkosi, debos, mmdebstrap and OpenWrt's Image Builder - and what should change?
+
+Found
+: Explainer for the author: https://github.com/linux-phone-oco/docs/blob/main/research/agnostic-layer/2026-11-30/osfact-explained.md (material research/agnostic-layer/2026-11-30/). Read lab-tools main c77a6b7 (osfact 0.7.2, ~4300 lines Rust) and google-walleye-lab main, 2026-11-30.
+Verdict: the engine meets the aim, the description does not yet. Engine: no distro named in code (format adapters: apk only; boot adapters: android-bootimg), rootless, reproducible (built twice), typed data with generated schemas and osfact check, an install plan with a confirmed way back - the same cut the best builders make (the format's installer for the root, device adapters for boot and install, data for the rest), and simpler than all but OpenWrt's Image Builder (one binary, no Python, no VM, no root, compose never compile).
+Where it falls short of "one neutral description of a device from which anyone builds their own distribution": (1) no part exists as a unit - walleye's modem is spread over a kernel topic, lab ramdisk scripts, the distro profile (rmtfs, qrtr, tqftpserv, modemmanager), [layer.firmware] (unread by osfact) and lab health checks; (2) the distro profile mixes the distro, the device's parts and the lab's test access (usb0 172.16.43.1, dnsmasq, sshd) - walleye owns "its own" alpine profile, the N devices x M distros drift decision 2026-11-19-device-layer-declared-once rejected; (3) services enabled as OpenRC runlevel paths and packages by Alpine names, so a part cannot go to Debian/systemd unchanged; (4) [layer] not read, the kernel a loose file not a package; (5) one format built, walleye_two_distros still ignored.
+Reinvents: the glue stage re-does install scripts by hand (the world runs them under qemu-user: mmdebstrap, debos, pmbootstrap); -openrc subpackages listed though abuild's install_if pulls them; hand ramdisks per part combination (display, nfc, display-nfc) where distros generate one from a module list.
+The world: NixOS (a part = a merged module; NixOS only), Yocto (machine / distro / image apart; kernel feature .scc = patches + config; builds its own OS), postmarketOS (device-*, msm-modem packages; apk-bound), mkosi (layered drop-ins; Python, no Alpine, no Android boot), debos (recipes per distro, devices inside: the one-off pattern), mmdebstrap (the deb adapter's tool), OpenWrt Image Builder (device profile + packages, compose only; OpenWrt only). Every one has the unit osfact lacks.
+Change: a part file (kernel topics, early modules, firmware, neutral package names, services by name, files, health checks, proving run, needs), an image file = device + distro + parts, merged NixOS-style (lists add, a value set two ways refused naming both parts); the profile only the distro with a name map; an init adapter; the lab's access as its own part.
+
+Sources
+: nixos-writing-modules,nixos-hardware,yocto-features,yocto-kernel-metadata,pmos-deviceinfo,pmaports-modem,apkbuild-5-install-if,mkosi-distributions,debos-actions,mmdebstrap,openwrt-imagebuilder,pmbootstrap-repo
+
+About
+: agnostic-layer
+
+Material
+: research/agnostic-layer/2026-11-30/
