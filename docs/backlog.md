@@ -11278,7 +11278,7 @@ Proof
 : lab-tools tests: a profile's extra repository is passed to apk as -X with its key in the keys dir, a missing key refuses naming it; the profile lists neard and enables etc/runlevels/default/neard (services.rs, with neard-openrc's init-script path captured from the published apk); the ignored real build holds neard
 
 Rank
-: 7
+: 2
 
 About
 : test-layer
@@ -11964,5 +11964,14 @@ Note
 Opened
 : 2026-11-30
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : osfact pack --commons on lab-tools' parts/ at its tag (README.md in place) passes; a test fails on 0.16.0 and passes after; google-walleye-lab's tests/host/osfact-pack-env.sh can drop its copy-without-README step
+
+Rank
+: 1
