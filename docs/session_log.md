@@ -8717,3 +8717,27 @@ Rejected
 
 About
 : osfact-machine-id-absent-for-openrc
+
+---
+
+
+<a id="2026-11-30-osfact-a-profile-s-own-apk-repository"></a>
+### osfact: a profile's own apk repository
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: Looked first: neard published (front page, aarch64 APKINDEX 200), neard-openrc's init path captured from the apk. Test first (tests/own_repository.rs, failing), then [[repository]] in distro.rs, -X in apk.rs, key into a copied keys dir in rootfs.rs; programmer review fixed: a key never overwrites a trusted one, END line required, more refusals, no-repository case. Landed #619; real build holds neard.
+
+Considered
+: key as a pinned download from the pages (needs a non-tar fetch; trust from the network); key as a path relative to the profile (breaks when pack writes the composed profile elsewhere)
+
+Rejected
+: Key by path or by download: a profile that carries its public key text is whole after compose, and the test compares it to packaging/alpine/*.pub. Changing the shared distribution in the same change: it moves walleye's pack, so its own item.
+
+About
+: osfact-own-apk-repository
