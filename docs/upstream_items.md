@@ -1344,3 +1344,40 @@ Note
 
 Last update
 : 2026-11-29
+
+
+<a id="walleye-nfc"></a>
+### arm64: dts: qcom: msm8998-google-walleye: Add the NFC controller (NXP PN553 on blsp2_i2c2)
+
+Upstream
+: linux-arm-msm
+
+Form
+: patch
+
+State
+: draft
+
+From work
+: 2026-11-29-walleye-kernel-work-in-topics-one-proven-list
+
+Domain
+: devicetree
+
+About
+: walleye-bootimage
+
+Local ref
+: linux-phone-oco/linux topic/walleye-nfc @6a1c4ab66a4c on topic/walleye-board
+
+Carried in
+: fork-linux/topic/walleye-nfc
+
+Waits
+: a passing proven tag (the nfc-present health check on the image of list ufs-off-nfc), then the author's go; the board topic goes first
+
+Note
+: One patch on topic/walleye-board: the pn553 node at 0x28 with its interrupt gpio92, enable gpio116 and two pin states, in the form of the OnePlus 5's. The arm64 defconfig already has NFC_NXP_NCI_I2C=m, so no defconfig commit. From google-walleye-lab item walleye-parts-into-topics. dtbs_check not run (no dtschema on the lab machine): not known yet. OURS(walleye-nfc).
+
+Last update
+: 2026-11-30
