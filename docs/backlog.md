@@ -11992,5 +11992,14 @@ Note
 Opened
 : 2026-11-30
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : a packed Alpine root has no /etc/machine-id and packs twice equal; a systemd distribution's root keeps it empty; on walleye, dbus starts (google-walleye-lab walleye-root-messagebus-user)
+
+Rank
+: 1
