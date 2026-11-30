@@ -8501,3 +8501,27 @@ Rejected
 
 About
 : osfact-install-from-android
+
+---
+
+
+<a id="2026-11-30-osfact-part-built-and-landed"></a>
+### osfact part built and landed
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: Built osfact-part-unit (lab-tools #590) from design.md: part type with PartName newtype, tree lookup (device, distribution, commons; a name in two trees refused), compose (needs by Kahn order, ties by name; conflicts refused naming both), init, check of parts trees, schema part, --built. A programmer review found six defects (init tree failing check, same folder twice, repeated refusals, loop naming, unvalidated paths, control chars); fixed with tests before landing.
+
+Considered
+: Kahn order over DFS (needs first then name); a minimal OpenRC adapter inside compose until osfact-services-and-names-neutral; distribution key unpackaged for names with no package (neard) instead of an index lookup.
+
+Rejected
+: Reading docs' component list inside osfact (boundary: no outside base) - left as osfact-part-checks-against-bases; variants - own item.
+
+About
+: osfact-part-unit
