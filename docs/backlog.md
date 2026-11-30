@@ -11325,10 +11325,13 @@ Status
 : open
 
 Note
-: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro points 1-2 (the shape: research/agnostic-layer/2026-11-30/osfact-explained.md section 6). The part type with its generated schema and osfact check; osfact pack --image IMAGE.toml merging parts NixOS-style: lists add, a single value set two ways refused naming both parts, needs pulled once. Waits on the author's word on the decision. Key names are the builder's to settle; a qcom-modem-userland part shared by Qualcomm phones is the first shared one.
+: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro points 1-2, accepted by the author on a condition: the design note osfact-part-unit-design-note comes first, and this item builds on it (key names follow its words). The part type with its generated schema and osfact check; osfact pack --image IMAGE.toml merging parts NixOS-style: lists add, a single value set two ways refused naming both parts, needs pulled once. A qcom-modem-userland part shared by Qualcomm phones is the first shared one.
 
 Opened
 : 2026-11-30
+
+Blocked by
+: osfact-part-unit-design-note
 
 Needs
 : build
@@ -11420,6 +11423,9 @@ Note
 Opened
 : 2026-11-30
 
+Blocked by
+: osfact-part-unit-design-note
+
 Needs
 : research
 
@@ -11459,6 +11465,34 @@ Device
 
 Proof
 : walleye's display and NFC images pack from one generated ramdisk whose module list is the parts' union; the hand ramdisks retired
+
+About
+: agnostic-layer
+
+
+<a id="osfact-part-unit-design-note"></a>
+### osfact: the design note before any code - domain words, what makes a distribution, how parts fit what exists, worked examples, canon principles
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: The author's condition on decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro (his turn 2026-11-30-author-approves-osfact-parts-on-a-condition): the design is first researched and set down, taking the best of the world's experience, so that it fits cleanly and explains itself. A short design note in lab-tools (osfact/DESIGN.md is the suggestion; its home is the steward's to confirm), landed, and reviewed by the canon (programmer and steward subagents) before it lands. It (1) defines the domain words once - device, board, part, distribution, profile, image, package, service, firmware, file, health check - each with what it means, what it is not, and what NixOS, Yocto/OE, postmarketOS, Debian and mkosi call the same thing, and records each word choice in docs' vocabulary (practice 23); (2) says what makes a distribution - package format and names, init and service model, filesystem layout, users, kernel and boot conventions - and where each lives in osfact; (3) shows how it fits what exists - device.toml and its [layer], the kernel topics and proven list, the health suite, lpoco-layer packaging, procedures - so nothing is said twice; (4) gives worked examples: walleye's modem and NFC as parts, and the same parts mapped to Alpine and to Debian; (5) names the canon principles it follows. It starts from the explainer research/agnostic-layer/2026-11-30/osfact-explained.md and may amend the decision's points; osfact-part-unit and the remaining osfact rows build on it. A research lead holds it.
+
+Opened
+: 2026-11-30
+
+Needs
+: research
+
+Device
+: google-walleye
+
+Proof
+: the note on lab-tools' main covers points 1-5, with the programmer and steward reviews recorded on its pull request; each domain word has its vocabulary row in docs
 
 About
 : agnostic-layer

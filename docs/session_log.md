@@ -8315,3 +8315,21 @@ Rejected
 
 About
 : agnostic-layer
+
+---
+
+
+<a id="2026-11-30-author-approves-osfact-parts-on-a-condition"></a>
+### The author approves osfact's parts decision, on the condition of a researched design note first
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-11-30
+
+Done
+: Relayed by the Top Coordinator, the author's words verbatim (2026-11-30), on decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro: "I do, if the descission, and propesed design is itself done with a proper lookerout, research, consideration of whats best, with canons, software design and so on, then yes, all the domain language pieces, units considered, researched what makes a distro, the full picture is taken into the accound and seen how it all fits elegantly cleanly, selfexplanitory and so on ... just so we are sure we are striving for the best we can, and taking the best from world's experience". Orchestration recorded the approval with its condition and made the condition the first step of osfact-part-unit, before any code: osfact-part-unit-design-note (a researched design note, landed and reviewed by the canon), which osfact-part-unit and the remaining osfact rows wait on.
+
+About
+: agnostic-layer
