@@ -11260,10 +11260,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Part 2 of alpine-neard-packaged. osfact has only mirror+repositories of the distro (apk.rs root_tree), so neard (published at the lab-tools pages, https://linux-phone-oco.github.io/lab-tools/alpine/v3.24/lab-tools, key packaging/alpine/linux-phone-oco-lab-tools-20261117.rsa.pub) cannot be installed yet. Add [[repository]] url+key to the profile, then neard and neard-openrc to packages and the [[enable]]. Confirm the pages URL from the conveyor's front page first. First step: neard-v0.20 is delivered by the conveyor's own Packages run on main for that tag (the github-pages environment is main-only), as alpine-neard-packaged part 1 left it (lab-tools #561, #563); then the profile's extra repository and key, and the test root installs and enables neard.
+: Landed lab-tools #619 (osfact [[repository]] url+key_name+key: apk -X, key in work/keys copy, refused at read when key missing/cut, http, path name; never over a trusted key). tests/own_repository.rs; the test profile lists neard, neard-openrc and enables default/neard; ignored real build passed holding neard (61 s). Not done: the shared distributions/alpine/distribution.toml still says unpackaged=[neard] - item osfact-distribution-uses-our-repository.
 
 Opened
 : 2026-11-30
@@ -12003,3 +12003,31 @@ Proof
 
 Rank
 : 1
+
+
+<a id="osfact-distribution-uses-our-repository"></a>
+### osfact: the shared Alpine distribution takes our repository, so the nfc part's neard installs
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Part 3 of alpine-neard-packaged. #619 gave a profile [[repository]] (tests/fixtures/distros/alpine.toml has it); distributions/alpine/distribution.toml still lists unpackaged = [neard] and tests/parts.rs expects the nfc refusal. Add the same [[repository]] (url, key_name, key) there, drop unpackaged neard, make the nfc part's neard/neard-openrc map and its service link; the walleye pack and phone run are walleye's keeper's. Review finding left: the key placement sits in rootfs.rs, not behind PackageFormat (a second format would move it).
+
+Opened
+: 2026-11-30
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools test: check of walleye's parts with distributions/alpine/distribution.toml passes with the nfc part (neard no longer unpackaged); distribution_only still passes; pack of walleye lists neard and neard-openrc
+
+About
+: alpine-neard-packaged
