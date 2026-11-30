@@ -11282,3 +11282,34 @@ Rank
 
 About
 : test-layer
+
+
+<a id="osfact-design-review-for-the-author"></a>
+### Research: a design review of osfact written for the author - is it what we aimed for, and what to change - with a plain-language explainer and diagrams
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: The author's turn 2026-11-30 (session log 2026-11-30-author-osfact-design-review). Scope: osfact as it is on lab-tools main - its inputs and outputs, and how the device declaration, the distro profile and the parts fit - compared point by point with NixOS modules, Yocto/OpenEmbedded layers and machine features, postmarketOS device packages, mkosi, and Debian's tooling (debos, mmdebstrap). A plain verdict: does it meet the aim (decision 2026-11-27-osfact-own-rust-in-lab-tools: anyone builds their own distribution for a device from one neutral description, rather than one-off Python builders whose work serves one distribution), and what to change. How 'one proven part = one declared unit' should look. Delivered as a plain-language explainer for the author with diagrams, no assumed background (published as an artifact or doc, its link in the research row). One research lead, the capable model; the Top starts it after walleye's running builder. The part-as-unit item waits on its verdict.
+
+Opened
+: 2026-11-30
+
+Needs
+: research
+
+Device
+: google-walleye
+
+Proof
+: a research row with the explainer's link and the verdict; a decision (with what was rejected) on what osfact changes, if anything; backlog rows for the changes, and the part-as-unit item's shape
+
+Rank
+: 1
+
+About
+: agnostic-layer
