@@ -8545,7 +8545,7 @@ Considered
 : Review by the programmer agent: hashing moved into Rust, a pure difference function with a fast negative-control test, multiplicity kept, unreadable files named. A shared tests/common module is due on the third copy of fixtures() and scratch() (not done here).
 
 Rejected
-: Comparing the root image ext4 files: they differ by build time ids; the tar is the tree. Taking the profile as captured: it cannot build an aarch64 root with scripts on this host.
+: Comparing the ext4 images: the tar of the tree is what the build keeps and lists file by file (not measured whether the images are equal too). Taking the profile as captured: it cannot build an aarch64 root with scripts on this host.
 
 About
 : osfact-parts-root-measured-equal
