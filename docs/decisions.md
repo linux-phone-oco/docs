@@ -4367,7 +4367,7 @@ Tracked by
 ### 2026-11-30-osfact-declarations-stay-data-distribution-x-device
 
 Brief
-: Proposed by the design note, binding once the author reads it and chooses its §9: osfact's declarations stay TOML; an image is distribution x device; profile becomes distribution
+: Accepted by the author 2026-11-30 (keeps "part", §9 as recommended): osfact's declarations stay TOML; an image is distribution x device; profile becomes distribution
 
 Project
 : linux-phone-oco/lab-tools
@@ -4387,7 +4387,7 @@ Decision
 8. Homes: reference distributions in lab-tools osfact/distributions/; shared parts in lab-tools parts/; a lab's own in its parts/ (parts/lab/ for the lab's access and provision).
 
 Why
-: The author's condition (2026-11-30-author-approves-osfact-parts-on-a-condition) and his points 6-8. Research osfact-part-unit-design: PEP 518/621, Cargo with build.rs and xtask, and Zig's build.zig.zon all keep what a thing is as data and logic as code; CDK, cdk8s and argenv show code works when the data it emits is the contract. Parts and distributions are leaf values: data says them whole, porters of other devices and distributions write them without Rust, readers run nothing, an outside part runs no code on our host. Yocto (DISTRO x MACHINE), postmarketOS (device x UI) and mkosi profiles show distribution x device and variants need no program. Reviews by the canon's programmer and steward, all findings applied in the note.
+: The author's condition (2026-11-30-author-approves-osfact-parts-on-a-condition) and his points 6-8. Research osfact-part-unit-design: PEP 518/621, Cargo with build.rs and xtask, and Zig's build.zig.zon all keep what a thing is as data and logic as code; CDK, cdk8s and argenv show code works when the data it emits is the contract. Parts and distributions are leaf values: data says them whole, porters of other devices and distributions write them without Rust, readers run nothing, an outside part runs no code on our host. Yocto (DISTRO x MACHINE), postmarketOS (device x UI) and mkosi profiles show distribution x device and variants need no program. Reviews by the canon's programmer and steward, all findings applied in the note. The author, 2026-11-30, after reading the note: "i like the research, looks solid. use what the research recommends and proceed with directions, design the research have discovered" - so §9 is the note's recommendation: the unit keeps the word part and its six other uses are renamed.
 
 Rejected
 : A Rust program as the only source now: every porter pays a toolchain and Rust for leaf data, osfact a public API before any outside user, and an outside part becomes code we run - for gains the schema and osfact check already give. Both TOML and a program as equal doors from the start: two ways and two shapes before the first computed value. A configuration language (Nix, Nickel, Dhall, CUE, Pkl, KCL): the author's no. Conditions or templates in TOML: the same language grown by accident. image.toml per image: an image is the pair, a file per pair is N x M copies. Variants overriding values (based_on, nearer wins): inheritance, and it contradicts "a value set in one place". A shape check for a program now (syn, dylint, clippy, proc-macro, build.rs): designed with its first user (yagni). Top-level distributions/ in lab-tools: one crate per folder; the reference distributions leave with osfact.

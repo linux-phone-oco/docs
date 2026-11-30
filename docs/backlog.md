@@ -11330,9 +11330,6 @@ Note
 Opened
 : 2026-11-30
 
-Waits
-: the author: reads the osfact design note (lab-tools #584) and chooses its section 9
-
 Blocked by
 : osfact-part-unit-design-note
 
