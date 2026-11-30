@@ -11130,10 +11130,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: in-progress
+: done
 
 Note
-: Part 1 landed (lab-tools #561, #563): neard 0.20 + OpenRC script in packaging/neard, built, signed and really installed by the conveyor on aarch64 (run 46327336555, tag neard-v0.20, delivered by a manual Packages run on main: the github-pages environment takes main only, a pushed tag is refused). Part 2 open: see osfact-own-apk-repository.
+: Part 1: lab-tools #561, #563 (neard 0.20 + OpenRC script packaged, signed, delivered on Pages). Part 2: lab-tools #619 (osfact 0.18.0): osfact's [[repository]] with its key; the test profile installs neard and neard-openrc and enables default/neard, and the ignored real build holds neard - the proof. The shared Alpine distribution file taking the repository is osfact-distribution-uses-our-repository.
 
 Opened
 : 2026-11-29
@@ -12028,6 +12028,9 @@ Device
 
 Proof
 : lab-tools test: check of walleye's parts with distributions/alpine/distribution.toml passes with the nfc part (neard no longer unpackaged); distribution_only still passes; pack of walleye lists neard and neard-openrc
+
+Rank
+: 1
 
 About
 : alpine-neard-packaged
