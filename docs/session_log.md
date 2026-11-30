@@ -8477,3 +8477,27 @@ Rejected
 
 About
 : agnostic-layer
+
+---
+
+
+<a id="2026-11-30-osfact-install-from-android"></a>
+### osfact install starts from a phone in Android (from_android)
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: Failing test first (compile failure: no field, no method), then [install.from_android] read from device.toml, packed into the plan, run before step 1 through new Device::once (one try) and host (retried wait). Programmer review: probes and reboot must be single tries (a retried adb reboot and a 1 s probe kill gave false refusals), {serial} required in every argv, refusals tested, one argv_ok. Landed #587, read back from main.
+
+Considered
+: Putting the adb reboot in the way back's data; a Device method per adb/fastboot call.
+
+Rejected
+: A fixed adb reboot bootloader in code: the declaration says how a device reaches fastboot (the item's note). Retrying the reboot command: a side-effecting command is sent once.
+
+About
+: osfact-install-from-android
