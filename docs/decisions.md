@@ -4278,7 +4278,7 @@ About
 ### 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro
 
 Brief
-: Recommended for the author's word: osfact gains the part (one proven part = one declared unit) and image = device + distro + parts; the profile is only the distro
+: Accepted by the author 2026-11-30 on a condition (a researched design note first): osfact gains the part (one proven part = one declared unit) and image = device + distro + parts; the profile is only the distro
 
 Project
 : linux-phone-oco/lab-tools
@@ -4287,7 +4287,7 @@ Date
 : 2026-11-30
 
 Decision
-: A recommendation for the author's word (his turn 2026-11-30-author-osfact-design-review). Amends 2026-11-27-osfact-own-rust-in-lab-tools in its inputs; the engine (format adapters, boot adapters, rootless reproducible root, install plan, schemas, boundary) stays as it is.
+: Accepted by the author 2026-11-30 (his turn 2026-11-30-author-approves-osfact-parts-on-a-condition) on a condition: the design is first set down in a researched design note - domain words, what makes a distribution, how it fits what exists, worked examples, the canon principles - landed and reviewed by the canon (backlog osfact-part-unit-design-note), and the points below build on it and may be amended by it. Recommended in his turn 2026-11-30-author-osfact-design-review. Amends 2026-11-27-osfact-own-rust-in-lab-tools in its inputs; the engine (format adapters, boot adapters, rootless reproducible root, install plan, schemas, boundary) stays as it is.
 1. One proven part = one declared unit: a part file (osfact's type and schema, osfact check) lists once what one proven piece of hardware needs - kernel topics (in the proven list), early modules, firmware sources, packages by neutral name, services by name, files, health check ids (lab-tools health suite), the run that proved it, and the parts it needs. A part shared by a SoC family (qcom-modem-userland: rmtfs, qrtr, tqftpserv, pd-mapper) is one part named by each device's part. A part without a proving run is a try, not proven.
 2. An image is a device, a distro and a list of parts (image.toml; osfact pack --image). Parts merge as NixOS modules do: lists add up, a single value set two ways is refused naming both parts, needs are pulled once. The kernel is the proven list of the parts' topics; the ramdisk is generated from the parts' early modules (no hand ramdisk per combination); after an install the listed parts' health checks run.
 3. The distro profile is only the distro: format, release, mirror, keys, init, base set, and a map from neutral package names to its own. One alpine.toml in lab-tools serves every device; walleye's rootfs/osfact-alpine.toml is split into its parts and the lab's part.
