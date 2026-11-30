@@ -185,21 +185,6 @@ Condenses
 ### Row 13
 
 About
-: agnostic-layer
-
-Date
-: 2026-11-19
-
-Says
-: A distro-agnostic device layer: each phone's kernel, dtb, firmware, UCM, config and boot glue described once and packaged for any base. Recommended, waiting on the author's word (decision 2026-11-19-device-layer-declared-once): device.toml gains [layer], typed in lpoco-manifest; lpoco layer pack makes apk, deb, rpm or archlinux through nfpm; everything per device is generated, only a kernel scriptlet, a boot trigger, a token-map column and a conveyor lane are kept per base. apk first (surya stays on Nura), deb second (the author's leaning), rpm and archlinux when asked; the base becomes a choice of repository once the deb installs and boots. Upstream first per piece: kernel and dts to Linux, firmware extracted from the phone or sent to linux-firmware, UCM to alsa-ucm-conf, walleye's boot glue to qcom-phone-utils; Nura only by the author's hand. Prior art: Asahi ships five distributions by one upstream Makefile and thin hand recipes (research device-layer-agnostic-prior-art). The failing test test-layer-apk-and-deb.sh fails today; 14 items unranked, first layer-table-in-manifest with lpoco-layer-pack (research agnostic-layer-how-it-stands).
-
-Condenses
-: 2026-11-19-device-layer-declared-once, 2026-11-19-research-agnostic-layer, agnostic-layer-how-it-stands, device-layer-agnostic-prior-art
-
-
-### Row 14
-
-About
 : agent-folder
 
 Date
@@ -212,7 +197,7 @@ Condenses
 : 2026-11-17-a-backlog-item-names-its-device, 2026-11-17-agent-folder, 2026-11-17-briefs-in-head-form-for-the-stored-starts, 2026-11-17-briefs-restored, 2026-11-17-ideal-agent-upstream, 2026-11-17-orchestration-3-start, 2026-11-18-briefs-name-intents, 2026-11-18-class-question-places, 2026-11-19-ready-is-the-go, 2026-11-19-research-stale-clones, 2026-11-19-roles-read-origin-main-not-shared-clones, 2026-11-19-running-is-not-moving, 2026-11-20-orchestration-pause, 2026-11-22-orchestration-pause-for-structure-review, 2026-11-25-docs-own-build-items-the-site-its-checks-go-to, 2026-11-28-a-hand-off-starts-on-the-report, 2026-11-28-bump-prs-land-without-a-session, coordinator-how-it-stands, flow-gaps-from-a-working-piece-to-the-phone, orchestration-2026-11-17-evening, orchestration-2026-11-17-late, orchestration-2026-11-17-night, orchestration-2026-11-18-morning, orchestration-how-it-stands, orchestration-renewed-2026-11-18-host-060, orchestration-renewed-2026-11-18-suspend-cycle, stale-clones-how-it-stands, stale-clones-where-roles-read, start-weight-measured
 
 
-### Row 15
+### Row 14
 
 About
 : test-layer
@@ -225,3 +210,18 @@ Says
 
 Condenses
 : 2026-11-19-hardware-test-layer, 2026-11-19-research-test-layer, 2026-11-28-test-image-boots-its-root-by-a-real-init, test-image-stack-whole-our-harness-vs-standard, test-layer-how-it-stands, test-layer-landscape, test-layer-sxmo-cost-measured
+
+
+### Row 15
+
+About
+: agnostic-layer
+
+Date
+: 2026-11-30
+
+Says
+: A distro-agnostic device layer: each phone described once, any base built from it. The device layer (decision 2026-11-19-device-layer-declared-once: [layer] in device.toml, lpoco layer pack per format through nfpm) and osfact (decision 2026-11-27-osfact-own-rust-in-lab-tools: device declaration + distro profile + parts -> boot image, root and install.toml, rootless, reproducible, apk and android-bootimg adapters, released to 0.7.2) carry it. Review 2026-11-30 for the author (research osfact-design-review, explainer research/agnostic-layer/2026-11-30/osfact-explained.md): the engine meets the aim, the description not yet - no part exists as a unit, the distro profile carries walleye's parts and the lab's access, services are OpenRC paths and packages Alpine names, only apk is built. Recommended for the author's word (decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro): one proven part = one declared unit, image = device + distro + parts, the profile only the distro; first item osfact-part-unit, then osfact-profile-is-only-the-distro, osfact-services-and-names-neutral, osfact-ramdisk-from-parts, osfact-install-scripts-under-qemu; Debian (osfact-root-deb, osfact-walleye-two-distros) proves neutrality.
+
+Condenses
+: 2026-11-19-author-yes-device-layer-declared-once, 2026-11-19-device-layer-declared-once, 2026-11-19-layer-pack-slice-11-kernel-cmdline-d, 2026-11-19-research-agnostic-layer, 2026-11-27-author-image-factory-any-distro, 2026-11-27-author-os-factory-any-device, 2026-11-28-author-accepts-osfact, 2026-11-28-author-focus-osfact, 2026-11-28-author-osfact-data-intelligible, 2026-11-28-every-family-member-includes-osfact, 2026-11-28-osfact-is-first-released-with-the-walking, 2026-11-28-osfact-receiver-job-control, 2026-11-28-osfact-s-tables-in-device-toml-are-read-and, 2026-11-28-release-family-skipped-members, 2026-11-30-author-osfact-design-review, 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro, 2026-11-30-research-osfact-design-review, agnostic-layer-how-it-stands, device-layer-agnostic-prior-art, osfact-design-review

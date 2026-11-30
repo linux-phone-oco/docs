@@ -9040,3 +9040,94 @@ Year
 
 Takes
 : Argon2id (1 GB, t=8) derivation of an ed25519 OpenPGP key from passphrase and user ID salt; fixed creation time needed; epoch 0 triggers a GnuPG expiry bug; -c checks the Key ID
+
+
+<a id="nixos-writing-modules"></a>
+### NixOS manual: Writing NixOS Modules
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://nixos.org/manual/nixos/stable/#sec-writing-modules
+
+Takes
+: a part as one module; lists merge, a value set two ways is refused
+
+
+<a id="nixos-hardware"></a>
+### nixos-hardware: a NixOS module per device
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://github.com/NixOS/nixos-hardware
+
+Takes
+: device profiles as modules, NixOS only
+
+
+<a id="yocto-features"></a>
+### Yocto reference: machine and distro features
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://docs.yoctoproject.org/ref-manual/features.html
+
+Takes
+: machine / distro / image kept apart
+
+
+<a id="yocto-kernel-metadata"></a>
+### Yocto kernel-dev: advanced metadata (.scc features)
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://docs.yoctoproject.org/kernel-dev/advanced.html
+
+Takes
+: a kernel feature is patches + a config fragment as one unit (KERNEL_FEATURES)
+
+
+<a id="pmos-deviceinfo"></a>
+### postmarketOS wiki: deviceinfo reference
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://wiki.postmarketos.org/wiki/Deviceinfo_reference
+
+Takes
+: a device as device-* package + deviceinfo; apk-bound
+
+
+<a id="pmaports-modem"></a>
+### pmaports modem/: msm-modem, rmtfs, tqftpserv, pd-mapper
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://gitlab.postmarketos.org/postmarketOS/pmaports/-/tree/master/modem
+
+Takes
+: a part shared by many phones is one package
+
+
+<a id="apkbuild-5-install-if"></a>
+### APKBUILD(5): default_openrc and install_if
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://github.com/alpinelinux/abuild/blob/master/APKBUILD.5.scd
+
+Takes
+: -openrc subpackages install themselves when openrc is present

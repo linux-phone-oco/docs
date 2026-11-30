@@ -8291,3 +8291,27 @@ Done
 
 About
 : agnostic-layer
+
+---
+
+
+<a id="2026-11-30-research-osfact-design-review"></a>
+### Research: osfact design review for the author
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-11-30
+
+Done
+: Read osfact on lab-tools main c77a6b7 (0.7.2), its decisions, and walleye's use (device.toml, rootfs/osfact-alpine.toml, build/initramfs-osfact-*); compared with NixOS modules, Yocto, postmarketOS, mkosi, debos, mmdebstrap and OpenWrt's Image Builder. Explainer research/agnostic-layer/2026-11-30/osfact-explained.md; research osfact-design-review; decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro for the author's word; five change rows in lab-tools, osfact-part-unit first.
+
+Considered
+: Whether osfact's engine should change: no - its cut (format adapters, boot adapters, data) is the world's best one.
+
+Rejected
+: Adopting NixOS or Yocto's description language; parts as distro packages first (format-bound); keeping per-device profiles.
+
+About
+: agnostic-layer
