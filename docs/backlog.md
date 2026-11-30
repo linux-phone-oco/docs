@@ -11860,3 +11860,34 @@ Proof
 
 About
 : agnostic-layer
+
+
+<a id="osfact-parts-root-measured-equal"></a>
+### osfact: walleye's root built from its composed parts measured equal, file for file, to today's profile build
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left not measured by osfact-part-unit (lab-tools #590, osfact 0.13.0): its proof checks that the composed profile equals today's, but the ignored real build test was not run, so the root tree's equality is not known yet. Run it on the lab host (it needs the network and the user-namespace build); a difference found is the next fix, named by its files.
+
+Opened
+: 2026-11-30
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: the ignored real-build test, comparing the root from walleye's composed parts with today's profile build, passes on the lab host, with its run recorded
+
+Rank
+: 1
+
+About
+: agnostic-layer
