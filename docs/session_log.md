@@ -8645,3 +8645,27 @@ Rejected
 
 About
 : osfact-services-and-names-neutral
+
+---
+
+
+<a id="2026-11-30-osfact-generates-the-ramdisk-from-the-parts"></a>
+### osfact generates the ramdisk from the parts
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: Built [ramdisk] in parts, its join in compose and osfact ramdisk now (ramdisk.rs, tests/ramdisk_from_parts.rs), review by the programmer (checks moved to compose, spec-fixed paths refused), landed as lab-tools #609.
+
+Considered
+: The list under the neutral name early-modules.list, not the hand ramdisk's display-modules.list; the busybox skeleton as the core part's files and a link, not in osfact.
+
+Rejected
+: A fixed busybox/sh skeleton in osfact (a device value in the tool); retiring walleye's hand ramdisks here (a device base is not mine to change).
+
+About
+: osfact-ramdisk-from-parts

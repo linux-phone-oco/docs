@@ -11455,10 +11455,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Decision 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro point 2. Retires google-walleye-lab build/initramfs-osfact-display, -nfc, -display-nfc as the parts' modules lists take their place.
+: lab-tools part landed (#609, main 91d2553): a part's [ramdisk] (modules, file, link), compose joins them, osfact ramdisk now --release writes ramdisk.spec and early-modules.list; proof osfact/tests/ramdisk_from_parts.rs (core+display parts = the hand display ramdisk's spec and list, from captures). Left, walleye's lane: add [ramdisk] to its parts, display-load reads /early-modules.list (hand one: /display-modules.list), build the images from the generated spec, retire build/initramfs-osfact-display, -nfc, -display-nfc; after the next osfact release.
 
 Opened
 : 2026-11-30
