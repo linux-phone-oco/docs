@@ -8669,3 +8669,27 @@ Rejected
 
 About
 : osfact-ramdisk-from-parts
+
+---
+
+
+<a id="2026-11-30-osfact-passes-over-a-parts-folder-s-readme-md"></a>
+### osfact passes over a parts folder's README.md
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-11-30
+
+Done
+: Test first (failed on 0.16.0 with the real parts/README.md), then tree::files skips README.md; docs rule and refusal text say so; scratch test pins that readme.md still refuses. programmer review applied. Landed #613.
+
+Considered
+: README.md only at the parts root; any depth chosen (a map in each README)
+
+Rejected
+: A changelog line by hand: release-plz writes it from the fix commit
+
+About
+: osfact-commons-readme-refused
