@@ -12140,3 +12140,34 @@ Rank
 
 About
 : image-factory-any-distro-any-phone
+
+
+<a id="bringup-on-the-composed-base"></a>
+### Bring-up on the composed base: each walleye bring-up adds one part to the last proven composition, plus an on-phone check suite silent when well
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: The author's question of 2026-12-01 (session log 2026-12-01-author-asks-bringup-on-the-composed-base). Each bring-up adds one part to the last proven composition (kernel: mainline + carried series + proven topics; root: osfact parts, distribution x device), so everything brought up stays up; a small on-phone check suite over all proven parts gathers logs and status, is silent when all is well and notifies the lab on a change; attended steps prompt the person on the phone's own screen. First what is (walleye's proven list, parts-into-topics images, osfact parts, the health watch, procedures, the run 14/18/19 images), then look around (postmarketOS device packages and testing, KernelCI/LAVA test jobs, Mobian/Droidian, Android VTS per-part regression); ends in a decision, backlog for walleye and lab-tools, a failing test, and whether walleye's queued touch and modem items are re-ordered. A research lead on the most capable model.
+
+Opened
+: 2026-12-01
+
+Needs
+: research
+
+Device
+: google-walleye
+
+Proof
+: a decision recorded, backlog filed for walleye and lab-tools, and a failing test that names the composed-base check
+
+Rank
+: 1
+
+About
+: bringup

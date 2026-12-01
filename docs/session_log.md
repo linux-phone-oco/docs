@@ -9170,3 +9170,23 @@ Considered
 
 About
 : osfact-layer-packing-seam
+
+---
+
+
+<a id="2026-12-01-author-asks-bringup-on-the-composed-base"></a>
+### The author asks: bring up on the composed base, with an on-phone check suite
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-01
+
+Done
+: The author, 2026-12-01, after walleye run 19 (relayed verbatim in part by the Top Coordinator): "why dont we run a small research on how things currently are ? ... we have a good design for osfact, that allows us to compose distro image, and we have a proper kernel composition. why not use it for bringing up as well ? ... that approach of using only the thing we are trying to bring up was relevant when we had nothing to work upon, now we do ... always add ontop of a working recepies, working composition of osfact so everything that was bringed up before stays up, and we can start supplying little test procedures on the phone, that will gather relevant logs, statuses and info on all that was made working, to monitor and notify lab if anything goes out of place, and silent on ok. ... that was our direction, we just had weaker tooling and weaker organizing system before. again, to look around, research, consider."
+
+Recorded by orchestration; a research lead is queued for the next lab-tools slot: bringup-on-the-composed-base.
+
+About
+: bringup
