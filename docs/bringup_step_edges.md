@@ -3801,3 +3801,18 @@ Kind
 
 Why
 : a complete phone's storage runs at the speed its SoC supports (2026-11-19)
+
+
+### Row 254
+
+Step
+: modem-file-services
+
+Requires
+: storage-readonly
+
+Kind
+: hard
+
+Why
+: rmtfs serves the modem's EFS from the modemst1/modemst2/fsg/fsc partitions on the storage (walleye run 22, UFS off: rmtfs served only a ramdisk copy and refused modem_fsg_oem_1/2; research walleye-modem-run-22-last-words)
