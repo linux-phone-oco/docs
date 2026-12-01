@@ -8759,3 +8759,27 @@ Done
 
 About
 : agent-folder
+
+---
+
+
+<a id="2026-12-01-distribution-takes-our-repository"></a>
+### The shared Alpine takes our repository
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: osfact-distribution-uses-our-repository: [[repository]] moved into distributions/alpine/distribution.toml, neard no longer unpackaged, proof test seen failing then passing, design.md updated; lab-tools #623, read back from main.
+
+Considered
+: Reviewer: key text in three copies; pinned the distribution's key to the packaging file by include_str. unpackaged field now used only by a test: left to its owner.
+
+Rejected
+: Editing the CHANGELOG by hand (release-plz writes it).
+
+About
+: alpine-neard-packaged
