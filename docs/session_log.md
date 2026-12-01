@@ -9319,3 +9319,27 @@ Rejected
 
 About
 : health-lift-composed-base-check
+
+---
+
+
+<a id="2026-12-01-health-once-after-boot-under-openrc"></a>
+### health once after boot under OpenRC
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: after-boot command with argenv, OpenRC script, -openrc subpackage, tests; programmer review fixed: pidfile for stop, log file, test that the wait really waits, sh -n of the script; licence check caught the missing SPDX line
+
+Considered
+: a pure shell wait in the script (untestable on the host); command_background like neard (shows crashed after exit - same issue remains, unverified)
+
+Rejected
+: a Python or shell-logic wait: the wait and run are Rust, tested with the runner pointed at a fake
+
+About
+: health-openrc-after-boot
