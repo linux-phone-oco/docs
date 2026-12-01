@@ -8741,3 +8741,21 @@ Rejected
 
 About
 : osfact-own-apk-repository
+
+---
+
+
+<a id="2026-12-01-orchestration-lanes-hand-slot-directly"></a>
+### Lanes hand the slot to each other directly
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-01
+
+Done
+: Recorded the decision 2026-12-01-lanes-hand-the-slot-to-each-other-directly: walleye and lab-tools pass the slot without the Top
+
+About
+: agent-folder
