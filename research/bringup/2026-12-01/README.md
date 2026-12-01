@@ -104,3 +104,35 @@ guides a person on the device's own screen from an open, scriptable test - Andro
 | D | Adopt LAVA (or KernelCI's lab) as the runner | large | Python dispatcher (practice 21); a farm's machinery for one phone; rejected before (2026-11-17-health-checks-shell-and-rust, 2026-11-28-test-image-boots-its-root-by-a-real-init) | LAVA job results |
 
 Chosen: B, first step the touch composed run (walleye-touch-composed-guided-run) whose list becomes proven/1.
+
+## 5. The essentials not on the base: UFS, charger, fuel gauge (added at the Top's question)
+
+The author, 2026-12-01 (relayed verbatim by the Top): "we dont work with "one-offs" images, we have no need to,
+dont we ? ... all we care about is the speciffic kernel work, drivers that made that possible, a patch/branch/topic
+with it, with ability to compose it into a working rolling base". So image U-d5 (walleye
+walleye-install-ufs-root-display-image, built 2026-11-23, never booted) retires unbooted; the question is only
+where each part's kernel work stands and what keeps it from the rolling base. Read from the fork
+(linux-phone-oco/linux) and walleye's kernel/topics.toml on 2026-12-01:
+
+| Part | Proven | Where its kernel work is | Topic? | On the base? | What is missing |
+|---|---|---|---|---|---|
+| Charger (smb2, qcom_smbx) | walleye-charger-smb2 done (image c1) | the charger node, its battery and the TPS61099 boost pin are in topic/walleye-board's dts | yes (the board) | yes, once [lists.proven] exists (board first) | a health check on the phone (charger-online: a USB power_supply, online follows the cable); today only the host's charger-check.sh reads saved phone text |
+| Fuel gauge (PMI8998 FG gen3, RFC 2025-11-24) | walleye-fuel-gauge done (fg1, 2026-11-19) | topic/walleye-fuel-gauge-rfc (others' patches, carried) | yes | no: only on the old ufs-on list, never on a board list | join [lists.proven] by kernel propose with a phone health check (battery-capacity: capacity and voltage_now within 100 mV of fastboot's reading) |
+| UFS | walleye-ufs-readonly done (z11); the card read with Android's path (stage 2) | topic/ufs-match-android: 6 commits (UFS_RESET gpio, PHY tables by host revision, the card's one quirk and the purge guard, DME give-back, revision hand-over, read-only register print); the Hynix quirks are an archive tag | yes, but not on topic/walleye-board | no: the board says UFS off (decision 2026-11-19-walleye-ufs-off-by-a-gate); the node enable, reset-gpios, the always-on l26 and the gear-3 operating points live in dt/msm8998-google-walleye-ufs-match.dtso and build/walleye-ufs-root.config | the UFS part of walleye-parts-into-topics: the board's UFS node and its enable (and the OPP table that holds HS-G3 under load, research walleye-ufs-opp-g3-needs-201mhz) into the topic on the board; then the UFS-off gate becomes a part's check, not a refusal of every image |
+
+**What stops the rolling base from carrying them**: no [lists.proven] yet (walleye-proven-list); no on-phone
+checks for charger and fuel gauge; UFS's board half outside its topic. None is a missing driver.
+
+**The author's stage go for UFS** (per stage, not per step; never bootloader, GPT written by our code, erase or
+purge): the first UFS-on run of the composed base - [lists.proven] + topic/ufs-match-android, RAM-booted, UFS
+read-only, the suite and bootchain read-back passing; then the rw write of our root to the spare slot's system
+partition by the existing one-command procedure (walleye-install-rw-write-procedure). The A/B slots are the
+fallback: Android stays on one slot; our boot and root go to the other; set_active tries it and the bootloader's
+retry count falls back to Android by itself; marking the slot successful writes GPT attribute bits and needs the
+author's yes.
+
+**Why the lane moved to display, NFC and touch while U-d5 waited**: the records show U-d5's try waiting on the
+author's look and go from 2026-11-23, and on system_a being written with rootfs v4; meanwhile the author's focus
+went to osfact (2026-11-28-author-focus-osfact) and the kernel work was reorganised into topics
+(2026-11-29-walleye-kernel-work-in-topics-one-proven-list), whose parts-into-topics took display, NFC, touch and
+modem first because their runs need no stage go. UFS was left last in that item - the one part whose run does.
