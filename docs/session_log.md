@@ -9232,3 +9232,24 @@ Rejected
 
 About
 : bringup
+
+---
+
+
+<a id="2026-12-01-author-asks-where-everything-currently-is"></a>
+### The author asks for a drawn map of where everything currently is
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-01
+
+Done
+: The author, 2026-12-01, verbatim (relayed by the Top Coordinator): "can it also draw diagrams in .md like it did before, for a where-everything-currently-are.md on the docs (i like how another agent did diagram in .md) that will show all of our systems and their relations, (latest, the best way) and our latest flows, again the best way, what we have and what it is for, what it gives, and how what it gives is used further in the flow and sideartifacts like working usable machine (smartphone) systems and so on". Made by the composed-base research lead: research/bringup/2026-12-01/where-everything-currently-is.md (mermaid, in the style of research/agnostic-layer/2026-11-30/osfact-explained.md): the systems and their relations, a table of each system's purpose, product, next user and state (works, built not joined, designed) read from docs, google-walleye-lab and lab-tools main, the flows (conveyor, bring-up on the composed base, kernel to proven list, image to phone and back with the A/B fallback, upstream, records), the products, and what is not joined yet; linked from MAP.md.
+
+Considered
+: A file at the repository root as he named it: the root's files are the steward's; the research folder holds material and MAP.md points to it.
+
+About
+: bringup
