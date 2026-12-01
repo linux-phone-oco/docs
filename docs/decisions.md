@@ -4431,3 +4431,31 @@ Rejected
 
 About
 : agnostic-layer
+
+
+<a id="2026-12-01-lanes-hand-the-slot-to-each-other-directly"></a>
+### 2026-12-01-lanes-hand-the-slot-to-each-other-directly
+
+Brief
+: The walleye and lab-tools lanes hand the slot to each other directly: walleye messages orchestration, orchestration messages walleye's coordinator; the Top is out of the hand-off path
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-01
+
+Decision
+: When walleye's turn ends, walleye's coordinator sends orchestration 'Slot passed: ...'; orchestration starts the lab-tools builder on its top ready row. When the lab-tools builder ends and its release is read back with assets, orchestration sends walleye's coordinator one line: 'Slot passed: lab-tools' turn ended (<PR>); walleye's turn. Start walleye's next row.' and nothing else to it (orchestration's message pause is lifted for that line only). End-of-turn reports still reach the Top Coordinator, which verifies on GitHub and pings the author on milestones. The lanes waker runs every 30 minutes as a backup.
+
+Why
+: The author accepted the Top Coordinator's recommendation on 2026-12-01, after the relay through the Top stalled twice. One agent at a time still holds (2026-11-24-one-agent-at-a-time); the hand-off starts on the report (2026-11-28-a-hand-off-starts-on-the-report-amended-the).
+
+Rejected
+: Relaying the slot through the Top Coordinator: it stalled twice when its notes were held, leaving both lanes idle. The waker alone: its interval is the gap (flow-gaps-from-a-working-piece-to-the-phone found most long gaps waited on it).
+
+About
+: agent-folder
+
+Research
+: flow-gaps-from-a-working-piece-to-the-phone
