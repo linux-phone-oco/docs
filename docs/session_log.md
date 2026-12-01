@@ -9409,3 +9409,21 @@ Rejected
 
 About
 : osfact-layer-packing-seam
+
+---
+
+
+<a id="2026-12-01-docs-schema-row-is-the-ask"></a>
+### A docs schema row the owner files is its own go for a builder
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-01
+
+Done
+: The lab-tools builder skipped bringup-steps-done-on-the-base (rank 5) because docs' schema is orchestration's, so a builder-ready row could never be built. builder.md and AGENTS.md now say a docs row with --needs build that orchestration filed or ranked is that ask, granted: a builder may change the schema, records/ and queries/ for it; the briefs stay orchestration's.
+
+About
+: agent-folder
