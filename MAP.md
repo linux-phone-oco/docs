@@ -10,6 +10,9 @@ linux-phone-oco brings mainline Linux to phones, one piece of hardware at a time
 This page says where each thing lives. If something is not where this page says, the page or the thing is
 wrong: tell the steward.
 
+The same project drawn - its systems, flows and products, each marked working or designed, as of 2026-12-01:
+[`research/bringup/2026-12-01/where-everything-currently-is.md`](research/bringup/2026-12-01/where-everything-currently-is.md).
+
 ## The repositories (github.com/linux-phone-oco)
 
 | repository | what it holds |
