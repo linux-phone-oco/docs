@@ -9190,3 +9190,21 @@ Recorded by orchestration; a research lead is queued for the next lab-tools slot
 
 About
 : bringup
+
+---
+
+
+<a id="2026-12-01-author-research-looks-inside-first"></a>
+### The author: the composed-base research looks at our own project first
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-01
+
+Done
+: The author, 2026-12-01, amending the research on bring-up on the composed base (relayed verbatim by the Top Coordinator): "it should look around not only at that but at our own project, we have moved towards more than once, and its important to understand where things are in our organizing, again we already parts of that research earlier, so need to have awareness of them and of how our systems and directions are". The research's first and largest part is now inside our own project: earlier steps toward this direction, and how our organizing works now. The outside look comes after. Its decision says what it continues and what it changes, citing those records.
+
+About
+: bringup
