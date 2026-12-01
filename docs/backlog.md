@@ -12673,3 +12673,34 @@ Rank
 
 About
 : agent-folder
+
+
+<a id="lab-tools-apks-follow-releases"></a>
+### lab-tools' apks follow its releases by themselves: pkgver and sha512 set and the Packages job run on each release tag, no hand bump
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by lab-tools #695: lpoco-console-scale's APKBUILD carries pkgver and the archive's sha512 by hand, and the Packages job runs only by hand (run 46757941825 on lpoco-ffs-acm-v0.59.13). So the apk in alpine/v3.24/lab-tools lags main after every release (no-manual-steps). Make the release itself set them (from the tag and its asset's sha256/sha512) and trigger Packages on the tag, for every apk lab-tools ships (neard and the rest).
+
+Opened
+: 2026-12-01
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: after a lpoco-ffs-acm release with no hand step, the signed index lists lpoco-console-scale at that release's version
+
+Rank
+: 5
+
+About
+: lpoco-console-scale-delivered
