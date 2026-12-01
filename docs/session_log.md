@@ -9427,3 +9427,27 @@ Done
 
 About
 : agent-folder
+
+---
+
+
+<a id="2026-12-01-lab-tools-builder-a-bring-up-step-is-done-only"></a>
+### lab-tools-builder: a bring-up step is done only on the proven list
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-01
+
+Done
+: Step record takes --topic; a done claim of a topic needs --proven-on proven/N and the topic in [lists.proven] of kernel/topics.toml; topic carried into step_status by the feed. Proof test seen failing, then passing; review fixes: regex anchored and key-order tolerant, topic trimmed (docs #1149).
+
+Considered
+: Reading the proven list from kernel/topics.toml in the record, so the base refuses at record.
+
+Rejected
+: A docs-side rule over step_status: the feed copies hand-written files and docs has no proven list; a topic on the generic bringup_steps row: topics are per device.
+
+About
+: bringup-steps
