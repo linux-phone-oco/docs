@@ -9295,3 +9295,27 @@ Rejected
 
 About
 : osfact-image-says-its-composition
+
+---
+
+
+<a id="2026-12-01-composed-base-check-lifted-into-the-health-suite"></a>
+### composed-base check lifted into the health suite
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: Lifted walleye's composed-base check into lpoco-health's suite (lab-tools #672); the kernel mark is the device's value, a phone declaring none skips (not known yet); osfact's fixture copy removed, its test runs the suite check.
+
+Considered
+: Hardcoding -proven- in the suite (rejected below); checking only osfact's composition file.
+
+Rejected
+: A hardcoded -proven- mark: it is walleye's name; a device value in health.env says it per phone. Failing on phones with no mark: a phone that declares no composed base is not known yet, not broken.
+
+About
+: health-lift-composed-base-check
