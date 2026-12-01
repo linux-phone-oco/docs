@@ -12121,7 +12121,7 @@ Status
 : in-progress
 
 Note
-: Stage 1 (#641) and 2a (#643) landed: osfact::nfpm holds the neutral package model; debian, fedora, archlinux distribution files (table-only) beside alpine; layer reads dependency form, boot tools and export target from them. Stage 2b, shape decided 2026-12-01 (2026-12-01-osfact-package-behaviour-names-a-mechanism): replace the Format branches in packages(), add_boot_trigger, stale, export_tree, file_name with typed [package] keys naming a mechanism (initramfs tool, boot_trigger kind, firmware kind, first_install) and a file_name template; init glue from the distribution's init declaration; unknown mechanism refused at read. Then move layer/tests of moved code into osfact/tests, and add osfact-level tests of materialize, kernel_package, outside_links, bootimg_script.
+: Stage 1 (#641), 2a (#643) and 2b-file_name (#647) landed: a package's file name and release are the distribution's [package] file_name template, release and [package.arch] (read in one pass, refused at read when wrong). Left of 2b: replace the remaining Format branches in packages(), add_boot_trigger, stale and export_tree with typed keys naming a mechanism ([package.initramfs] tool, [package.boot_trigger] kind, [package.firmware] kind, first_install), init glue from the distribution's init declaration, unknown mechanism refused at read (decision 2026-12-01-osfact-package-behaviour-names-a-mechanism). Then move layer/tests of moved code into osfact/tests and add osfact tests of materialize, kernel_package, outside_links, bootimg_script.
 
 Opened
 : 2026-12-01

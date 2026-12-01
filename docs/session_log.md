@@ -9005,3 +9005,27 @@ Done
 
 About
 : agent-folder
+
+---
+
+
+<a id="2026-12-01-osfact-file-name-template"></a>
+### osfact file_name template, stage 2b first slice
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: lab-tools #647: Format::file_name_for and APK_RELEASE became [package] file_name/release/[package.arch] in the four distribution files; osfact/tests/package_file_name.rs seen failing first (names from layer/tests/pack.rs 427-440). Programmer review found a re-substitution of values, a stray } passing and unchecked arch words: fixed by one-pass form_parts shared by check and file_name.
+
+Considered
+: Doing all of 2b in one change: too large for one reviewed landing; cut by mechanism, the value-form first.
+
+Rejected
+: Chained str::replace for the placeholders: a name or version containing {arch} is rewritten again.
+
+About
+: osfact-layer-packing-seam
