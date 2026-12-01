@@ -17,7 +17,9 @@ mkdir -p "$tmp/remote/o/base/main/data" "$tmp/base/data" "$tmp/base/records"
 { echo "[tables]"; awk '/device:begin/ { on = 1 } on { print } /device:end/ { on = 0 }' device-layer/tables.toml; } > "$tmp/base/tables.toml"
 cp device-layer/records/step.sql "$tmp/base/records/"
 (cd "$tmp/base" && tad r step --step shell-on-console --status done --proof tests/host/shell.sh --run run-7 --proven-on abc123 --notes "over the gadget" --updated 2026-01-02 > /dev/null
-	tad r step --step uart-console --status open --notes "waits the cable" > /dev/null)
+	tad r step --step uart-console --status open --notes "waits the cable" > /dev/null
+	tad r step --step panel-lit --status partial --topic topic/walleye-panel-s6e3fa5 --notes "on its topic" > /dev/null)
+
 cp "$tmp/base/data/steps.json" "$tmp/remote/o/base/main/data/steps.json"
 printf '%s\n' '{"step":"no-such-step","status":"done","proof":"p","run":"r","proven_on":null,"notes":null,"updated":"2026-11-18"}' \
 	'{"step":"kernel-reaches-init","status":"works","proof":null,"run":null,"proven_on":null,"notes":null,"updated":"2026-11-18"}' \
@@ -37,6 +39,7 @@ out=$(feed) || fail "the feed does not run on a base with steps = 1: $out"
 [ "$(q "SELECT status || '|' || proof || '|' || run || '|' || proven_on || '|' || notes || '|' || updated FROM step_status WHERE device_id = 'google-walleye' AND step_id = 'shell-on-console'")" = "done|tests/host/shell.sh|run-7|abc123|over the gadget|2026-01-02" ] \
 	|| fail "the claim of shell-on-console is not read as claimed (an old claim lapses, or a field is lost)"
 [ "$(q "SELECT status FROM step_status WHERE device_id = 'google-walleye' AND step_id = 'uart-console'")" = open ] || fail "an open claim is not read"
+[ "$(q "SELECT topic FROM step_status WHERE device_id = 'google-walleye' AND step_id = 'panel-lit'")" = topic/walleye-panel-s6e3fa5 ] || fail "the topic of a claim is not carried into step_status"
 [ "$(q "SELECT count(*) FROM step_status WHERE device_id = 'google-walleye' AND step_id = 'first-dmesg-mapped' AND status = 'unknown' AND notes LIKE 'Not known yet:%claim%'")" = 1 ] \
 	|| fail "a step the base never claimed is not unknown, not known yet"
 [ "$(q "SELECT count(*) FROM step_status WHERE device_id = 'google-walleye' AND step_id = 'kernel-reaches-init' AND status = 'unknown' AND notes LIKE 'Not known yet:%not valid%'")" = 1 ] \
