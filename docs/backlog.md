@@ -12493,10 +12493,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-12-01-console-scale-from-the-panels-own-size-at-boot. A small Rust command (argenv, phone-side like ffs-acm): read the connected DRM connector's mmWidth/mmHeight and mode (or fbdev var.width/height), compute phoc's scale (src/utils.c phoc_utils_compute_scale: ceil(dpi/180), at least 1, capped by 360x540 logical, aspect-ratio sizes ignored), pick ter-vHn with H = 16 x scale (setfont -d when H > 32), run setfont on each VT; print what it read and chose. No Python; no parsing in shell.
+: Landed in lab-tools #691: lpoco-ffs-acm's console-scale bin (rule.rs phoc's rule, fbdev.rs FBIOGET_VSCREENINFO, argenv cli); host tests ffs-acm/tests/console_scale.rs seen failing first, then passing; real run on this host's monitor read 530x300 mm 1920x1080 -> scale 1. Left: the osfact part console/readable that carries it (osfact-part-console-readable), then console-readable on walleye's composed root (walleye keeper).
 
 Opened
 : 2026-12-01
