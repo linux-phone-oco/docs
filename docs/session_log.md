@@ -8987,3 +8987,21 @@ Done
 
 About
 : agent-folder
+
+---
+
+
+<a id="2026-12-01-run-17-wait-loop-stopped"></a>
+### Run 17's endless pgrep wait stopped, its keeper archived
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-01
+
+Done
+: A walleye keeper's background wait used pgrep -f on a pattern in its own command line, so it never ended and the app refused to archive the session; stopped by orchestration on the author's word, session archived; the keeper brief now says to stop the session's own background tasks before the report
+
+About
+: agent-folder
