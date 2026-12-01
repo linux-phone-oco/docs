@@ -8804,3 +8804,27 @@ Rejected
 
 About
 : osfact-root-to-ram
+
+---
+
+
+<a id="2026-12-01-osfact-file-paths-checked"></a>
+### osfact checks [[file]] paths at read
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: osfact refuses an absolute, empty, .. or repeated [[file]] path when a profile or part is read, naming it; one path rule (root_links::plain) shared; schema doc updated; real-build test asserts etc/network/interfaces. Landed #629, released 0.18.3.
+
+Considered
+: programmer review: compare repeats by components, one shared rule, schema doc - all taken.
+
+Rejected
+: Keeping the refusal at compose: later than read, after the build began.
+
+About
+: osfact-file-paths-checked
