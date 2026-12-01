@@ -9715,10 +9715,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Decision step 2 and the boundary. Move the Android boot image writer (header v0, appended dtb) and the AVB footer from lpoco-bringup, and lpoco-layer's per-format package model and nfpm config, into osfact; lpoco-bringup and lpoco-layer call osfact (lab-tools depends on osfact, never the reverse). Their own tests move with them and stay green. Also (left by osfact-boot-adapter, lab-tools #476): the android-bootimg adapter, avb and fdt are in osfact and bringup takes them from it, but bringup still calls them directly; this item routes bringup through osfact's BootFormat trait.
+: Boot half done (lab-tools #639, 2026-12-01): lpoco-bringup image pack/check go through osfact's BootFormat by the manifest's format (bringup/tests/image_by_format.rs; image read, swap and bisect still use the android-bootimg header layer directly, as android-only). Left: lpoco-layer's per-format package model and nfpm config - see osfact-layer-packing-seam.
 
 Opened
 : 2026-11-27
@@ -12109,3 +12109,31 @@ Proof
 
 About
 : attended-bounds-cover-host-commands
+
+
+<a id="osfact-layer-packing-seam"></a>
+### osfact: how lpoco-layer's package formats move in without breaking osfact's seam (no distro name in src/)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Found moving layer/src/lib.rs (1104 lines) into osfact: it names distros in code - Format::Archlinux and the token archlinux, EXPORT_TARGETS (debian, fedora, arch, alpine), comments on Alpine, Debian, Fedora - which osfact/tests/no_names_in_source.rs refuses. Moving it as is fails the seam; so the per-format differences (dependency operators, bootimg-script tool lists, export Makefile targets) must first become data (a package-format table or profile/parts), or the seam test names package formats allowed. A design choice for orchestration/the author, with the options: (1) per-format data table in osfact, layer reads it; (2) allow package-format names (archlinux is one) in the seam test and keep distro names in comments out; (3) leave the nfpm model in lpoco-layer and let osfact call it. Then the move itself, layer tests moving with it.
+
+Opened
+: 2026-12-01
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: layer/tests pass against osfact's code; osfact/tests/no_names_in_source.rs and boundary.rs pass
+
+About
+: image-factory-any-distro-any-phone
