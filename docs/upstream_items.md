@@ -1418,3 +1418,40 @@ Note
 
 Last update
 : 2026-12-01
+
+
+<a id="walleye-modem"></a>
+### arm64: dts: qcom: msm8998-google-walleye: Add the modem (remoteproc_mss) and its IPA net port
+
+Upstream
+: linux-arm-msm
+
+Form
+: patch
+
+State
+: draft
+
+From work
+: 2026-11-29-walleye-kernel-work-in-topics-one-proven-list
+
+Domain
+: devicetree
+
+About
+: walleye-bootimage
+
+Local ref
+: linux-phone-oco/linux topic/walleye-modem @c272ef99a4ff on topic/walleye-board
+
+Carried in
+: fork-linux/topic/walleye-modem
+
+Waits
+: a passing proven tag (the modem-up health check on the image of list ufs-off-modem-part), then the author's go; the board topic goes first
+
+Note
+: One patch on topic/walleye-board: remoteproc_mss enabled with the phone's firmware names, the smp2p-mpss ipa entries and the ipa node (values of Google's wahoo tree and the msm8998-mainline fork; the AP loads ipa_fws; no interconnects: v7.3 has no msm8998 provider, so dtbs_check will say the property is required: not known yet, no dtschema on the lab machine; an upstream send waits for the interconnect provider, item walleye-msm8998-interconnect-provider). No defconfig commit: arm64 defconfig has QCOM_Q6V5_MSS=m and QCOM_IPA=m. dtb-modem-mss.sh and dtb-modem-ipa.sh pass on the dtb built from the tree. From google-walleye-lab item walleye-parts-into-topics. OURS(walleye-modem).
+
+Last update
+: 2026-12-01
