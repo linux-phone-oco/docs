@@ -9451,3 +9451,22 @@ Rejected
 
 About
 : bringup-steps
+
+---
+
+
+<a id="2026-12-01-author-asks-console-scale-from-device-data"></a>
+### The author asks for a readable console scaled from the device's own data
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-01
+
+Done
+: The author, 2026-12-01, verbatim (relayed by the Top Coordinator): "yes, with a proper small research and look around, to do it the right way and to fit it in the right place without reinventing a wheel. and when such place found, basically what we do is we make our own distro in the open way using osfact as a tooling for that, but as we have discovered that doesnt limit us to one phone or one device even, with our organized composition. where i lead with that, that after research we can try to see the best place where scaling can be placed best so it is dynamic, based on resolution and dpi taken from device own data, or from device specific parts that we already have during composition. again, i cant say what the best place and the best proper way is, hence the research, i only have a small notion"
+Context: the Pixel 2's tty is unreadable (1080x1920 at about 440 ppi; even a 32 px console font is under 2 mm). The Top suggested kmscon or a similar DRM console as an osfact part. Queued as research row console-readable-on-any-device.
+
+About
+: agnostic-layer

@@ -12453,3 +12453,34 @@ Rank
 
 About
 : bringup-steps
+
+
+<a id="console-readable-on-any-device"></a>
+### A readable console on any device osfact composes: its scale chosen from the device's own data, with what the ecosystem has
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: The author's question of 2026-12-01 (session log 2026-12-01-author-asks-console-scale-from-device-data). Where and how the console's scale is chosen dynamically from the device's own data (DRM's reported panel size, the device tree, or the device's osfact parts at composition). Inside first: osfact parts and device declarations, the device data we already carry, the composed base, walleye's display topic. Then outside: kmscon and its successors, postmarketOS unl0kr/buffyboard and how pmOS picks console fonts and scale, Mobian/Phosh/Plasma Mobile scaling, the kernel console's font limits and fbcon, what Alpine and Debian package. Ends in a decision with what was rejected, backlog rows (lab-tools/osfact and walleye), and a failing test. Brief: research-brief-console-readable-on-any-device.md in the Top's notes folder.
+
+Opened
+: 2026-12-01
+
+Needs
+: research
+
+Device
+: google-walleye
+
+Proof
+: a decision recorded, rows filed for lab-tools and walleye, and a failing test that a composed walleye root's console has at least a stated physical glyph height
+
+Rank
+: 8
+
+About
+: agnostic-layer
