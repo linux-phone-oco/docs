@@ -9536,3 +9536,27 @@ Done
 
 About
 : kmscon-auto-size-from-physical-size
+
+---
+
+
+<a id="2026-12-01-console-scale-step-built"></a>
+### console-scale step built
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: Built console-scale in lpoco-ffs-acm (lab-tools #691): reads panel mm and mode from the framebuffer ioctl, applies phoc's compute_scale rule, runs setfont -C /dev/ttyN [-d] ter-vHn on tty1..6. Programmer review fixed: libc::Ioctl type for musl, --vts as Uint, clamp test, README order.
+
+Considered
+: libdrm/modetest for the size (needs a dependency; fbdev carries the same width_mm/height_mm from drm_fb_helper); sysfs has no mm.
+
+Rejected
+: Reading the device tree's width-mm (duplicates DRM); scales above 4 (Terminus has no 40 px doubled).
+
+About
+: console-scale-step
