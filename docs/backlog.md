@@ -12419,3 +12419,37 @@ Rank
 
 About
 : health-watch-notifies-a-change
+
+
+<a id="step-done-names-its-topic"></a>
+### A done claim of a kernel bring-up step without --topic is refused, once walleye's steps all name theirs
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: Left by docs #1149: the composed-base rule holds only when a claim names --topic; a done claim without it passes. Once walleye has re-judged its done steps and named each step's topic (its own row), make --topic required for a done claim of a step that has a kernel part, so the rule cannot be stepped around. Waits on walleye's re-judge.
+
+Opened
+: 2026-12-01
+
+Waits
+: walleye's re-judge of its done steps with topics named (google-walleye-lab)
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: bin/test-steps-contract.sh: a done claim of a kernel step without --topic is refused
+
+Rank
+: 7
+
+About
+: bringup-steps
