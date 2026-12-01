@@ -1455,3 +1455,37 @@ Note
 
 Last update
 : 2026-12-01
+
+
+<a id="kmscon-auto-size-from-physical-size"></a>
+### kmscon's automatic font size bounded below by the panel's physical size (phoc's rule), built-in connectors only
+
+Upstream
+: kmscon
+
+Form
+: information
+
+State
+: draft
+
+From work
+: kmscon-auto-size-from-physical-size
+
+Domain
+: console
+
+About
+: console-readable-on-any-device
+
+File
+: upstream/kmscon/kmscon-auto-size-from-physical-size/
+
+Waits
+: the author reads issue.md and posts it, or tells the Top Coordinator to
+
+Note
+: Issue drafted with an offer of a PR (SEND-NOTES has the dry run gh issue create --web and the post command). Next: posted -> upstream-state sent with the issue URL, issue = N in lore-watch.toml; a yes -> the PR on our kmscon fork with a unit test.
+
+Last update
+: 2026-12-01
