@@ -11229,10 +11229,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Left by attended-bounds-enforced-at-run-time (lab-tools #559, lpoco-attended 0.46.24): within is now the run-time deadline of a step's shell calls, but host commands (run_argv, ensure_image) and the boot wait keep their own limits, so a step can still overrun through them; a typed call-limit error (rather than a message) lets a caller tell a deadline from a failure.
+: Landed in lab-tools #633, released as lpoco-attended 0.47.9 (#634). host_call holds gates, image ensure and devlab calls to the step's deadline; retry waits (the boot wait) end at the bound; CallError is the typed kind. Not covered: a binary-level test of run_argv/ensure_image and of a way back past a bound (unit tests cover host_call and retry).
 
 Opened
 : 2026-11-29
