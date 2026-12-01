@@ -12388,3 +12388,34 @@ Rank
 
 About
 : osfact-layer-packing-seam
+
+
+<a id="notify-one-copy"></a>
+### One notify writer in lab-tools: devlab publishes through lpoco-attended's notify code, its copy in devlab/src/notify.rs removed
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by lab-tools #679: devlab/src/notify.rs is a publish-only copy of lpoco-attended's notify code. Both crates are in lab-tools' one workspace, so devlab can depend on attended by path (or both on a small shared module); the git-tag pin is only how the labs take lpoco-attended. Decided by orchestration 2026-12-01: one copy, no new crate unless the path dependency pulls in too much.
+
+Opened
+: 2026-12-01
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: devlab has no notify.rs of its own; the watch's notify tests (lab-tools #679) and attended's notify tests pass
+
+Rank
+: 21
+
+About
+: health-watch-notifies-a-change
