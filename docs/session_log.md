@@ -9077,3 +9077,27 @@ Rejected
 
 About
 : osfact-layer-packing-seam
+
+---
+
+
+<a id="2026-12-01-osfact-seam-layer-level-tests-of-check-refusals"></a>
+### osfact seam: layer-level tests of check refusals and join_scripts
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: lab-tools #656: check() delegates to check_table(layer, format, table) so a distribution table lacking first_install, initramfs, firmware or boot_trigger is refused (tested for each, with the real table accepted first); join_scripts public and tested (one shebang, None cases). 35 pack tests pass, clippy clean; programmer review found no defect.
+
+Considered
+: building a fake Format: the real tables always name every mechanism, so a table passed in is the least change
+
+Rejected
+: a test-only cfg seam: check_table is also the honest form of the rule
+
+About
+: osfact-layer-packing-seam
