@@ -9584,3 +9584,27 @@ Rejected
 
 About
 : osfact-part-console-readable
+
+---
+
+
+<a id="2026-12-01-builder-console-scale-delivered"></a>
+### Builder: lpoco-console-scale apk delivered
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: Test first (placeholder pkgver failed); APKBUILD pkgver 0.59.13 + sha512 of lpoco-ffs-acm-v0.59.13 archive, landed as lab-tools #695; manual Packages run on the tag succeeded; index read back lists both packages.
+
+Considered
+: Programmer review found the test pinned the release's literals; rewrote it to check invariants (not the placeholder, 3-part version, 128-hex sum for the source= file).
+
+Rejected
+: Pinning version and sum in the test: restates the recipe and breaks on every bump.
+
+About
+: lpoco-console-scale-delivered

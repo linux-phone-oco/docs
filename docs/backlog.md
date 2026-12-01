@@ -12617,10 +12617,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Left by lab-tools #693: the recipe has the placeholder pkgver 0.1.0 and empty sha512sums (as lpoco-health's, filled per release); the part names the package, so an image build fails until it is published. Set pkgver to the newest lpoco-ffs-acm-v tag that holds console-scale, run Packages on main with that tag.
+: Delivered 2026-12-01: lab-tools #695 (pkgver 0.59.13, sha512 of the tag's archive), Packages run 46757941825 on lpoco-ffs-acm-v0.59.13; the signed index (alpine/v3.24/lab-tools/aarch64) lists lpoco-console-scale and -openrc at 0.59.13-r0. The recipe lags main: a later release needs its own pkgver/sum bump and a manual run.
 
 Opened
 : 2026-12-01
