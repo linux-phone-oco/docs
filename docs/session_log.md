@@ -8828,3 +8828,27 @@ Rejected
 
 About
 : osfact-file-paths-checked
+
+---
+
+
+<a id="2026-12-01-lab-tools-builder-attended-bounds-host-commands"></a>
+### lab-tools-builder: a bounded step's deadline covers host commands
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: attended-bounds-cover-host-commands: host_call (one place) cuts host commands and retry waits at the step's deadline; typed call::CallError; lab-tools #633, lpoco-attended 0.47.9. programmer review fixed: a vacuous test step, a wait error that dropped the last failure, a try begun at the bound.
+
+Considered
+: Binary-level tests for run_argv/ensure_image and way-back-not-held (review point 5): left as a follow-up.
+
+Rejected
+: Bounding only call_devlab again: the same hole would stay for gates and ensure.
+
+About
+: attended-bounds-cover-host-commands
