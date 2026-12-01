@@ -12118,10 +12118,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Decided 2026-12-01 (2026-12-01-osfact-package-format-differences-are-data): option 1. Each distribution.toml gets a [package] table with the per-format strings (nfpm packager key, dependency operators, bootimg-script tools, export target); osfact reads it; the seam test stays. Then move layer/src/lib.rs's model into osfact with its tests. Found: layer names distros in code (Format::Archlinux, EXPORT_TARGETS), which no_names_in_source refuses.
+: Stage 1 landed (lab-tools #641): a [package] table in osfact's distribution.toml (packager, dependency form and operators, bootimg_tools, export target), read and checked by osfact; alpine declares it; tests/package_table.rs. Next, stage 2: distribution files for deb, rpm and archlinux carrying the same table (their [distro] data is osfact-root-deb's research); move layer/src/lib.rs's model (packages, nfpm_yaml, export_tree, bootimg package) into osfact on Package instead of Format, delete layer's dependency() copy and Format/EXPORT_TARGETS, move layer/tests with it; the proof: layer/tests pass against osfact's code, no_names_in_source and boundary pass.
 
 Opened
 : 2026-12-01
