@@ -12062,3 +12062,22 @@ Proof
 
 About
 : osfact-file-paths-checked
+
+
+<a id="initramfs-build-refuses-entry-before-folder"></a>
+### initramfs build refuses a spec entry listed before its folder, and the generated init writes a failed insmod's errno to /dev/kmsg
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye (google-walleye-lab #1653, item walleye-nfc-init-insmod-errno, 2026-12-01): ramdisk.spec made /lib/modules after its children, the kernel's cpio unpack skipped the five NFC module files, insmod got ENOENT and init printed only 'failed' (bringup/src/init.sh). Keeper run 15 (#1649) spent a phone boot on it. Walleye now checks its own spec on the host (procedures/steps ramdisk_spec).
+
+Opened
+: 2026-12-01
+
+Proof
+: a spec with a file before its parent folder is refused with both named; the generated init's failed insmod line carries the errno in dmesg; tests for both
