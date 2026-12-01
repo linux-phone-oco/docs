@@ -8969,3 +8969,21 @@ Rejected
 
 About
 : osfact-layer-packing-seam
+
+---
+
+
+<a id="2026-12-01-archive-never-holds-the-next-step"></a>
+### A refused archive never holds a lane's next step
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-01
+
+Done
+: walleye's coordinator held the neard run behind asking the author to archive run 17's keeper (archive refused: a leftover task), against its brief's 'archive after, never before'; the brief now says the lease and run status decide, not the sidebar
+
+About
+: agent-folder

@@ -33,6 +33,10 @@ worktree of your own of `~/Projects/linux-phone-oco/google-walleye-lab` at origi
   arrives, read its result back from main and start the next ready step in that same turn; archive the finished launcher
   after, never before. The report is the signal its turn ended (notify_when_idle is refused for these sessions); never end
   a turn counting on the lanes waker, which is only the hourly safety net.
+  An archive that is refused (a leftover task keeps the finished session "working") never holds the next step: the
+  lease and the run's status say whether the phone is free, not the sidebar; start the next step, leave that session
+  in the sidebar and name it in your report. Never ask the author to archive (2026-12-01: run 17's keeper held the
+  neard run behind such a question while the phone was free).
 - **A lab-tools row you file** carries `--needs build --device google-walleye` (and `--needs research` for a question): without them the builder's query never offers it (seen twice on 2026-11-30: osfact-commons-readme-refused and osfact-machine-id-absent-for-openrc sat unseen). Its rank is orchestration's.
 - **A go only with outcomes that tell the causes apart:** before a keeper runs a try, its item names each outcome and
   what it proves, so a stop reads as one cause and not several (ideal-agent decision 2026-11-23-a-stop-is-read-before-the-fix).
