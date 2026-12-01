@@ -12121,7 +12121,7 @@ Status
 : in-progress
 
 Note
-: Stage 1 (#641), 2a (#643) and 2b-file_name (#647) landed: a package's file name and release are the distribution's [package] file_name template, release and [package.arch] (read in one pass, refused at read when wrong). Left of 2b: replace the remaining Format branches in packages(), add_boot_trigger, stale and export_tree with typed keys naming a mechanism ([package.initramfs] tool, [package.boot_trigger] kind, [package.firmware] kind, first_install), init glue from the distribution's init declaration, unknown mechanism refused at read (decision 2026-12-01-osfact-package-behaviour-names-a-mechanism). Then move layer/tests of moved code into osfact/tests and add osfact tests of materialize, kernel_package, outside_links, bootimg_script.
+: Stages 1, 2a, 2b-file_name (#647) and 2b-mechanisms (#650) landed. Left: firmware_service and the init choice (initsys::for_init, a presets_units method) move into osfact; layer-level tests of the new check() refusals and join_scripts; pin the kernel-install script body; then move layer/tests of moved code into osfact/tests and add osfact tests of materialize, kernel_package, outside_links, bootimg_script.
 
 Opened
 : 2026-12-01
