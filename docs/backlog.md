@@ -12211,10 +12211,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-12-01-bringup-on-the-composed-base (point 3). devlab/src/watch.rs already says one journal line when unhealthy and one when well again, against health.rs's baseline (every check that ever passed). Add the same one message to ntfy by curl (decision 2026-11-28-ask-author-through-ntfy-by-curl), the token on stdin; tests pin the notify file to nowhere (2026-11-28-a-test-never-reaches-the-authors-notify-file).
+: Landed in lab-tools #679 (732ef8a): watch publishes one ntfy message on a regression (naming the failing checks) and one on well again, keyed by the failing checks, not the run stamp; proof tests on fake reports pass. Not yet run on a real phone.
 
 Opened
 : 2026-12-01

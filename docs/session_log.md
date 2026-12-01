@@ -9361,3 +9361,27 @@ Done
 
 About
 : osfact-layer-packing-seam
+
+---
+
+
+<a id="2026-12-01-watch-notifies-a-change"></a>
+### lpoco-lab watch tells the author when health changes
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: devlab/src/notify.rs (publish-only ntfy by curl, config and token on stdin, the notify file lpoco-attended uses) and watch.rs Alerting: one message per change. Review found the first key (whole verdict) would re-notify every boot because of the run stamp and evidence path, so it is keyed on the failing checks; token-off-argv and start-line tests added. Landed as lab-tools #679.
+
+Considered
+: Sharing the notify reader with lpoco-attended: a separate crate pinned by git tag, so a small publish-only copy; a shared crate is a follow-up.
+
+Rejected
+: Keying on the whole verdict line: it changes every run.
+
+About
+: health-watch-notifies-a-change
