@@ -12639,3 +12639,37 @@ Rank
 
 About
 : console-readable-on-any-device
+
+
+<a id="device-layer-pin-bumped-by-rhizoid"></a>
+### A lab's device-layer pin moves by itself after each docs release: rhizoid bump handles the graph's [[layer]] edge
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: Seen 2026-12-01: google-walleye-lab and surya-lab pin docs' device layer at 0.18.0 (devicebase.toml version) while docs released 0.21.0; walleye's proven-list re-judge sat blocked two turns on it (walleye-device-layer-to-docs-0-21-0), and the last bump was a hand run of ideal-knowledge-base's bin/follow.sh. docs' rhizoid.graph.toml already declares the edge ([[layer]] pin = devicebase.toml, owner docs, part device-layer/tables.toml, followers surya-lab, google-walleye-lab, device-template). But the hourly rhizoid-bump bumps only kind tool and kind slice pins: its run of 2026-12-01 20:15 lists pins 1-15, none of kind layer, and rhizoid status reports the layer pins as current at 0.18.0 although 0.21.0 exists (it compares the marked part to the pinned release, not to the latest). So the fix is rhizoid's (git-rhizoid/rhizoid): status says a layer pin is behind its owner's latest release, and bump opens the pin-moving PR for a [[layer]] edge (lay the marked part as rhizoid follow does, set devicebase.toml version), landed by the follower's checks like a tool bump. Routed to the rhizoid coordinator by the Top. Also seen in the same run: docs' own idealkb slice is behind (0.27.0; bump PRs docs #838 and #865 open), and walleye's osfact pin is refused for copies of its tag in 7 files.
+
+Opened
+: 2026-12-01
+
+Waits
+: git-rhizoid/rhizoid: rhizoid bump and status for kind layer (its coordinator's work)
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: after a docs release, rhizoid-bump opens a PR in each [[layer]] follower moving devicebase.toml's version, and status says behind until it lands
+
+Rank
+: 4
+
+About
+: agent-folder
