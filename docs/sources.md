@@ -9468,3 +9468,247 @@ Url
 
 Takes
 : KernelCI boots integrated trees on every board and sends regressions against the last good result to regzbot
+
+
+<a id="phoc-compute-scale"></a>
+### phoc src/utils.c phoc_utils_compute_scale (main 5180895, 2026-11-27)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://gitlab.gnome.org/World/Phosh/phoc/-/blob/main/src/utils.c
+
+Year
+: 2026
+
+By
+: Phosh project
+
+Takes
+: the phone ecosystem's output scale from physical size: ceil(dpi/180), capped so the logical screen stays >= 360x540
+
+
+<a id="kmscon-terminal-auto-font-size"></a>
+### kmscon src/terminal.c terminal_get_auto_font_size (v10.1.2, 460e9fa)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/kmscon/kmscon/blob/main/src/terminal.c
+
+Year
+: 2026
+
+By
+: kmscon (Jocelyn Falempe and others)
+
+Takes
+: kmscon's automatic font size is pixels only: min(2*width/120, height/40), at least 16 px; no physical size read
+
+
+<a id="kmscon-releases"></a>
+### kmscon releases (10.0.4 font-size 0 automatic; 10.1.0 per-screen rotation; 9.3.4 dpi option removed)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/kmscon/kmscon/releases
+
+Year
+: 2026
+
+Takes
+: where kmscon stands and what it dropped
+
+
+<a id="fedora-45-kmscon"></a>
+### Modernizing the console with kmscon (Fedora Magazine, 2026-10-19)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://fedoramagazine.org/modernizing-the-console-with-kmscon/
+
+Author
+: Jocelyn Falempe
+
+Year
+: 2026
+
+Takes
+: Fedora 45 replaces fbcon with kmscon: the ecosystem's console is moving to userspace
+
+
+<a id="lvgl-drm-dpi"></a>
+### LVGL Linux DRM driver: display DPI from the connector's mmWidth
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/lvgl/lvgl/blob/master/src/drivers/display/drm/lv_linux_drm.c
+
+Year
+: 2026
+
+By
+: LVGL
+
+Takes
+: buffybox (unl0kr, buffyboard) gets its DPI from DRM's physical size at start, --dpi overrides
+
+
+<a id="buffybox-dpi"></a>
+### buffybox (unl0kr, buffyboard): --dpi override, sizes from the screen's DPI
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://gitlab.postmarketos.org/postmarketOS/buffybox
+
+Year
+: 2026
+
+By
+: postmarketOS
+
+Takes
+: pmOS's console-side tools scale from the panel's own DPI; buffyboard leaves the tty font to fbcon
+
+
+<a id="pmos-deviceinfo-screen"></a>
+### postmarketOS deviceinfo reference: deviceinfo_screen_width/height
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://docs.postmarketos.org/pmaports/main/packaging/device-packages/deviceinfo-reference.html
+
+Year
+: 2026
+
+By
+: postmarketOS
+
+Takes
+: deviceinfo has pixels only: no physical size, no DPI, no console font
+
+
+<a id="linux-get-default-font"></a>
+### linux lib/fonts/fonts.c get_default_font (v7.3)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/lib/fonts/fonts.c
+
+Year
+: 2026
+
+By
+: Linux
+
+Takes
+: fbcon's font pick is pixels only; built-in fonts end at TER16x32
+
+
+<a id="fbcon-font-64x128"></a>
+### [PATCHv2] fbcon: Increase maximum font width x height to 64 x 128 (Samuel Thibault, Helge Deller)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://lists.freedesktop.org/archives/dri-devel/2024-March/446221.html
+
+Author
+: Samuel Thibault
+
+Year
+: 2024
+
+Takes
+: fbcon takes fonts up to 64x128 (with KD_FONT_OP_SET_TALL): a doubled Terminus 32x64 loads
+
+
+<a id="drm-fb-helper-physical-size"></a>
+### linux drivers/gpu/drm/drm_fb_helper.c: fbdev var.width/height from the connector's width_mm/height_mm
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/gpu/drm/drm_fb_helper.c
+
+Year
+: 2026
+
+By
+: Linux
+
+Takes
+: the panel's physical size reaches userspace by DRM GETCONNECTOR and by fbdev
+
+
+<a id="kbd-setfont-double"></a>
+### kbd src/setfont.c: -d, --double (double size of font horizontally and vertically)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/legionus/kbd/blob/master/src/setfont.c
+
+Year
+: 2026
+
+By
+: kbd
+
+Takes
+: every 16 x scale cell from Terminus alone: ter-v24n doubled is 24x48, ter-v32n doubled 32x64
+
+
+<a id="alpine-kmscon-testing"></a>
+### Alpine edge aarch64: kmscon 10.0.0-r1 (testing); font-spleen 2.3.0 (community); libdrm-tests with /usr/bin/modetest (main)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://pkgs.alpinelinux.org/packages?name=kmscon&branch=edge&arch=aarch64
+
+Year
+: 2026
+
+By
+: Alpine Linux
+
+Takes
+: what Alpine packages for this: kmscon only in testing; modetest in main
+
+
+<a id="walleye-panel-driver-size"></a>
+### linux-phone-oco/linux topic/walleye-panel-s6e3fa5: panel-samsung-s6e3fa5.c width_mm 62, height_mm 110
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/linux-phone-oco/linux/blob/topic/walleye-panel-s6e3fa5/drivers/gpu/drm/panel/panel-samsung-s6e3fa5.c
+
+Year
+: 2026
+
+By
+: linux-phone-oco
+
+Takes
+: the Pixel 2's panel already reports its physical size to DRM: 62x110 mm at 1080x1920, 443 dpi

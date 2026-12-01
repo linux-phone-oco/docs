@@ -9494,3 +9494,27 @@ Rejected
 
 About
 : osfact-layer-packing-seam
+
+---
+
+
+<a id="2026-12-01-research-console-readable-on-any-device"></a>
+### Research: a readable console on any device
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-01
+
+Done
+: research-lead: looked inside (walleye's panel driver reports 62x110 mm to DRM; the console shows 8x16, 0.9 mm rows; the lab font 16x32 would be 1.8 mm; osfact carries no display data) and outside (phoc, LVGL/buffybox, kmscon 10.1.2 and Fedora 45, fbcon, pmOS deviceinfo, kbd, Alpine). Decided 2026-12-01-console-scale-from-the-panels-own-size-at-boot. Failing test landed: lab-tools health check console-readable (lab-tools #689), test row console-readable. Backlog: lab-tools console-scale-step and osfact-part-console-readable (build, google-walleye), docs kmscon-auto-size-from-physical-size (waits the author), walleye walleye-console-readable-read-today and walleye-console-readable-composed (google-walleye-lab #1720).
+
+Considered
+: the kernel command line, fbcon choosing by mm, the device tree, osfact writing a font at composition, kmscon now, a step reading DRM at boot
+
+Rejected
+: all but the boot step, each with its reason in the decision: static or by hand, upstream-bound, duplicating DRM, or pixels-only (kmscon's auto size gives 1.0 mm on walleye)
+
+About
+: console-readable-on-any-device

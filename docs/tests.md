@@ -741,3 +741,16 @@ Proves
 
 Says
 : The running image is the composed base: its kernel is the device's proven list (release -proven-N), its root names the same kernel tag and each composed part with its proving run, and at most one part is unproven (the one this boot brings up).
+
+
+<a id="console-readable"></a>
+### console-readable
+
+Component id
+: display-panel
+
+Proves
+: works
+
+Says
+: A row of tty1 is at least 2.2 mm tall on the glass, from the panel's own physical size (modetest -c) and tty1's rows: the text console is readable

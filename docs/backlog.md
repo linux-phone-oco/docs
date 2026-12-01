@@ -12462,10 +12462,10 @@ Project
 : linux-phone-oco/docs
 
 Status
-: open
+: done
 
 Note
-: The author's question of 2026-12-01 (session log 2026-12-01-author-asks-console-scale-from-device-data). Where and how the console's scale is chosen dynamically from the device's own data (DRM's reported panel size, the device tree, or the device's osfact parts at composition). Inside first: osfact parts and device declarations, the device data we already carry, the composed base, walleye's display topic. Then outside: kmscon and its successors, postmarketOS unl0kr/buffyboard and how pmOS picks console fonts and scale, Mobian/Phosh/Plasma Mobile scaling, the kernel console's font limits and fbcon, what Alpine and Debian package. Ends in a decision with what was rejected, backlog rows (lab-tools/osfact and walleye), and a failing test. Brief: research-brief-console-readable-on-any-device.md in the Top's notes folder.
+: Answered: decision 2026-12-01-console-scale-from-the-panels-own-size-at-boot (research console-readable-inside, console-readable-landscape; hand-over console-readable-on-any-device-how-it-stands). Failing test: lab-tools health check console-readable (#689). Next: lab-tools console-scale-step, then osfact-part-console-readable; walleye walleye-console-readable-read-today and walleye-console-readable-composed (google-walleye-lab #1720).
 
 Opened
 : 2026-12-01
@@ -12484,3 +12484,87 @@ Rank
 
 About
 : agnostic-layer
+
+
+<a id="console-scale-step"></a>
+### The console-scale step: at boot, the console font from the panel's own physical size in DRM (phoc's rule), set with kbd and Terminus on every VT
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-01-console-scale-from-the-panels-own-size-at-boot. A small Rust command (argenv, phone-side like ffs-acm): read the connected DRM connector's mmWidth/mmHeight and mode (or fbdev var.width/height), compute phoc's scale (src/utils.c phoc_utils_compute_scale: ceil(dpi/180), at least 1, capped by 360x540 logical, aspect-ratio sizes ignored), pick ter-vHn with H = 16 x scale (setfont -d when H > 32), run setfont on each VT; print what it read and chose. No Python; no parsing in shell.
+
+Opened
+: 2026-12-01
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: host tests, failing first: 62x110 mm at 1080x1920 gives scale 3 and setfont -d ter-v24n; 0x0 mm and 160x90 give scale 1 and ter-v16n; a 4x dense panel gives ter-v32n doubled; then console-readable passes on walleye's composed root
+
+About
+: console-readable-on-any-device
+
+
+<a id="osfact-part-console-readable"></a>
+### The commons osfact part console/readable: kbd, font-terminus, libdrm-tests and the console-scale step with its service, for any distribution
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-01-console-scale-from-the-panels-own-size-at-boot. parts/console/readable.toml in lab-tools' commons parts: the packages (kbd, font-terminus, libdrm-tests for the check's modetest) and the step's boot service; composes with every distribution in osfact/distributions. Replaces google-walleye-lab parts/lab/console-font.
+
+Opened
+: 2026-12-01
+
+Blocked by
+: console-scale-step
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: osfact check passes on the commons tree; osfact's parts test composes walleye with console/readable (packages and service in the resolved image); then the health check console-readable passes on walleye's composed root
+
+About
+: console-readable-on-any-device
+
+
+<a id="kmscon-auto-size-from-physical-size"></a>
+### Propose to kmscon: its automatic font size from the connector's physical size (phoc's rule), so our console part can move to kmscon
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: kmscon 10.1.2 terminal_get_auto_font_size sizes by pixels only (18 px, 1.0 mm on walleye) and removed its dpi option (#360). Decision 2026-12-01-console-scale-from-the-panels-own-size-at-boot names kmscon the later home. Only with the author's word: an issue or patch at github.com/kmscon/kmscon; then the part moves when Alpine carries kmscon in main.
+
+Opened
+: 2026-12-01
+
+Waits
+: the author's word (nothing goes upstream without it)
+
+Proof
+: the proposal recorded as an upstream item with its reply; console-readable passes on walleye with kmscon in place of the step
+
+About
+: console-readable-on-any-device
