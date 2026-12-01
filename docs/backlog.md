@@ -9579,10 +9579,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-11-27-osfact-own-rust-in-lab-tools, step 1. Move the [layer] and [boot] types (and their JSON Schema part) from lpoco-manifest into osfact; add [install] (steps: write OUTPUT to PLACE via TRANSPORT, activate SLOT; {other} read at the run) as osfact/tests/fixtures/google-walleye/device.toml proposes; lpoco-manifest re-exports them so device.toml stays one file and its schema one. Add the [install] table to google-walleye-lab's device.toml (a lab change, landed by its builder or keeper; no phone change). First, because every other step reads it. Also (left by osfact-boot-adapter, lab-tools #476): [boot] is declared twice today, lpoco-manifest's manifest::Boot and osfact::boot::Boot; this item makes osfact's the one and lpoco-manifest re-export it.
+: Done in lab-tools #635, released as osfact 0.19.0 (#636): [layer] and [boot] typed in osfact (one Boot, with the lab's keys), lpoco-manifest re-exports them, [[install.step]] typed (osfact::declaration::InstallStep, refused by osfact check when neither/both write+to and activate), check reads [layer] and [boot] too. Proof: osfact/tests/boundary.rs, device_tables.rs, manifest schema test, and the three labs' device.toml (device-template, google-walleye-lab, surya-lab at origin/main) read by lpoco-lab manifest check. Left: google-walleye-lab's device.toml still lacks [[install.step]] (the walleye lane's).
 
 Opened
 : 2026-11-27

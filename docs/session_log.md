@@ -8852,3 +8852,27 @@ Rejected
 
 About
 : attended-bounds-cover-host-commands
+
+---
+
+
+<a id="2026-12-01-osfact-device-declaration"></a>
+### osfact owns the device-neutral tables
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: Built osfact-device-declaration: layer.rs and the Boot type moved into osfact, manifest re-exports, [[install.step]] typed, schemas regenerated, programmer review answered (clippy, bringup format check, replaced tests); lab-tools #635, osfact 0.19.0 #636.
+
+Considered
+: Moving the lab keys (gadget, to_bootloader) out of Boot: kept in it, so the table has one definition.
+
+Rejected
+: A shim keeping manifest::Boot beside osfact's (the duplication the item removes).
+
+About
+: osfact-device-declaration
