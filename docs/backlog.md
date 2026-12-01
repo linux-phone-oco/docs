@@ -11198,10 +11198,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Left by alpine-test-root-usb0-network's host part (lab-tools #555): [[file]] paths are not checked at read (a relative, escaping or duplicate path should be refused naming it), and the real-build test does not assert etc/network/interfaces is in the tree.
+: Done: lab-tools #629, released as osfact 0.18.3 (#630). Proof: tests/file_paths.rs (seen failing first), ignored real build asserts etc/network/interfaces. Left: compose's Files.by_path compares repeats as strings, not components.
 
 Opened
 : 2026-11-29
