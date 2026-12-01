@@ -4537,3 +4537,28 @@ Rejected
 
 About
 : osfact-layer-packing-seam
+
+
+<a id="2026-12-01-osfact-package-behaviour-names-a-mechanism"></a>
+### 2026-12-01-osfact-package-behaviour-names-a-mechanism
+
+Brief
+: osfact's per-format behaviour is declared as typed [package] keys whose value names a mechanism (dpkg-trigger, mkinitfs, systemd), each implemented once in osfact; values are strings or templates
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-01
+
+Decision
+: For stage 2b of osfact-layer-packing-seam. (a) A difference that is a value is a plain key in [package]: a string or a template with {placeholders} (the file-name form, e.g. file_name = "{name}_{version}-{release}_{arch}.deb"). (b) A difference that is behaviour is a typed key or sub-table whose value names a mechanism from a closed set osfact knows: [package.initramfs] tool = mkinitfs | dracut | mkinitcpio | initramfs-tools (with its module-list form); [package.boot_trigger] kind = apk-trigger | dpkg-trigger | pacman-hook | rpm-filetrigger; [package.firmware] kind = extract | service; first_install likewise. osfact implements each mechanism once as a typed adapter, named by the tool, never by the distribution. (c) Nothing is declared twice: the init glue (OpenRC vs systemd) comes from the distribution's existing init declaration (the 0.15 init adapter), not a new [package] key. (d) No free-form glue table: no shell or file bodies as data. An unknown mechanism is refused at read.
+
+Why
+: It is the shape osfact already has: the init adapter names openrc or systemd, and per_machine_form names empty or absent; tool names are mechanisms and pass the seam test, distro names do not. A closed typed set is checked at read and tested once per mechanism, and a new distribution that reuses a mechanism is a file, not code (2026-11-30-osfact-declarations-stay-data-distribution-x-device; 2026-12-01-osfact-package-format-differences-are-data). Decided by orchestration on the builder's question (lab-tools #643).
+
+Rejected
+: Only flat [package] keys: behaviour as loose strings is not checked at read and grows one key per branch. A typed glue table carrying shell or file bodies per format: scripts as data, untestable before a pack, and it moves the branches into each distribution file instead of removing them. A second init key in [package]: init is already declared.
+
+About
+: osfact-layer-packing-seam
