@@ -12335,10 +12335,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Follows osfact-image-says-its-composition (#669); osfact/tests/fixtures/composed-base.sh is the copy it tests with. The kernel-name pattern (int/walleye/proven/v7.3/N) is walleye's: make it a value the device's health.env gives.
+: Landed in lab-tools #672: health/suite/checks/base/96-composed-base.sh, [health] composed_kernel_mark -> COMPOSED_KERNEL_MARK; proof health/tests/composed_base.rs (one unproven passes, two fail) and osfact/tests/composition.rs now run the suite check. Left for walleye's lane: [health] composed_kernel_mark = "-proven-" in its device.toml and dropping tests/health/base/composed-base.sh (until then the check skips on walleye).
 
 Opened
 : 2026-12-01
