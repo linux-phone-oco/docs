@@ -9101,3 +9101,27 @@ Rejected
 
 About
 : osfact-layer-packing-seam
+
+---
+
+
+<a id="2026-12-01-osfact-kernel-install-plugin-pinned"></a>
+### osfact kernel-install plugin pinned by running it
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: lab-tools #658: osfact/tests/kernel_install_plugin.rs runs the plugin boot_trigger(KernelInstall) writes under sh against a stub image script (arguments, initrd search order, $5, the two failures, remove); a mutation of the add guard and output name fails two. Item stays in-progress: left are moving layer/tests of moved code into osfact/tests and tests of materialize, kernel_package, outside_links, bootimg_script.
+
+Considered
+: a golden text of the body (pins a comment, not behaviour)
+
+Rejected
+: golden file: it would fail on any comment edit and pin nothing about what the plugin does
+
+About
+: osfact-layer-packing-seam
