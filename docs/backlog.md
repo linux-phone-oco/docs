@@ -12583,13 +12583,16 @@ Project
 : linux-phone-oco/docs
 
 Status
-: open
+: in-progress
 
 Note
 : docs' release PR 0.21.0 (#768) sat open from 2026-11-23 to 2026-12-01 and blocked walleye's re-judge (google-walleye-lab #1728) until orchestration landed it by hand. The 5-minute release timer lands only lab-tools' release PRs. Add docs (release-please) to it in lab-machine's lab.toml / bin/land. Also open and stale: ikb bump PRs #838 and #865 ('this base changed a followed file') and dependabot #557.
 
 Opened
 : 2026-12-01
+
+Waits
+: closing only: lab-machine #211 adds docs to [releases]; done when the next docs release PR is landed by the timer
 
 Needs
 : build
