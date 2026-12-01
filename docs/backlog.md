@@ -12242,10 +12242,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-12-01-bringup-on-the-composed-base (point 3): walleye's osfact root is Alpine with OpenRC; the package has a systemd timer (OnBootSec=120s) only. The OpenRC form waits the same settle time and writes the same report the watch reads.
+: Landed lab-tools #676: lpoco-health after-boot (waits LPOCO_HEALTH_SETTLE, 120, then runs once), health/suite/lpoco-health.initd, the -openrc subpackage; proofs health/tests/after_boot.rs and osfact/tests/packaged_health_openrc.rs. Not run on OpenRC itself: whether rc-status shows crashed after the run is unchecked; takes effect on the next lpoco-health release.
 
 Opened
 : 2026-12-01
