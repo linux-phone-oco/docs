@@ -12180,10 +12180,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-12-01-bringup-on-the-composed-base (point 2). The shape is what walleye's tests/health/base/composed-base.sh reads (its selftest tests/host/composed-base-selftest.sh). RUN is the part's proving run (osfact's proven: Option<RunId>); the kernel tag is the device's kernel list tag the image was built from. Follows osfact-part-checks-against-bases. Once landed, lift the check into health/suite/checks/base/ (the generic composed-base check, test row composed-base).
+: Landed: lab-tools #669. osfact pack writes usr/share/osfact/composition into the root (kernel TAG from [layer.kernel] tag, part NAME RUN|unproven in composed order); proof osfact/tests/composition.rs (7 tests; walleye's check script as fixture passes with one unproven part, fails with two). Left: lift the check into health/suite/checks/base/ (generic composed-base, test row composed-base), and walleye's real pack run (walleye lane).
 
 Opened
 : 2026-12-01
@@ -12326,3 +12326,31 @@ Rank
 
 About
 : bringup-steps
+
+
+<a id="health-lift-composed-base-check"></a>
+### lpoco-health: the composed-base check lifted into health/suite/checks/base/ from walleye's tests/health/base/composed-base.sh
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Follows osfact-image-says-its-composition (#669); osfact/tests/fixtures/composed-base.sh is the copy it tests with. The kernel-name pattern (int/walleye/proven/v7.3/N) is walleye's: make it a value the device's health.env gives.
+
+Opened
+: 2026-12-01
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a health suite test runs it on osfact's composition file: passes with one unproven part, fails with two
+
+About
+: bringup

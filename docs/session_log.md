@@ -9271,3 +9271,27 @@ Done
 
 About
 : bringup-steps
+
+---
+
+
+<a id="2026-12-01-osfact-writes-the-image-s-composition"></a>
+### osfact writes the image's composition
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: Built osfact-image-says-its-composition: compose::Image keeps each part's proving run; pack::composition_text and add_composition put usr/share/osfact/composition into the distribution's files (refused when a part sets the path). Tests: 7 in osfact/tests/composition.rs, the walleye check as fixture. Landed lab-tools #669 after a programmer review (two findings fixed: path set twice, written distribution tested).
+
+Considered
+: Writing the file in rootfs after the tree; chosen the profile's files so the tree build places and tars it like any file.
+
+Rejected
+: A kernel line from a device kernel list: the declaration's [layer.kernel] tag is what osfact reads today.
+
+About
+: osfact-image-says-its-composition
