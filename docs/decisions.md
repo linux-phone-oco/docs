@@ -4487,3 +4487,28 @@ About
 
 Research
 : osfact-check-form-is-said-look-around
+
+
+<a id="2026-12-01-layer-names-keyed-by-format"></a>
+### 2026-12-01-layer-names-keyed-by-format
+
+Brief
+: [layer.names.FORMAT] is a format-keyed map in osfact; the formats a lab packs are checked by lpoco-manifest (PACKAGE_FORMATS)
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-01
+
+Decision
+: When [layer] moved into osfact, LayerNames became a map keyed by package-format name (transparent), and Layer::refuse_formats_not_in(known) is called by lpoco-manifest with PACKAGE_FORMATS (apk, deb, rpm, archlinux), which lpoco-layer's Format::TOKENS now reads too.
+
+Why
+: osfact's seam test (no distro names in src/) forbids the field archlinux; the formats are the packer's, not the declaration's, and a misspelt format key is still refused where the formats are known.
+
+Rejected
+: Keeping four named fields and exempting layer.rs from the seam test (weakens the seam); renaming the archlinux key (breaks every lab's device.toml); dropping the unknown-format refusal (a [layer.names.debb] would pass silently).
+
+About
+: osfact-device-declaration
