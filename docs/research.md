@@ -3162,3 +3162,25 @@ Sources
 
 About
 : agnostic-layer
+
+
+<a id="osfact-check-form-is-said-look-around"></a>
+### osfact-check-form-is-said-look-around
+
+Brief
+: A declared command has two forms in every tool we know: words without a shell, or one shell line run by sh -c
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-01
+
+Question
+: How do systemd ExecStart, Docker CMD and our own way_back command say the form of a command?
+
+Found
+: systemd ExecStart: words, no shell (&& is an argument; sh -c by hand). Docker CMD/RUN: exec form (JSON list, no shell) and shell form (one line, run by /bin/sh -c). Ours: way_back command and root_command are one shell line; receive/command are words. A check that joins tests (a && b) is a shell line.
+
+About
+: osfact-root-to-ram

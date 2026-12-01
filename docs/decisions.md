@@ -4459,3 +4459,31 @@ About
 
 Research
 : flow-gaps-from-a-working-piece-to-the-phone
+
+
+<a id="2026-12-01-osfact-check-is-one-shell-line"></a>
+### 2026-12-01-osfact-check-is-one-shell-line
+
+Brief
+: osfact's check is one shell line, told to the device as sh -c LINE; refused at read when empty, control char or unclosed quote
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-01
+
+Decision
+: [install.root] check is one shell line run by sh -c (over ssh after a switch-root). Said in the schema description and docs. receive and command stay words. Landed lab-tools #625.
+
+Why
+: Walleye's keeper needed && in a check (google-walleye-lab #1534); way_back command and root_command are already shell lines; Docker's shell form is the same idea. See research osfact-check-form-is-said-look-around.
+
+Rejected
+: A second key (check_argv) for the words form: two keys for one meaning, nobody declares a check as words. Leaving words with sh -c by hand: the author's quoting trap that was seen. Parsing shell syntax at read: shlex only closes quotes; an unclosed $( is found by the device (noted, not blocked).
+
+About
+: osfact-root-to-ram
+
+Research
+: osfact-check-form-is-said-look-around

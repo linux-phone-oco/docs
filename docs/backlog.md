@@ -11670,10 +11670,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Seen by walleye's keeper 2026-11-30 (google-walleye-lab #1534): osfact quotes each word of a check, so a check with && works only when wrapped in sh -c by hand. Look around first (how systemd ExecStart, Docker CMD exec vs shell form, and our own root_command, one shell line, say it), then one form chosen, said in the schema's description and refused at read when it does not fit; the field built end to end from device.toml (builder brief).
+: Landed lab-tools #625; proof: osfact tests install_run (device.toml -> pack -> stand-in, && runs as written; non-line refused at read). Walleye device.toml checks keep working unchanged.
 
 Opened
 : 2026-11-30
