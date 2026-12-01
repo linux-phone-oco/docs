@@ -9613,10 +9613,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision step 1-3. Type [distro] (name, format, release, mirror, repositories, keys or the package that carries them, init, packages) in osfact with its schema; the profiles in osfact/profiles/ (alpine 3.23 as walleye-rootfs pins it, debian trixie). No distro name in osfact's code: a test greps for none.
+: Found already built on main (lab-tools 93ce501): distro.rs, distro.schema.json, distributions/alpine, fixtures distros/alpine.toml and debian.toml. Proof read back: tests/no_names_in_source.rs (no distro or device name in osfact/src) and tests/rootfs_apk.rs a_profile_whose_format_osfact_does_not_know_is_refused_naming_it both pass (cargo test -p osfact, 2026-12-01).
 
 Opened
 : 2026-11-27
