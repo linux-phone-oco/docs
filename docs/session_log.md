@@ -8897,3 +8897,27 @@ Considered
 
 About
 : osfact-distro-profile
+
+---
+
+
+<a id="2026-12-01-bringup-through-bootformat"></a>
+### bringup routes image pack and check through osfact's BootFormat
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: lab-tools #639: lpoco-bringup image::pack/check look the format up by the manifest's [boot] format (osfact::boot::format); an unknown format is a refusal / one failed finding; 4 new tests, bringup suite and osfact boundary + seam green; programmer review applied (byte-equal default vs named, clean check).
+
+Considered
+: Moving the whole layer package model in the same change.
+
+Rejected
+: Moving layer/src/lib.rs as is: it names archlinux, debian, fedora, alpine in code and comments, so osfact's no_names_in_source seam test refuses it; opened osfact-layer-packing-seam for the choice.
+
+About
+: osfact-boot-and-pack
