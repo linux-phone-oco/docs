@@ -4517,7 +4517,7 @@ Notes
 : Not known yet: linux-phone-oco/surya-lab does not claim this step.
 
 Updated
-: 2026-11-30
+: 2026-12-01
 
 
 ### Row 231
@@ -4535,7 +4535,7 @@ Notes
 : Not known yet: linux-phone-oco/surya-lab does not claim this step.
 
 Updated
-: 2026-11-30
+: 2026-12-01
 
 
 ### Row 232
@@ -4553,4 +4553,4 @@ Notes
 : Not known yet: linux-phone-oco/surya-lab does not claim this step.
 
 Updated
-: 2026-11-30
+: 2026-12-01

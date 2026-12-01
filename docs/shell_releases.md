@@ -19,10 +19,10 @@ Link
 ### Plasma Mobile
 
 Version
-: v6.8.3
+: v6.8.4
 
 Released
-: 2026-11-10
+: 2026-12-01
 
 Link
-: https://invent.kde.org/plasma/plasma-mobile/-/tags/v6.8.3
+: https://invent.kde.org/plasma/plasma-mobile/-/tags/v6.8.4
