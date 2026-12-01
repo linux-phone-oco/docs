@@ -1381,3 +1381,40 @@ Note
 
 Last update
 : 2026-11-30
+
+
+<a id="walleye-touch"></a>
+### arm64: dts: qcom: msm8998-google-walleye: Add the touch panel (Synaptics RMI4 on blsp1_i2c5) and enable RMI4 in defconfig
+
+Upstream
+: linux-arm-msm
+
+Form
+: patch
+
+State
+: draft
+
+From work
+: 2026-11-29-walleye-kernel-work-in-topics-one-proven-list
+
+Domain
+: devicetree
+
+About
+: walleye-bootimage
+
+Local ref
+: linux-phone-oco/linux topic/walleye-touch @654b75d1c114 on topic/walleye-board
+
+Carried in
+: fork-linux/topic/walleye-touch
+
+Waits
+: a passing proven tag (the touch health check on the image of list ufs-off-touch), then the author's go; the board topic goes first
+
+Note
+: Two patches on topic/walleye-board: the Synaptics RMI4 node at 0x20 on blsp1_i2c5 (interrupt gpio125, reset gpio89, rails l6 and l28, a fixed regulator on pmi8998 gpio 2 as vdd), and defconfig's RMI4_CORE, RMI4_I2C modules and RMI4_F12. From google-walleye-lab item walleye-parts-into-topics. dtbs_check not run (no dtschema on the lab machine): not known yet. OURS(walleye-touch).
+
+Last update
+: 2026-12-01
