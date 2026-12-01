@@ -288,3 +288,22 @@ Address
 
 How
 : git send-email to the UFS maintainers from scripts/get_maintainer.pl; the qmp-ufs PHY part goes to linux-phy, pinctrl to linux-gpio
+
+
+<a id="kmscon"></a>
+### kmscon/kmscon (the DRM/KMS terminal console)
+
+Kind
+: code-project
+
+Address
+: https://github.com/kmscon/kmscon
+
+How
+: A GitHub issue for a behaviour change, then a pull request; outside PRs are taken directly too (#509, #647). Posted from the author's GitHub account by him or on his word
+
+Contacts
+: kdj0c (Jocelyn Falempe), maintainer
+
+Notes
+: No CONTRIBUTING file; unit tests in tests/test_*.c; meson build, parts moving to Rust (src/lib.rs). Fedora 45's console; Alpine has it in testing

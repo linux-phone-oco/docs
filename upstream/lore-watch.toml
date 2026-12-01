@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 grenudi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# lore-watch.toml - what the daily upstream watch reads (research lore-tracking-design-2026-11-29)
+#
+# Kept by the upstreams lane. Each [[watch]] is one subject:
+#   about  the subject or backlog item it touches (tad q about)
+#   lane   the lane that owns the subject
+# and one of:
+#   query  a lore.kernel.org search, read as https://lore.kernel.org/all/?q=QUERY+d:LAST..&x=A
+#   github OWNER/REPO, with issue = N once the thread exists (0 = not posted yet: nothing to read),
+#          read with `gh api repos/OWNER/REPO/issues/N/comments` (read only)
+#   search a GitHub issue search for new threads on the subject, read with `gh api search/issues`
+# Sent and carried kernel series are not listed here: they are followed from their upstream items'
+# --forwarded / --bug message-ids. The lore subjects from research lore-relevant-work-2026-11-29 are
+# added by backlog lore-watch-list.
+
+[[watch]]
+about = "kmscon-auto-size-from-physical-size"
+lane = "upstreams"
+github = "kmscon/kmscon"
+issue = 0
+search = "repo:kmscon/kmscon dpi OR hidpi OR \"physical size\" OR \"font size\""

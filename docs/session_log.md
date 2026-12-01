@@ -9518,3 +9518,21 @@ Rejected
 
 About
 : console-readable-on-any-device
+
+---
+
+
+<a id="2026-12-01-author-says-propose-kmscon-auto-size"></a>
+### The author says propose kmscon's auto size from physical size, and use the second best meanwhile
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-01
+
+Done
+: The author, 2026-12-01, verbatim (relayed by the Top Coordinator): "yes, lets propose it(properly, like we have established working with upstreams, tracking, b4, and so on), and use the second best solution based on the research, while it isnt upstream". The upstreams lane looked around kmscon (no CONTRIBUTING; issues and PRs both taken; #30, #360, #531, #509; no existing request) and drafted an issue with an offer of a PR: upstream/kmscon/kmscon-auto-size-from-physical-size/ (state draft; the author posts it, or tells the Top to). The thread is on upstream/lore-watch.toml. The second best, the setfont step and the osfact part console/readable, is lab-tools' rank 1 and 2 (#1155).
+
+About
+: kmscon-auto-size-from-physical-size
