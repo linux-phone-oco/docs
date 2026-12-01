@@ -8783,3 +8783,24 @@ Rejected
 
 About
 : alpine-neard-packaged
+
+---
+
+
+<a id="2026-12-01-osfact-check-form"></a>
+### osfact check is one shell line
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: Tests first (seen failing), shell_line form, schemas regenerated (osfact x2, manifest), names_path sees shell operators after the programmer review; landed #625.
+
+Rejected
+: see decision 2026-12-01-osfact-check-is-one-shell-line
+
+About
+: osfact-root-to-ram
