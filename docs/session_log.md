@@ -9608,3 +9608,27 @@ Rejected
 
 About
 : lpoco-console-scale-delivered
+
+---
+
+
+<a id="2026-12-01-builder-apks-follow-releases"></a>
+### Builder: apks follow releases
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: Packages' which-release step now sets console from the lpoco-ffs-acm-v tag on HEAD_SHA, as it does health; README and header say so; 3 tests, one running the step itself in a temp repo with tags (lab-tools #697).
+
+Considered
+: Setting pkgver/sha512 in the release commit: the conveyor's alpine.yml already seds pkgver from the tag and runs abuild checksum, so the hand-kept values are overwritten per run.
+
+Rejected
+: Text-match test of the workflow line (review: pins text not behaviour); neard auto-delivery (its tag follows upstream's version, hand-made by design).
+
+About
+: lab-tools-apks-follow-releases

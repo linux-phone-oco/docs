@@ -12682,10 +12682,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Left by lab-tools #695: lpoco-console-scale's APKBUILD carries pkgver and the archive's sha512 by hand, and the Packages job runs only by hand (run 46757941825 on lpoco-ffs-acm-v0.59.13). So the apk in alpine/v3.24/lab-tools lags main after every release (no-manual-steps). Make the release itself set them (from the tag and its asset's sha256/sha512) and trigger Packages on the tag, for every apk lab-tools ships (neard and the rest).
+: Landed in lab-tools #697 (e8f6eb2): Packages takes the lpoco-ffs-acm-v tag on a Release run's commit; test lpoco/tests/packages_follow_release.rs runs the tag step in a tagged repository. Proof's last part (signed index lists console-scale at the new version) is seen at the next family release; the conveyor already sets pkgver and runs abuild checksum per tag.
 
 Opened
 : 2026-12-01
