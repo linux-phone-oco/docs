@@ -517,7 +517,7 @@ Step 47 in the chain, id `storage-readonly`, applies to `any`, checked on 2026-1
 - **Needs:**
   - [shell-on-console](#step-shell-on-console) - hard: read through the shell
   - [dmesg-clean](#step-dmesg-clean) - soft: smmu and supplier faults stop DMA devices
-- **Enables:** [storage-full-speed](#step-storage-full-speed), [rootfs-boots](#step-rootfs-boots), [linux-runs](#step-linux-runs)
+- **Enables:** [storage-full-speed](#step-storage-full-speed), [rootfs-boots](#step-rootfs-boots), [modem-file-services](#step-modem-file-services), [linux-runs](#step-linux-runs)
 - **Proof:** `storage-lists`, host-check
 - **Helper:** no helper yet - a helper to write
 - **Guide:** Gives the firmware partitions every later part needs (walleye-ufs-readonly).
@@ -904,6 +904,7 @@ Step 62 in the chain, id `modem-file-services`, applies to `soc:qcom`, checked o
 - **Needs:**
   - [remoteprocs-running](#step-remoteprocs-running) - hard: the modem runs
   - [rootfs-boots](#step-rootfs-boots) - hard: rmtfs and tqftpserv are userspace
+  - [storage-readonly](#step-storage-readonly) - hard: rmtfs serves the modem's EFS from the modemst1/modemst2/fsg/fsc partitions on the storage (walleye run 22, UFS off: rmtfs served only a ramdisk copy and refused modem\_fsg\_oem\_1/2; research walleye-modem-run-22-last-words)
 - **Enables:** [modem-seen](#step-modem-seen)
 - **Proof:** `modem-running`, phone-suite
 - **Helper:** no helper yet - a helper to write
