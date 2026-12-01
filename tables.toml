@@ -1680,7 +1680,12 @@ type = "string"
 name = "run"
 type = "string"
 
-# what it was proven on: the image, kernel or dtb (its hash), so a later change can be told from it
+# the kernel topic branch that carries the step, when one does (the base's claim)
+[[tables.step_status.fields]]
+name = "topic"
+type = "string"
+
+# what it was proven on: for a topic step the proven-list entry (proven/N); else the image, kernel or dtb (its hash)
 [[tables.step_status.fields]]
 name = "proven_on"
 type = "string"

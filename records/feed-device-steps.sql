@@ -7,7 +7,7 @@
 -- --root    string = https://raw.githubusercontent.com  where bases are read from: ROOT/OWNER/NAME/main/FILE (a test points it at a folder)
 -- Reads ROOT/BASE/main/devicebase.toml and .../data/steps.json (JSON lines) through DuckDB; as feed-device-parts does,
 -- the one line `steps = N` is taken by a regular expression over the file's text.
--- Contract: steps = 1 (step, status, proof, run, proven_on, notes, updated) - the device layer's steps table.
+-- Contract: steps = 1 (step, status, proof, run, topic (optional), proven_on, notes, updated) - the device layer's steps table.
 -- A claim counts if the base says steps = 1, its status is one of the six and its updated is a date. A claim does
 -- not lapse with age: a step proven on an image stays proven for it, proven_on lets a later kernel be told from
 -- it, and the runner re-proves. Anything else is unknown, with a note saying "Not known yet" and why. A step docs
@@ -16,7 +16,7 @@
 -- (that step reads as not claimed). The base's own record refuses a done claim without proof and run; the feed does not
 -- second-guess a hand-written file. Only claims cross: never a device's queue, tries or measurements.
 DELETE FROM step_status WHERE device_id = $device;
-INSERT INTO step_status (device_id, step_id, status, proof, run, proven_on, notes, updated)
+INSERT INTO step_status (device_id, step_id, status, proof, run, topic, proven_on, notes, updated)
 WITH src AS (
     SELECT
         coalesce((SELECT content FROM read_text($root || '/' || $base || '/main/devicebase.toml')), error('no devicebase.toml in ' || $base)) AS toml,
@@ -26,7 +26,7 @@ contract AS (
     SELECT regexp_extract(toml, '(?m)^steps\s*=\s*(\d+)', 1) AS v FROM src
 ),
 claimed AS (
-    SELECT j->>'step' AS step, j->>'status' AS status, j->>'proof' AS proof, j->>'run' AS run, j->>'proven_on' AS proven_on,
+    SELECT j->>'step' AS step, j->>'status' AS status, j->>'proof' AS proof, j->>'run' AS run, j->>'topic' AS topic, j->>'proven_on' AS proven_on,
            j->>'notes' AS notes, try_cast(j->>'updated' AS DATE) AS updated
     FROM (SELECT try_cast(line AS JSON) AS j FROM (SELECT unnest(string_split(steps, chr(10))) AS line FROM src) WHERE trim(line) <> '') l
     WHERE j IS NOT NULL AND (j->>'step') IS NOT NULL
@@ -36,6 +36,7 @@ SELECT $device, s.id,
     CASE WHEN ok.valid THEN c.status ELSE 'unknown' END,
     CASE WHEN ok.valid THEN c.proof END,
     CASE WHEN ok.valid THEN c.run END,
+    CASE WHEN ok.valid THEN c.topic END,
     CASE WHEN ok.valid THEN c.proven_on END,
     CASE WHEN ok.valid THEN c.notes
          WHEN (SELECT v FROM contract) <> '1' THEN 'Not known yet: ' || $base || ' does not declare steps = 1 in its devicebase.toml.'

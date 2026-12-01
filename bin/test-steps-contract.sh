@@ -9,6 +9,34 @@ cd "$(dirname "$0")/.."
 base=$(mktemp -d); trap 'rm -rf "$base"' EXIT
 mkdir "$base/data" "$base/records"
 { echo "[tables]"; awk '/device:begin/ { on = 1 } on { print } /device:end/ { on = 0 }' device-layer/tables.toml; } > "$base/tables.toml"
+mkdir "$base/kernel"
+# the shape of google-walleye-lab kernel/topics.toml: a list, its entries, each a branch with its reason and state
+cat > "$base/kernel/topics.toml" <<'TOML'
+name = "walleye"
+[lists.ufs-off]
+base = "v7.3"
+[[lists.ufs-off.entries]]
+branch = "topic/walleye-panel-s6e3fa5"
+for = "the panel"
+state = "trying"
+[lists.proven]
+base = "v7.3"
+[[lists.proven.entries]]
+branch = "topic/walleye-board"
+for = "the board file"
+state = "known-good"
+[[lists.proven.entries]]
+branch = "topic/walleye-touch"
+for = "the touch"
+state = "known-good"
+[[lists.proven.entries]]
+# a note first, then the reason, then the branch: valid TOML in any order
+for = "the charger"
+branch = "topic/walleye-charger"
+state = "known-good"
+# [[lists.proven.entries]]
+# branch = "topic/commented-out"
+TOML
 cp device-layer/records/step.sql "$base/records/" 2> /dev/null || { echo "FAIL: device-layer/records/step.sql is not there" >&2; exit 1; }
 cd "$base"
 fail() { echo "FAIL: $*" >&2; exit 1; }
@@ -43,4 +71,18 @@ refuse "--notes" not-needed
 refuse "--notes" not-needed --notes ""
 tad r step --step Bad_Name --status open > /dev/null 2>&1 && fail "a step name outside the pattern was accepted"
 [ "$(cat data/steps.json)" = "$standing" ] || fail "a refused name changed the claims"
-echo "PASS: a device base claims a step; the status outside the six, done without proof or run, not-needed without a reason are refused with their reason, and the standing claim stays"
+# a step carried by a kernel topic is done only on the composed base (decision 2026-12-01-bringup-on-the-composed-base):
+# proven_on names a proven-list entry (proven/N) and [lists.proven] of kernel/topics.toml holds the topic - never an image
+standing=$(cat data/steps.json)
+refuse "proven/N" done --proof p --run r --topic topic/walleye-touch --proven-on boot-z21.img
+refuse "proven/N" done --proof p --run r --topic topic/walleye-touch
+refuse "proven/N" done --proof p --run r --topic topic/walleye-touch --proven-on proven/x
+refuse "not on the proven list" done --proof p --run r --topic topic/walleye-panel-s6e3fa5 --proven-on proven/1
+refuse "not on the proven list" done --proof p --run r --topic topic/no-such --proven-on proven/1
+refuse "not on the proven list" done --proof p --run r --topic topic/commented-out --proven-on proven/1
+tad r step --step charger-online --status done --proof p --run r --topic topic/walleye-charger --proven-on proven/2 > /dev/null || fail "an entry with its branch after other keys was refused"
+tad r step --step touch-input --status done --proof p --run r --topic topic/walleye-touch --proven-on proven/1 > /dev/null || fail "a done claim on the proven list was refused"
+[ "$(jq -r 'select(.step == "touch-input") | .topic + " " + .proven_on' data/steps.json)" = "topic/walleye-touch proven/1" ] || fail "the topic and the proven-list entry are not in the row"
+tad r step --step touch-input --status partial --topic topic/walleye-panel-s6e3fa5 --proven-on boot-z21.img > /dev/null || fail "a claim not done was held to the proven list"
+tad check > /dev/null || fail "the claims do not check"
+echo "PASS: a topic step is done only on a proven-list entry holding its topic; a device base claims a step; the status outside the six, done without proof or run, not-needed without a reason are refused with their reason, and the standing claim stays"
