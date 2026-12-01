@@ -12034,3 +12034,31 @@ Rank
 
 About
 : alpine-neard-packaged
+
+
+<a id="osfact-repeated-paths-by-components"></a>
+### osfact compose finds a path repeated across parts by its components, not its string
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by lab-tools #629: Files.by_path compares repeated paths as strings, so /etc//x and /etc/x, or a trailing slash, pass as two files. Next: compare normalized components and refuse the repeat at compose.
+
+Opened
+: 2026-12-01
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a compose test where two parts write /etc/x and /etc//x is refused
+
+About
+: osfact-file-paths-checked
