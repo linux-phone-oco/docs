@@ -12574,3 +12574,34 @@ Proof
 
 About
 : console-readable-on-any-device
+
+
+<a id="docs-release-prs-land-by-timer"></a>
+### docs' release PRs land by the release timer, as lab-tools' do
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: docs' release PR 0.21.0 (#768) sat open from 2026-11-23 to 2026-12-01 and blocked walleye's re-judge (google-walleye-lab #1728) until orchestration landed it by hand. The 5-minute release timer lands only lab-tools' release PRs. Add docs (release-please) to it in lab-machine's lab.toml / bin/land. Also open and stale: ikb bump PRs #838 and #865 ('this base changed a followed file') and dependabot #557.
+
+Opened
+: 2026-12-01
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a docs release PR opened on main is landed by the timer within 10 minutes
+
+Rank
+: 3
+
+About
+: agent-folder
