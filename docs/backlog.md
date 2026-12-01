@@ -12081,3 +12081,31 @@ Opened
 
 Proof
 : a spec with a file before its parent folder is refused with both named; the generated init's failed insmod line carries the errno in dmesg; tests for both
+
+
+<a id="attended-bounds-binary-tests"></a>
+### lpoco-attended's bounds tested at the binary: run_argv and ensure_image cut at a bound, a way back not held to it
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by lab-tools #633: unit tests cover host_call and retry only. Next: binary-level tests that a bounded step's run_argv and image ensure stop at its deadline with CallError, and that the way back runs past it.
+
+Opened
+: 2026-12-01
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: an lpoco-attended binary test of a bounded step whose host command outlasts the bound
+
+About
+: attended-bounds-cover-host-commands
