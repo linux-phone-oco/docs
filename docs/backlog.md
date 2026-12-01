@@ -12304,10 +12304,10 @@ Project
 : linux-phone-oco/docs
 
 Status
-: open
+: done
 
 Note
-: From the author's question of 2026-12-01 (session log 2026-12-01-author-asks-where-the-bringup-table-is), following decision 2026-12-01-bringup-on-the-composed-base. The bring-up tables (bringup_steps, bringup_step_edges, step_status) are the checklist he means. Two gaps: step_status.proven_on names one-off images (touch-input done on boot-z21.img while run 19 found no touch), and no field ties a step to its kernel topic. Change docs' schema and records: (1) a step names its topic (the kernel topic branch that carries it); (2) proven_on names the proven-list entry (proven/N), not an image; (3) a step is done only when its topic is on the proven list and its check passes on the composed base, refused otherwise at record. Then walleye's coordinator re-judges every done step against the base, in google-walleye-lab's base (a walleye row it files). The schema change is docs'; land it with its records/ and queries/ changes and a test.
+: Landed in docs #1149: step record takes --topic; done of a topic needs proven/N on [lists.proven] (bin/test-steps-contract.sh). Left, walleye's: its coordinator re-judges every done step against the base and files the walleye row; a claim with no --topic is not held to the rule.
 
 Opened
 : 2026-12-01
