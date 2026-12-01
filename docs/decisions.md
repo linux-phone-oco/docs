@@ -4512,3 +4512,28 @@ Rejected
 
 About
 : osfact-device-declaration
+
+
+<a id="2026-12-01-osfact-package-format-differences-are-data"></a>
+### 2026-12-01-osfact-package-format-differences-are-data
+
+Brief
+: lpoco-layer's per-format differences move into osfact as data in the distribution file; osfact's code names no distro or format, and the seam test stays as it is
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-01
+
+Decision
+: Option 1 of osfact-layer-packing-seam. What differs per package format (nfpm's packager key such as archlinux, the dependency operators, the bootimg-script tool list, the export target) is declared in each distributions/NAME/distribution.toml (a [package] table); osfact reads it and passes the strings on; osfact/tests/no_names_in_source.rs is unchanged. Then lpoco-layer's package model moves into osfact and layer's tests move with it.
+
+Why
+: It follows 2026-11-30-osfact-declarations-stay-data-distribution-x-device: a distribution is data, and a new one is a file, not a code change. The seam test is what keeps osfact neutral; widening it would let names back in one at a time. Decided by orchestration on the builder's options (lab-tools #639), within the accepted design.
+
+Rejected
+: (2) allow package-format names such as archlinux in the seam test: archlinux is a distro name, so the seam would start passing distro names; each later format widens it again. (3) leave the nfpm model in lpoco-layer and have osfact call it: osfact would depend on lab-tools, the reverse of 2026-11-27-osfact-own-rust-in-lab-tools (lab-tools depends on osfact, never the reverse).
+
+About
+: osfact-layer-packing-seam
