@@ -12510,6 +12510,9 @@ Device
 Proof
 : host tests, failing first: 62x110 mm at 1080x1920 gives scale 3 and setfont -d ter-v24n; 0x0 mm and 160x90 give scale 1 and ter-v16n; a 4x dense panel gives ter-v32n doubled; then console-readable passes on walleye's composed root
 
+Rank
+: 1
+
 About
 : console-readable-on-any-device
 
@@ -12540,6 +12543,9 @@ Device
 
 Proof
 : osfact check passes on the commons tree; osfact's parts test composes walleye with console/readable (packages and service in the resolved image); then the health check console-readable passes on walleye's composed root
+
+Rank
+: 2
 
 About
 : console-readable-on-any-device
