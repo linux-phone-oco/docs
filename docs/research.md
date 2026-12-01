@@ -3184,3 +3184,31 @@ Found
 
 About
 : osfact-root-to-ram
+
+
+<a id="bringup-on-the-composed-base-how-it-stands"></a>
+### bringup-on-the-composed-base-how-it-stands
+
+Brief
+: Every piece of the composed base exists (proven list + propose, osfact parts with proving runs, lpoco-health, lpoco-lab watch, lpoco-attended); never joined on walleye
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-01
+
+Question
+: The author 2026-12-01: each walleye bring-up adds one part to the last proven composition (kernel and osfact root), with an on-phone check suite silent when well that tells the lab of a change, and attended steps on the phone's own screen. What did we already do toward it, how does our organizing take it, and how do others do it?
+
+Found
+: Inside first (material research/bringup/2026-12-01/README.md, a table per earlier step). (1) Kernel: docs 2026-11-29-walleye-kernel-work-in-topics-one-proven-list and lab-tools kernel-proven-list-gate (done) give one proven list re-built and boot-tested with every proven part's checks; stalled: walleye has no [lists.proven], item walleye-proven-list was rank 14 behind all of parts-into-topics, and each part's topic was proven on a list of its own. (2) Root: osfact parts (2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro, -declarations-stay-data-distribution-x-device, osfact-part-unit done) declare health ids and the proving run; walleye 2026-11-28-walleye-osfact-skeleton-proven-parts-grow-it said one image grows; it grew for display+NFC, then parts went back to images of their own; nothing checks or runs a part's health ids (osfact-part-checks-against-bases open). (3) Suite and silence: lpoco-health (2026-11-17-lpoco-health) and lpoco-lab watch (docs health: baseline = every check ever passed, silent when well, a line on a change) are built and used on surya, inert on walleye because device.toml declares login none and lpoco-health is not in its root. (4) Battery checks and pre-boot gates guard the phone, not the parts. (5) Attended procedures (2026-11-19-procedures-chain-small-device-agnostic-steps, ask by ntfy 2026-11-28) reach the author's own phone, never the screen under test; the one-command rule stands. (6) Keeper, lease, lanes, slot: work, indifferent to composition. The cost shown: touchscreen works on z21 (walleye research walleye-z21-touch-events-pass, 3593 events) yet run 19's touch topic image gave zero events (no RMI4_F12, walleye-touch-run-19-no-f12) - a regression nothing saw. Organizing: it plugs into the proven list, osfact parts, lpoco-health, the watch and the keeper's queue; clashes: login none, the proven list's blocker, a root that does not say its composition, a watch that only writes a journal line, asks sent off the phone, no systemd timer under OpenRC. Outside: postmarketOS, KernelCI/LAVA, Mobian, Droidian and Android VTS/CTS all test a part on the integrated whole against the last good result; LAVA's interactive action is a console dialogue; nobody open guides a person on the device's screen (Android's closed test menus do).
+
+Sources
+: lava-interactive-tests,pmos-device-categorization,kernelci-regzbot,pmos-hardware-ci,android-vts,bootrr,lava-test-definitions
+
+About
+: bringup
+
+Material
+: research/bringup/2026-12-01/

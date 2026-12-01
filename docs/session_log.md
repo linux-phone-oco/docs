@@ -9208,3 +9208,27 @@ Done
 
 About
 : bringup
+
+---
+
+
+<a id="2026-12-01-research-bringup-on-the-composed-base"></a>
+### Research: bring-up on the composed base
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-01
+
+Done
+: Inside first through the bases (docs, google-walleye-lab, lab-tools, surya-lab): every piece exists - proven list and kernel propose, osfact parts with proving runs, lpoco-health, lpoco-lab watch's baseline, lpoco-attended - never joined on walleye (login none, the proven list behind all of parts-into-topics, asks off the phone). Recorded research bringup-on-the-composed-base-how-it-stands (material research/bringup/2026-12-01/), sources lava-interactive-tests, pmos-device-categorization, kernelci-regzbot, decision 2026-12-01-bringup-on-the-composed-base, test composed-base, lab-tools rows osfact-image-says-its-composition, health-watch-notifies-a-change, health-openrc-after-boot, attended-ask-on-the-device-screen; walleye's half (failing check composed-base.sh, four rows, proven list re-ranked) in google-walleye-lab.
+
+Considered
+: Lifting the composed-base check into lab-tools' suite now: lab-tools lands only through its builder; folded into osfact-image-says-its-composition.
+
+Rejected
+: LAVA/KernelCI as runner (Python, a farm for one phone); kernel-only composition (no silence); re-ordering the modem before touch.
+
+About
+: bringup

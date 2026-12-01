@@ -4587,3 +4587,41 @@ Rejected
 
 About
 : osfact-layer-packing-seam
+
+
+<a id="2026-12-01-bringup-on-the-composed-base"></a>
+### 2026-12-01-bringup-on-the-composed-base
+
+Brief
+: Walleye's bring-up adds one part at a time to the last proven composition (proven list + osfact root); lpoco-health and the watch run on it, silent when well; asks go on the phone's screen
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-01
+
+Decision
+: 1. The composed base. A walleye part is proven only on the composed base: the kernel is [lists.proven] plus the part's topic, the root is osfact's Alpine@google-walleye of the proven parts plus the part's own (one unproven part at a time). Continues 2026-11-29-walleye-kernel-work-in-topics-one-proven-list (the list, kernel propose --health) and 2026-11-28-walleye-osfact-skeleton-proven-parts-grow-it (one image grows); changes the proven list's start: it is not held behind the whole of parts-into-topics but starts from the touch composed image (board + display + touch), proven/1 when walleye-touch-composed-guided-run passes; later parts enter by kernel propose. A part's first light may still use a bring-up ramdisk or its own topic image (2026-11-28-test-image-boots-its-root-by-a-real-init) when it can break the boot; its proof, and any call on the author, is on the base.
+2. The root says what it composes: osfact writes the kernel tag and each part with its proving run (or unproven) into the root; the composed-base check (walleye tests/health/base/composed-base.sh, failing today; docs test composed-base) reads it. Continues osfact's part (health ids, proving run: 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro).
+3. The on-phone suite and the silence: continues 2026-11-17-lpoco-health and the watch (docs health): lpoco-health runs in the osfact root after every boot with every composed part's checks; lpoco-lab watch keeps the baseline of every check that ever passed and is silent when well; it changes only in that a change (a regression, or well again) is also published through the notify file lpoco-attended uses. Walleye's osfact root becomes a named connection with ssh and the test-image key so suite and watch apply; the ramdisk images keep login none.
+4. Attended steps on the phone's screen: continues 2026-11-19-procedures-chain-small-device-agnostic-steps and the one-command rule; changes where the ask is shown: on the phone's own tty1, one step at a time with its result, the author's phone kept for "the run is ready". walleye-touch-guided-test is the first case (walleye decision 2026-12-01-walleye-touch-on-the-composed-base-guided-on-screen); lpoco-attended takes the step once it is proven there.
+5. The queue: walleye's touch chain stays first (rank 8); walleye-modem-image-run stays as the modem's first light (no person, runs while builders work); walleye-proven-list moves to rank 9 behind the touch composed run; the modem's proof moves to the base (walleye-modem-on-composed-base). Items: walleye walleye-composed-base-root-login, walleye-composed-base-health-in-root, walleye-composed-base-watch-run, walleye-modem-on-composed-base; lab-tools osfact-image-says-its-composition, health-watch-notifies-a-change, health-openrc-after-boot, attended-ask-on-the-device-screen.
+
+Why
+: The author, 2026-12-01 (session log 2026-12-01-author-asks-bringup-on-the-composed-base): every bring-up adds to the last proven composition so everything brought up stays up, a check suite silent when well, attended steps prompted on the phone's own screen. Measured cost of the isolated way: touch worked on z21 (3593 events, 2026-11-19) and gave zero events on its own topic image in run 19 (no RMI4_F12), unseen until a person had stood at a dark glass twice. Every piece exists and was not joined (research bringup-on-the-composed-base-how-it-stands): the proven list and propose gate, osfact parts with proving runs, lpoco-health, the watch's baseline, lpoco-attended. Everyone else (postmarketOS, KernelCI/LAVA, Mobian, Android VTS/CTS) tests a part on the integrated whole against the last good result.
+
+Rejected
+: A. Keep proving each part on its own topic image: what lost touch unseen in run 19, and a person guided by nothing. C. Compose only the kernel and run checks from the lab over telnet: no on-phone suite, no silence, every check a procedure. D. LAVA or KernelCI's lab as the runner: a Python dispatcher (practice 21) and a farm's machinery for one phone, rejected before (2026-11-17-health-checks-shell-and-rust, 2026-11-28-test-image-boots-its-root-by-a-real-init). Holding the proven list until every part is a topic (its old blocker): it kept the base from existing at all. A new suite or watch of our own: lpoco-health and the watch already have the contract and the baseline. Re-ordering the modem before touch: touch is the author's own ask, already built toward the base, and the modem's isolated run needs no person.
+
+About
+: bringup
+
+Research
+: bringup-on-the-composed-base-how-it-stands
+
+Scope
+: walleye lane (coordinator, builders, keeper, research), lab-tools (osfact, lpoco-health, lpoco-lab watch, lpoco-attended); other phones when their lane takes it
+
+Tracked by
+: osfact-image-says-its-composition

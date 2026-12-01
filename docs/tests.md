@@ -728,3 +728,16 @@ Proves
 
 Says
 : Walleye's modem is up (tests/health/base/modem-up.sh, google-walleye-lab #1267): remoteproc 4080000.remoteproc (qcom-q6v5-mss) is running and qrtr lists services 2 (device management) and 21 (the modem's embedded file system) on node 0; calls, SIM and data are not proved
+
+
+<a id="composed-base"></a>
+### composed-base
+
+Component id
+: kernel
+
+Proves
+: present
+
+Says
+: The running image is the composed base: its kernel is the device's proven list (release -proven-N), its root names the same kernel tag and each composed part with its proving run, and at most one part is unproven (the one this boot brings up).

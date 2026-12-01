@@ -9429,3 +9429,42 @@ Url
 
 Takes
 : Debian's names for the Qualcomm modem userland
+
+
+<a id="lava-interactive-tests"></a>
+### lava-users: interactive test steps with user input (prompt and fail condition in the interactive test action)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://lists.lavasoftware.org/archives/list/lava-users@lists.lavasoftware.org/thread/QXKVDFM32IKXVRNVLRLMBM5NBYYS6IE2/
+
+Takes
+: LAVA's interactive action waits on a console prompt with a fail condition: a serial dialogue, not a person at the device's screen
+
+
+<a id="pmos-device-categorization"></a>
+### pmaports: device categorization (testing, community, main)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://gitlab.postmarketos.org/postmarketOS/pmaports/-/blob/main/docs/packaging/device-categorization.md
+
+Takes
+: a device's standing rests on its maintainer testing the whole image each release; one device per SoC is enough for community
+
+
+<a id="kernelci-regzbot"></a>
+### KernelCI blog: regressions tracked with regzbot
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://kernelci.org/blog/
+
+Takes
+: KernelCI boots integrated trees on every board and sends regressions against the last good result to regzbot
