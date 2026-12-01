@@ -8876,3 +8876,24 @@ Rejected
 
 About
 : osfact-device-declaration
+
+---
+
+
+<a id="2026-12-01-osfact-distro-profile-was-already-built-marked"></a>
+### osfact-distro-profile was already built: marked done from its proof
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: Picked the first ready build item (osfact-distro-profile, rank 13). Its work was already on main from earlier osfact items; ran its two proof tests in a fresh worktree of origin/main 93ce501: both pass. Marked done.
+
+Considered
+: Building more: nothing left of the item's note; the profile type, schema and both fixture profiles exist.
+
+About
+: osfact-distro-profile
