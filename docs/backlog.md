@@ -12149,10 +12149,10 @@ Project
 : linux-phone-oco/docs
 
 Status
-: open
+: done
 
 Note
-: The author's question of 2026-12-01 (session logs 2026-12-01-author-asks-bringup-on-the-composed-base and 2026-12-01-author-research-looks-inside-first). Each bring-up adds one part to the last proven composition (kernel: mainline + carried series + proven topics; root: osfact parts, distribution x device), so everything brought up stays up; a small on-phone check suite over all proven parts gathers logs and status, is silent when well and notifies the lab on a change; attended steps prompt on the phone's own screen. Order of the research: (1) inside first, the largest part: our earlier steps toward this, found through the bases (at least research/walleye-bringup-order-plan/2026-11-18, the osfact design note and its decisions, parts and parts-into-topics, the proven list, the health watch and battery checks, attended procedures and the one-command rule, the keeper/lease design, the lanes-waker and slot hand-off decisions), each with what it decided, built, dropped or stalled and why; (2) how our organizing works now and where this plugs in or clashes; (3) only then the outside look (postmarketOS, KernelCI/LAVA, Mobian, Droidian, Android VTS). Ends in a decision saying what it continues and what it changes, citing those records; backlog for walleye and lab-tools; a failing test; whether walleye's touch and modem items are re-ordered.
+: Done 2026-12-01: decision 2026-12-01-bringup-on-the-composed-base (6 points, with what was rejected), research bringup-on-the-composed-base-how-it-stands (material research/bringup/2026-12-01/), test composed-base; lab-tools rows osfact-image-says-its-composition, health-watch-notifies-a-change, health-openrc-after-boot, attended-ask-on-the-device-screen (docs #1135, #1136); walleye's failing check tests/health/base/composed-base.sh with its selftest and rows walleye-composed-base-root-login, -health-in-root, -watch-run, walleye-modem-on-composed-base, walleye-charger-fg-checks-on-the-base, walleye-ufs-topic-on-the-board, walleye-ufs-on-the-base-stage-go; proven list re-ranked behind the touch composed run; U-d5's try dropped (google-walleye-lab #1689, #1690).
 
 Opened
 : 2026-12-01
