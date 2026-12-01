@@ -9470,3 +9470,27 @@ Context: the Pixel 2's tty is unreadable (1080x1920 at about 440 ppi; even a 32 
 
 About
 : agnostic-layer
+
+---
+
+
+<a id="2026-12-01-lab-tools-builder-osfact-first-install-guard"></a>
+### osfact: firmware service switched on at a first install only (#687)
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: The firmware service's post-install (OpenRC and systemd, osfact/src/initsys.rs) takes the distribution's [package] first_install guard (mechanism::first_install_guard) instead of systemd's 'is it enabled' test, which re-enabled a unit the user had disabled; firmware_service gets the guard from layer. check_table refuses a systemd-preset format with a firmware service and no first_install. Tests first, seen failing (osfact/tests/firmware_service.rs, layer/tests/pack.rs); cargo test -p osfact -p lpoco-layer, fmt and clippy -D warnings green; programmer review done; landed lab-tools#687, read back from main.
+
+Considered
+: Dropping OpenRC's rc-update-show test (kept: idempotence on a reinstall; apk runs post-install on a first install only, so Alpine needs no first_install).
+
+Rejected
+: A second guard spelling for firmware: it is the same condition the preset uses, one mechanism.
+
+About
+: osfact-layer-packing-seam

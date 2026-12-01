@@ -12121,7 +12121,7 @@ Status
 : open
 
 Note
-: Stages 1, 2a-2c, tests, names landed; the firmware service now takes the init (#683; systemd unit ordering not yet proven on a booted root, and its post-install re-enables a unit a user disabled: take the first_install guard from the distribution). Left: layer/tests copies stay until osfact's covers their case.
+: Stages 1, 2a-2c, tests, names landed; the firmware service takes the init (#683) and the distribution's first_install guard (#687; systemd unit ordering still not proven on a booted root). Left: layer/tests copies stay until osfact's covers their case.
 
 Opened
 : 2026-12-01
