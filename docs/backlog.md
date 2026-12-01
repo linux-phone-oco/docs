@@ -12524,10 +12524,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-12-01-console-scale-from-the-panels-own-size-at-boot. parts/console/readable.toml in lab-tools' commons parts: the packages (kbd, font-terminus, libdrm-tests for the check's modetest) and the step's boot service; composes with every distribution in osfact/distributions. Replaces google-walleye-lab parts/lab/console-font.
+: Landed lab-tools #693: parts/console/readable.toml (kbd, font-terminus, libdrm-tests, lpoco-console-scale; service; health console-readable), packaging/console-scale (APKBUILD, OpenRC script, conveyor.toml), a manual Packages job on lpoco-ffs-acm-v tags; osfact/tests/console_readable.rs and osfact check pass. Left: deliver the apk (item lpoco-console-scale-delivered) and walleye's own compose + health run (walleye lane).
 
 Opened
 : 2026-12-01
@@ -12608,3 +12608,31 @@ Rank
 
 About
 : agent-folder
+
+
+<a id="lpoco-console-scale-delivered"></a>
+### Deliver the lpoco-console-scale apk: a real pkgver and sha512 in packaging/console-scale/APKBUILD, then a manual Packages run on the lpoco-ffs-acm-v tag
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by lab-tools #693: the recipe has the placeholder pkgver 0.1.0 and empty sha512sums (as lpoco-health's, filled per release); the part names the package, so an image build fails until it is published. Set pkgver to the newest lpoco-ffs-acm-v tag that holds console-scale, run Packages on main with that tag.
+
+Opened
+: 2026-12-01
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: apk search lpoco-console-scale in the signed repository lists it with its -openrc subpackage
+
+About
+: console-readable-on-any-device

@@ -9560,3 +9560,27 @@ Rejected
 
 About
 : console-scale-step
+
+---
+
+
+<a id="2026-12-01-console-readable-part-and-its-package"></a>
+### console/readable part and its package
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: Built the commons part console/readable and the lpoco-console-scale package recipe, proof test first (seen failing), programmer review fixes (sources cited, recipe/workflow/script agreement test, dead before agetty dropped), licence header; landed as lab-tools #693 after a PR-title and licence-check fix.
+
+Considered
+: Shipping the step in the lpoco-health package: rejected, it would put the OpenRC script into lpoco-health-openrc beside a different service.
+
+Rejected
+: A part with the script as a [[file]]: the binary still needs a package, so the package carries both.
+
+About
+: osfact-part-console-readable
