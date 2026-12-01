@@ -9253,3 +9253,21 @@ Considered
 
 About
 : bringup
+
+---
+
+
+<a id="2026-12-01-author-asks-where-the-bringup-table-is"></a>
+### The author asks where the bring-up table is, and how a topic binds to a step
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-01
+
+Done
+: The author, 2026-12-01 (relayed verbatim in part by the Top Coordinator): "dont we have bring-up table for this ? ... a relation for topic/feature can be bound to a bringup item ... how do we actually have it ?". What we have: bringup_steps, bringup_step_edges (its group barely used) and step_status. But step_status.proven_on names one-off images (touch-input done on boot-z21.img, while run 19 found no touch), and no field ties a step to its kernel topic. Queued as docs row bringup-steps-done-on-the-base, following decision 2026-12-01-bringup-on-the-composed-base.
+
+About
+: bringup-steps
