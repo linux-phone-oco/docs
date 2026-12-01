@@ -12136,7 +12136,7 @@ Proof
 : layer/tests pass against osfact's code; osfact/tests/no_names_in_source.rs and boundary.rs pass
 
 Rank
-: 5
+: 6
 
 About
 : image-factory-any-distro-any-phone
@@ -12229,7 +12229,7 @@ Proof
 : watch tests on fake reports: well then well publishes nothing; well then a failing baseline check publishes one message naming it; the same failure again publishes nothing; well again publishes one; no notify file: the journal line only, said once at start
 
 Rank
-: 3
+: 4
 
 About
 : bringup
@@ -12260,7 +12260,7 @@ Proof
 : the Alpine package holds the OpenRC script; a packed Alpine root with it enabled lists it in default; a host test of the script waits its settle time (shortened by an environment value) and runs the runner once
 
 Rank
-: 2
+: 3
 
 About
 : bringup
@@ -12322,7 +12322,7 @@ Proof
 : a records test: step-status done with proven_on an image name is refused; with proven/N whose list holds the step's topic it is taken
 
 Rank
-: 4
+: 5
 
 About
 : bringup-steps
@@ -12351,6 +12351,9 @@ Device
 
 Proof
 : a health suite test runs it on osfact's composition file: passes with one unproven part, fails with two
+
+Rank
+: 2
 
 About
 : bringup
