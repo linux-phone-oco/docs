@@ -9385,3 +9385,27 @@ Rejected
 
 About
 : health-watch-notifies-a-change
+
+---
+
+
+<a id="2026-12-01-builder-osfact-firmware-service-init"></a>
+### osfact: firmware service takes the init's shape (#683)
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: firmware_service(layer, init) in osfact/src/nfpm.rs now asks InitSystem::early_service (initsys.rs) for the service file, its mode, dependency and post-install; OpenRC's output is kept (layer/tests/firmware_service.rs, message pinned in full), systemd gets a oneshot unit 0644 enabled by systemctl. Test first, seen failing to compile; cargo test -p osfact -p lpoco-layer green; CI green; landed lab-tools#683, read back from main (early_service present).
+
+Considered
+: Review by the programmer subagent found: OpenRC failure message changed (fixed, pinned), unit mode 0755 (now per init), unknown init silently dropping the package (now expect), ordering Before=udevd would break by-partlabel mounts (now After=udevd, Before=udev-trigger, mirroring OpenRC need dev/before hwdrivers).
+
+Rejected
+: Reusing the layer's systemd preset + first_install guard for the firmware unit: the guard comes from the distribution's [package] table, not reachable from InitSystem without widening it; so the unit is enabled unless already enabled, and an upgrade re-enables a unit the user disabled.
+
+About
+: osfact-layer-packing-seam
