@@ -8945,3 +8945,27 @@ Rejected
 
 About
 : osfact-layer-packing-seam
+
+---
+
+
+<a id="2026-12-01-osfact-package-model-moves-in"></a>
+### osfact nfpm model, stage 2a
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: Moved the format-neutral package model and nfpm config from lpoco-layer into osfact::nfpm (lab-tools #643); distribution files for debian, fedora, archlinux carry [package] (table-only); layer reads each format's table by its [distro] format; proof osfact/tests/nfpm_model.rs (seen failing when debian's form was broken) and layer/tests/pack.rs each_format_reads_its_own_table; seam test unchanged and green; programmer review's findings fixed (row chosen by format not position, fedora repositories, debian names carried, table-only pinned by a test).
+
+Considered
+: Moving packages() and add_boot_trigger too: they branch on Format in ways the decision does not name as data (init glue, initramfs forms, boot trigger kind), so stage 2b needs orchestration's shape first.
+
+Rejected
+: Inventing the remaining per-format differences as [package] keys unasked; a layer-local copy of the tables for rpm and archlinux (duplicates the data the decision moved).
+
+About
+: osfact-layer-packing-seam
