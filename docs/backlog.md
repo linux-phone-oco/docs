@@ -9715,7 +9715,7 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: in-progress
+: open
 
 Note
 : Boot half done (lab-tools #639, 2026-12-01): lpoco-bringup image pack/check go through osfact's BootFormat by the manifest's format (bringup/tests/image_by_format.rs; image read, swap and bisect still use the android-bootimg header layer directly, as android-only). Left: lpoco-layer's per-format package model and nfpm config - see osfact-layer-packing-seam.
@@ -9724,7 +9724,7 @@ Opened
 : 2026-11-27
 
 Blocked by
-: osfact-device-declaration
+: osfact-layer-packing-seam
 
 Needs
 : build
@@ -12121,7 +12121,7 @@ Status
 : open
 
 Note
-: Found moving layer/src/lib.rs (1104 lines) into osfact: it names distros in code - Format::Archlinux and the token archlinux, EXPORT_TARGETS (debian, fedora, arch, alpine), comments on Alpine, Debian, Fedora - which osfact/tests/no_names_in_source.rs refuses. Moving it as is fails the seam; so the per-format differences (dependency operators, bootimg-script tool lists, export Makefile targets) must first become data (a package-format table or profile/parts), or the seam test names package formats allowed. A design choice for orchestration/the author, with the options: (1) per-format data table in osfact, layer reads it; (2) allow package-format names (archlinux is one) in the seam test and keep distro names in comments out; (3) leave the nfpm model in lpoco-layer and let osfact call it. Then the move itself, layer tests moving with it.
+: Decided 2026-12-01 (2026-12-01-osfact-package-format-differences-are-data): option 1. Each distribution.toml gets a [package] table with the per-format strings (nfpm packager key, dependency operators, bootimg-script tools, export target); osfact reads it; the seam test stays. Then move layer/src/lib.rs's model into osfact with its tests. Found: layer names distros in code (Format::Archlinux, EXPORT_TARGETS), which no_names_in_source refuses.
 
 Opened
 : 2026-12-01
@@ -12134,6 +12134,9 @@ Device
 
 Proof
 : layer/tests pass against osfact's code; osfact/tests/no_names_in_source.rs and boundary.rs pass
+
+Rank
+: 13
 
 About
 : image-factory-any-distro-any-phone
