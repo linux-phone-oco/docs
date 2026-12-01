@@ -12634,5 +12634,8 @@ Device
 Proof
 : apk search lpoco-console-scale in the signed repository lists it with its -openrc subpackage
 
+Rank
+: 1
+
 About
 : console-readable-on-any-device
