@@ -8921,3 +8921,27 @@ Rejected
 
 About
 : osfact-boot-and-pack
+
+---
+
+
+<a id="2026-12-01-osfact-package-table"></a>
+### osfact [package] table, stage 1
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: Built the [package] table in osfact's distribution.toml and its reader: packager, dependency form with operator spellings, bootimg tools, export target; alpine declares it; test seen failing first; reviewed by the programmer subagent; landed as lab-tools #641, read back from main.
+
+Considered
+: Moving the whole layer model in one change: about 1100 lines and 3000 lines of tests keyed on Format, with deb, rpm and archlinux distribution files that do not exist yet.
+
+Rejected
+: Dropping packager for [distro].format: format is osfact's adapter name, nfpm's key is its own word (archlinux), as the decision lists it.
+
+About
+: osfact-layer-packing-seam
