@@ -9053,3 +9053,27 @@ Rejected
 
 About
 : osfact-layer-packing-seam
+
+---
+
+
+<a id="2026-12-01-osfact-firmware-service-moves"></a>
+### osfact: firmware service and init preset answer move in (stage 2c)
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: Moved firmware_service and its script from lpoco-layer into osfact::nfpm; added InitSystem::presets_units and used it in layer for the four systemd checks; osfact/tests/firmware_service.rs. Landed as lab-tools #652, read back from main.
+
+Considered
+: Making firmware_service come from InitSystem now
+
+Rejected
+: Renaming LPOCO_FW_ROOT now: layer/tests/firmware_service.rs sets it; a separate change.
+
+About
+: osfact-layer-packing-seam
