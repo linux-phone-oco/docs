@@ -9343,3 +9343,21 @@ Rejected
 
 About
 : health-openrc-after-boot
+
+---
+
+
+<a id="2026-12-01-author-asks-osfact-test-paths-and-argenv"></a>
+### The author asks whether osfact's test paths go through argenv
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-01
+
+Done
+: The author, 2026-12-01, reading osfact's code (relayed by the Top Coordinator): he asked whether env!("CARGO_MANIFEST_DIR") with a hardcoded distributions/alpine/distribution.toml in an osfact test should go through argenv. The answer given: no. env! is read at compile time, and argenv is for a program's invocation surface. But the same path is spelled out in at least five osfact test files, some with their own manifest() helper. Queued as lab-tools row osfact-tests-share-paths.
+
+About
+: osfact-layer-packing-seam

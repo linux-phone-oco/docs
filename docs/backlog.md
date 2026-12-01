@@ -12357,3 +12357,34 @@ Rank
 
 About
 : bringup
+
+
+<a id="osfact-tests-share-paths"></a>
+### osfact's tests take the manifest dir and the shared Alpine distribution from one helper, tests/common/mod.rs
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From the author's reading of 2026-12-01 (session log 2026-12-01-author-asks-osfact-test-paths-and-argenv). env!(CARGO_MANIFEST_DIR) plus distributions/alpine/distribution.toml is spelled out in at least composition.rs, distribution_only.rs, pack_walleye.rs, package_table.rs and the health-openrc test, some with their own manifest(). Add tests/common/mod.rs with manifest() and alpine(), use it in every osfact test, and drop the local copies. A cleanup; no argenv (env! is compile time, argenv is for invocation).
+
+Opened
+: 2026-12-01
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: no osfact test spells distributions/alpine/distribution.toml or defines manifest() outside tests/common/mod.rs; cargo test -p osfact passes
+
+Rank
+: 20
+
+About
+: osfact-layer-packing-seam
