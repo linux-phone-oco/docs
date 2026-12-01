@@ -4626,3 +4626,31 @@ Scope
 
 Tracked by
 : osfact-image-says-its-composition
+
+
+<a id="2026-12-01-console-scale-from-the-panels-own-size-at-boot"></a>
+### 2026-12-01-console-scale-from-the-panels-own-size-at-boot
+
+Brief
+: The console's scale is chosen on the device at boot from the panel's own physical size in DRM, by phoc's rule, set with kbd and Terminus; a commons osfact part carries it
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-01
+
+Decision
+: A small console-scale step runs at boot on every composed root: it reads the connected DRM connector's physical size and mode (the panel driver's width_mm/height_mm), computes phoc's scale (ceil(dpi/180), at least 1, capped so the logical screen stays >= 360x540), and sets a Terminus font of height 16 x scale on every VT with kbd's setfont (ter-vHn, doubled with -d when H > 32: scale 3 is ter-v24n doubled, 24x48; scale 4 ter-v32n doubled, 32x64). It is a Rust command of lab-tools (no Python; shell cannot parse), carried by a commons osfact part console/readable (kbd, font-terminus, the step and its service) that any distribution composes; it replaces walleye's lab part console-font. The device gives nothing by hand: what its kernel reports. A panel that reports 0x0 mm gets scale 1 and the check says not known yet; its fix is the device's own data (the panel driver, or width-mm/height-mm in its device tree). Proven by the health check console-readable: a row of tty1 at least 2.2 mm tall, from modetest's mm and tty1's rows. Later, with the author's word: propose the same rule for kmscon's automatic font size, and move the part to kmscon when Alpine carries it in main.
+
+Why
+: The author asked for a scale chosen dynamically from the device's own data, in the place the ecosystem already uses, not reinvented (session log 2026-12-01-author-asks-console-scale-from-device-data). The device's own data is already there: the panel driver reports 62x110 mm and the kernel passes it to DRM and fbdev (research console-readable-inside). The ecosystem's phone stacks choose scale from exactly that, with phoc's published rule; LVGL/buffybox read DPI from DRM at start the same way (research console-readable-landscape). The fonts and the tool that doubles them are in Alpine main. Walleye: 443 dpi gives scale 3, 24x48 cells, 40x45 cells on the glass, rows 2.75 mm - against 0.92 mm today and 1.83 mm with the 16x32 font. 2.2 mm is phoc's rule at its loosest: 16 px at no more than 180 px per inch.
+
+Rejected
+: The kernel command line (fbcon=font:TER16x32 chosen per device by osfact): static, a value by hand, and the largest built-in font is 1.83 mm on walleye. fbcon choosing by mm in the kernel: the right place in principle, but upstream work in the console the ecosystem is leaving (Fedora 45 moved to kmscon), no built-in font above 32 px, and nothing goes upstream without the author's word - kept as a possible proposal. The device tree's panel width-mm/height-mm read by userspace: duplicates what DRM reports; kept only as the fix for a panel that reports none. osfact at composition writing a font into /etc/conf.d/consolefont from a device part's declared size: not dynamic (a variant panel, an external display), duplicates the driver, per-device data by hand - osfact's part carries the step instead. kmscon now: Alpine testing only, its automatic size is pixels only (18 px, 1.0 mm on walleye), its dpi option removed, and it replaces getty with a heavier stack (libseat, xkbcommon, pango or freetype) - the later home, not the first step. pmOS deviceinfo: pixels only. Drawing words in each test program (walleye-touch-guided-words-drawn-large): right for the guided test's large asks, not for the console.
+
+About
+: console-readable-on-any-device
+
+Research
+: console-readable-landscape

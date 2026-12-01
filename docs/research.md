@@ -3212,3 +3212,87 @@ About
 
 Material
 : research/bringup/2026-12-01/
+
+
+<a id="console-readable-inside"></a>
+### console-readable-inside
+
+Brief
+: walleye's panel driver already reports 62x110 mm to DRM (443 dpi); the console shows 8x16 (0.9 mm rows); osfact's device data says nothing of the display
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-01
+
+Question
+: What device data do we already carry that could choose the console's scale, and what does the console do today?
+
+Found
+: Our S6E3FA5 panel driver (topic/walleye-panel-s6e3fa5) sets width_mm 62, height_mm 110 at 1080x1920 and copies them into the connector's display_info; drm_fb_helper passes them on to fbdev var.width/height, and DRM GETCONNECTOR gives them as mmWidth/mmHeight (modetest -c). 1920/110 = 17.45 px/mm, 443 dpi. The author saw 135x120 cells on the glass: the kernel's 8x16 font, a row 0.92 mm. Walleye's lab part console-font (kbd, font-terminus) sets ter-v32n (16x32), a row 1.83 mm; run 21 never read whether setfont applied. osfact's declaration, distributions and parts carry no display data (identity, layer, boot, install; parts: kernel config, packages, files, services); a commons part rides every device's composed root. fbcon picks its font by pixels only (get_default_font), built-in fonts end at TER16x32, and fbcon takes fonts up to 64x128 since 2024.
+
+Sources
+: walleye-panel-driver-size,drm-fb-helper-physical-size,linux-get-default-font,fbcon-font-64x128
+
+About
+: console-readable-on-any-device
+
+Material
+: research/console-readable-on-any-device/2026-12-01/
+
+
+<a id="console-readable-landscape"></a>
+### console-readable-landscape
+
+Brief
+: Only graphical stacks scale from physical size (phoc ceil(dpi/180), LVGL/buffybox); kmscon (Fedora 45's console) and fbcon size by pixels; no distribution picks a tty font by DPI
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-01
+
+Question
+: Where does the ecosystem already choose a console or UI scale from the device's own data, and what can we take?
+
+Found
+: phoc (Phosh; Mobian, pmOS) computes the output scale from the panel's physical size: ceil(dpi/180), never below 1, capped so the logical screen stays >= 360x540 - walleye gets 3. LVGL's DRM and fbdev drivers set DPI from the connector's mm, so buffybox (unl0kr, buffyboard) sizes its UI from it; buffyboard leaves the tty font to fbcon. kmscon 10.1.2, Fedora 45's console since October 2026, sizes its font by pixels only (min(2*width/120, height/40), at least 16 px: 18 px = 1.0 mm on walleye) and removed its dpi option; it is in Alpine testing only (10.0.0). pmOS deviceinfo has pixels only; systemd-vconsole-setup, console-setup and Arch name a font by hand; drm_log has an integer scale by hand. Take: phoc's rule, kbd's setfont -d (doubles a font: ter-v24n gives 24x48), font-terminus (12-32 px), libdrm-tests' modetest (reads mm) - all in Alpine main. Later: the same rule proposed to kmscon's auto size.
+
+Sources
+: phoc-compute-scale,kmscon-terminal-auto-font-size,kmscon-releases,fedora-45-kmscon,lvgl-drm-dpi,buffybox-dpi,pmos-deviceinfo-screen,kbd-setfont-double,alpine-kmscon-testing
+
+About
+: console-readable-on-any-device
+
+Material
+: research/console-readable-on-any-device/2026-12-01/
+
+
+<a id="console-readable-on-any-device-how-it-stands"></a>
+### console-readable-on-any-device-how-it-stands
+
+Brief
+: Decided, not built: a boot step scales the console from the panel's DRM size by phoc's rule (walleye 24x48, 2.7 mm rows); check console-readable fails today; next lab-tools console-scale-step
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-01
+
+Question
+: How does a readable console on any device stand, and what comes next?
+
+Found
+: Decision 2026-12-01-console-scale-from-the-panels-own-size-at-boot: the scale is chosen on the device at boot from the panel's physical size as DRM reports it, by phoc's rule, set with kbd's setfont and Terminus; a commons osfact part console/readable carries it to any distribution. Research console-readable-inside and console-readable-landscape hold the evidence. The failing test is lab-tools' health check console-readable (a row of tty1 >= 2.2 mm from modetest's mm and tty1's rows): walleye today reads 0.9 mm (8x16) or 1.8 mm (16x32, if the lab font applied). Next: lab-tools console-scale-step (build), then osfact-part-console-readable (build), then walleye composes it (google-walleye-lab walleye-console-readable-composed); first, walleye reads the check on today's root (walleye-console-readable-read-today), which also says whether run 21's setfont applied. Later, with the author's word: kmscon-auto-size-from-physical-size.
+
+Sources
+: phoc-compute-scale,walleye-panel-driver-size,kbd-setfont-double,kmscon-terminal-auto-font-size
+
+About
+: console-readable-on-any-device
+
+Material
+: research/console-readable-on-any-device/2026-12-01/
