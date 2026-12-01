@@ -12012,10 +12012,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Part 3 of alpine-neard-packaged. #619 gave a profile [[repository]] (tests/fixtures/distros/alpine.toml has it); distributions/alpine/distribution.toml still lists unpackaged = [neard] and tests/parts.rs expects the nfc refusal. Add the same [[repository]] (url, key_name, key) there, drop unpackaged neard, make the nfc part's neard/neard-openrc map and its service link; the walleye pack and phone run are walleye's keeper's. Review finding left: the key placement sits in rootfs.rs, not behind PackageFormat (a second format would move it).
+: Landed in lab-tools #623: distributions/alpine/distribution.toml has our [[repository]] and no unpackaged neard; the nfc part composes with neard and neard-openrc (osfact/tests/parts.rs, key pinned to packaging/alpine/*.rsa.pub). Left: walleye pack and phone run are walleye's keeper's.
 
 Opened
 : 2026-11-30
