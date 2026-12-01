@@ -4562,3 +4562,28 @@ Rejected
 
 About
 : osfact-layer-packing-seam
+
+
+<a id="2026-12-01-osfact-mechanism-names-say-what-the-code-does"></a>
+### 2026-12-01-osfact-mechanism-names-say-what-the-code-does
+
+Brief
+: osfact's boot-trigger mechanisms are named kernel-hooks, kernel-install, libalpm-hook (what the glue does), not apk/dpkg/pacman/rpm triggers
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-01
+
+Decision
+: In #650 the [package.boot_trigger] kind values are kernel-hooks (a script in /etc/kernel-hooks.d), kernel-install (a kernel-install(8) plugin) and libalpm-hook; first_install is always | old-version-empty | install-count-one. A distribution that needs a mechanism it does not name is refused in lpoco-layer's check (first_install for systemd units, firmware, boot_trigger, initramfs).
+
+Why
+: The code never wrote a dpkg trigger or an rpm filetrigger: deb and rpm both use a kernel-install plugin, apk a kernel-hooks script, so the decision's illustrative names (dpkg-trigger, rpm-filetrigger) would name a mechanism that is not implemented; the set stays closed and each name is what osfact writes.
+
+Rejected
+: dpkg-trigger / rpm-filetrigger / apk-trigger names from the decision text: they describe mechanisms the glue does not use. A silent default of always for a systemd distribution without first_install: an upgrade would re-enable units.
+
+About
+: osfact-layer-packing-seam

@@ -9029,3 +9029,27 @@ Rejected
 
 About
 : osfact-layer-packing-seam
+
+---
+
+
+<a id="2026-12-01-builder-osfact-package-mechanisms"></a>
+### osfact package mechanisms landed (#650)
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: Typed [package] keys initramfs tool, boot_trigger kind, firmware kind, first_install in the four distribution files, read by osfact (unknown refused at read), mechanisms implemented once in osfact/src/mechanism.rs; lpoco-layer packages(), check(), add_boot_trigger() dispatch on them and on [distro] init. osfact/tests/package_mechanisms.rs (seen failing first) and all layer tests pass. Review by programmer: comment line of the kernel-install plugin changed (seam test bans distro names); silent-default gaps closed in check().
+
+Considered
+: Moving firmware_service and init dispatch through osfact::initsys::for_init (reviewer finding 4)
+
+Rejected
+: Reverting export_tree's Format::Deb index: kept, commented.
+
+About
+: osfact-layer-packing-seam
