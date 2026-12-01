@@ -65,21 +65,6 @@ Condenses
 ### Row 5
 
 About
-: bringup
-
-Date
-: 2026-11-17
-
-Says
-: One roof: the command is lpoco, a git-style dispatcher (argenv) that runs the family's programs lpoco-bringup, lpoco-health, lpoco-lab (today's devlab, kept as another name), lpoco-tone; one pin (device.toml [tools] lpoco), one release, one MCP door (lpoco mcp). lpoco-bringup makes a device's first boot images: it wraps mkbootimg and avbtool and crates for cpio, compression and dtb, and owns the checks, the swap of one part against a control image and the reproducible initramfs. Devices follow by pin and extend beside it (data in [boot], hooks, a rust-script on the pinned library): no rebase; changes go back as pull requests recorded as upstream items; updates by pin bump. The phone keeps its small static lpoco-health. Rhizoid's missing parts are on its own backlog (git-rhizoid.github.io PR 28). Decision 2026-11-17-bringup-in-lab-tools; research bringup-tools-landscape, bringup-home-follow-and-rhizoid, bringup-family-names, bringup-one-roof. Not built: lpoco-dispatcher with bringup-image-v0 first (failing tests lpoco-runs-subcommand-by-path, pack_v0), then rename of lab and tone, pin-and-hooks, release, mcp door.
-
-Condenses
-: 2026-11-17-bringup-in-lab-tools, 2026-11-17-research-bringup-follow, 2026-11-17-research-bringup-tools, bringup-family-names, bringup-home-follow-and-rhizoid, bringup-one-roof, bringup-tools-landscape
-
-
-### Row 6
-
-About
 : phone-side-pieces
 
 Date
@@ -92,7 +77,7 @@ Condenses
 : 2026-11-18-device-manifest-schema-from-rust, 2026-11-18-phone-side-pieces-under-the-roof, 2026-11-18-research-phone-side-pieces, device-declaration-typed-landscape, phone-side-pieces-how-it-stands, phone-side-pieces-landscape
 
 
-### Row 7
+### Row 6
 
 About
 : upstream-forks
@@ -107,7 +92,7 @@ Condenses
 : 2026-11-18-upstream-forks, sxmo-suspend-fixes, upstream-forks-landscape
 
 
-### Row 8
+### Row 7
 
 About
 : base-graph
@@ -122,7 +107,7 @@ Condenses
 : 2026-11-18-rhizoid-graph-research, base-graph-how-it-stands, base-graph-measured, base-graph-world
 
 
-### Row 9
+### Row 8
 
 About
 : device-template
@@ -137,7 +122,7 @@ Condenses
 : 2026-11-18-device-layer-from-docs, 2026-11-18-device-template-follows-by-release, 2026-11-18-template-research, device-template-drift-measured, device-template-follow-world, device-template-how-it-stands
 
 
-### Row 10
+### Row 9
 
 About
 : bringup-steps
@@ -152,7 +137,7 @@ Condenses
 : 2026-11-18-author-yes-bringup-steps, 2026-11-18-bringup-steps-generic-in-docs-status-in-each-base, 2026-11-18-bringup-steps-off-side, 2026-11-18-bringup-steps-phone-stages-and-goal-steps, 2026-11-18-docs-builder-bringup-chain-goal, 2026-11-18-docs-builder-bringup-shape-check, 2026-11-18-docs-builder-components-for-the-phone-steps, 2026-11-18-docs-builder-feed-device-steps, 2026-11-18-docs-builder-milestones-name-goal-steps, 2026-11-18-docs-builder-milestones-name-steps, 2026-11-18-docs-builder-tad-q-prior-art, 2026-11-18-docs-builder-the-landscape-record, 2026-11-18-docs-builder-the-steps-contract-in-docs-device, 2026-11-18-phone-stages-research, 2026-11-18-research-bringup-steps, bringup-steps-coverage-map, bringup-steps-how-it-stands, bringup-steps-landscape, bringup-steps-phone-stages
 
 
-### Row 11
+### Row 10
 
 About
 : nura-relation
@@ -167,7 +152,7 @@ Condenses
 : 2026-11-19-nura-relation, nura-relation-how-it-stands
 
 
-### Row 12
+### Row 11
 
 About
 : base-distro
@@ -182,7 +167,7 @@ Condenses
 : 2026-11-19-base-distro, 2026-11-19-base-distro-any-arm-base, 2026-11-19-research-base-distro, base-distro-candidates, base-distro-device-layer, base-distro-how-it-stands
 
 
-### Row 13
+### Row 12
 
 About
 : agent-folder
@@ -197,7 +182,7 @@ Condenses
 : 2026-11-17-a-backlog-item-names-its-device, 2026-11-17-agent-folder, 2026-11-17-briefs-in-head-form-for-the-stored-starts, 2026-11-17-briefs-restored, 2026-11-17-ideal-agent-upstream, 2026-11-17-orchestration-3-start, 2026-11-18-briefs-name-intents, 2026-11-18-class-question-places, 2026-11-19-ready-is-the-go, 2026-11-19-research-stale-clones, 2026-11-19-roles-read-origin-main-not-shared-clones, 2026-11-19-running-is-not-moving, 2026-11-20-orchestration-pause, 2026-11-22-orchestration-pause-for-structure-review, 2026-11-25-docs-own-build-items-the-site-its-checks-go-to, 2026-11-28-a-hand-off-starts-on-the-report, 2026-11-28-bump-prs-land-without-a-session, coordinator-how-it-stands, flow-gaps-from-a-working-piece-to-the-phone, orchestration-2026-11-17-evening, orchestration-2026-11-17-late, orchestration-2026-11-17-night, orchestration-2026-11-18-morning, orchestration-how-it-stands, orchestration-renewed-2026-11-18-host-060, orchestration-renewed-2026-11-18-suspend-cycle, stale-clones-how-it-stands, stale-clones-where-roles-read, start-weight-measured
 
 
-### Row 14
+### Row 13
 
 About
 : test-layer
@@ -212,7 +197,7 @@ Condenses
 : 2026-11-19-hardware-test-layer, 2026-11-19-research-test-layer, 2026-11-28-test-image-boots-its-root-by-a-real-init, test-image-stack-whole-our-harness-vs-standard, test-layer-how-it-stands, test-layer-landscape, test-layer-sxmo-cost-measured
 
 
-### Row 15
+### Row 14
 
 About
 : agnostic-layer
@@ -225,3 +210,18 @@ Says
 
 Condenses
 : 2026-11-19-author-yes-device-layer-declared-once, 2026-11-19-device-layer-declared-once, 2026-11-19-layer-pack-slice-11-kernel-cmdline-d, 2026-11-19-research-agnostic-layer, 2026-11-27-author-image-factory-any-distro, 2026-11-27-author-os-factory-any-device, 2026-11-28-author-accepts-osfact, 2026-11-28-author-focus-osfact, 2026-11-28-author-osfact-data-intelligible, 2026-11-28-every-family-member-includes-osfact, 2026-11-28-osfact-is-first-released-with-the-walking, 2026-11-28-osfact-receiver-job-control, 2026-11-28-osfact-s-tables-in-device-toml-are-read-and, 2026-11-28-release-family-skipped-members, 2026-11-30-author-approves-osfact-parts-on-a-condition, 2026-11-30-author-osfact-design-review, 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro, 2026-11-30-osfact-runs-package-scripts-under-qemu-user-in-a-user-namespace, 2026-11-30-research-osfact-design-review, agnostic-layer-how-it-stands, device-layer-agnostic-prior-art, osfact-design-review, osfact-install-scripts-under-qemu
+
+
+### Row 15
+
+About
+: bringup
+
+Date
+: 2026-12-01
+
+Says
+: Bring-up's tools live under the lpoco roof in lab-tools (decision 2026-11-17-bringup-in-lab-tools: lpoco-bringup, lpoco-attended, osfact). Since 2026-12-01 a walleye part is brought up on the composed base (decision 2026-12-01-bringup-on-the-composed-base, research bringup-on-the-composed-base-how-it-stands): the kernel is the proven list plus the part's topic, the root osfact's image of the proven parts plus the new one; the root says its composition (lab-tools osfact-image-says-its-composition), lpoco-health runs in it and lpoco-lab watch is silent when well and notifies a change (health-watch-notifies-a-change, health-openrc-after-boot); attended asks show on the phone's screen (attended-ask-on-the-device-screen, first walleye-touch-guided-test). The failing test is composed-base (walleye tests/health/base/composed-base.sh). First step: walleye's touch composed run, whose list becomes proven/1.
+
+Condenses
+: 2026-11-17-bringup-in-lab-tools, 2026-11-17-bringup-parts-hook, 2026-11-17-orchestration-lpoco-roof, 2026-11-17-research-bringup-follow, 2026-11-17-research-bringup-tools, 2026-12-01-author-asks-bringup-on-the-composed-base, 2026-12-01-author-research-looks-inside-first, 2026-12-01-bringup-on-the-composed-base, 2026-12-01-research-bringup-on-the-composed-base, bringup-family-names, bringup-home-follow-and-rhizoid, bringup-on-the-composed-base-how-it-stands, bringup-one-roof, bringup-tools-landscape

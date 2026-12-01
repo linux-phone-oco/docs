@@ -12171,3 +12171,118 @@ Rank
 
 About
 : bringup
+
+
+<a id="osfact-image-says-its-composition"></a>
+### osfact pack writes the image's composition into the root: /usr/share/osfact/composition, a line 'kernel TAG' and one 'part NAME RUN|unproven' per composed part
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-01-bringup-on-the-composed-base (point 2). The shape is what walleye's tests/health/base/composed-base.sh reads (its selftest tests/host/composed-base-selftest.sh). RUN is the part's proving run (osfact's proven: Option<RunId>); the kernel tag is the device's kernel list tag the image was built from. Follows osfact-part-checks-against-bases. Once landed, lift the check into health/suite/checks/base/ (the generic composed-base check, test row composed-base).
+
+Opened
+: 2026-12-01
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: osfact tests: an image packed from parts with and without proving runs writes the file with one line per part, sorted as composed, and the kernel tag; the composed-base check run on the packed root's file (with a -proven-N release) passes with one unproven part and fails with two
+
+About
+: bringup
+
+
+<a id="health-watch-notifies-a-change"></a>
+### lpoco-lab watch publishes a change of the phone's health (a regression, or well again) through the notify file lpoco-attended uses; nothing when well
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-01-bringup-on-the-composed-base (point 3). devlab/src/watch.rs already says one journal line when unhealthy and one when well again, against health.rs's baseline (every check that ever passed). Add the same one message to ntfy by curl (decision 2026-11-28-ask-author-through-ntfy-by-curl), the token on stdin; tests pin the notify file to nowhere (2026-11-28-a-test-never-reaches-the-authors-notify-file).
+
+Opened
+: 2026-12-01
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: watch tests on fake reports: well then well publishes nothing; well then a failing baseline check publishes one message naming it; the same failure again publishes nothing; well again publishes one; no notify file: the journal line only, said once at start
+
+About
+: bringup
+
+
+<a id="health-openrc-after-boot"></a>
+### lpoco-health runs once after boot under OpenRC (an -openrc service or local.d script in the package), as lpoco-health.timer does under systemd
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-01-bringup-on-the-composed-base (point 3): walleye's osfact root is Alpine with OpenRC; the package has a systemd timer (OnBootSec=120s) only. The OpenRC form waits the same settle time and writes the same report the watch reads.
+
+Opened
+: 2026-12-01
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: the Alpine package holds the OpenRC script; a packed Alpine root with it enabled lists it in default; a host test of the script waits its settle time (shortened by an environment value) and runs the runner once
+
+About
+: bringup
+
+
+<a id="attended-ask-on-the-device-screen"></a>
+### lpoco-attended step: ask a person on the device's own screen (its tty), one step at a time, judge each by a condition with a bound, show pass or fail on the screen
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-01-bringup-on-the-composed-base (point 4). Lifted from walleye-touch-guided-test (google-walleye-lab) once its run passes on the phone (2026-11-19-procedures-chain-small-device-agnostic-steps: a lane's step moves to the library when proven and a second use comes). The tty and connection come from device.toml; ask_author by ntfy stays for 'the run is ready'.
+
+Opened
+: 2026-12-01
+
+Waits
+: google-walleye-lab walleye-touch-composed-guided-run passing
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lpoco-attended tests: the step writes each ask to a fake tty in order, passes a step whose condition holds within its bound, fails and shows it when the bound passes, and its dry run names every ask
+
+About
+: bringup
