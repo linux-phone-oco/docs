@@ -9125,3 +9125,27 @@ Rejected
 
 About
 : osfact-layer-packing-seam
+
+---
+
+
+<a id="2026-12-01-lab-tools-builder-osfact-seam-tests"></a>
+### lab-tools-builder: osfact tests its moved nfpm code
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-01
+
+Done
+: Added osfact/tests/nfpm_files_kernel_bootimg.rs (12 tests): materialize, kernel_package with its link check, bootimg_script incl. a run with a stand-in mkbootimg, from the walleye fixture declaration; sources named per test. Seen: a mutation of outside_links failed 2 of them. Programmer review: sources named, a mutex against ETXTBSY, yaml of the kernel package added. Landed lab-tools #661, read back from main.
+
+Considered
+: moving layer/tests/pack.rs whole
+
+Rejected
+: deleting the layer/tests copies now: they still cover the lpoco-manifest path and packages() by format, which osfact does not hold
+
+About
+: osfact-layer-packing-seam
