@@ -1489,3 +1489,40 @@ Note
 
 Last update
 : 2026-12-01
+
+
+<a id="walleye-ufs"></a>
+### arm64: dts: qcom: msm8998-google-walleye: Turn the UFS storage on, and build overlayfs in defconfig
+
+Upstream
+: linux-arm-msm
+
+Form
+: patch
+
+State
+: draft
+
+From work
+: 2026-11-29-walleye-kernel-work-in-topics-one-proven-list
+
+Domain
+: devicetree
+
+About
+: walleye-bootimage
+
+Local ref
+: linux-phone-oco/linux topic/walleye-ufs @154117b633db on topic/walleye-board
+
+Carried in
+: fork-linux/topic/walleye-ufs
+
+Waits
+: a passing proven tag (ufs-sustained-read on the image of list ufs-on-board), the UFS series (topic/ufs-match-android) first, then the author's go; the board topic goes first
+
+Note
+: Two patches on topic/walleye-board: ufshc and ufsphy enabled with the card's reset-gpios on TLMM 153, the tlmm gpio-ranges 154 and the reserved sdc2 pads 150-152, l26 always on (the vendor's vddp-ref-clk); and defconfig's OVERLAY_FS built in (the UFS root is a read-only system under a tmpfs overlay, mounted by an initramfs with no modules). From google-walleye-lab item walleye-ufs-topic-on-the-board; they are the lines of dt/msm8998-google-walleye-ufs-match.dtso and build/walleye-ufs-root.config. No OPP table: research walleye-ufs-opp-g3-needs-201mhz. dtbs_check not run (no dtschema on the lab machine): not known yet. OURS(walleye-ufs).
+
+Last update
+: 2026-12-01
