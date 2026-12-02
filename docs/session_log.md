@@ -9863,3 +9863,24 @@ Rejected
 
 About
 : osfact-way-back-fastboot-and-walleye-back-on
+
+---
+
+
+<a id="2026-12-02-osfact-deb-pins-keyring-repository"></a>
+### osfact deb: kept pins, keyring by package, our repository
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: Built and landed lab-tools #713 (tests first, a programmer review, CI incl. the real Debian build). Review found: our key trusted only during the build (recorded as known limit in the follow-up), argv shape and wording fixed. The licence check caught the test key fixture, covered in REUSE.toml.
+
+Considered
+: Publishing the kept copy and repository: needs the author's place and signing key.
+
+About
+: osfact-deb-pins-keyring-repository

@@ -12755,10 +12755,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Split from osfact-root-deb (lab-tools #703, #705, #707, #709) on 2026-12-02. Left of osfact's side: (1) pin durability - Debian's pool keeps only the current revision, so a pinned .deb (the qemu-user emulator) 404s when it moves; keep the pinned file or fail naming its URL, as osfact-pins-per-arch does for apk; (2) the keyring by package (debian-archive-keyring) rather than a host file; (3) our own deb repository, as alpine/v3.24/lab-tools is for apk, so a part can name our packages on Debian.
+: Done in lab-tools #713 (2026-12-02): [[pin]] kept = URL (mirror first, kept copy second, the failure names every URL); the keyring is the pinned debian-archive-keyring .deb, its etc/apt/trusted.gpg.d the mmdebstrap --keyring dir (CI osfact-deb passed with no host keyring); a deb [[repository]] (suite, components, .asc key) is an extra source line and its key a file in that dir. Proof: osfact/tests/deb_pins_keyring_repository.rs. Left: osfact-deb-publish-kept-and-repository.
 
 Opened
 : 2026-12-02
@@ -12808,3 +12808,31 @@ Rank
 
 About
 : bringup-on-the-composed-base
+
+
+<a id="osfact-deb-publish-kept-and-repository"></a>
+### Publish our deb repository and the kept copy of the pinned debs, and make our key reach the finished root
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Split from osfact-deb-pins-keyring-repository (lab-tools #713). (1) Upload the pinned debs (qemu-user, debian-archive-keyring) where kept = points (decide the place: pages of lab-tools or a release). (2) Publish a signed deb repository as alpine/v3.24/lab-tools is for apk (needs a signing key: a secret, the author's call). (3) Known limit from review: our key sits in the --keyring dir, visible to apt only while mmdebstrap runs (mmdebstrap(1) --keyring); the finished root lists our repository but may not trust it - add [signed-by=/etc/apt/keyrings/NAME] to the source line and copy the key into the root, proved on CI. (4) The keyring's pool component is the first listed repository: name it if a profile orders them otherwise.
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a root built with the pool's qemu-user .deb gone still builds from the kept copy; our repository's index is served signed and a part's package installs from it; apt in the built root trusts our repository
+
+About
+: osfact-root-deb
