@@ -3390,3 +3390,31 @@ About
 
 Material
 : research/base-distro/2026-12-02/
+
+
+<a id="typed-system-relations-osfact-is-the-model"></a>
+### typed-system-relations-osfact-is-the-model
+
+Brief
+: No one holds init, package-format and file relations as data across distributions for an unbooted root; osfact already holds most of it, and lacks what an init reads and a root's verifier
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-02
+
+Question
+: Are the relations between systems (which paths an init reads, which package reads a file, where a format keeps its database, what a service switched on looks like per distribution) specified anywhere as one intelligible piece of data, and should we type them in Rust instead of re-deriving them from strings in host scripts?
+
+Found
+: Inside: osfact types parts, distributions, neutral names, the init adapter (how it switches a service on), package-format mechanisms, the device and install plan, and composition. It does not hold which paths each init reads, a file's reader, a format's installed-package database, or a verifier of a built root; google-walleye-lab tests/host/osfact-debian-profile.sh re-derives these with grep and sed, and finds the Debian gap (etc/conf.d/dnsmasq) that osfact check says ok to. On main: walleye 222 .sh (209 with loops, functions, sed, awk or jq), 170 host tests of which 45 touch osfact's model and 15 parse parts' TOML by grep/sed; ~125 are kernel/device-tree host tests, another question. Outside (read from sources): NixOS modules and Guix service extensions type these relations only inside their own OS; osbuild types build steps by JSON Schema; mkosi in Python code, systemd-only; goss and testinfra check expected state on a running system with an init guessed at run time; rosdep and Repology map names only; systemctl --root answers is-enabled on a root offline; debian-packaging (Rust) reads dpkg data. Nothing holds them as data across Alpine/OpenRC and Debian/systemd for an unbooted root; the facts are each specified in their man pages. Vectors weighed: a new general model (beside osfact), an outside tool (another OS or a running system), a shell library (string guessing in one file), and growing osfact where the relation lives with tests asking it (chosen). Material: inventory, measure, table, shell refactor order.
+
+Sources
+: guix-service-composition,nixos-writing-modules,osbuild-systemd-stage,mkosi-distributions,goss-system-backends,testinfra-modules,rosdep-yaml-format,repology-phone-packages,systemctl-root,debian-packaging-rs,osinfo-db,openrc-run-man,systemd-unit-search-path
+
+About
+: typed-system-relations
+
+Material
+: research/typed-system-relations/2026-12-02/

@@ -9779,3 +9779,163 @@ By
 
 Takes
 : qrtr-tools 1.1, rmtfs 1.1, tqftpserv 1.1, qbootctl 0.2.2, hexagonrpcd 0.3.2, mkbootimg, modemmanager 1.24.0, feedbackd 0.8.2, iio-sensor-proxy 3.7, systemd 257, glibc 2.41; no neard, no pd-mapper
+
+
+<a id="guix-service-composition"></a>
+### GNU Guix manual: Service Composition
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://guix.gnu.org/manual/en/html_node/Service-Composition.html
+
+By
+: GNU Guix
+
+Takes
+: service types extend other services (etc, shepherd): a part's contribution to what an init reads as an edge
+
+
+<a id="osbuild-systemd-stage"></a>
+### osbuild stage org.osbuild.systemd, its schema
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/osbuild/osbuild/blob/main/stages/org.osbuild.systemd.meta.json
+
+By
+: osbuild
+
+Takes
+: stage options schema-validated; enabled_services run as systemctl enable on the host: types build steps, not what an init reads
+
+
+<a id="goss-system-backends"></a>
+### goss system/: package and service backends, chosen by detecting the distribution
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/goss-org/goss/blob/master/system/system.go
+
+By
+: goss-org
+
+Takes
+: expected state as data, then verified on a running system; init guessed (alpine -> alpineinit, ubuntu -> upstart); the shape of osfact verify
+
+
+<a id="testinfra-modules"></a>
+### testinfra modules: Package, Service, File with per-platform backends
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://testinfra.readthedocs.io/en/latest/modules.html
+
+By
+: pytest-dev
+
+Takes
+: same shape as goss in Python (refused here)
+
+
+<a id="rosdep-yaml-format"></a>
+### rosdep YAML format
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://docs.ros.org/en/independent/api/rosdep/html/rosdep_yaml_format.html
+
+By
+: Open Robotics
+
+Takes
+: key -> OS -> version -> installer -> package names: the shape of osfact's [names.packages]
+
+
+<a id="systemctl-root"></a>
+### systemctl(1): --root and --image
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://man7.org/linux/man-pages/man1/systemctl.1.html
+
+By
+: systemd
+
+Takes
+: enable, is-enabled, preset-all act on a root path with no running systemd: an oracle for a systemd root's switched-on units
+
+
+<a id="debian-packaging-rs"></a>
+### debian-packaging: Rust implementations of Debian packaging primitives
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://docs.rs/debian-packaging
+
+Author
+: Gregory Szorc
+
+Takes
+: typed control files, dependency syntax, Packages indexes: a candidate reader for dpkg status and the index in osfact's deb adapter
+
+
+<a id="osinfo-db"></a>
+### libosinfo: the Operating System information database
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://libosinfo.org/
+
+By
+: libosinfo
+
+Takes
+: typed data of distributions and releases for VMs; nothing of inits or files
+
+
+<a id="openrc-run-man"></a>
+### openrc-run(8): conf.d beside init.d
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://man.archlinux.org/man/openrc-run.8
+
+By
+: OpenRC
+
+Takes
+: OpenRC reads /etc/conf.d/NAME for the script /etc/init.d/NAME: a path only this init reads
+
+
+<a id="systemd-unit-search-path"></a>
+### systemd.unit(5): unit file load path
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html
+
+By
+: systemd
+
+Takes
+: where systemd reads units (etc, run, usr/lib, lib) and drop-ins; never conf.d or runlevels

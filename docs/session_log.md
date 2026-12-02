@@ -9984,3 +9984,27 @@ Done
 
 About
 : typed-system-relations
+
+---
+
+
+<a id="2026-12-02-typed-system-relations-researched"></a>
+### Typed system relations: researched and decided
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-02
+
+Done
+: Read osfact's model on lab-tools main and google-walleye-lab tests/host/osfact-debian-profile.sh; measured the shell on main (walleye 222 .sh, 170 host tests, 45 touching osfact's model, 15 parsing parts' TOML by grep/sed); read NixOS, Guix, osbuild, mkosi, goss, testinfra, rosdep, Repology, systemctl --root, debian-packaging and osinfo-db from their sources. Recorded research typed-system-relations-osfact-is-the-model and decision 2026-12-02-system-relations-are-osfact-s-typed-model; landed the failing test lab-tools #717 (osfact/tests/init_reads.rs); three lab-tools build rows; the existing osfact-check-sees-a-distribution-gap now proven by that test.
+
+Considered
+: A new general model crate; adopting goss for root verification; the debian-packaging crate for dpkg data (left to the builder of osfact-verify-root to weigh).
+
+Rejected
+: A shell library of relations (string guessing in one file); jq over osfact's JSON in shell tests (parsing again); NixOS/Guix as the model (another OS).
+
+About
+: typed-system-relations
