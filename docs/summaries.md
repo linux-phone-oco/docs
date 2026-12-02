@@ -225,3 +225,18 @@ Says
 
 Condenses
 : 2026-11-19-base-distro, 2026-11-19-base-distro-any-arm-base, 2026-11-19-research-base-distro, 2026-11-24-plain-alpine-not-nura, 2026-12-02-author-asks-debian-as-a-supported-base, 2026-12-02-research-lead-debian-as-walleye-base, 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure, base-distro-candidates, base-distro-device-layer, base-distro-how-it-stands, debian-as-walleye-base-measured, plain-alpine-carries-a-phone-layer
+
+
+### Row 16
+
+About
+: typed-system-relations
+
+Date
+: 2026-12-02
+
+Says
+: Decided 2026-12-02 (2026-12-02-system-relations-are-osfact-s-typed-model, on research typed-system-relations-osfact-is-the-model): the relations between init, package format, distribution and parts become osfact's typed data, and tests ask osfact instead of parsing. First relation: which paths each init reads - failing test lab-tools #717, carried by osfact-check-sees-a-distribution-gap; then osfact-file-names-its-reader, osfact-composition-as-data, osfact-verify-root. Shell refactor order: the research material, section 5.
+
+Condenses
+: 2026-12-02-author-asks-typed-system-relations, 2026-12-02-system-relations-are-osfact-s-typed-model, 2026-12-02-typed-system-relations-researched, typed-system-relations-osfact-is-the-model

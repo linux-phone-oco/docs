@@ -12918,7 +12918,7 @@ Status
 : open
 
 Note
-: Decision 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure. Measured 2026-12-02: osfact check says ok for walleye on both distributions, yet the Debian pack cannot bring usb0 up or install neard. The package half may need the index (network); the file half does not.
+: Decision 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure; now carries points 1a and 1c of decision 2026-12-02-system-relations-are-osfact-s-typed-model: InitSystem says which root paths its init reads; check refuses a part's file only another init reads. Failing test landed: lab-tools #717 (osfact/tests/init_reads.rs, ignored until this item). Measured 2026-12-02: osfact check says ok for walleye on both distributions, yet the Debian pack cannot bring usb0 up or install neard. The package half may need the index (network); the file half does not.
 
 Opened
 : 2026-12-02
@@ -12930,7 +12930,7 @@ Device
 : google-walleye
 
 Proof
-: lab-tools osfact test: osfact check of walleye's fixture with distributions/debian fails naming etc/conf.d/dnsmasq and neard, and passes once the part is neutral and neard's .deb is in --built
+: lab-tools osfact test init_reads.rs the_debian_gap_is_refused_naming_the_file_only_openrc_reads passes un-ignored (osfact check of walleye's lab/usb-access with distributions/debian refuses etc/conf.d/dnsmasq naming openrc and systemd), and a test that a neutral name the distribution's index does not hold (neard in trixie) is refused when the index is given
 
 Rank
 : 12
@@ -12946,10 +12946,10 @@ Project
 : linux-phone-oco/docs
 
 Status
-: in-progress
+: done
 
 Note
-: Asked by the author 2026-12-02 (session log 2026-12-02-author-asks-typed-system-relations). Research-lead session research-typed-system-relations: inside (osfact's model, the host tests that re-derive it), then outside (Guix, NixOS, osbuild, mkosi, goss, testinfra, rosdep, Repology, systemctl --root). Ends in a decision, lab-tools backlog rows and a failing test.
+: Done 2026-12-02: research typed-system-relations-osfact-is-the-model, decision 2026-12-02-system-relations-are-osfact-s-typed-model; lab-tools items osfact-check-sees-a-distribution-gap (first relation, failing test #717), osfact-file-names-its-reader, osfact-composition-as-data, osfact-verify-root. Shell refactor order in the research material, section 5.
 
 Opened
 : 2026-12-02
@@ -13134,3 +13134,93 @@ Proof
 
 About
 : rust-with-argenv
+
+
+<a id="osfact-file-names-its-reader"></a>
+### osfact: a part's [[file]] names the program that reads it (reads_by, a neutral package), and check refuses a file whose reader the distribution does not install
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-02-system-relations-are-osfact-s-typed-model point 1b. First case: etc/network/interfaces read by ifupdown's ifup (walleye's lab/usb-access); today osfact-debian-profile.sh checks usr/sbin/ifup by hand.
+
+Opened
+: 2026-12-02
+
+Blocked by
+: osfact-check-sees-a-distribution-gap
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools osfact test: lab/usb-access with reads_by = "ifupdown" on etc/network/interfaces composes with a distribution that maps ifupdown and is refused, naming file and reader, when the reader is neither in the parts' packages nor the distribution's base
+
+About
+: typed-system-relations
+
+
+<a id="osfact-composition-as-data"></a>
+### osfact compose --format json: the resolved composition of device + distribution + parts as data, its schema generated from the types, so tests ask osfact instead of reading parts' TOML
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-02-system-relations-are-osfact-s-typed-model point 2. Prints each package and service in the distribution's names, each service's wiring (link or preset line), each file with the init or program that reads it, the ramdisk, the health ids. 15 walleye host tests read parts' TOML by grep/sed today (research typed-system-relations-osfact-is-the-model).
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools osfact test: compose --format json of walleye's fixture with alpine and with debian equals a pinned expected file, and validates against the published schema (byte-equal to the generated one, as the other kinds)
+
+About
+: typed-system-relations
+
+
+<a id="osfact-verify-root"></a>
+### osfact verify --root DIR|TARBALL: a built root checked against its composition - packages in the format's database, services switched on in the init's own shape, files present, os-release - printing pass|fail lines
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-02-system-relations-are-osfact-s-typed-model point 2. The format adapters read their database (dpkg status, apk installed; debian-packaging crate weighed against our own stanza reader); for systemd cross-check with systemctl --root is-enabled when the host has it. Replaces steps (3)-(6) of google-walleye-lab tests/host/osfact-debian-profile.sh and the root checks of osfact-alpine-profile.sh.
+
+Opened
+: 2026-12-02
+
+Blocked by
+: osfact-composition-as-data
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools osfact test: verify of a fixture root (dpkg status and preset, apk installed and runlevel links) passes, and fails naming the item when a package entry, a wiring or a file is taken away
+
+About
+: typed-system-relations

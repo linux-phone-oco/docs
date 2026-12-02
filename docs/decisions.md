@@ -4791,3 +4791,37 @@ Scope
 
 Tracked by
 : osfact-walleye-two-distros
+
+
+<a id="2026-12-02-system-relations-are-osfact-s-typed-model"></a>
+### 2026-12-02-system-relations-are-osfact-s-typed-model
+
+Brief
+: Relations between systems are osfact's typed data: each init says what it reads, a file what reads it, a format its package db; tests ask osfact (compose --format json, verify --root), never parse
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-02
+
+Decision
+: 1. No new system beside osfact: the relations move into the types osfact already has. (a) The init adapter (initsys.rs InitSystem) says which root paths its init reads (OpenRC: etc/init.d, etc/conf.d, etc/runlevels; systemd: its unit load path and drop-ins), and osfact check refuses a part's [[file]] that only another init reads, naming part, file, the init that reads it and the distribution's init (first relation; failing test lab-tools osfact/tests/init_reads.rs, #717). (b) A [[file]] may name the program that reads it (reads_by = neutral package), so a file whose reader the distribution does not install is refused (etc/network/interfaces needs ifupdown). (c) Each package-format adapter reads its own installed-package database (dpkg status, apk installed) and checks neutral names against the distribution's index when given one (the package half of osfact-check-sees-a-distribution-gap). 2. osfact exposes its model so tests ask it instead of parsing: osfact compose --format json prints the resolved composition (each package and service in the distribution's names, each service's wiring, each file with the init or program that reads it, ramdisk, health ids), its JSON Schema generated from the types as the others are; osfact verify --root DIR|TARBALL checks a built root against that composition (packages in the format's database, services switched on by the init's own shape - for systemd cross-checked by systemctl --root is-enabled when present - files present, os-release) and prints the health contract's pass|fail lines. The library (osfact as a crate) is the same model for lab-tools' Rust tests. 3. From now on a host test that judges an image or root is Rust in lab-tools' osfact tests, or one call of osfact check / verify from a lab's tests/host with no parsing of its output; shell stays for readings on the phone (decision 2026-11-17-health-checks-shell-and-rust). Nothing goes upstream (goss, Repology, rosdep) without the author's word.
+
+Why
+: The author asked (2026-12-02, session log 2026-12-02-author-asks-typed-system-relations) whether these relations could be typed rather than a string guessing game, and whether others do it. Research typed-system-relations-osfact-is-the-model: no one holds them as data across distributions for an unbooted root; osfact already types most of them and is the one place that composes the image, so a relation added there is checked before a pack and read by every test. Measured: osfact check said ok on Debian where a 60-line script's grep found the gap; 15 walleye host tests re-read the parts' TOML by grep/sed.
+
+Rejected
+: A new general Rust model of inter-system relations in a crate of its own: it would duplicate initsys.rs, distro.rs and the format adapters, beside the tool that composes. NixOS modules or Guix services as the model: they type these relations only for their own OS and store; we build Alpine and Debian roots. goss or testinfra for verifying roots: they judge a running system, guess the init at run time (goss: alpine -> alpineinit), and want expectations written by hand beside the declaration - a second source of truth; testinfra is Python. osbuild or mkosi: Python, types build steps or keeps the distribution in code, mkosi has no Alpine. rosdep or Repology as a dependency for names: read as a source, not a runtime dependency. A shared shell library of relations: the same string guessing in one file, against practice 21 and the 2026-11-17 decision. jq over osfact's JSON in shell tests: parsing again; tests call verify and read its pass|fail line.
+
+About
+: typed-system-relations
+
+Research
+: typed-system-relations-osfact-is-the-model
+
+Scope
+: lab-tools osfact and every lab's host tests that judge an image or a root
+
+Tracked by
+: osfact-check-sees-a-distribution-gap
