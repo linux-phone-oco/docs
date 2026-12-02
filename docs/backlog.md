@@ -9686,6 +9686,8 @@ Status
 Note
 : Decision steps 2-3. The deb adapter: mmdebstrap --mode=unshare --variant from the profile, the layer's deb packages from a local repository, SOURCE_DATE_EPOCH fixed; the glue systemd presets do. mmdebstrap is Perl, Debian's own tool, called as apt is - not our code (practice 21 is about Python and our own logic).
 
+Also (from osfact-layer-packing-seam, lab-tools #683/#687): on the booted Debian root, show the firmware service's systemd one-shot unit starts after udev and before the services that need firmware, and stays disabled once a user disables it.
+
 Opened
 : 2026-11-27
 
@@ -12118,10 +12120,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Stages 1, 2a-2c, tests, names landed; the firmware service takes the init (#683) and the distribution's first_install guard (#687; systemd unit ordering still not proven on a booted root). Left: layer/tests copies stay until osfact's covers their case.
+: Closed by orchestration 2026-12-02: its proof (layer/tests pass against osfact's code; no_names_in_source and boundary pass) holds on main (lab-tools #641-#687, checked by the builder of #699). The layer/tests copies stay on purpose. The one real leftover, the systemd firmware unit's ordering on a booted root, moved to osfact-root-deb, the row that boots a systemd root.
 
 Opened
 : 2026-12-01
