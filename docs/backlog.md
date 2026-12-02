@@ -12933,7 +12933,7 @@ Proof
 : lab-tools osfact test init_reads.rs the_debian_gap_is_refused_naming_the_file_only_openrc_reads passes un-ignored (osfact check of walleye's lab/usb-access with distributions/debian refuses etc/conf.d/dnsmasq naming openrc and systemd), and a test that a neutral name the distribution's index does not hold (neard in trixie) is refused when the index is given
 
 Rank
-: 12
+: 13
 
 About
 : osfact-root-deb
@@ -12982,8 +12982,17 @@ Note
 Opened
 : 2026-12-02
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : a lab-tools test asks a composition of walleye's parts for its files and services and gets osfact's own answer
+
+Rank
+: 11
 
 About
 : osfact-typed-data-and-check
@@ -13198,7 +13207,7 @@ Proof
 : lab-tools osfact test: compose --format json of walleye's fixture with alpine and with debian equals a pinned expected file, and validates against the published schema (byte-equal to the generated one, as the other kinds)
 
 Rank
-: 14
+: 10
 
 About
 : typed-system-relations
@@ -13232,7 +13241,7 @@ Proof
 : lab-tools osfact test: verify of a fixture root (dpkg status and preset, apk installed and runlevel links) passes, and fails naming the item when a package entry, a wiring or a file is taken away
 
 Rank
-: 15
+: 12
 
 About
 : typed-system-relations
@@ -13313,7 +13322,7 @@ Opened
 : 2026-12-02
 
 Blocked by
-: osfact-tools-record
+: osfact-tools-record,tools-table-is-the-catalogue-of-owners
 
 Needs
 : build
@@ -13502,7 +13511,7 @@ Proof
 : an osfact test: a fixture device.toml with [[composition]] distribution = "debain" fails osfact check --device naming debain and the known distributions
 
 Rank
-: 13
+: 14
 
 About
 : typed-system-relations
@@ -13537,3 +13546,90 @@ Rank
 
 About
 : bringup-steps
+
+
+<a id="tools-table-is-the-catalogue-of-owners"></a>
+### The tools table is the checked catalogue of owners: each ask a command whose answer a check runs, no version in a row
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: From grenudi/one-research row tools-table-is-the-catalogue-of-owners (decision 2026-12-02-one-is-the-join-among-owners). The tools table (docs #1204, #1207) is where each owner says what it owns; today its models and ask are prose and the osfact row carries a stale version (osfact-v0.30.2; latest osfact-v0.31.1). Make ask a command with a declared answer that a check runs; take every version out of the rows (asked of the release or rhizoid's graph). Before lab-tools-tools-records, so the other tools are recorded in the checked form. The check's form follows docs-record-tests-form if it lands first.
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a docs check refuses a tools row whose ask command does not run or whose answer does not match its declared shape, and no tools row holds a version
+
+Rank
+: 15
+
+About
+: typed-system-relations
+
+
+<a id="one-service-declared-once"></a>
+### A service declared once in osfact and rendered for each init: no unit and init script written side by side
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From grenudi/one-research row one-service-declared-once. A service - what runs, when, what it needs - is declared once in osfact and rendered for each init, instead of a unit and an init script written side by side (packaging/console-scale has both today; walleye runs 26 and 27 failed both awake checks on OpenRC). osfact's init adapter already switches a neutral service on per init. Read first: NixOS modular services, finix/sixos, s6-rc's compiled database, Debian's utrans. Offering it upstream needs the author's word.
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: osfact check passes lpoco-awake, lpoco-health and console-scale on both an OpenRC and a systemd composition from one declaration each, and on systemd the rendered unit passes systemd-analyze verify
+
+Rank
+: 20
+
+About
+: typed-system-relations
+
+
+<a id="device-facts-as-rows"></a>
+### A device's hardware facts as rows the tools ask: devicetree, the udev export, what was measured on the device
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From grenudi/one-research row device-facts-as-rows: a device's hardware facts (the panel's 62x110 mm, which driver bound which node) as rows the tools ask, read on the device. Later: nothing can join such rows to osfact's composition until tad joins another owner's answer (one-research row tad-joins-another-owners-answer, the tad-engine builder's). Precedents: Barrelfish's SKB, osquery table specs, dt-schema, Nura's deviceinfo_schema.toml; a contribution to Nura is the author's word (question nura-deviceinfo-contribution).
+
+Opened
+: 2026-12-02
+
+Waits
+: tad-engine: tad joins another owner's answer (grenudi/one-research row tad-joins-another-owners-answer)
+
+Proof
+: a query answers 'what is the panel's size on walleye' and 'which driver bound which node' from rows read on the device, not from a script
+
+About
+: typed-system-relations
