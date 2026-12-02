@@ -12717,10 +12717,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Walleye's run 23 (google-walleye-lab #1742) booted proven/1, but the three checks did not run on the phone: the root does not carry the suite. Walleye's row walleye-composed-base-health-in-root (#1743) needs the package from our apk repository, and packaging/ has only console-scale and neard. Do it as console-scale was (lab-tools #693, #695, #697): a packaging/lpoco-health recipe for aarch64 with the suite files and the after-boot OpenRC script (#676) as -openrc, in conveyor.toml, built by the Packages job on the release tag; and an osfact commons part (health/suite) naming them, like console/readable.
+: The apks were already in the signed index (lpoco-health and lpoco-health-openrc 0.59.16, read 2026-12-02, built from packaging/alpine); the part half landed in lab-tools #701: the commons part health/suite (parts/health/suite.toml), test osfact/tests/health_suite.rs. Left, walleye's: google-walleye-lab row walleye-composed-base-health-in-root names the part health/suite in its profile.
 
 Opened
 : 2026-12-02

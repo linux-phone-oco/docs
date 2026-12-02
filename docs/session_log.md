@@ -9656,3 +9656,27 @@ Rejected
 
 About
 : osfact-tests-share-paths
+
+---
+
+
+<a id="2026-12-02-health-suite-commons-part-the-health-apk-was"></a>
+### health/suite commons part; the health apk was already published
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: Found lpoco-health and lpoco-health-openrc already in the signed index at 0.59.16 (the item's note said packaging had only console-scale and neard; packaging/alpine is lpoco-health). Built the missing half: commons part health/suite, test first (seen failing: part in no tree), landed as lab-tools #701 after a programmer review (assertions tied to APKBUILD lines, one commit).
+
+Considered
+: Naming the services under systemd: the unit has no [Install], the timer carries it; the part's comment says so.
+
+Rejected
+: A new packaging/lpoco-health recipe: the existing one already builds the package and -openrc.
+
+About
+: lpoco-health-apk-in-our-repository
