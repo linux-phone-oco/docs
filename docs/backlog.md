@@ -6345,7 +6345,7 @@ Proof
 : the layer's deb installs at its version in a clean debian:trixie container from the published repository
 
 Rank
-: 10
+: 15
 
 About
 : agnostic-layer
@@ -9705,7 +9705,7 @@ Proof
 : osfact pack of walleye's declaration with distributions/debian builds a root whose /etc/os-release says ID=debian, whose dpkg status lists each composed part's packages under the distribution's [names.packages], and whose usr/share/osfact/composition names its parts; the same sha256 built twice
 
 Rank
-: 16
+: 13
 
 About
 : image-factory-any-distro-any-phone
@@ -9773,7 +9773,7 @@ Proof
 : lab-tools osfact/tests/walleye_two_distros.rs: both tests pass with --ignored on the lab host
 
 Rank
-: 17
+: 14
 
 About
 : image-factory-any-distro-any-phone
@@ -12839,6 +12839,9 @@ Device
 Proof
 : a root built with the pool's qemu-user .deb gone still builds from the kept copy; our repository's index is served signed and a part's package installs from it; apt in the built root trusts our repository
 
+Rank
+: 16
+
 About
 : osfact-root-deb
 
@@ -12850,20 +12853,10 @@ Project
 : linux-phone-oco/docs
 
 Status
-: open
+: done
 
 Note
-: The author's question of 2026-12-02 (session log 2026-12-02-author-asks-debian-as-a-supported-base): Debian as walleye's second supported base beside Alpine, and whether it should become the first.
-It continues decisions 2026-11-19-base-distro-any-arm-base and 2026-11-24-plain-alpine-not-nura, research/base-distro/2026-11-19, and rows osfact-walleye-two-distros, osfact-root-deb, conveyor-deb-lane, osfact-deb-publish-kept-and-repository, and walleye's queued Debian root (google-walleye-lab #1759).
-Measure what matters on our phones, not in general:
-- systemd vs OpenRC for what we carry: lpoco-health ships only a systemd unit; lpoco-awake had no OpenRC form (lpoco-awake-openrc); logind inhibitors and suspend; ModemManager, rmtfs, pd-mapper, tqftpserv, feedbackd, iio-sensor-proxy and their units;
-- glibc vs musl: Qualcomm userspace, anything built against glibc;
-- Mobian as prior art for Qualcomm phones on Debian;
-- Debian's kernel and firmware packaging against our device layer;
-- image size and boot time on walleye;
-- what osfact still lacks to build an installable Debian walleye image;
-- the deb lane's cost.
-Ends in a decision (with what was rejected), the re-ranking of those rows, and a failing test. Brief: research-brief-debian-as-walleye-base.md in the Top's notes folder.
+: Done 2026-12-02: research debian-as-walleye-base-measured, decision 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure (Debian beside Alpine now; first when its root reports on walleye no worse than Alpine's), the Debian rows re-ranked (lab-tools: lpoco-health-and-ours-as-deb 11, osfact-check-sees-a-distribution-gap 12, osfact-root-deb 13, osfact-walleye-two-distros 14, conveyor-deb-lane 15, osfact-deb-publish-kept-and-repository 16; walleye: walleye-usb-access-base-neutral 13, walleye-debian-root-deb-parts 14, walleye-debian-root-boots-and-reports 23), and the failing test google-walleye-lab tests/host/osfact-debian-profile.sh (#1774).
 
 Opened
 : 2026-12-02
@@ -12882,3 +12875,65 @@ Rank
 
 About
 : base-distro
+
+
+<a id="lpoco-health-and-ours-as-deb"></a>
+### lpoco-health, lpoco-console-scale and neard packed as .deb for trixie arm64 by nfpm, beside their apks, each with its systemd unit (console-scale gains one)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure. Local .deb parts that osfact takes through --built, for walleye's Debian root (google-walleye-lab walleye-debian-root-deb-parts); no apt repository needed (conveyor-deb-lane stays behind). neard is in neither Debian trixie nor Alpine: the same build as packaging/neard. Systemd unit first, the OpenRC script kept while Alpine is supported.
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a lab-tools test: each .deb installs with dpkg -i in a clean debian:trixie container and lists its unit (lpoco-health.service and .timer, lpoco-awake.service, lpoco-console-scale.service, neard.service); osfact composes health/suite, health/awake and console/readable for distributions/debian with no OpenRC file
+
+Rank
+: 11
+
+About
+: osfact-root-deb
+
+
+<a id="osfact-check-sees-a-distribution-gap"></a>
+### osfact check refuses a composition a distribution cannot build: a part's [[file]] only another init reads (etc/conf.d, etc/init.d, etc/runlevels under systemd), and a package the distribution's index and --built do not hold
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure. Measured 2026-12-02: osfact check says ok for walleye on both distributions, yet the Debian pack cannot bring usb0 up or install neard. The package half may need the index (network); the file half does not.
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools osfact test: osfact check of walleye's fixture with distributions/debian fails naming etc/conf.d/dnsmasq and neard, and passes once the part is neutral and neard's .deb is in --built
+
+Rank
+: 12
+
+About
+: osfact-root-deb

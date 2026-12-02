@@ -9942,3 +9942,27 @@ Rejected
 
 About
 : lpoco-awake-openrc
+
+---
+
+
+<a id="2026-12-02-research-lead-debian-as-walleye-base"></a>
+### Research lead: Debian as walleye's base
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-02
+
+Done
+: Read our own steps (decisions 2026-11-19-base-distro-any-arm-base, 2026-11-20-walleye-distro-alpine-minimal, 2026-11-24-plain-alpine-not-nura; research base-distro/2026-11-19; rows osfact-root-deb, osfact-walleye-two-distros, conveyor-deb-lane, osfact-deb-publish-kept-and-repository; google-walleye-lab #1759). Measured on the lab host: Debian trixie and Alpine 3.24 package sets and units in containers (220 MB/167 vs 54 MB/99, amd64 proxy), osfact built from lab-tools main: check and pack --dry-run of walleye for both distributions. Read Mobian's and postmarketOS's own words. Recorded research debian-as-walleye-base-measured (material research/base-distro/2026-12-02/), decision 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure, 4 sources; lab-tools items lpoco-health-and-ours-as-deb (11) and osfact-check-sees-a-distribution-gap (12); re-ranked osfact-root-deb 16->13, osfact-walleye-two-distros 17->14, conveyor-deb-lane 10->15, osfact-deb-publish-kept-and-repository none->16. In google-walleye-lab #1774: the failing test tests/host/osfact-debian-profile.sh (fails today: parts/lab/usb-access writes etc/conf.d/dnsmasq), walleye-debian-root-deb-parts unblocked of a dropped item and re-ranked, walleye-usb-access-base-neutral and the keeper's walleye-debian-root-boots-and-reports. No phone touched.
+
+Considered
+: Debian first now; not now; dropping Alpine once Debian works; building the apt repository first
+
+Rejected
+: See decision 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure: Debian first now (stalls the bring-up for no failing part), not now (the OpenRC forms keep costing), the deb lane first (not needed for a lab image).
+
+About
+: base-distro

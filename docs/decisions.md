@@ -4754,3 +4754,40 @@ Rejected
 
 About
 : osfact-deb-pins-keyring-repository
+
+
+<a id="2026-12-02-walleye-debian-beside-alpine-first-on-a-measure"></a>
+### 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure
+
+Brief
+: Debian becomes walleye's second supported base now, built by osfact from the same parts; it becomes the first when its root reports on walleye no worse than Alpine's
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-02
+
+Decision
+: Debian (trixie, systemd, glibc) is walleye's second supported base beside plain Alpine, starting now and in the build lane beside the bring-up, not after the UFS stage and the modem. Both roots are packed by osfact from one walleye declaration and the same parts; the parts are base-neutral (no file only one init reads), and each service we carry has its systemd unit as its first form, its OpenRC script kept while Alpine is supported. The .deb parts are made locally (lpoco layer pack for the kernel and device layer; nfpm for lpoco-health, lpoco-console-scale and neard) and given to osfact through --built: a signed apt repository (conveyor-deb-lane) is not needed for the lab and stays behind. Debian becomes walleye's first base by a measure, not by a date: when walleye-debian-root-boots-and-reports shows the Debian root on walleye failing no more health checks than the Alpine root on the same composition, sshd-keygen making its keys and its boot-to-login time read; a decision then says Debian first, and whether Alpine stays as the second while osfact's two-distribution test keeps it cheap. Amends 2026-11-19-base-distro-any-arm-base for walleye (its close call is now settled this way); surya is not touched (paused, on Nura). The walleye lane's decision 2026-11-20-walleye-distro-alpine-minimal stands for the first installed root.
+
+Why
+: The author, 2026-12-02 (session log 2026-12-02-author-asks-debian-as-a-supported-base): "to consider switching to debian as another supported base as it has proper systemd ecosystem glibc and so on ... if our osfact works that should be no big deal, right ? and we have planned to enchance debian direction in osfact anyway, right ?" Research debian-as-walleye-base-measured: both hold - osfact builds a reproducible Debian root and its own failing test names Debian; what is left is packaging our pieces as .deb (about 10-14 agent-hours, then one keeper run). The systemd side saves the OpenRC forms we have been writing (four items in a week) and is what the phone ecosystem's main UIs expect (postmarketOS moved GNOME and Plasma to systemd); Mobian shows Qualcomm phones run on Debian's own packages with only the kernels outside; Debian allows the author's AI-assisted work, Alpine's policy is unclear. Not first now: walleye's Alpine root is installed and reporting (14 of 41 failing, from unproven parts, none from Alpine), and nothing on the phone fails because of Alpine; glibc buys walleye nothing today.
+
+Rejected
+: Debian first now: it would put the bring-up behind .deb packaging and a new first-boot proof, for no part that fails on Alpine today; the measure decides it in one keeper run instead. Not now (keep Alpine only, Debian after the UFS stage and the modem, the graph's order): the OpenRC forms we keep writing cost more each week, osfact already does the root, and the block on walleye-debian-root-deb-parts was a dropped item, not a reason. Dropping Alpine when Debian works: two distributions keep the device layer honest about neutrality, and that is osfact's own failing test; a later decision may drop it. Building the conveyor's deb lane first: a lab image needs only local .deb parts; the apt repository serves upgrades on a running phone, which nothing asks for yet. Leaning on glibc as a reason: no walleye part needs it (measured).
+
+About
+: base-distro
+
+Research
+: debian-as-walleye-base-measured
+
+Amends
+: 2026-11-19-base-distro-any-arm-base
+
+Scope
+: walleye (google-walleye-lab) and lab-tools' osfact, parts and packaging; not surya
+
+Tracked by
+: osfact-walleye-two-distros
