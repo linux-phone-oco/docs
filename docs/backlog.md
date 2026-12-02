@@ -13126,11 +13126,14 @@ Note
 Opened
 : 2026-12-02
 
-Waits
-: the decision of research 'Typed relations between systems' (session local_67a86827-ef22-4f7e-9e8a-72bde9e16a04): how osfact exposes its model for tests
+Blocked by
+: docs-record-tests-form
 
 Proof
 : ideal-agent shell-logic in docs: no .sh with logic left that is not phone-side (34 of 36 carried logic on 2026-12-02), and --since origin/main passes in CI
+
+Rank
+: 19
 
 About
 : rust-with-argenv
@@ -13320,3 +13323,31 @@ Rank
 
 About
 : typed-system-relations
+
+
+<a id="docs-record-tests-form"></a>
+### The form of a data base's record tests: run by tad/idealkb from data, a Rust test crate beside docs, or other
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: Docs has no Rust home for its record tests, so each builder copies bin/test-*.sh (12 today; docs #1204's test-tool-record.sh is the latest, recorded in ideal-agent#140). Decide the form for a data base's record tests, weighing: (a) a record test that tad/idealkb runs itself from data (a fixture of records and the rows or refusals expected), (b) a Rust test crate beside docs, (c) other. Where tad's or idealkb's side is touched, decide with its owner (session ikb-cli, local_2017aeff-897f-45ae-a575-ab25bc35cbac). Ends in a decision (with what was rejected), a failing test in the chosen form, and the 12 scripts' move on the backlog. After it, docs' proof texts name the form, not "a docs canon test". docs-shell-logic-to-rust is blocked by it.
+
+Opened
+: 2026-12-02
+
+Needs
+: research
+
+Proof
+: a decision with its rejected forms, and one docs record test (test-tool-record's) failing first in the chosen form
+
+Rank
+: 18
+
+About
+: rust-with-argenv
