@@ -9717,12 +9717,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Check its proof against main first (orchestration, 2026-12-02): the boot half landed in lab-tools #639 and the layer half was osfact-layer-packing-seam, closed with its proof holding; if bringup/tests/pack_v0.rs, layer/tests and osfact/tests/boundary.rs pass, close this row done with no code change.
-
-Boot half done (lab-tools #639, 2026-12-01): lpoco-bringup image pack/check go through osfact's BootFormat by the manifest's format (bringup/tests/image_by_format.rs; image read, swap and bisect still use the android-bootimg header layer directly, as android-only). Left: lpoco-layer's per-format package model and nfpm config - see osfact-layer-packing-seam.
+: Closed 2026-12-02 with no code change: on lab-tools main dd0aa8a9, bringup/tests/pack_v0.rs (3 passed), all lpoco-layer tests (pack 36, pack_run 6, export 5, reproducible 6, bootimg 15, firmware_service 6; container tests ignored by design) and osfact/tests/boundary.rs (1 passed) pass. Boot half: lab-tools #639; layer half: osfact-layer-packing-seam.
 
 Opened
 : 2026-11-27
