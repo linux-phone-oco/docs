@@ -49,6 +49,7 @@ verify: check     ## what CI runs: data is valid and canonical, docs are fresh
 	@./bin/test-landscape-record.sh
 	@./bin/test-component-record.sh
 	@./bin/test-chip-record.sh
+	@./bin/test-tool-record.sh
 	@./bin/test-milestone-steps.sh
 	@./bin/test-bringup-pages.sh
 	@./bin/test-face-steps.sh
