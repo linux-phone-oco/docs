@@ -9746,3 +9746,24 @@ Done
 
 About
 : agent-folder
+
+---
+
+
+<a id="2026-12-02-osfact-deb-adapter-first-half"></a>
+### osfact deb adapter, first half
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: Built and landed lab-tools #703 (programmer-reviewed; five findings fixed). The real build is blocked on host tools: mmdebstrap, dpkg, apt are not installed here and a builder does not install them.
+
+Considered
+: Installing them with pacman/paru (a change of the shared host: the author's); nix for mmdebstrap (still needs dpkg and apt).
+
+About
+: osfact-root-deb

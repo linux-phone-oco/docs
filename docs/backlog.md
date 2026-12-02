@@ -9681,12 +9681,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Decision steps 2-3. The deb adapter: mmdebstrap --mode=unshare --variant from the profile, the layer's deb packages from a local repository, SOURCE_DATE_EPOCH fixed; the glue systemd presets do. mmdebstrap is Perl, Debian's own tool, called as apt is - not our code (practice 21 is about Python and our own logic).
-
-Also (from osfact-layer-packing-seam, lab-tools #683/#687): on the booted Debian root, show the firmware service's systemd one-shot unit starts after udev and before the services that need firmware, and stays disabled once a user disables it.
+: First half landed (lab-tools #703): osfact/src/deb.rs, the deb adapter (mmdebstrap --mode=root as root of the build's namespace), dry-run tests, the debian distribution's required_paths/per_machine. Left: the real build, which needs mmdebstrap, apt, dpkg and the Debian keyring on the build host (this host, CachyOS, has none: the author installs them or names another host); then the foreign-arch emulator (a .deb: ar + data.tar), keyring by package, our own repository in deb form; the firmware unit check on the booted Debian root. Proof: the ignored test osfact/tests/rootfs_deb.rs, then walleye's pack.
 
 Opened
 : 2026-11-27
