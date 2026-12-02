@@ -13444,3 +13444,22 @@ Rank
 
 About
 : typed-system-relations
+
+
+<a id="lpoco-lab-suite-health-watch-take-a-connection"></a>
+### lpoco lab suite, health and watch take a connection name (--connection), as lpoco lab phone does, so walleye's root runs read [connections.root]
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye (coordinator 2026-12-02, google-walleye-lab #1793): walleye declares [connections.root] (ssh, key login, the test-image key, root, 172.16.43.1); only lpoco lab phone takes --connection (devlab/src/cli.rs CONNECTION); suite, health and watch read the default [connection] and say 'not applicable' on the booted root. walleye-composed-base-root-login waits on it.
+
+Opened
+: 2026-12-02
+
+About
+: bringup-on-the-composed-base
