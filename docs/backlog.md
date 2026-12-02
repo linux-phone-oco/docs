@@ -10242,12 +10242,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Swept against main 2026-12-02 (orchestration): walleye's half is done - google-walleye-lab device.toml [install.way_back] declares back_on = ["adb","-s","{serial}","get-state"]. Left is osfact's half only: a boot-only plan's fastboot way back is confirmed by back_on too (pack writes back_on: None for it today), or such a plan without back_on is refused at read.
-
-Left by #492: back_on is required only for a way back via shell; a boot-only plan's fastboot reboot is still only sent (pack writes back_on: None). And google-walleye-lab's device.toml [install.way_back] has no back_on yet, so pack of the real declaration now refuses: its lane adds back_on = ["adb","-s","{serial}","get-state"] (as in osfact's fixture). The walleye part is the walleye coordinator's to record in its own base.
+: Done in lab-tools #711: a boot-only declaration may carry [install.way_back] with only back_on; pack writes it and the fastboot way back is confirmed (tests in osfact/tests/pack_walleye.rs; command/root_command there refused). Walleye's half was already done.
 
 Opened
 : 2026-11-28
