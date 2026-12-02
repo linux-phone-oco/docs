@@ -12965,3 +12965,138 @@ Proof
 
 About
 : agnostic-layer
+
+
+<a id="osfact-model-askable"></a>
+### osfact can be asked its model: a composition's files, services and their wiring per init, by a command (JSON) and as a documented library use for tests
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Opened 2026-12-02 from research agents-route-around-the-model and decision 2026-12-02-ask-the-model-raise-the-gap (grenudi/ideal-agent): walleye's osfact-alpine/debian-profile.sh re-read parts' TOML with grep and sed because no command answers what a composition writes; osfact's lib (part, tree, compose, initsys) is public but nothing tells a test it may use it. Next: a command such as osfact show --device --distro --with (JSON) over compose, and the README's map saying how a test depends on osfact at the pinned tag.
+
+Opened
+: 2026-12-02
+
+Proof
+: a lab-tools test asks a composition of walleye's parts for its files and services and gets osfact's own answer
+
+About
+: osfact-typed-data-and-check
+
+
+<a id="osfact-check-knows-init-files"></a>
+### osfact check knows which files each init reads (OpenRC's etc/conf.d, init.d, runlevels; systemd's units, presets) and refuses a part composed for one init that writes a file only another reads
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Opened 2026-12-02 from research agents-route-around-the-model and decision 2026-12-02-ask-the-model-raise-the-gap (grenudi/ideal-agent): the relation 'a file only OpenRC reads' lives today as a regex in walleye's tests/host/osfact-debian-profile.sh; it belongs in the init adapter (initsys), beside the wiring it already models.
+
+Opened
+: 2026-12-02
+
+Proof
+: osfact check refuses parts/lab/usb-access.toml composed with the Debian distribution, naming etc/conf.d/dnsmasq and the init that reads it
+
+About
+: osfact-typed-data-and-check
+
+
+<a id="walleye-profile-tests-ask-osfact"></a>
+### walleye's osfact profile tests (alpine, debian) become one Rust test that asks osfact's model instead of re-reading parts' text
+
+Project
+: linux-phone-oco/google-walleye-lab
+
+Status
+: open
+
+Note
+: Opened 2026-12-02 from research agents-route-around-the-model and decision 2026-12-02-ask-the-model-raise-the-gap (grenudi/ideal-agent). Rust first where osfact's model applies; waits on osfact being askable.
+
+Opened
+: 2026-12-02
+
+Blocked by
+: osfact-model-askable,osfact-check-knows-init-files
+
+Proof
+: the Rust test fails today at usb-access's etc/conf.d/dnsmasq through osfact check, and tests/host/osfact-*-profile.sh are gone
+
+About
+: osfact-typed-data-and-check
+
+
+<a id="walleye-shell-logic-to-rust"></a>
+### walleye's host tests with logic in shell move to Rust gradually, and no new one is added (CI: ideal-agent shell-logic --since the base)
+
+Project
+: linux-phone-oco/google-walleye-lab
+
+Status
+: open
+
+Note
+: Opened 2026-12-02 from research agents-route-around-the-model and decision 2026-12-02-ask-the-model-raise-the-gap (grenudi/ideal-agent): walleye added 109 of 125 .sh files with logic since 2026-11-19. A test touched for its own reason moves then, osfact's first (walleye-profile-tests-ask-osfact); phone-side BusyBox readings stay shell, marked '# shell-logic: phone-side'. Walleye's AGENTS.md teaches sh tests/host/*.sh: its examples are rewritten as the tests move.
+
+Opened
+: 2026-12-02
+
+Proof
+: ideal-agent shell-logic --since origin/main in walleye's CI, passing; the share of tests/host .sh with logic falling round by round (199 of 222 on 2026-12-02)
+
+About
+: rust-with-argenv
+
+
+<a id="lab-tools-shell-logic-to-rust"></a>
+### lab-tools' shell with logic moves to Rust gradually, and no new one is added (CI: ideal-agent shell-logic --since the base)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Opened 2026-12-02 from research agents-route-around-the-model and decision 2026-12-02-ask-the-model-raise-the-gap (grenudi/ideal-agent). Phone-side health checks for BusyBox stay shell, marked '# shell-logic: phone-side'.
+
+Opened
+: 2026-12-02
+
+Proof
+: ideal-agent shell-logic --since origin/main in lab-tools' CI, passing (24 of 30 .sh with logic on 2026-12-02)
+
+About
+: rust-with-argenv
+
+
+<a id="briefs-and-decisions-say-tests-are-rust"></a>
+### The lanes' briefs and decisions stop reading as a shell carve-out: walleye-builder's line names tests and shell logic as surya-builder's does; 'shell for readings' and tests/host as the scripts' home amended to phone-side readings and glue
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: Opened 2026-12-02 from research agents-route-around-the-model and decision 2026-12-02-ask-the-model-raise-the-gap (grenudi/ideal-agent): surya-builder's brief says 'no new Python or shell logic' (3 logic scripts since 2026-11-19), walleye-builder's 'any program in Rust' (109). Decisions 2026-11-17-health-checks-shell-and-rust ('shell for readings') and 2026-11-18-workarounds-read-as-one (point 4) were read as a carve-out. Orchestration's to decide and land.
+
+Opened
+: 2026-12-02
+
+Proof
+: ideal-agent-linux-phone-oco/builder.md's walleye line says no new shell logic, tests included; an amending decision on main
+
+About
+: rust-with-argenv
