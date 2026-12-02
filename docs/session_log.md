@@ -10008,3 +10008,27 @@ Rejected
 
 About
 : typed-system-relations
+
+---
+
+
+<a id="2026-12-02-tools-record-built"></a>
+### Tools' record: the tools table, ikb tool, tad q tools
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-02
+
+Done
+: Built docs-tools-record: tables.toml tools (key project+id; models, ask, owner required; about), records/tool.sql, queries/tools.sql, bin/test-tool-record.sh in make verify, AGENTS.md row. Programmer review applied: blank checks use regexp (tab/newline), readback of ask/owner, scoped AGENTS.md grep.
+
+Considered
+: about as a link to a subject (like chips) - kept a plain line, a tool is not yet a subject
+
+Rejected
+: a project accepted only bare (as backlog does): the item's proof names the prefixed form, so both are taken
+
+About
+: docs-tools-record

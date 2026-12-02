@@ -1835,3 +1835,49 @@ required = true
 [[rules.references]]
 field = "chips.datasheet"
 to = ["sources"]
+
+# Tools (decision 2026-12-02-ways-in-instructions-specifics-by-asking, ideal-agent practice 46): one row per tool a
+# place builds - what it models (the things and the relations between them) and how to ask it - so a session finds
+# a tool's specifics by asking the record, never from instructions that copy them. The row holds what the tool
+# knows only in outline and points at the tool itself (its library module, its command, a query) for the rest. The
+# patrol counts a place's cargo packages against its rows.
+[tables.tools]
+key = ["project", "id"]
+
+[[tables.tools.fields]]
+name = "project"
+type = "string"
+required = true
+enum = ["linux-phone-oco/docs", "linux-phone-oco/lab-tools", "linux-phone-oco/surya-lab", "linux-phone-oco/device-template", "linux-phone-oco/google-walleye-lab", "linux-phone-oco/sxmo-deviceprofiles"]
+
+# the tool's name as its command or package is called: osfact, lpoco-health
+[[tables.tools.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+# the things it models and the relations between them, in the words of its own types: init, package format,
+# distribution, part; which paths each init reads
+[[tables.tools.fields]]
+name = "models"
+type = "string"
+required = true
+
+# how to ask it: a library module, a command with structured output (its flag), a query - what a session runs to
+# learn what the tool knows
+[[tables.tools.fields]]
+name = "ask"
+type = "string"
+required = true
+
+# the role that keeps it: builder, orchestration, a lane's coordinator
+[[tables.tools.fields]]
+name = "owner"
+type = "string"
+required = true
+
+# what the tool is, in a line, and where it lives
+[[tables.tools.fields]]
+name = "about"
+type = "string"

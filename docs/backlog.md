@@ -13242,10 +13242,10 @@ Project
 : linux-phone-oco/docs
 
 Status
-: open
+: done
 
 Note
-: Orchestration's (docs' schema). ideal-agent decision 2026-12-02-ways-in-instructions-specifics-by-asking (practice 46): a tool's specifics are asked of its record, never copied into instructions. Proposed fields: id, project, models (the things and the relations between them), ask (a library module, a command with structured output, a query), owner (the role that keeps it), about. A query 'tools' (tad q tools, --project P); the patrol counts each place's cargo packages against it. A row in AGENTS.md's 'linux-phone's own' table.
+: Built: tools table, ikb tool, tad q tools, bin/test-tool-record.sh in make verify (seen failing first), AGENTS.md row. Next: osfact-tools-record, lab-tools-tools-records.
 
 Opened
 : 2026-12-02
