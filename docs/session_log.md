@@ -9632,3 +9632,27 @@ Rejected
 
 About
 : lab-tools-apks-follow-releases
+
+---
+
+
+<a id="2026-12-02-lab-tools-builder-osfact-test-paths"></a>
+### osfact tests share their paths (#699)
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: Added tests/common/mod.rs; every test that spelled the shared Alpine distribution or defined manifest() takes it from there; cargo test -p osfact and clippy clean; programmer review found no defect, named leftover fixtures() copies.
+
+Considered
+: Sweeping fixtures() into common too: left, not in the item's proof.
+
+Rejected
+: A shared argenv for the paths: env! is compile time and a test is not an invocation.
+
+About
+: osfact-tests-share-paths

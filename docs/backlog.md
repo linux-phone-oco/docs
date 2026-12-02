@@ -12366,10 +12366,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: From the author's reading of 2026-12-01 (session log 2026-12-01-author-asks-osfact-test-paths-and-argenv). env!(CARGO_MANIFEST_DIR) plus distributions/alpine/distribution.toml is spelled out in at least composition.rs, distribution_only.rs, pack_walleye.rs, package_table.rs and the health-openrc test, some with their own manifest(). Add tests/common/mod.rs with manifest() and alpine(), use it in every osfact test, and drop the local copies. A cleanup; no argenv (env! is compile time, argenv is for invocation).
+: Landed in lab-tools #699: osfact/tests/common/mod.rs has manifest(), alpine_file(), distribution_file(NAME); 16 test files use it, local manifest() copies gone. schema.rs keeps its table of every distribution file; fixtures() copies and other env! uses stay (a possible sweep).
 
 Opened
 : 2026-12-01
