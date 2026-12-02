@@ -13391,10 +13391,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Left by lab-tools #719: Debian has no font-terminus (Alpine's name). Lead to check first: Debian's console-setup-linux ships Terminus console fonts (Uni*-Terminus*.psf.gz) under /usr/share/consolefonts - the step's font path may differ from Alpine's, so the step may need the path from the part, not a constant.
+: Landed lab-tools #734: distributions/debian maps font-terminus to console-setup-linux (Uni3-Terminus*.psf.gz, trixie contents search 2026-12-02); console-scale --fonts-dir finds the Terminus font by height under Alpine's or Debian's names. Proof: osfact/tests/console_readable.rs on_debian_the_terminus_console_fonts_..., ffs-acm/tests/console_scale.rs the_font_is_found_by_its_height_.... Not covered: a deb of lpoco-console-scale and its systemd unit (the part's service is OpenRC-only).
 
 Opened
 : 2026-12-02
