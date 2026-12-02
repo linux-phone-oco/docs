@@ -12777,3 +12777,34 @@ Rank
 
 About
 : osfact-root-deb
+
+
+<a id="lpoco-awake-openrc"></a>
+### lpoco-awake has an OpenRC form: a script in lpoco-health-openrc, a commons part carrying it, and 93-awake.sh asking rc-service when systemctl is absent
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Walleye's ask (google-walleye-lab #1768, research walleye-root-awake-has-no-openrc-form): on walleye's OpenRC root lpoco-awake has no service form, so the awake checks cannot pass. Add an OpenRC lpoco-awake init script to the lpoco-health-openrc subpackage, a commons osfact part that carries it (like health/suite), and make health/suite/checks/.../93-awake.sh ask rc-service when systemctl is absent.
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools tests: the -openrc package holds the lpoco-awake script; 93-awake.sh on a host without systemctl reads rc-service; osfact check passes for a profile naming the part
+
+Rank
+: 1
+
+About
+: bringup-on-the-composed-base

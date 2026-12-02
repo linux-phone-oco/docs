@@ -4704,3 +4704,28 @@ Rejected
 
 About
 : notify-one-copy
+
+
+<a id="2026-12-02-a-queued-slot-pass-is-checked-against-what-runs"></a>
+### 2026-12-02-a-queued-slot-pass-is-checked-against-what-runs
+
+Brief
+: A slot pass between the lanes is acted on only after list_sessions shows no launcher of the other lane running
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-02
+
+Decision
+: Amends 2026-12-01-lanes-hand-the-slot-to-each-other-directly. Before starting a launcher on a 'Slot passed' (or a waker's nudge), the coordinator checks list_sessions: if a launcher of the other lane runs, it starts nothing and waits for that lane's next pass. Both the orchestration and walleye coordinator briefs carry the hand-off and this check.
+
+Why
+: 2026-12-02 08:38: orchestration's pass queued at 07:54 reached walleye's coordinator late, and it started a walleye builder while the lab-tools builder was landing lab-tools #713: two builders for four minutes, against one agent at a time (2026-11-24-one-agent-at-a-time). The same had happened on 2026-12-01 with a relay from the Top. A delivered message can be queued behind a turn, so its arrival is not the moment it was meant for.
+
+Rejected
+: Trusting the pass as sent: queued delivery makes it stale. Relaying every pass through the Top again: rejected on 2026-12-01 (it stalled twice).
+
+About
+: agent-folder
