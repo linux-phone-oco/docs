@@ -9728,3 +9728,21 @@ Rejected
 
 About
 : osfact-root-apk
+
+---
+
+
+<a id="2026-12-02-lab-tools-rows-swept-against-main"></a>
+### lab-tools' ready rows swept against main
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-02
+
+Done
+: After two builders closed rows already landed (osfact-boot-and-pack, osfact-root-apk), orchestration read each ready lab-tools row against lab-tools and google-walleye-lab main. Still needing code: osfact-root-deb (no deb adapter in osfact/src), notify-one-copy (devlab/src/notify.rs still there), osfact-repeated-paths-by-components (by_path keyed by string), osfact-pins-per-arch (pinned() takes no arch), attended-bounds-binary-tests. Lagging: osfact-way-back-fastboot-and-walleye-back-on (walleye's back_on already declared; osfact's half left) and walleye-profile-drops-script-glue (link_list gone, user=root left; the walleye lane's, now waits on it). Earlier the same day: osfact-layer-packing-seam closed (docs #1169), osfact-boot-and-pack and osfact-root-apk closed by builders (docs #1173, #1174), osfact-root-deb's proof restated (docs #1175).
+
+About
+: agent-folder
