@@ -13506,3 +13506,34 @@ Rank
 
 About
 : typed-system-relations
+
+
+<a id="attended-ask-outlasts-boot-fallback"></a>
+### An attended step's ask never races the boot image's 3-minute fallback: a person's answer is waited for, not cut by the phone restarting itself
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's runs 30 and 31 (Top, 2026-12-02). Run 30: the ntfy ask went out about 25 s after boot, the author's ok came 166 s later, and the phone restarts itself at 180 s (the boot-image procedure's own fallback), so the test never drew. Run 31 only worked because the ok was written in advance through the Top. A person's answer must not race a 3-minute fallback. Ways to weigh, and record the choice with the ones rejected: (a) ask before the boot - the ok given first, then the boot; (b) the fallback window follows the attended step's own declared timeout; (c) the fallback pauses while an ask is open. First find where the 180 s lives: devlab/src/fastboot.rs:278 waits 180 s on the host; the phone's own restart may be in the boot image's procedure (google-walleye-lab) - say which. Owner: lpoco-attended with the boot-image procedure (lpoco-attended has no tools row yet; lab-tools-tools-records).
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: an lpoco-attended test, failing first: an attended step whose answer comes after the boot fallback's window (simulated clock) still draws its test - by the ok asked before the boot, by a window following the step's declared timeout, or by the fallback paused while the ask is open, as decided
+
+Rank
+: 9
+
+About
+: bringup-steps
