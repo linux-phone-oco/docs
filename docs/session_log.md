@@ -9815,3 +9815,27 @@ Rejected
 
 About
 : osfact-root-deb
+
+---
+
+
+<a id="2026-12-02-osfact-unpack-only-the-emulator-program-from-its"></a>
+### osfact: unpack only the emulator program from its deb
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: Built step (2) of osfact-root-deb: Fetch.only, a deb unpacks one member (./usr/bin/qemu-aarch64); landed lab-tools #709, read back from main. Proof: rootfs_deb fetch and dry-run tests, a real ar+tar unit test with a second file left out.
+
+Considered
+: Archive::Deb{only} instead of a field (review): the smaller refusal of only on a tar.gz taken, no second archive kind coming.
+
+Rejected
+: A second constant for the member path: the profile's emulator program already names it.
+
+About
+: osfact-root-deb
