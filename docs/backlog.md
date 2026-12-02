@@ -12843,3 +12843,44 @@ Proof
 
 About
 : osfact-root-deb
+
+
+<a id="debian-as-walleye-base"></a>
+### Debian as walleye's second supported base beside Alpine, and whether it should become the first: the trade-offs measured on our phones
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: The author's question of 2026-12-02 (session log 2026-12-02-author-asks-debian-as-a-supported-base): Debian as walleye's second supported base beside Alpine, and whether it should become the first.
+It continues decisions 2026-11-19-base-distro-any-arm-base and 2026-11-24-plain-alpine-not-nura, research/base-distro/2026-11-19, and rows osfact-walleye-two-distros, osfact-root-deb, conveyor-deb-lane, osfact-deb-publish-kept-and-repository, and walleye's queued Debian root (google-walleye-lab #1759).
+Measure what matters on our phones, not in general:
+- systemd vs OpenRC for what we carry: lpoco-health ships only a systemd unit; lpoco-awake had no OpenRC form (lpoco-awake-openrc); logind inhibitors and suspend; ModemManager, rmtfs, pd-mapper, tqftpserv, feedbackd, iio-sensor-proxy and their units;
+- glibc vs musl: Qualcomm userspace, anything built against glibc;
+- Mobian as prior art for Qualcomm phones on Debian;
+- Debian's kernel and firmware packaging against our device layer;
+- image size and boot time on walleye;
+- what osfact still lacks to build an installable Debian walleye image;
+- the deb lane's cost.
+Ends in a decision (with what was rejected), the re-ranking of those rows, and a failing test. Brief: research-brief-debian-as-walleye-base.md in the Top's notes folder.
+
+Opened
+: 2026-12-02
+
+Needs
+: research
+
+Device
+: google-walleye
+
+Proof
+: a decision recorded with what was rejected, the named rows re-ranked, and a failing test
+
+Rank
+: 2
+
+About
+: base-distro

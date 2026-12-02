@@ -9902,3 +9902,22 @@ Done
 
 About
 : bringup-on-the-composed-base
+
+---
+
+
+<a id="2026-12-02-author-asks-debian-as-a-supported-base"></a>
+### The author asks to consider Debian as a supported base
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-02
+
+Done
+: The author, 2026-12-02 (relayed verbatim by the Top Coordinator): "to consider switching to debian as another supported base as it has proper systemd ecosystem glibc and so on, to research and consider tradoffs and how significant are they for our phones. if our osfact works that should be no big deal, right ? and we have planned to enchance debian direction in osfact anyway, right ?"
+Queued as research row debian-as-walleye-base, ranked to run next after the lab-tools builder on lpoco-awake-openrc, before further OpenRC-only work.
+
+About
+: base-distro
