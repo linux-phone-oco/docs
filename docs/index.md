@@ -37,6 +37,7 @@ The memory of linux-phone-oco, whose goal is Linux phones as good as Android for
 - [Tests](tests.md): 58
 - [Tools](tools.md): 1
 - [Translations](translations.md): 204
+- [Turns](turns.md): 0
 - [Upstream Items](upstream_items.md): 45
 - [Upstreams](upstreams.md): 19
 - [Wiki Claims](wiki_claims.md): 18
