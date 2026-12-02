@@ -13163,6 +13163,9 @@ Device
 Proof
 : lab-tools osfact test: lab/usb-access with reads_by = "ifupdown" on etc/network/interfaces composes with a distribution that maps ifupdown and is refused, naming file and reader, when the reader is neither in the parts' packages nor the distribution's base
 
+Rank
+: 16
+
 About
 : typed-system-relations
 
@@ -13190,6 +13193,9 @@ Device
 
 Proof
 : lab-tools osfact test: compose --format json of walleye's fixture with alpine and with debian equals a pinned expected file, and validates against the published schema (byte-equal to the generated one, as the other kinds)
+
+Rank
+: 14
 
 About
 : typed-system-relations
@@ -13222,6 +13228,9 @@ Device
 Proof
 : lab-tools osfact test: verify of a fixture root (dpkg status and preset, apk installed and runlevel links) passes, and fails naming the item when a package entry, a wiring or a file is taken away
 
+Rank
+: 15
+
 About
 : typed-system-relations
 
@@ -13240,6 +13249,15 @@ Note
 
 Opened
 : 2026-12-02
+
+Needs
+: build
+
+Proof
+: a docs canon test: ikb tool --project linux-phone-oco/lab-tools --id osfact ... records a row in the tools table (id, project, models, ask, owner, about), a row missing models or ask is refused, and tad q tools --project linux-phone-oco/lab-tools returns it; AGENTS.md's 'linux-phone's own' table names tad q tools
+
+Rank
+: 10
 
 About
 : typed-system-relations
@@ -13263,6 +13281,15 @@ Opened
 Blocked by
 : docs-tools-record
 
+Needs
+: build
+
+Proof
+: tad q tools --project linux-phone-oco/lab-tools returns osfact with its models and each ask that exists at its pinned tag (the crate, osfact check; compose --format json and verify --root added by their own items when they land)
+
+Rank
+: 10
+
 About
 : typed-system-relations
 
@@ -13284,6 +13311,12 @@ Opened
 
 Blocked by
 : osfact-tools-record
+
+Needs
+: build
+
+Rank
+: 17
 
 About
 : typed-system-relations
