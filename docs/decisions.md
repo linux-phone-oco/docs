@@ -4729,3 +4729,28 @@ Rejected
 
 About
 : agent-folder
+
+
+<a id="2026-12-02-deb-keys-by-package-pins-kept-repository-one-source-line"></a>
+### 2026-12-02-deb-keys-by-package-pins-kept-repository-one-source-line
+
+Brief
+: osfact's deb root takes its keys from the keyring package, a pin may name a kept copy, our deb repository is one more source line with its key in the keys dir
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-02
+
+Decision
+: The deb adapter fetches keys_package (pinned .deb, unpacked whole) and gives mmdebstrap --keyring=<its etc/apt/trusted.gpg.d>; a [[repository]] with suite, components and an .asc armored key adds a whole 'deb URL SUITE COMPONENTS' argument after the mirror and its key to that dir (copied, as apk's keys dir); [[pin]] kept = https URL is tried after the mirror, the sha256 checked either way; failures name every URL.
+
+Why
+: Debian's pool keeps one revision, so a pin 404s when it moves; a host file as keyring made a build depend on the host (the lab host has none; CI passed without one after this). mmdebstrap(1) --keyring takes a directory and several keys need one.
+
+Rejected
+: signed-by on each source line: stores a build path in the image and mmdebstrap needs the key inside the root; a --keyring file per key: mmdebstrap takes one only; keeping pinned debs in the repository itself: binaries in git; trusting the host's apt keys: not reproducible, absent on the lab host.
+
+About
+: osfact-deb-pins-keyring-repository
