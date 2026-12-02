@@ -13224,3 +13224,66 @@ Proof
 
 About
 : typed-system-relations
+
+
+<a id="docs-tools-record"></a>
+### A record of each tool: what it models (things, relations) and how to ask it - a 'tools' table, its ikb record and query
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: Orchestration's (docs' schema). ideal-agent decision 2026-12-02-ways-in-instructions-specifics-by-asking (practice 46): a tool's specifics are asked of its record, never copied into instructions. Proposed fields: id, project, models (the things and the relations between them), ask (a library module, a command with structured output, a query), owner (the role that keeps it), about. A query 'tools' (tad q tools, --project P); the patrol counts each place's cargo packages against it. A row in AGENTS.md's 'linux-phone's own' table.
+
+Opened
+: 2026-12-02
+
+About
+: typed-system-relations
+
+
+<a id="osfact-tools-record"></a>
+### osfact's record: what it models and how to ask it
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: First tool recorded (docs decision 2026-12-02-system-relations-are-osfact-s-typed-model): models - part, tree, compose, initsys (each init's read paths), a file's reader, a format's package database; ask - the osfact crate at the pinned tag for Rust tests, osfact compose --format json, osfact verify --root, osfact check. Owner: lab-tools' builder/orchestration. Ends the walleye tests' grep of its TOML being the way anyone found it.
+
+Opened
+: 2026-12-02
+
+Blocked by
+: docs-tools-record
+
+About
+: typed-system-relations
+
+
+<a id="lab-tools-tools-records"></a>
+### Record lab-tools' other tools: what each models and how to ask it
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: After osfact's: lpoco, lpoco-attended, devlab, health, manifest, layer, bringup, host, tone, ffs-acm (the workspace members). Each its things and relations and its asking surface (library, command with structured output); a tool with nothing to ask says so - a gap for its owner (practice 26).
+
+Opened
+: 2026-12-02
+
+Blocked by
+: osfact-tools-record
+
+About
+: typed-system-relations
