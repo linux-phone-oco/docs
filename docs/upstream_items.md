@@ -1532,3 +1532,40 @@ Note
 
 Last update
 : 2026-12-01
+
+
+<a id="walleye-pm-wakelocks"></a>
+### arm64: defconfig: Enable the user space wakeup sources interface (CONFIG_PM_WAKELOCKS)
+
+Upstream
+: linux-arm-msm
+
+Form
+: patch
+
+State
+: draft
+
+From work
+: 2026-11-29-walleye-kernel-work-in-topics-one-proven-list
+
+Domain
+: defconfig
+
+About
+: walleye-bootimage
+
+Local ref
+: linux-phone-oco/linux topic/walleye-pm-wakelocks @4785a68ed620 on v7.3
+
+Carried in
+: fork-linux/topic/walleye-pm-wakelocks
+
+Waits
+: the keeper's root run on proven/2 (awake-wakelock-held passes); then whether it goes upstream at all
+
+Note
+: One commit on v7.3: CONFIG_PM_WAKELOCKS=y in arm64 defconfig, so /sys/power/wake_lock exists for the root's lpoco-awake (walleye research walleye-run-27-composed-base-reads-the-scm-suffix; walleye item walleye-proven-2-release-mark-and-wakelocks). OURS(walleye-pm-wakelocks); enters the list proven as trying.
+
+Last update
+: 2026-12-02
