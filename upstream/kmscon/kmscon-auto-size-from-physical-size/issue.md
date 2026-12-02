@@ -4,7 +4,7 @@ On phones the automatic font size (`font-size=0`) chooses a font that is too sma
 
 `terminal_get_auto_font_size()` (src/terminal.c) picks `min(2 * width / 120, height / 40)`, and at least 16 px. Nothing in the calculation depends on how big the screen physically is.
 
-On a Google Pixel 2 (walleye) running mainline Linux, the panel is 1080x1920 and its driver reports 62 x 110 mm. That is about 443 dpi:
+On a Google Pixel 2 (walleye) running mainline Linux, the panel is 1080x1920. Its panel driver (Samsung S6E3FA5, not yet upstream) declares 62 x 110 mm, which reaches userspace as the connector's mmWidth/mmHeight. That is about 443 dpi:
 
 - now: `min(2*1080/120, 1920/40)` = 18 px, which gives a grid of 120 x 106 cells. A row is about 1.0 mm tall, and it cannot be read without a magnifier.
 - with the rule below: 48 px (24x48 cells), a grid of 45 x 40. A row is about 2.75 mm tall, roughly what phone UIs use.
@@ -41,4 +41,4 @@ Otherwise the current pixel rule stays as it is. Since `scaled` is now the defau
 1. Is this direction welcome? Or would you prefer a different shape, such as an option to turn it on, or the bound applied to every connector type?
 2. Would you take it as a small PR to `terminal_get_auto_font_size()` and the DRM display code (to pass mm_width/mm_height through), with a unit test for the size calculation?
 
-This was researched and drafted with help from an AI assistant. I checked the numbers on the device.
+This was researched and drafted with help from an AI assistant. I checked the numbers against the panel driver's source; I have not yet read them back from the running connector with modetest.

@@ -19,5 +19,5 @@
 about = "kmscon-auto-size-from-physical-size"
 lane = "upstreams"
 github = "kmscon/kmscon"
-issue = 0
+issue = 650
 search = "repo:kmscon/kmscon dpi OR hidpi OR \"physical size\" OR \"font size\""

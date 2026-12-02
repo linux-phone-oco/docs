@@ -1467,7 +1467,7 @@ Form
 : information
 
 State
-: draft
+: sent
 
 From work
 : kmscon-auto-size-from-physical-size
@@ -1481,14 +1481,20 @@ About
 File
 : upstream/kmscon/kmscon-auto-size-from-physical-size/
 
+Sent on
+: 2026-12-02
+
+Forwarded
+: https://github.com/kmscon/kmscon/issues/650
+
 Waits
-: the author reads issue.md and posts it, or tells the Top Coordinator to
+: the maintainer's reply on #650
 
 Note
-: Issue drafted with an offer of a PR (SEND-NOTES has the dry run gh issue create --web and the post command). Next: posted -> upstream-state sent with the issue URL, issue = N in lore-watch.toml; a yes -> the PR on our kmscon fork with a unit test.
+: Posted by the author 2026-12-02 as kmscon#650 (text corrected in two lines: driver not upstream; numbers from the driver source, not modetest). Watched in upstream/lore-watch.toml (issue = 650). Next: on a yes, the PR from our kmscon fork with a unit test (first fork needs the author's go).
 
 Last update
-: 2026-12-01
+: 2026-12-02
 
 
 <a id="walleye-ufs"></a>

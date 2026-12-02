@@ -30,7 +30,13 @@ The author reads `issue.md` and posts it himself, or tells the Top Coordinator t
 | phoc's rule and constants | phoc main 51808950 (2026-11-27), `src/utils.c`: `phoc_utils_compute_scale`, `MIN_WIDTH 360`, `MIN_HEIGHT 540`, `MAX_DPI_TARGET 180`, `phys_size_is_aspect_ratio` |
 | 14" 1920x1080 laptop unchanged | 309 x 174 mm: 158 dpi gives scale 1 and a bound of 16 px; the current rule gives `min(32, 27)` = 27 |
 
-"I checked the numbers on the device" in the issue is the author's line. Today the panel's mm values come from the driver source. `modetest -c` on walleye has not been read yet. If he wants that sentence true before posting, walleye's lane reads `modetest -c` on the next composed run, or he drops the sentence. The AI-assistance line follows our habit (SENDING.md); he may reword it.
+**Posted 2026-12-02 08:41 UTC by the author: kmscon/kmscon#650.**
+
+His posted text is `issue.md`, corrected in two lines:
+- The panel driver (S6E3FA5) is named as not yet upstream.
+- The numbers were checked against the driver's source, not yet read back from the running connector with `modetest -c`.
+
+When walleye reads `modetest -c`, that measurement can go into a comment on the issue.
 
 ## The command (the author's, from the docs clone at main)
 
