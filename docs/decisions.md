@@ -4679,3 +4679,28 @@ Rejected
 
 About
 : osfact-root-deb
+
+
+<a id="2026-12-02-devlab-keeps-its-publish-only-notify-copy"></a>
+### 2026-12-02-devlab-keeps-its-publish-only-notify-copy
+
+Brief
+: devlab keeps its small publish-only notify writer; sharing lpoco-attended's costs more than the copy (release coupling or a new crate)
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-02
+
+Decision
+: notify-one-copy is dropped. devlab/src/notify.rs stays as a publish-only copy of lpoco-attended's notify writer. The builder's branch builder/notify-one-copy (lab-tools a734ba0) is not landed. If the two copies ever disagree in format, a test that both write the same notify line comes first.
+
+Why
+: The builder built the path dependency (all 1456 workspace tests pass) and its review found what it pulls in: devlab -> attended makes every attended release bump lpoco-lab and the whole lpoco family (attended was kept out of the family by decision 2026-11-23), needs release-plz changelog changes and a reverse fixture, and compiles a second lpoco-manifest/osfact. The copy is a small publish-only function at rank 21; the row's own note said no new crate unless the path dependency pulls in too much, and it does.
+
+Rejected
+: (a) a leaf crate with only Tell and stand_in used by both: clean, but a new crate in the workspace for one small function, its own release and review; worth it only if a third user appears. (b) keep the path dependency and add attended to the family's changelog: couples attended's releases to the family, undoing decision 2026-11-23. (c) devlab takes attended by git tag like the labs: a two-step release for every notify change.
+
+About
+: notify-one-copy

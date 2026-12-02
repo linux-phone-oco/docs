@@ -12404,10 +12404,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: dropped
 
 Note
-: Left by lab-tools #679: devlab/src/notify.rs is a publish-only copy of lpoco-attended's notify code. Both crates are in lab-tools' one workspace, so devlab can depend on attended by path (or both on a small shared module); the git-tag pin is only how the labs take lpoco-attended. Decided by orchestration 2026-12-01: one copy, no new crate unless the path dependency pulls in too much.
+: Dropped 2026-12-02 by orchestration: decision 2026-12-02-devlab-keeps-its-publish-only-notify-copy. Built on branch builder/notify-one-copy (lab-tools a734ba0, not landed).
 
 Opened
 : 2026-12-01
