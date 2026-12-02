@@ -13273,10 +13273,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: First tool recorded (docs decision 2026-12-02-system-relations-are-osfact-s-typed-model): models - part, tree, compose, initsys (each init's read paths), a file's reader, a format's package database; ask - the osfact crate at the pinned tag for Rust tests, osfact compose --format json, osfact verify --root, osfact check. Owner: lab-tools' builder/orchestration. Ends the walleye tests' grep of its TOML being the way anyone found it.
+: Recorded: tad q tools --project linux-phone-oco/lab-tools returns osfact (models, ask at osfact-v0.30.2). compose --format json and verify --root to be added to its ask by their own items.
 
 Opened
 : 2026-12-02

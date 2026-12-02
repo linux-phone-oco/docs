@@ -10032,3 +10032,27 @@ Rejected
 
 About
 : docs-tools-record
+
+---
+
+
+<a id="2026-12-02-osfact-tool-recorded"></a>
+### osfact recorded as the first tool
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: ikb tool for osfact: what it models (part, tree, compose, initsys, format adapters, relations) and how to ask it (crate, check, schema, pack --dry-run); the not-yet asks named as such. Proof: tad q tools returns it.
+
+Considered
+: Listing the init read paths and verify --root as present: they are not at osfact-v0.30.2.
+
+Rejected
+: Describing the planned asks as existing: a record says what the tag has; each item adds its ask when it lands.
+
+About
+: osfact-tools-record
