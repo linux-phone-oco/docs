@@ -9767,3 +9767,27 @@ Considered
 
 About
 : osfact-root-deb
+
+---
+
+
+<a id="2026-12-02-osfact-deb-root-the-real-build-on-ci"></a>
+### osfact deb root: the real build on CI
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: Added CI job osfact-deb (ubuntu-24.04); first run showed the two builds differ; a diff step named the six ssh_host_* files; added distro field made_at_first_boot (debian data, schema, dry-run test); second run showed debugfs cat does not follow the os-release link, test now reads /usr/lib/os-release; third run green, landed as lab-tools #705, read back from main.
+
+Considered
+: Making per_machine_form per file; a second list was smaller.
+
+Rejected
+: Putting ssh host keys in per_machine: its one form (empty) would leave empty key files sshd refuses; absent for machine-id would change systemd's first-boot reading. A composite action for the e2fsprogs steps shared with osfact-scripts: left as a taste note, a second copy works.
+
+About
+: osfact-root-deb
