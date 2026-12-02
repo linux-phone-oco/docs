@@ -9720,7 +9720,9 @@ Status
 : open
 
 Note
-: Boot half done (lab-tools #639, 2026-12-01): lpoco-bringup image pack/check go through osfact's BootFormat by the manifest's format (bringup/tests/image_by_format.rs; image read, swap and bisect still use the android-bootimg header layer directly, as android-only). Left: lpoco-layer's per-format package model and nfpm config - see osfact-layer-packing-seam.
+: Check its proof against main first (orchestration, 2026-12-02): the boot half landed in lab-tools #639 and the layer half was osfact-layer-packing-seam, closed with its proof holding; if bringup/tests/pack_v0.rs, layer/tests and osfact/tests/boundary.rs pass, close this row done with no code change.
+
+Boot half done (lab-tools #639, 2026-12-01): lpoco-bringup image pack/check go through osfact's BootFormat by the manifest's format (bringup/tests/image_by_format.rs; image read, swap and bisect still use the android-bootimg header layer directly, as android-only). Left: lpoco-layer's per-format package model and nfpm config - see osfact-layer-packing-seam.
 
 Opened
 : 2026-11-27
