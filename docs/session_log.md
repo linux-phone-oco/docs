@@ -9704,3 +9704,27 @@ Rejected
 
 About
 : osfact-boot-and-pack
+
+---
+
+
+<a id="2026-12-02-osfact-root-apk-already-built"></a>
+### osfact-root-apk: found already built, closed
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: Took the first ready lab-tools item. Read its decision and the code, ran rootfs_apk and pack_walleye with --ignored on lab-tools dd0aa8a9: both pass (ID=alpine, P:alpine-base, built twice equal; aarch64 root, boot.img, install.toml). Closed the item with that proof; nothing to land in lab-tools.
+
+Considered
+: Building a local apk repository (APKINDEX, signing) so a layer package google-walleye-config installs in the same transaction, as walleye-rootfs's design implied.
+
+Rejected
+: That local-repository build: the parts model (#590, #601) replaced the layer package and a repository of ours is already named in the profile (#619), so it would add a path nothing uses. The Debian half still names the package: osfact-root-deb should restate its proof when taken.
+
+About
+: osfact-root-apk

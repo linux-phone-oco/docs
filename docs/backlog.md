@@ -9647,10 +9647,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision step 2. Move google-walleye-lab tools/walleye-rootfs' way into osfact's apk adapter: apk.static --root --initdb --usermode --no-scripts from the profile, the parts from a local repository in the same transaction, the skipped scripts' work (OpenRC links, inittab) written per format, pins checked by sha256. walleye-rootfs then calls osfact with walleye's profile and goes (a walleye-lab change).
+: Done without a change: the Alpine half was built by #478 (rootfs now: apk --root --initdb rootless, ext4 by mke2fs -d, built twice, equal), #579 (package scripts run under qemu-user in a user namespace), #481 (pack now joins it) and #590/#601/#619 (parts and a repository of ours composed into the one apk transaction). Checked 2026-12-02 on lab-tools dd0aa8a9: rootfs_apk (ID=alpine, P:alpine-base, built twice equal) and pack_walleye (aarch64 busybox, boot.img, install.toml) both pass with --ignored. The proof as worded named a layer package google-walleye-config, which the parts model replaced (no such package in osfact); the Debian half keeps it in tests/walleye_two_distros.rs (osfact-root-deb). Next, a walleye-lab change: walleye-rootfs calls osfact pack with walleye's declaration and an Alpine distribution - the walleye coordinator records it.
 
 Opened
 : 2026-11-27
