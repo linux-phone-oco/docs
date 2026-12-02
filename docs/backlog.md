@@ -13413,3 +13413,34 @@ Rank
 
 About
 : console-readable-on-any-device
+
+
+<a id="osfact-device-proven-composition"></a>
+### A device's proven composition as osfact data: its declaration lists each image's parts, each with the run that proved it on that device, commons parts included
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From google-walleye-lab #1792 (research walleye-osfact-cannot-name-a-commons-parts-run). Today a part's proving run is its own file's `proven` key, so a device cannot record one for a commons part (health/suite, health/awake, console/readable): a device never overrides a commons part, its declaration has no per-part table, device.toml refuses unknown tables. One nature with walleye's stopgap shell parts list (#1782): a device's proven composition - which parts an image takes, each with the run that proved it on that device - is not osfact data. Proving runs are per device, so they go in the device's declaration (a per-image parts list, each part with its run), not in a commons part's file; the part's own `proven` key is then dropped or read only as a fallback for device parts (the builder decides, says which). Not covered by osfact-composition-as-data, which prints a composition but has no such input; once both land, compose --format json gives each part's run from here. Unblocks walleye-proven-parts-name-their-runs (google-walleye-lab, rank 8) and walleye's composed-base check; retires the shell parts list.
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: an osfact test, failing first: walleye's fixture device declares an image whose parts include the commons health/suite with run 26 and console/readable with run 29; compose of that image gives each part its run, a part with no run is 'unproven', and a part the declaration names that no tree holds is refused
+
+Rank
+: 10
+
+About
+: typed-system-relations
