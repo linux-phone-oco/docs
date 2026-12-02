@@ -9680,3 +9680,27 @@ Rejected
 
 About
 : lpoco-health-apk-in-our-repository
+
+---
+
+
+<a id="2026-12-02-osfact-boot-and-pack-closed-on-its-proof"></a>
+### osfact-boot-and-pack closed: its proof already held on main
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: Ran the row's proof against lab-tools main dd0aa8a9 in a fresh worktree: pack_v0, layer tests, osfact boundary all pass; closed the row done.
+
+Considered
+: Re-building the boot or packing seam: nothing left to build, the two halves landed earlier (#639, osfact-layer-packing-seam).
+
+Rejected
+: Taking the next ready row in the same run: the brief says one item.
+
+About
+: osfact-boot-and-pack
