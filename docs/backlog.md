@@ -10247,7 +10247,9 @@ Status
 : open
 
 Note
-: Left by #492: back_on is required only for a way back via shell; a boot-only plan's fastboot reboot is still only sent (pack writes back_on: None). And google-walleye-lab's device.toml [install.way_back] has no back_on yet, so pack of the real declaration now refuses: its lane adds back_on = ["adb","-s","{serial}","get-state"] (as in osfact's fixture). The walleye part is the walleye coordinator's to record in its own base.
+: Swept against main 2026-12-02 (orchestration): walleye's half is done - google-walleye-lab device.toml [install.way_back] declares back_on = ["adb","-s","{serial}","get-state"]. Left is osfact's half only: a boot-only plan's fastboot way back is confirmed by back_on too (pack writes back_on: None for it today), or such a plan without back_on is refused at read.
+
+Left by #492: back_on is required only for a way back via shell; a boot-only plan's fastboot reboot is still only sent (pack writes back_on: None). And google-walleye-lab's device.toml [install.way_back] has no back_on yet, so pack of the real declaration now refuses: its lane adds back_on = ["adb","-s","{serial}","get-state"] (as in osfact's fixture). The walleye part is the walleye coordinator's to record in its own base.
 
 Opened
 : 2026-11-28
@@ -11737,10 +11739,15 @@ Status
 : open
 
 Note
-: Decision 2026-11-30-osfact-runs-package-scripts-under-qemu-user-in-a-user-namespace point 5, in google-walleye-lab rootfs/osfact-alpine.toml (or the parts it is split into by osfact-part-unit), after osfact-scripts-in-user-namespace is released; the pack and the phone run are the walleye keeper's.
+: Swept against main 2026-12-02 (orchestration): [[link_list]] is gone from walleye's root; user=root remains in google-walleye-lab parts/lab/usb-access.toml (dnsmasq). The change and its phone proof are the walleye lane's (its builder and keeper), not a lab-tools builder's.
+
+Decision 2026-11-30-osfact-runs-package-scripts-under-qemu-user-in-a-user-namespace point 5, in google-walleye-lab rootfs/osfact-alpine.toml (or the parts it is split into by osfact-part-unit), after osfact-scripts-in-user-namespace is released; the pack and the phone run are the walleye keeper's.
 
 Opened
 : 2026-11-30
+
+Waits
+: the walleye lane: its own row in google-walleye-lab
 
 Blocked by
 : osfact-scripts-in-user-namespace
