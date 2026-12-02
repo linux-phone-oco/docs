@@ -12822,10 +12822,15 @@ Status
 : open
 
 Note
-: Split from osfact-deb-pins-keyring-repository (lab-tools #713). (1) Upload the pinned debs (qemu-user, debian-archive-keyring) where kept = points (decide the place: pages of lab-tools or a release). (2) Publish a signed deb repository as alpine/v3.24/lab-tools is for apk (needs a signing key: a secret, the author's call). (3) Known limit from review: our key sits in the --keyring dir, visible to apt only while mmdebstrap runs (mmdebstrap(1) --keyring); the finished root lists our repository but may not trust it - add [signed-by=/etc/apt/keyrings/NAME] to the source line and copy the key into the root, proved on CI. (4) The keyring's pool component is the first listed repository: name it if a profile orders them otherwise.
+: Orchestration, 2026-12-02: the place and the signing key are not new asks of the author - our apk repository is already signed and published by the conveyor (linux-package-distribution-oco: signing container, pages). A signed deb repository is the conveyor's deb lane (row conveyor-deb-lane); this row waits on it. The kept pin copies go where the conveyor publishes.
+
+Split from osfact-deb-pins-keyring-repository (lab-tools #713). (1) Upload the pinned debs (qemu-user, debian-archive-keyring) where kept = points (decide the place: pages of lab-tools or a release). (2) Publish a signed deb repository as alpine/v3.24/lab-tools is for apk (needs a signing key: a secret, the author's call). (3) Known limit from review: our key sits in the --keyring dir, visible to apt only while mmdebstrap runs (mmdebstrap(1) --keyring); the finished root lists our repository but may not trust it - add [signed-by=/etc/apt/keyrings/NAME] to the source line and copy the key into the root, proved on CI. (4) The keyring's pool component is the first listed repository: name it if a profile orders them otherwise.
 
 Opened
 : 2026-12-02
+
+Blocked by
+: conveyor-deb-lane
 
 Needs
 : build
