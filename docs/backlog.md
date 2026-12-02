@@ -10261,6 +10261,9 @@ Device
 Proof
 : lab-tools test: a boot-only plan without back_on is refused at read, or its fastboot way back is confirmed; pack of walleye's declaration with back_on passes
 
+Rank
+: 10
+
 About
 : agnostic-layer
 
