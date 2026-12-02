@@ -13036,50 +13036,6 @@ About
 : osfact-typed-data-and-check
 
 
-<a id="walleye-shell-logic-to-rust"></a>
-### walleye's host tests with logic in shell move to Rust gradually, and no new one is added (CI: ideal-agent shell-logic --since the base)
-
-Project
-: linux-phone-oco/google-walleye-lab
-
-Status
-: open
-
-Note
-: Opened 2026-12-02 from research agents-route-around-the-model and decision 2026-12-02-ask-the-model-raise-the-gap (grenudi/ideal-agent): walleye added 109 of 125 .sh files with logic since 2026-11-19. A test touched for its own reason moves then, osfact's first (walleye-profile-tests-ask-osfact); phone-side BusyBox readings stay shell, marked '# shell-logic: phone-side'. Walleye's AGENTS.md teaches sh tests/host/*.sh: its examples are rewritten as the tests move.
-
-Opened
-: 2026-12-02
-
-Proof
-: ideal-agent shell-logic --since origin/main in walleye's CI, passing; the share of tests/host .sh with logic falling round by round (199 of 222 on 2026-12-02)
-
-About
-: rust-with-argenv
-
-
-<a id="lab-tools-shell-logic-to-rust"></a>
-### lab-tools' shell with logic moves to Rust gradually, and no new one is added (CI: ideal-agent shell-logic --since the base)
-
-Project
-: linux-phone-oco/lab-tools
-
-Status
-: open
-
-Note
-: Opened 2026-12-02 from research agents-route-around-the-model and decision 2026-12-02-ask-the-model-raise-the-gap (grenudi/ideal-agent). Phone-side health checks for BusyBox stay shell, marked '# shell-logic: phone-side'.
-
-Opened
-: 2026-12-02
-
-Proof
-: ideal-agent shell-logic --since origin/main in lab-tools' CI, passing (24 of 30 .sh with logic on 2026-12-02)
-
-About
-: rust-with-argenv
-
-
 <a id="briefs-and-decisions-say-tests-are-rust"></a>
 ### The lanes' briefs and decisions stop reading as a shell carve-out: walleye-builder's line names tests and shell logic as surya-builder's does; 'shell for readings' and tests/host as the scripts' home amended to phone-side readings and glue
 
@@ -13097,6 +13053,84 @@ Opened
 
 Proof
 : ideal-agent-linux-phone-oco/builder.md's walleye line says no new shell logic, tests included; an amending decision on main
+
+About
+: rust-with-argenv
+
+
+<a id="walleye-shell-logic-to-rust"></a>
+### Refactor all of walleye's logic-in-shell scripts (tests/host, tests/ci, build/, bin/) into the proper form, after the typed-relations decision; no new one added (CI: ideal-agent shell-logic --since the base)
+
+Project
+: linux-phone-oco/google-walleye-lab
+
+Status
+: open
+
+Note
+: Opened 2026-12-02 from research agents-route-around-the-model (grenudi/ideal-agent); made a full refactor the same day. The author, 2026-12-02 (relayed by the Top Coordinator): "after that que a refactor of all the shell cruft they made into proper way to do what they did". Starts after that research's decision, and follows it; osfact's tests first (walleye-profile-tests-ask-osfact). Shell stays only for readings on the phone (decision 2026-11-17-health-checks-shell-and-rust), marked '# shell-logic: phone-side'; everything else with logic is refactored in the form that decision sets, not a gradual move. Walleye's AGENTS.md examples (sh tests/host/*.sh) are rewritten with the scripts.
+
+Opened
+: 2026-12-02
+
+Waits
+: the decision of research 'Typed relations between systems' (session local_67a86827-ef22-4f7e-9e8a-72bde9e16a04): how osfact exposes its model for tests
+
+Blocked by
+: walleye-profile-tests-ask-osfact
+
+Proof
+: ideal-agent shell-logic in walleye: every .sh with logic is phone-side (199 of 222 carried logic on 2026-12-02), and --since origin/main passes in CI
+
+About
+: rust-with-argenv
+
+
+<a id="lab-tools-shell-logic-to-rust"></a>
+### Refactor all of lab-tools' logic-in-shell scripts into the proper form, after the typed-relations decision; no new one added (CI: ideal-agent shell-logic --since the base)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Opened 2026-12-02 from research agents-route-around-the-model (grenudi/ideal-agent); made a full refactor the same day. The author, 2026-12-02 (relayed by the Top Coordinator): "after that que a refactor of all the shell cruft they made into proper way to do what they did". Starts after that research's decision, and follows it. Shell stays only for readings on the phone (decision 2026-11-17-health-checks-shell-and-rust), marked '# shell-logic: phone-side'; everything else with logic is refactored in the form that decision sets, not a gradual move.
+
+Opened
+: 2026-12-02
+
+Waits
+: the decision of research 'Typed relations between systems' (session local_67a86827-ef22-4f7e-9e8a-72bde9e16a04): how osfact exposes its model for tests
+
+Proof
+: ideal-agent shell-logic in lab-tools: every .sh with logic is phone-side (24 of 30 carried logic on 2026-12-02), and --since origin/main passes in CI
+
+About
+: rust-with-argenv
+
+
+<a id="docs-shell-logic-to-rust"></a>
+### Refactor all of docs' logic-in-shell scripts into the proper form, after the typed-relations decision; no new one added (CI: ideal-agent shell-logic --since the base)
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: Opened 2026-12-02 from research agents-route-around-the-model (grenudi/ideal-agent). The author, 2026-12-02 (relayed by the Top Coordinator): "after that que a refactor of all the shell cruft they made into proper way to do what they did". Starts after that research's decision, and follows it. Shell stays only for readings on the phone (decision 2026-11-17-health-checks-shell-and-rust), marked '# shell-logic: phone-side'; everything else with logic is refactored in the form that decision sets, not a gradual move.
+
+Opened
+: 2026-12-02
+
+Waits
+: the decision of research 'Typed relations between systems' (session local_67a86827-ef22-4f7e-9e8a-72bde9e16a04): how osfact exposes its model for tests
+
+Proof
+: ideal-agent shell-logic in docs: no .sh with logic left that is not phone-side (34 of 36 carried logic on 2026-12-02), and --since origin/main passes in CI
 
 About
 : rust-with-argenv
