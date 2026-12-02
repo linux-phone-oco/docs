@@ -13360,10 +13360,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Left by lab-tools #719: the nfpm configs and the amd64 install test landed; the arm64 pack was not run. walleye's Debian root takes these through osfact --built.
+: Landed lab-tools #725 (436e818b): osfact/tests/packaged_deb.rs each_deb_installs_in_an_arm64_trixie_under_qemu and CI job osfact-deb-arm64 (qemu-user, nfpm 2.49.0 by sha256), passed on the PR in 9m20s; checks each binary's ELF machine is AArch64. Not yet taken: walleye's pack consuming these through osfact --built (walleye lane).
 
 Opened
 : 2026-12-02
