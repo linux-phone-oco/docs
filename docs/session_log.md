@@ -9921,3 +9921,24 @@ Queued as research row debian-as-walleye-base, ranked to run next after the lab-
 
 About
 : base-distro
+
+---
+
+
+<a id="2026-12-02-lpoco-awake-openrc-form"></a>
+### lpoco-awake OpenRC form
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: Built the OpenRC form of lpoco-awake from the guides; programmer review fixed error_log, quiet unlock and added systemd/no-init tests.
+
+Rejected
+: A custom start/stop (breaks supervise-daemon); putting lpoco-awake into part health/suite (not every health user wants it).
+
+About
+: lpoco-awake-openrc

@@ -12786,12 +12786,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Look around first, recorded as research the change cites (the author, 2026-12-02: "i suppose they will research how its done in the openrc world properly?"): (1) how Alpine and postmarketOS ship OpenRC services - openrc-run scripts, supervise-daemon, depend(), the -openrc subpackage convention in APKBUILDs; (2) how postmarketOS and others keep a phone awake under OpenRC - /sys/power/wake_lock, existing packages; (3) how a check asks the init system without assuming one - rc-service --exists / rc-service status beside systemctl. Build on what exists rather than beside it; the change follows what the research finds.
-
-Walleye's ask (google-walleye-lab #1768, research walleye-root-awake-has-no-openrc-form): on walleye's OpenRC root lpoco-awake has no service form, so the awake checks cannot pass. Add an OpenRC lpoco-awake init script to the lpoco-health-openrc subpackage, a commons osfact part that carries it (like health/suite), and make health/suite/checks/.../93-awake.sh ask rc-service when systemctl is absent.
+: Landed lab-tools #715 (main 5e5807a2): lpoco-awake.initd (supervise-daemon), part health/awake, alpine [names.packages] lpoco-awake=lpoco-health, service_state in lib.sh, 93-awake.sh asks rc-service. Proof: health/tests/awake_openrc_check.rs, osfact/tests/packaged_awake_openrc.rs. Reaches the phone with the next lpoco-health release.
 
 Opened
 : 2026-12-02

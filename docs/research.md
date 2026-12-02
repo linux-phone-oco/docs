@@ -3340,3 +3340,25 @@ Found
 
 About
 : google-walleye
+
+
+<a id="awake-service-under-openrc"></a>
+### awake-service-under-openrc
+
+Brief
+: OpenRC services: default start/stop under supervise-daemon; rc-service -e and status ask without systemd; Alpine ships scripts in -openrc subpackages
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-02
+
+Question
+: How is a keep-awake service done properly under OpenRC, and how does a check ask the init system?
+
+Found
+: openrc-run(8) and OpenRC's service-script-guide: set command, command_args, pidfile and keep the default start/stop; supervisor=supervise-daemon respawns a foreground daemon (respawn_delay, respawn_max=0 unlimited) and needs the default start/stop. stop_post runs after stop (the place for the wake_unlock, as ExecStopPost). rc-service -e NAME tests existence; rc-service NAME status prints 'status: started|stopped|crashed' and exits 0 only when started. Alpine moves /etc/init.d into the -openrc subpackage (abuild default_openrc). Not found: a postmarketOS package holding wake_lock under OpenRC; the lock is written by lpoco-health awake itself, so the service only supervises it.
+
+About
+: lpoco-awake-openrc
