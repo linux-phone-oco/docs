@@ -13461,5 +13461,48 @@ Note
 Opened
 : 2026-12-02
 
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a devlab test: lpoco lab suite, health and watch with --connection root read [connections.root] (ssh, key login) of a fixture device.toml, and an unknown connection name is refused naming the declared ones
+
+Rank
+: 10
+
 About
 : bringup-on-the-composed-base
+
+
+<a id="osfact-composition-unknown-distribution-refused"></a>
+### osfact check --device refuses a [[composition]] whose distribution no distributions/ tree holds, naming the known ones
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by lab-tools #727 (osfact-device-proven-composition): a typo in distribution drops its table silently, so the device's proven runs vanish without a word.
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: an osfact test: a fixture device.toml with [[composition]] distribution = "debain" fails osfact check --device naming debain and the known distributions
+
+Rank
+: 13
+
+About
+: typed-system-relations
