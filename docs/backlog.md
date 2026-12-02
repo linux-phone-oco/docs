@@ -9701,7 +9701,7 @@ Device
 : google-walleye
 
 Proof
-: the Debian half of osfact/tests/walleye_two_distros.rs up to rootfs.img: ID=debian, Package: google-walleye-config in dpkg status; the same sha256 built twice
+: osfact pack of walleye's declaration with distributions/debian builds a root whose /etc/os-release says ID=debian, whose dpkg status lists each composed part's packages under the distribution's [names.packages], and whose usr/share/osfact/composition names its parts; the same sha256 built twice
 
 Rank
 : 16
