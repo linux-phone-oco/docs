@@ -9839,3 +9839,27 @@ Rejected
 
 About
 : osfact-root-deb
+
+---
+
+
+<a id="2026-12-02-osfact-boot-only-fastboot-way-back-confirmed-by"></a>
+### osfact: boot-only fastboot way back confirmed by back_on
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: Landed lab-tools #711: WayBackCommand.command optional; pack reads back_on for a boot-only declaration and refuses a command there; schemas regenerated; docs line added.
+
+Considered
+: Refusing a boot-only plan without back_on at read.
+
+Rejected
+: Requiring back_on at read for every fastboot way back: it would break the boot-only declarations that declare none and gives them no place to say it.
+
+About
+: osfact-way-back-fastboot-and-walleye-back-on
