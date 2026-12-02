@@ -9689,6 +9689,9 @@ Note
 Opened
 : 2026-11-27
 
+Waits
+: closing only: walleye's pack with distributions/debian needs walleye's device layer and kernel as .deb parts (the walleye lane); osfact's own pieces moved to osfact-deb-pins-keyring-repository
+
 Blocked by
 : osfact-distro-profile
 
@@ -12743,3 +12746,34 @@ Rank
 
 About
 : bringup-on-the-composed-base
+
+
+<a id="osfact-deb-pins-keyring-repository"></a>
+### osfact's Debian roots: pins that last, the keyring as a package, and our own deb repository
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Split from osfact-root-deb (lab-tools #703, #705, #707, #709) on 2026-12-02. Left of osfact's side: (1) pin durability - Debian's pool keeps only the current revision, so a pinned .deb (the qemu-user emulator) 404s when it moves; keep the pinned file or fail naming its URL, as osfact-pins-per-arch does for apk; (2) the keyring by package (debian-archive-keyring) rather than a host file; (3) our own deb repository, as alpine/v3.24/lab-tools is for apk, so a part can name our packages on Debian.
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: CI osfact-deb: a pinned .deb fetched from our kept copy when the pool moved; the keyring taken from its package; a part naming one of our .deb packages composes into the root
+
+Rank
+: 11
+
+About
+: osfact-root-deb
