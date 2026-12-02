@@ -9684,7 +9684,9 @@ Status
 : in-progress
 
 Note
-: First half landed (lab-tools #703): osfact/src/deb.rs, the deb adapter (mmdebstrap --mode=root as root of the build's namespace), dry-run tests, the debian distribution's required_paths/per_machine. Left: the real build, which needs mmdebstrap, apt, dpkg and the Debian keyring on the build host (this host, CachyOS, has none: the author installs them or names another host); then the foreign-arch emulator (a .deb: ar + data.tar), keyring by package, our own repository in deb form; the firmware unit check on the booted Debian root. Proof: the ignored test osfact/tests/rootfs_deb.rs, then walleye's pack.
+: Next slice (orchestration, 2026-12-02): the real build is not blocked on the author. lab-tools' CI runs on ubuntu-24.04, where apt-get install mmdebstrap debian-archive-keyring gives mmdebstrap, apt, dpkg and the keyring: run rootfs_deb.rs (and the Debian half of walleye_two_distros.rs) in a CI job that installs them, instead of on the lab host (CachyOS, none of them; it stays clean). Watch: Ubuntu 24.04 limits unprivileged user namespaces by AppArmor; if osfact's namespace is refused on the runner, say so and use the runner's sudo for that job only. Fallback: a debian container through the lab's docker. Then the foreign-arch emulator (.deb unpack), keyring by package, own deb repository.
+
+First half landed (lab-tools #703): osfact/src/deb.rs, the deb adapter (mmdebstrap --mode=root as root of the build's namespace), dry-run tests, the debian distribution's required_paths/per_machine. Left: the real build, which needs mmdebstrap, apt, dpkg and the Debian keyring on the build host (this host, CachyOS, has none: the author installs them or names another host); then the foreign-arch emulator (a .deb: ar + data.tar), keyring by package, our own repository in deb form; the firmware unit check on the booted Debian root. Proof: the ignored test osfact/tests/rootfs_deb.rs, then walleye's pack.
 
 Opened
 : 2026-11-27
