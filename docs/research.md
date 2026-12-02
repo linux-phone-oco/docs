@@ -3296,3 +3296,47 @@ About
 
 Material
 : research/console-readable-on-any-device/2026-12-01/
+
+
+<a id="lore-2026-12-02-tas2557-v4-applied"></a>
+### lore-2026-12-02-tas2557-v4-applied
+
+Brief
+: lore: TAS2557 v4 (Boiano, 2 patches) applied to broonie/sound for-7.5 by Mark Brown on 2026-12-01
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-02
+
+Question
+: What is new on lore for the TAS2557 series we carry (watch 2026-12-02)?
+
+Found
+: Mark Brown replied on 2026-12-01 12:05 UTC to [PATCH v4 0/2] ASoC: codecs: add TAS2557 (message-id 20261120004414.1686884-1-morf3089@gmail.com): both patches applied to broonie/sound.git for-7.5 (binding 1e611c5e2343, driver 0d15b67a1652). Our fork-linux ti-tas2557 topic carries v3, so a lane look is due (adopt: rebase onto the applied v4 commits, or drop the carry once in linux-next). Link https://lore.kernel.org/all/20261120004414.1686884-1-morf3089@gmail.com/ . Read through the firecrawl scraper (plain curl gets 403). Not tested or adopted.
+
+About
+: chip-series-in-fork-linux
+
+
+<a id="lore-2026-12-02-author-tested-by-clk-icc"></a>
+### lore-2026-12-02-author-tested-by-clk-icc
+
+Brief
+: lore: the author's Tested-by (Pixel 2) posted 2026-11-30 on the msm8998 clk, icc-rpm and interconnect series; no reply by others yet
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-02
+
+Question
+: What is new on lore for the msm8998 clocks and interconnect series we tried (watch 2026-12-02)?
+
+Found
+: On 2026-11-30 17:09 UTC the author (Vladimir Kanishchev) replied with Tested-by (Pixel 2 walleye, v7.3, from RAM) on three threads: [PATCH 00/10] clk: qcom: several fixes for stability on MSM8996/98 (booted without clk_ignore_unused, up past 110 s, no control run), [PATCH 0/6] Assorted fixes for icc-rpm, [PATCH 0/8] interconnect: qcom: implement support for MSM8998 (providers probed, MDSS and USB paths resolved; ufs, gpu, sdhc not measured). Replies by others to these three: none seen in the feed as of 2026-12-02 05:07 UTC. Not an upstream item of ours yet; the lane may make one to follow the replies. Read through the firecrawl scraper (plain curl gets 403).
+
+About
+: google-walleye
