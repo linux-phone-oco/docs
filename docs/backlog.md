@@ -13422,10 +13422,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: From google-walleye-lab #1792 (research walleye-osfact-cannot-name-a-commons-parts-run). Today a part's proving run is its own file's `proven` key, so a device cannot record one for a commons part (health/suite, health/awake, console/readable): a device never overrides a commons part, its declaration has no per-part table, device.toml refuses unknown tables. One nature with walleye's stopgap shell parts list (#1782): a device's proven composition - which parts an image takes, each with the run that proved it on that device - is not osfact data. Proving runs are per device, so they go in the device's declaration (a per-image parts list, each part with its run), not in a commons part's file; the part's own `proven` key is then dropped or read only as a fallback for device parts (the builder decides, says which). Not covered by osfact-composition-as-data, which prints a composition but has no such input; once both land, compose --format json gives each part's run from here. Unblocks walleye-proven-parts-name-their-runs (google-walleye-lab, rank 8) and walleye's composed-base check; retires the shell parts list.
+: Landed lab-tools #727 (491c8b22): device.toml [[composition]] distribution + [[composition.part]] name, run; osfact::declaration::Composition, compose::image_declared, pack::compose_image reads it; lpoco-manifest keeps the table unread; schemas regenerated. Proof osfact/tests/device_proven_composition.rs (failing first). Open after it: a distribution typo drops its table silently - check --device should refuse a composition naming no known distribution (follow-up for lab-tools).
 
 Opened
 : 2026-12-02
