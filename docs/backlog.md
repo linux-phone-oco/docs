@@ -13351,3 +13351,65 @@ Rank
 
 About
 : rust-with-argenv
+
+
+<a id="ours-as-deb-arm64"></a>
+### lpoco-health, console-scale and neard .deb built for arm64 (cross-built binaries, neard built for arm64), each installing in an arm64 trixie root
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by lab-tools #719: the nfpm configs and the amd64 install test landed; the arm64 pack was not run. walleye's Debian root takes these through osfact --built.
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a lab-tools CI job packs the three .deb for arm64 from cross-built binaries and an arm64 neard build, and packaged_deb.rs's install check passes on them in an arm64 trixie container (qemu-user)
+
+Rank
+: 11
+
+About
+: osfact-root-deb
+
+
+<a id="console-readable-on-debian"></a>
+### console/readable installs on Debian: its terminus console font mapped in distributions/debian's names
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by lab-tools #719: Debian has no font-terminus (Alpine's name). Lead to check first: Debian's console-setup-linux ships Terminus console fonts (Uni*-Terminus*.psf.gz) under /usr/share/consolefonts - the step's font path may differ from Alpine's, so the step may need the path from the part, not a constant.
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: an osfact test: compose of console/readable with distributions/debian resolves the font to a package trixie holds, and the composed root's console-scale step finds a Terminus .psf
+
+Rank
+: 12
+
+About
+: console-readable-on-any-device
