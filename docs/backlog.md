@@ -12884,10 +12884,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure. Local .deb parts that osfact takes through --built, for walleye's Debian root (google-walleye-lab walleye-debian-root-deb-parts); no apt repository needed (conveyor-deb-lane stays behind). neard is in neither Debian trixie nor Alpine: the same build as packaging/neard. Systemd unit first, the OpenRC script kept while Alpine is supported.
+: Landed lab-tools #719: packaging/deb nfpm configs, systemd units for console-scale and neard, osfact/tests/packaged_deb.rs (real half: pack for amd64 + install each in clean debian:trixie, units and ExecStart paths listed, neard libs resolve). Not run: arm64 pack (needs cross-built binaries and an arm64 neard build). Gaps: Debian has no font-terminus (console-terminus), so console/readable cannot install on Debian until osfact's debian names map it; neard has no -dev/-doc split.
 
 Opened
 : 2026-12-02

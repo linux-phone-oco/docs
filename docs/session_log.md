@@ -10056,3 +10056,27 @@ Rejected
 
 About
 : osfact-tools-record
+
+---
+
+
+<a id="2026-12-02-lpoco-health-console-scale-and-neard-as-deb"></a>
+### lpoco-health, console-scale and neard as .deb
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: Packed the three as .deb with nfpm (packaging/deb), added systemd units for console-scale and neard, proof test osfact/tests/packaged_deb.rs seen failing first, real half installs each in clean debian:trixie (lab-tools #719). Review by programmer: added ExecStart and ldd checks, conffile for neard's bus policy, container-made trees chowned.
+
+Considered
+: nfpm expands no variable in a path: binaries staged at fixed target/deb-bin and target/deb-neard. neard built in a trixie container from the APKBUILD's checksummed tarball.
+
+Rejected
+: Upstream --enable-systemd unit for neard (we keep one unit source beside neard.initd); an apt repository (decision says local parts via --built).
+
+About
+: lpoco-health-and-ours-as-deb
