@@ -12937,3 +12937,31 @@ Rank
 
 About
 : osfact-root-deb
+
+
+<a id="typed-system-relations"></a>
+### Research: the relations between systems (init, package manager, distribution, device) as typed data in osfact, asked by tests instead of re-derived from strings in shell
+
+Project
+: linux-phone-oco/docs
+
+Status
+: in-progress
+
+Note
+: Asked by the author 2026-12-02 (session log 2026-12-02-author-asks-typed-system-relations). Research-lead session research-typed-system-relations: inside (osfact's model, the host tests that re-derive it), then outside (Guix, NixOS, osbuild, mkosi, goss, testinfra, rosdep, Repology, systemctl --root). Ends in a decision, lab-tools backlog rows and a failing test.
+
+Opened
+: 2026-12-02
+
+Needs
+: research
+
+Device
+: google-walleye
+
+Proof
+: lab-tools osfact test the_debian_gap_is_refused_naming_the_file_only_openrc_reads: osfact check of walleye's fixture parts with distributions/debian refuses etc/conf.d/dnsmasq of lab/usb-access, naming the init that reads it
+
+About
+: agnostic-layer

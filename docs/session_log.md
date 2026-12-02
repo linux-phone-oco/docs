@@ -9966,3 +9966,21 @@ Rejected
 
 About
 : base-distro
+
+---
+
+
+<a id="2026-12-02-author-asks-typed-system-relations"></a>
+### The author asks whether relations between systems could be typed data
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-02
+
+Done
+: The author, 2026-12-02 before 11:29 +01:00 (the brief of this research was written at 11:29), in his words: "i understand that it touches inter systems, inter runtimes programms and environments that arent specified anywhere in one place as intelligable data (would be nice to research if that is so), and if that is so does it makes sense for us to make a proper rust system that will make these intersystems, inter runtimes relations intelligable, typed and not this string guessing game (and again, maybe someone already makes or made similar effort in the world) ? just wondering, probing a direction". Item typed-system-relations opened for the research.
+
+About
+: typed-system-relations
