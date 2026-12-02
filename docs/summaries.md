@@ -155,21 +155,6 @@ Condenses
 ### Row 11
 
 About
-: base-distro
-
-Date
-: 2026-11-19
-
-Says
-: Which distribution our phones build on. Any general aarch64 systemd distribution will do: a phone needs a device layer (kernel and dtb, boot glue, firmware, UCM and config, a few Qualcomm daemons and phone scripts, initramfs and image config), not an OS; ModemManager, feedbackd, callaudiod are in every base, and the OS burdens (toolchain, archive, security, releases, infrastructure) we carry on none (research base-distro-device-layer). The base for a device is chosen by how much of its layer it carries, then one conveyor lane, then giving back. Recommended, waiting on the author's word (decisions 2026-11-19-base-distro, amended by 2026-11-19-base-distro-any-arm-base): surya stays on Nura, which carries its whole layer (~0 ours vs ~8 Debian, ~9 Fedora, ~13 ALARM); walleye's layer is ours on any base - Nura by default, Debian if the author wants it giveable. Fallback: any general base, Debian first. Ubuntu Touch and Droidian out on the author's word. Giving back: kernel open anywhere; Nura only by the author's hand; Alpine open while council #697 is; sxmo closed by SourceHut. Records: base-distro-candidates, base-distro-device-layer, base-distro-how-it-stands; items walleye-rootfs-on-our-layer, mobian-sm7150-offphone, base-distro-triggers, device-facts-as-data.
-
-Condenses
-: 2026-11-19-base-distro, 2026-11-19-base-distro-any-arm-base, 2026-11-19-research-base-distro, base-distro-candidates, base-distro-device-layer, base-distro-how-it-stands
-
-
-### Row 12
-
-About
 : agent-folder
 
 Date
@@ -182,7 +167,7 @@ Condenses
 : 2026-11-17-a-backlog-item-names-its-device, 2026-11-17-agent-folder, 2026-11-17-briefs-in-head-form-for-the-stored-starts, 2026-11-17-briefs-restored, 2026-11-17-ideal-agent-upstream, 2026-11-17-orchestration-3-start, 2026-11-18-briefs-name-intents, 2026-11-18-class-question-places, 2026-11-19-ready-is-the-go, 2026-11-19-research-stale-clones, 2026-11-19-roles-read-origin-main-not-shared-clones, 2026-11-19-running-is-not-moving, 2026-11-20-orchestration-pause, 2026-11-22-orchestration-pause-for-structure-review, 2026-11-25-docs-own-build-items-the-site-its-checks-go-to, 2026-11-28-a-hand-off-starts-on-the-report, 2026-11-28-bump-prs-land-without-a-session, coordinator-how-it-stands, flow-gaps-from-a-working-piece-to-the-phone, orchestration-2026-11-17-evening, orchestration-2026-11-17-late, orchestration-2026-11-17-night, orchestration-2026-11-18-morning, orchestration-how-it-stands, orchestration-renewed-2026-11-18-host-060, orchestration-renewed-2026-11-18-suspend-cycle, stale-clones-how-it-stands, stale-clones-where-roles-read, start-weight-measured
 
 
-### Row 13
+### Row 12
 
 About
 : test-layer
@@ -197,7 +182,7 @@ Condenses
 : 2026-11-19-hardware-test-layer, 2026-11-19-research-test-layer, 2026-11-28-test-image-boots-its-root-by-a-real-init, test-image-stack-whole-our-harness-vs-standard, test-layer-how-it-stands, test-layer-landscape, test-layer-sxmo-cost-measured
 
 
-### Row 14
+### Row 13
 
 About
 : agnostic-layer
@@ -212,7 +197,7 @@ Condenses
 : 2026-11-19-author-yes-device-layer-declared-once, 2026-11-19-device-layer-declared-once, 2026-11-19-layer-pack-slice-11-kernel-cmdline-d, 2026-11-19-research-agnostic-layer, 2026-11-27-author-image-factory-any-distro, 2026-11-27-author-os-factory-any-device, 2026-11-28-author-accepts-osfact, 2026-11-28-author-focus-osfact, 2026-11-28-author-osfact-data-intelligible, 2026-11-28-every-family-member-includes-osfact, 2026-11-28-osfact-is-first-released-with-the-walking, 2026-11-28-osfact-receiver-job-control, 2026-11-28-osfact-s-tables-in-device-toml-are-read-and, 2026-11-28-release-family-skipped-members, 2026-11-30-author-approves-osfact-parts-on-a-condition, 2026-11-30-author-osfact-design-review, 2026-11-30-osfact-parts-are-declared-units-profile-is-the-distro, 2026-11-30-osfact-runs-package-scripts-under-qemu-user-in-a-user-namespace, 2026-11-30-research-osfact-design-review, agnostic-layer-how-it-stands, device-layer-agnostic-prior-art, osfact-design-review, osfact-install-scripts-under-qemu
 
 
-### Row 15
+### Row 14
 
 About
 : bringup
@@ -225,3 +210,18 @@ Says
 
 Condenses
 : 2026-11-17-bringup-in-lab-tools, 2026-11-17-bringup-parts-hook, 2026-11-17-orchestration-lpoco-roof, 2026-11-17-research-bringup-follow, 2026-11-17-research-bringup-tools, 2026-12-01-author-asks-bringup-on-the-composed-base, 2026-12-01-author-research-looks-inside-first, 2026-12-01-bringup-on-the-composed-base, 2026-12-01-research-bringup-on-the-composed-base, bringup-family-names, bringup-home-follow-and-rhizoid, bringup-on-the-composed-base-how-it-stands, bringup-one-roof, bringup-tools-landscape
+
+
+### Row 15
+
+About
+: base-distro
+
+Date
+: 2026-12-02
+
+Says
+: Which distribution our phones build on. Any general aarch64 distribution will do: a phone needs a device layer, not an OS (2026-11-19-base-distro-any-arm-base, research base-distro-device-layer). surya stays on Nura (paused). walleye's installed root is plain Alpine with OpenRC (2026-11-20-walleye-distro-alpine-minimal, 2026-11-24-plain-alpine-not-nura), packed by osfact from parts. From 2026-12-02 Debian trixie (systemd, glibc) is walleye's second supported base, packed by osfact from the same parts and local .deb parts, with no apt repository needed for the lab; it becomes the first when its root reports on walleye no worse than Alpine's (2026-12-02-walleye-debian-beside-alpine-first-on-a-measure, research debian-as-walleye-base-measured). Left: lpoco-health, console-scale and neard as .deb (lpoco-health-and-ours-as-deb), osfact check seeing a distribution's gaps, walleye's usb-access part made base-neutral and its kernel and layer as .deb, then the keeper's walleye-debian-root-boots-and-reports. Failing test: google-walleye-lab tests/host/osfact-debian-profile.sh. Re-check triggers stay in base-distro-triggers.
+
+Condenses
+: 2026-11-19-base-distro, 2026-11-19-base-distro-any-arm-base, 2026-11-19-research-base-distro, 2026-11-24-plain-alpine-not-nura, 2026-12-02-author-asks-debian-as-a-supported-base, 2026-12-02-research-lead-debian-as-walleye-base, 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure, base-distro-candidates, base-distro-device-layer, base-distro-how-it-stands, debian-as-walleye-base-measured, plain-alpine-carries-a-phone-layer

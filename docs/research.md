@@ -3362,3 +3362,31 @@ Found
 
 About
 : lpoco-awake-openrc
+
+
+<a id="debian-as-walleye-base-measured"></a>
+### debian-as-walleye-base-measured
+
+Brief
+: Debian for walleye is packaging, not osfact: its root builds; left are our 3 services and the device layer as .deb and 2 OpenRC-shaped parts; no part needs glibc; systemd saves our OpenRC forms
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-02
+
+Question
+: Should Debian (systemd, glibc) be walleye's second supported base beside Alpine, or its first, and what do the trade-offs mean on our phones? Is it little work because osfact works, and was the Debian direction planned in osfact?
+
+Found
+: Both expectations hold, qualified. osfact's Debian root works (lab-tools #703-#713: mmdebstrap, rootless, same bytes twice on CI) and Debian was planned there (osfact/tests/walleye_two_distros.rs names Alpine and Debian). What is left is ours to package, not osfact's engine: (1) walleye's kernel and device layer as .deb (lpoco layer pack makes debs; never run for walleye); (2) lpoco-health, lpoco-console-scale and neard as .deb (only APKBUILDs; neard is in neither Debian trixie nor Alpine) and a systemd unit for console-scale; (3) parts/lab/usb-access writes etc/conf.d/dnsmasq and etc/network/interfaces, which a Debian base without ifupdown cannot read; (4) osfact check says ok for walleye on both distributions (measured) and sees none of this. About 10-14 agent-hours of building, then one keeper run. No apt repository is needed for a lab image: osfact takes .deb parts from --built; the conveyor's deb lane matters only for apt upgrades on a phone. systemd vs OpenRC: Debian's packages ship units for ModemManager, rmtfs, tqftpserv, qrtr-ns, dnsmasq, sshd-keygen (measured); our own lpoco-health and lpoco-awake are systemd-first, and in the week to 2026-12-02 four items wrote OpenRC forms of them (plus the dbus machine-id failure). glibc vs musl: nothing walleye runs needs glibc (mainline Qualcomm userspace builds on musl; vendor userspace is bionic; our ramdisk tools are static). Debian's kernel does not drive MSM8998: walleye's kernel, boot.img and ramdisk are ours on every base; firmware-qcom-soc covers linux-firmware's qcom files, the phone's blobs come from its partitions on both. Size (amd64 proxy, walleye's set): Debian 220 MB/167 packages, Alpine 54 MB/99; both fit system_a. Boot time on walleye: not known yet for either root. Others: Mobian supports Qualcomm phones with Debian's own packages and only its kernels (not MSM8998); postmarketOS moved its GNOME and Plasma images to systemd; giving back is allowed on Debian, unclear on Alpine (giving-back-by-distro).
+
+Sources
+: src-mobian-blog-2025-early-news,src-pmos-adopts-systemd,src-mobian-porting,src-debian-trixie-packages
+
+About
+: base-distro
+
+Material
+: research/base-distro/2026-12-02/

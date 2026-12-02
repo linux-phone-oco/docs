@@ -9712,3 +9712,70 @@ By
 
 Takes
 : the Pixel 2's panel already reports its physical size to DRM: 62x110 mm at 1080x1920, 443 dpi
+
+
+<a id="src-mobian-blog-2025-early-news"></a>
+### Mobian blog: 2025: off to a flying start! (Qualcomm devices on Debian's packages, kernels the only Mobian packages)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://blog.mobian.org/posts/2025/02/early-2025-news/
+
+Year
+: 2025
+
+By
+: Mobian
+
+Takes
+: Qualcomm phones can be supported with packages present in Debian; only kernels are Mobian's; droid-juicer extracts firmware from the phone's partitions
+
+
+<a id="src-pmos-adopts-systemd"></a>
+### postmarketOS adopts systemd to better support GNOME and KDE Plasma (Sxmo stays on OpenRC)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://9to5linux.com/linux-mobile-distro-postmarketos-adopts-systemd-to-better-support-gnome-kde-plasma
+
+By
+: postmarketOS
+
+Takes
+: the main phone UIs expect systemd; postmarketOS ships them on systemd, console and Sxmo images on OpenRC
+
+
+<a id="src-mobian-porting"></a>
+### Debian wiki: Mobian/Porting
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://wiki.debian.org/Mobian/Porting
+
+By
+: Mobian
+
+Takes
+: how a Qualcomm phone is ported to Mobian: kernel, firmware from vendor partitions, device config
+
+
+<a id="src-debian-trixie-packages"></a>
+### Debian trixie package index (apt-cache in debian:trixie, read 2026-12-02)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://packages.debian.org/trixie/
+
+By
+: Debian
+
+Takes
+: qrtr-tools 1.1, rmtfs 1.1, tqftpserv 1.1, qbootctl 0.2.2, hexagonrpcd 0.3.2, mkbootimg, modemmanager 1.24.0, feedbackd 0.8.2, iio-sensor-proxy 3.7, systemd 257, glibc 2.41; no neard, no pd-mapper
