@@ -9791,3 +9791,27 @@ Rejected
 
 About
 : osfact-root-deb
+
+---
+
+
+<a id="2026-12-02-osfact-the-deb-root-for-a-foreign-machine-kind"></a>
+### osfact: the deb root for a foreign machine kind
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: lab-tools #707: Deb::fetches gives the pinned qemu-user .deb (pool path from the profile's emulator source), rootfs unpacks a deb by ar + data.tar.xz, mmdebstrap gets --skip=check/qemu for a foreign root; tests first seen failing (compile), a unit test unpacks a real tiny deb, a dry run names every step; CI job osfact-deb built aarch64 twice, same bytes. The programmer review found no blocker; its test-quality and total-function findings were fixed.
+
+Considered
+: mmdebstrap's own qemu-user-static route (needs host binfmt, not the namespace's flag-F registration); unpacking one member only (left as item 2)
+
+Rejected
+: qemu-user-static: a transitional package with no binary; arch-test on the host: the registration is made inside the namespace
+
+About
+: osfact-root-deb
