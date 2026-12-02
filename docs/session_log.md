@@ -9884,3 +9884,21 @@ Considered
 
 About
 : osfact-deb-pins-keyring-repository
+
+---
+
+
+<a id="2026-12-02-author-asks-openrc-done-properly"></a>
+### The author asks that lpoco-awake's OpenRC form follow how OpenRC does it
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-02
+
+Done
+: The author, 2026-12-02 (relayed verbatim by the Top Coordinator): "i suppose they will research how its done in the openrc world properly?" The lpoco-awake-openrc row now starts with a look-around recorded as research: Alpine and postmarketOS OpenRC services, keeping a phone awake under OpenRC, and asking the init system without assuming one.
+
+About
+: bringup-on-the-composed-base
