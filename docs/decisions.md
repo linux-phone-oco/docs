@@ -4654,3 +4654,28 @@ About
 
 Research
 : console-readable-landscape
+
+
+<a id="2026-12-02-deb-root-runs-mmdebstrap-in-root-mode-inside-the-build-namespace"></a>
+### 2026-12-02-deb-root-runs-mmdebstrap-in-root-mode-inside-the-build-namespace
+
+Brief
+: The deb adapter runs mmdebstrap --mode=root inside osfact's own user namespace, not --mode=unshare
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-02
+
+Decision
+: deb's root tree is made by mmdebstrap --mode=root --variant=minbase, started inside the namespace osfact already enters for every format (the root there has CAP_SYS_ADMIN), so apk and deb share one namespace, one tar and one reproducibility path. A refusal by name for what is not built yet: foreign machine kind, our own repository, keyring by package.
+
+Why
+: mmdebstrap(1): root mode needs CAP_SYS_ADMIN, which the namespace's root has; unshare mode would nest a second namespace and make the tar's owners differ from the shared path.
+
+Rejected
+: --mode=unshare as the backlog note said: a namespace inside a namespace, and a second way to tar. --mode=fakechroot/fakeroot: the owners would be faked, not the scripts'.
+
+About
+: osfact-root-deb
