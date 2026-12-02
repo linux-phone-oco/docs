@@ -12708,3 +12708,34 @@ Rank
 
 About
 : lpoco-console-scale-delivered
+
+
+<a id="lpoco-health-apk-in-our-repository"></a>
+### lpoco-health and lpoco-health-openrc are apks in our repository, following releases like console-scale, for a root to carry its own health suite
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Walleye's run 23 (google-walleye-lab #1742) booted proven/1, but the three checks did not run on the phone: the root does not carry the suite. Walleye's row walleye-composed-base-health-in-root (#1743) needs the package from our apk repository, and packaging/ has only console-scale and neard. Do it as console-scale was (lab-tools #693, #695, #697): a packaging/lpoco-health recipe for aarch64 with the suite files and the after-boot OpenRC script (#676) as -openrc, in conveyor.toml, built by the Packages job on the release tag; and an osfact commons part (health/suite) naming them, like console/readable.
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: the signed index alpine/v3.24/lab-tools/aarch64 lists lpoco-health and lpoco-health-openrc at the release's version; osfact check passes for a profile naming the health part
+
+Rank
+: 1
+
+About
+: bringup-on-the-composed-base
