@@ -10104,3 +10104,27 @@ Rejected
 
 About
 : ours-as-deb-arm64
+
+---
+
+
+<a id="2026-12-02-osfact-device-proven-composition"></a>
+### osfact: a device declares each image's parts with their proving runs
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: Built [[composition]] per distribution in device.toml, read by osfact's declaration reader, applied by compose and pack, kept unread by lpoco-manifest; test started from a device.toml, seen failing, then green; lab-tools #727 landed, read back from main.
+
+Considered
+: A part's own proven key kept as fallback for device parts; declared run wins and a differing own run is refused naming both (a value is set in one place).
+
+Rejected
+: Table name images/image: device.toml already has [images.NAME] (boot image files by sha256), a second meaning. Putting runs in the commons part's file: a run is per device. A Run newtype and a single declaration read (review notes 2, 3): left for a refactor, not needed by the proof.
+
+About
+: osfact-device-proven-composition
