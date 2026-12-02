@@ -10080,3 +10080,27 @@ Rejected
 
 About
 : lpoco-health-and-ours-as-deb
+
+---
+
+
+<a id="2026-12-02-ours-deb-for-arm64-under-qemu-user"></a>
+### ours .deb for arm64 under qemu-user
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: The packaged_deb real test takes a machine kind; arm64 cross-builds the static binaries (aarch64 musl), builds neard in an arm64 trixie, packs with nfpm, installs each deb in an arm64 trixie container and checks dpkg arch and each binary's ELF e_machine. CI job osfact-deb-arm64 runs it; passed on #725.
+
+Considered
+: ubuntu-24.04-arm native runner: no qemu or cross linker, but the item's proof names qemu-user
+
+Rejected
+: Cross-compiling neard on amd64 with multiarch: more moving parts than building it in an arm64 container, which links against trixie's own libs
+
+About
+: ours-as-deb-arm64
