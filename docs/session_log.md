@@ -10152,3 +10152,27 @@ Rejected
 
 About
 : bringup-on-the-composed-base
+
+---
+
+
+<a id="2026-12-02-console-readable-on-debian"></a>
+### console/readable on Debian
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: Debian font-terminus -> console-setup-linux; console-scale finds Uni3-Terminus fonts by height (lab-tools #734). CI failed twice: the old console-scale tests read the runner's /usr/share/consolefonts; they now pin --fonts-dir.
+
+Considered
+: A font-name template in a Debian [[file]] env file: needs a systemd unit that reads it, none exists yet
+
+Rejected
+: Hard-coding the Debian name in the part: a commons part names no distribution
+
+About
+: console-readable-on-debian
