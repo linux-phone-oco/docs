@@ -13453,10 +13453,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: From walleye (coordinator 2026-12-02, google-walleye-lab #1793): walleye declares [connections.root] (ssh, key login, the test-image key, root, 172.16.43.1); only lpoco lab phone takes --connection (devlab/src/cli.rs CONNECTION); suite, health and watch read the default [connection] and say 'not applicable' on the booted root. walleye-composed-base-root-login waits on it.
+: Landed: lab-tools #731 (ace2ead6). suite (all actions), health and watch declare --connection; main.rs already applied Device::on globally, so the change is the declaration. Proof: devlab/tests/transport.rs suite_health_and_watch_reach_the_phone_by_the_named_connection and an_unknown_connection_name_is_refused_naming_the_declared_ones (seen failing first). walleye-composed-base-root-login can go on.
 
 Opened
 : 2026-12-02

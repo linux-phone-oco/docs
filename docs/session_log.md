@@ -10128,3 +10128,27 @@ Rejected
 
 About
 : osfact-device-proven-composition
+
+---
+
+
+<a id="2026-12-02-suite-health-watch-take-a-connection"></a>
+### suite, health and watch take --connection
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-02
+
+Done
+: Declared --connection on lpoco lab suite, health and watch (devlab/src/cli.rs, README). Tests: suite latest --connection root reads [connections.root] (ssh key stand-in), unknown name refused naming declared ones for suite, health, watch; health and watch checked by their --help.
+
+Considered
+: Running health and watch for real against the ssh stand-in: a watch never ends and health goes on to hear/tests, so those two are asked what they take; the shared Device::on path is the one suite proves.
+
+Rejected
+: A per-command connection default in device.toml: the flag is what lpoco lab phone already does.
+
+About
+: bringup-on-the-composed-base
