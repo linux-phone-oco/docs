@@ -5189,3 +5189,28 @@ Amends
 
 Tracked by
 : screen-stream-and-its-consumers
+
+
+<a id="2026-12-03-the-part-an-image-brings-up-is-the-image-s-own"></a>
+### 2026-12-03-the-part-an-image-brings-up-is-the-image-s-own
+
+Brief
+: The part an image brings up is the image's own key: [images.NAME] unproven_part, an osfact part name; its first run's plan is not an image key
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-03
+
+Decision
+: 1. [images.NAME] unproven_part names the one root part the image brings up, typed as osfact's PartName (osfact::part::PartName, the name a parts/ folder holds), so a word that is not a part name is refused when the manifest is read. None says the image brings no part up. 2. The key goes when a run proves the part, which then stands in [[composition]] with that run. 3. The manifest does not check the part against [[composition]]: osfact alone reads that table. 4. No lpoco program acts on the key yet; a lab's own tool reads it through the library.
+
+Why
+: google-walleye-lab #1864 kept the part aside in tests/host/proven-images.toml because lpoco-lab 0.59.33 refused the key (unknown field unproven_part); docs decision 2026-12-01-bringup-on-the-composed-base point 1 makes an image the last proven composition plus one unproven part, so the part is a fact of the image. The word unproven is osfact's (a composition line says part NAME unproven; DeclaredPart.run absent).
+
+Rejected
+: Declaring the part in [[composition.part]] with no run (osfact already reads that as unproven): the table is per distribution, so every image packed from the device would carry the part, and walleye keeps it the proven list (its decision 2026-12-02-walleye-proven-parts-are-declared-in-device-toml). A plan key beside it (the aside file's second key): the plan is a run's, not the image's; it is still refused, by test. A free string: the name is one osfact models, asked of its type. A cross-check in the manifest that the part is not in [[composition]]: a second reader of osfact's table. A list of parts: the composed-base rule is one unproven part.
+
+About
+: bringup-on-the-composed-base

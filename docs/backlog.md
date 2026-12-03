@@ -14179,10 +14179,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: From walleye's builder 2026-12-03 (google-walleye-lab #1864): the manifest refuses an unknown [images.NAME] key, so the brought-up part lives aside in tests/host/proven-images.toml. Raised by walleye's coordinator.
+: Done in lab-tools #765, released as lpoco-manifest 0.64.0 (release #766): [images.NAME] unproven_part is a declared key, an osfact part name (ufs, qcom/modem-userland); an unknown key of an image is still refused. Proof: manifest/tests/image_unproven_part.rs (7 tests, seen failing first). Asked through the library (Manifest::parse, images.named[NAME].unproven_part) or in a procedure (dev("images.NAME.unproven_part")). Left to walleye's lane, in its own base: move unproven_part from tests/host/proven-images.toml into [images.proven-4] once its lpoco-lab pin has this release (the pin moves by rhizoid); the file's plan key stays there (a run's plan, not an image fact).
 
 Opened
 : 2026-12-03

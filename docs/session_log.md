@@ -10524,3 +10524,27 @@ Rejected
 
 About
 : packages-one-pages-deploy-per-run
+
+---
+
+
+<a id="2026-12-03-the-device-manifest-takes-an-image-s-unproven"></a>
+### The device manifest takes an image's unproven_part
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-03
+
+Done
+: lab-tools #765 (lpoco-manifest 0.64.0, release #766): Image.unproven_part as osfact's PartName, the schema regenerated, manifest/tests/image_unproven_part.rs failing first then passing, README paragraph; reviewed by the programmer subagent (no findings; its note on dev() ending a run on an image without the key went into the README). Read back from main.
+
+Considered
+: Whether the key belongs to [[composition]] (osfact's run-less part) or the image; whether plan moves too.
+
+Rejected
+: See decision: composition-with-no-run, a plan key, a manifest cross-check of osfact's table.
+
+About
+: bringup-on-the-composed-base
