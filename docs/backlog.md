@@ -13987,10 +13987,13 @@ Status
 : open
 
 Note
-: Seen by orchestration 2026-12-03 on lab-tools' Packages run for the 0.59.40 release (#764): lpoco-health and lpoco-console-scale both changed, each "check and publish" job of the package conveyor's reusable workflow uploads an artifact named github-pages in the same run, and actions/deploy-pages refuses: "Multiple artifacts named github-pages were unexpectedly found for this workflow run. Artifact count is 2" (3 after a rerun of the failed job). lpoco-health 0.59.40-r0 was published (the first deploy); lpoco-console-scale's job failed and the live aarch64 index still lists 0.59.13-r0. A rerun cannot fix it, each attempt adds an artifact. Find whose part it is (lab-tools' Packages workflow calling the conveyor per package, or linux-package-distribution-oco/conveyor's alpine.yml naming its artifact) - say which; if the conveyor's, it waits on conveyor-builder.
+: Whose part, found 2026-12-03 by lab-tools-builder: the conveyor's (linux-package-distribution-oco/conveyor, .github/workflows/alpine.yml at v1.3.0, b8eee38). Its publish job uploads the site with actions/upload-pages-artifact@v5 giving no name, so the action's default github-pages (its action.yml, input name), and actions/deploy-pages@v5 looks for artifact_name github-pages among the whole run's artifacts; the build job names its artifact alpine-ARCH and publish downloads pattern alpine-* merged. Both names are per run, not per call, and a caller has no input for either: lab-tools' Packages workflow calls the conveyor once per package, already in turn (needs:), which is the conveyor's own way for one repository of several packages (its README, 'One repository, several packages'). Run 47194513302 (attempt 2) holds three github-pages and two alpine-aarch64 artifacts; the second call's publish also merged the first call's built packages. Nothing in lab-tools changes. Next, conveyor-builder's: alpine.yml names both artifacts by the call (the package name, and for the pages artifact the run attempt too, so a rerun deploys) and passes that name to deploy-pages' artifact_name; a v1 release; then a lab-tools Packages run by hand (no tag: all three) is this item's proof - lpoco-console-scale 0.59.x in the live aarch64 APKINDEX. Rejected here: one workflow run per package dispatched from lab-tools - it bends around the conveyor's gap (practice 26) and leaves every other caller with it.
 
 Opened
 : 2026-12-03
+
+Waits
+: the conveyor: alpine.yml names its artifacts per call, not per run (linux-package-distribution-oco/conveyor, conveyor-builder); then a Packages run by hand is the proof
 
 Needs
 : build

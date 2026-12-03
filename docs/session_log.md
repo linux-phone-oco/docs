@@ -10500,3 +10500,27 @@ Rejected
 
 About
 : lpoco-health-service-reads-crashed-in-rc-status
+
+---
+
+
+<a id="2026-12-03-packages-pages-artifact-is-the-conveyors"></a>
+### Two packages in one Packages run: the artifact names are the conveyor's
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-03
+
+Done
+: Read lab-tools' packages.yml, the conveyor's alpine.yml (v1.3.0), run 47194513302 and its artifacts, and the two Pages actions' action.yml: the reusable workflow names its pages artifact github-pages (the default) and its build artifact alpine-ARCH, per run, so a second call in one run collides; a caller cannot name either. The item waits on the conveyor; no lab-tools change.
+
+Considered
+: Whether lab-tools' calling the conveyor once per package is the fault: it is the conveyor's documented way for several packages in one repository.
+
+Rejected
+: One dispatched workflow run per package from lab-tools: bends around the conveyor's gap.
+
+About
+: packages-one-pages-deploy-per-run
