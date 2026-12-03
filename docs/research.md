@@ -3628,3 +3628,39 @@ About
 
 Material
 : research/osfact-boot-and-pack/2026-12-03/
+
+
+<a id="debian-first-boot-preset-switches-on-more-than-ours"></a>
+### debian-first-boot-preset-switches-on-more-than-ours
+
+Brief
+: On Debian 13 a first-boot preset switches on 18 units Debian leaves off (networkd, ssh.socket, pcrlock); our preset applied to our units alone at build changes nothing else
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-03
+
+Question
+: How should a systemd root osfact builds get its composed services switched on: a first boot (machine id absent or uninitialized), preset-all at build, or the preset applied to the composed units alone?
+
+Found
+: What is: osfact leaves a Debian root's etc/machine-id empty (distributions/debian/distribution.toml per_machine, form empty), which machine-id(5) rule 4 says is not a first boot - no preset is applied at boot, and etc/systemd/system-preset/50-osfact.preset switches nothing on by itself. Debian's packages enable their units in their own postinst (rmtfs, tqftpserv and ModemManager were all enabled after apt install), so the gap bites only a unit whose package does not.
+
+What others do: systemd's "Building Images Safely" and mkosi reset the machine id (removed or "uninitialized") so the boot is a first boot and presets everything; Debian itself applies no preset at boot and ships only upstream's 90-systemd.preset, with no "disable *".
+
+Measured 2026-12-03 in a debian:trixie container (systemd 257.13-1~deb13u1) with the seven packages of osfact's walleye-debian composition: `systemctl preset-all --preset-mode=enable-only` - what a first boot applies, as far as read; PID 1's own mode in Debian's build was not read - switched on 18 units Debian had left off: systemd-networkd.service and .socket, systemd-networkd-wait-online, systemd-network-generator, ssh.socket (beside the enabled ssh.service), systemd-confext, systemd-sysext (.service, .socket), systemd-journald-audit.socket, systemd-pcrextend.socket, seven systemd-pcrlock-* services, run-lock.mount, reboot.target (ctrl-alt-del). A full preset-all changed nothing more. networkd beside ifupdown (walleye's lab/usb-access writes etc/network/interfaces) and a wait-online with nothing configured are the ones that would hurt.
+
+Taken: the image's preset applied at build to the units it names and no other, by the init's own tool on the tree (`systemctl --root TREE preset --preset-mode=enable-only UNIT...`); on the captured Debian root only the link taken away came back and etc/systemd/system was otherwise as the packages left it. Set aside: a first boot, and preset-all at build - both replace the distribution's choices with upstream's preset.
+
+Not known yet: the step on a Debian root osfact itself built with a composition (this host has no mmdebstrap; CI's real deb build is of the distribution alone, which has no preset file), and the phone's boot.
+
+Sources
+: machine-id-5-first-boot-semantics,systemd-building-images-safely
+
+About
+: typed-system-relations
+
+Material
+: research/typed-system-relations/2026-12-03/

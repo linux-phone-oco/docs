@@ -10112,3 +10112,35 @@ Author
 
 Takes
 : the maintainer: only return a physical display size if connector is built-in, and filter-out known wrong values; #360 dropped --font-dpi; #531 made auto the default
+
+
+<a id="machine-id-5-first-boot-semantics"></a>
+### machine-id(5), First boot semantics
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://www.freedesktop.org/software/systemd/man/latest/machine-id.html
+
+By
+: systemd
+
+Takes
+: A missing /etc/machine-id or one holding "uninitialized" makes the boot a first boot, which presets units; an empty file is not a first boot (rule 4): systemd still makes an id and binds it over the file.
+
+
+<a id="systemd-building-images-safely"></a>
+### Building Images Safely
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://systemd.io/BUILDING_IMAGES/
+
+By
+: systemd
+
+Takes
+: An image for many machines resets /etc/machine-id (removed, or "uninitialized"), so each makes its own id at first boot; mkosi implements the page. It does not weigh a distribution whose packages enable their units themselves.
