@@ -32,3 +32,19 @@ Text
 
 About
 : 2026-12-03-the-phone-s-framebuffer-is-also-recorded-as-video
+
+
+<a id="2026-12-03-220001"></a>
+### 2026-12-03-220001
+
+At
+: 2026-12-03T22:00:01+01:00
+
+By
+: author
+
+Text
+: not only record, i mean its concern is mostly passing the buffer stream, and viewing it realtime or making an image or a video is another concern, as i understand it (best to figure out with a proper small research)
+
+About
+: 2026-12-03-the-phone-s-screen-is-a-stream-and-its-consumers

@@ -14076,6 +14076,9 @@ Note
 Opened
 : 2026-12-03
 
+Blocked by
+: screen-stream-and-its-consumers
+
 Needs
 : build
 
@@ -14121,6 +14124,37 @@ Proof
 
 Rank
 : 22
+
+About
+: test-layer
+
+
+<a id="screen-stream-and-its-consumers"></a>
+### Research: passing the phone's framebuffer stream off the device, and where the stream ends and its consumers (live view, still, video) begin
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: The author, 2026-12-03 (third turn on screen capture): the tool's concern is passing the buffer stream; viewing it live, making an image or a video are other concerns - to figure out with a proper small research. Decision 2026-12-03-the-phone-s-screen-is-a-stream-and-its-consumers. Short, one session. Starts behind walleye and the conveyor builder in the slot order; lpoco-lab-screen-snapshot waits on it. Prior: research phone-screen-capture-over-usb-with-video.
+
+Opened
+: 2026-12-03
+
+Needs
+: research
+
+Device
+: google-walleye
+
+Proof
+: a research row in docs with sources: how others pass a framebuffer stream over USB or the network (fbdev or DRM readback, encoding, transport), where the stream/consumer line falls, the cheapest first step with that shape; then the snapshot and video rows reshaped from it and a failing lab-tools test for the first step
+
+Rank
+: 21
 
 About
 : test-layer

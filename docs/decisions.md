@@ -5155,3 +5155,37 @@ Amends
 
 Tracked by
 : lpoco-lab-screen-video
+
+
+<a id="2026-12-03-the-phone-s-screen-is-a-stream-and-its-consumers"></a>
+### 2026-12-03-the-phone-s-screen-is-a-stream-and-its-consumers
+
+Brief
+: The screen tool passes the phone's framebuffer stream off the device; live view, still and video are its consumers; the shape comes from research first
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-03
+
+Decision
+: Amends 2026-12-03-agents-read-the-phone-s-screen-by-a-framebuffer-snapshot (and the video one after it): the tool's own concern is passing the phone's framebuffer stream off the device. Viewing it live, saving a still and recording a video are separate consumers of that stream. Before building, research screen-stream-and-its-consumers says how others pass such a stream, where the line between stream and consumers falls and the cheapest first step with that shape; lpoco-lab-screen-snapshot waits on it and is reshaped from it. The graphical-session capture (grim) stays not now.
+
+Why
+: The author, 2026-12-03 (his turn, about this decision): the concern is mostly passing the buffer stream; viewing it in real time or making an image or a video is another concern - best figured out with a proper small research.
+
+Rejected
+: Building the snapshot as first decided: one consumer built into the reader would set the line between stream and consumers before anyone looked. Building a video recorder: the same, for another consumer.
+
+About
+: screen-stream-and-its-consumers
+
+Research
+: phone-screen-capture-over-usb-with-video
+
+Amends
+: 2026-12-03-agents-read-the-phone-s-screen-by-a-framebuffer-snapshot
+
+Tracked by
+: screen-stream-and-its-consumers
