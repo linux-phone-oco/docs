@@ -4881,3 +4881,31 @@ About
 
 Research
 : kmscon-who-knows-the-panel-size,scale-rules-of-the-compositors,reported-panel-sizes-lie
+
+
+<a id="2026-12-03-a-root-says-its-packages-versions-and-a-pack-is-pinned-to-them"></a>
+### 2026-12-03-a-root-says-its-packages-versions-and-a-pack-is-pinned-to-them
+
+Brief
+: A root says the version of every package it holds in usr/share/osfact/packages; pack --pins FILE installs exactly those, or stops naming what differs
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-03
+
+Decision
+: The root build writes the version of every installed package, read from the format's own database after the install, into the root (usr/share/osfact/packages, one line 'package NAME VERSION') and beside the images (OUT/packages). A proven root keeps that file with its other inputs; 'osfact pack now --pins FILE' carries the pins into the composed distribution ([[pinned]]), the apk adapter installs exactly them in the unpinned install's order (empty database, the world written, the pins on a holder package that sorts last, the holder removed), and the build stops when the root it made does not hold exactly its pins. A pack without --pins takes the newest, as before. The deb adapter refuses pins until it installs them (item osfact-deb-pack-installs-pinned-versions).
+
+Why
+: google-walleye-lab #1818: a repack of proven/2 differed only by lpoco-health 0.59.28 -> 0.59.31. Measured (the research): the chosen steps leave the unpinned install's tree against a newer index with scripts run, and osfact's real pack from the first pack's OUT/packages has the first pack's sha256. The pins are the root's own statement, written by the tool that installed it, so nothing is typed. Every root gains one file: a proven root's hash changes once with this release, and holds from then.
+
+Rejected
+: The versions appended to usr/share/osfact/composition, as the item's proof worded it: that file's text is known before the build - osfact compose gives it and osfact verify compares it exactly - and the versions are known only after the first install; a file beside it keeps both true. Pins as NAME=VERSION arguments of the one add: every pin lands in the world, so the root differs and the phone's apk would hold every package back. A holder package named .osfact-pins, or installed in a command of its own: the install is ordered by the pins' names and a file meets its owner's group before the script that makes it (measured). The base set and the pins in one add, then del of the others: the del moves packages to the newer index (measured). A kept copy of every package or a snapshot of the index: the larger answer, needed anyway once a repository drops a pinned version (item lab-tools-apk-repository-keeps-released-versions), and not needed to say and hold the versions.
+
+About
+: osfact-boot-and-pack
+
+Research
+: apk-installs-pinned-versions-as-the-unpinned-install-does

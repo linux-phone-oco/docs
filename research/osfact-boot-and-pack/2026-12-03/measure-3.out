@@ -1,0 +1,155 @@
+== a: unpinned, scripts run, the release's index
+packages: 84
+== b: the virtual-package way, pins sorted, index with newer releases
+== c: the base set by name and every pin, one command; then the names again; then the others out of the world
+OK: 39.8 MiB in 84 packages
+del status 0
+Executing busybox-1.38.0-r9.trigger
+Executing glib-2.90.2-r0.trigger
+OK: 40.7 MiB in 84 packages
+-- a against b:
+985c985
+< ./usr/libexec/dbus-daemon-launch-helper root:polkitd 4750 
+---
+> ./usr/libexec/dbus-daemon-launch-helper root:root 4750 
+diff -r --no-dereference a/etc/machine-id b/etc/machine-id
+1c1
+< b0841d355729937fdda24fe46b11344d
+---
+> 894f78db3ab0e07134de569c6b11344f
+diff -r --no-dereference a/lib/apk/db/installed b/lib/apk/db/installed
+-- a against c:
+14a15
+> ./bin/cttyhack root:root 777 /bin/busybox
+44a46
+> ./bin/lsblk root:root 777 /bin/busybox
+63a66
+> ./bin/rc-environ root:root 755 
+Binary files a/bin/busybox and c/bin/busybox differ
+Only in c/bin: cttyhack
+Only in c/bin: lsblk
+Only in c/bin: rc-environ
+Binary files a/bin/rc-status and c/bin/rc-status differ
+Only in c/bin: vmstat
+(end of differences)
+-- c's versions against a's:
+2,4c2,4
+< alpine-baselayout=3.7.2-r1
+< alpine-baselayout-data=3.7.2-r1
+< alpine-conf=3.22.0-r0
+---
+> alpine-baselayout=3.8.0-r0
+> alpine-baselayout-data=3.8.0-r0
+> alpine-conf=3.23.0_rc3-r0
+6c6
+< alpine-release=3.24.4-r0
+---
+> alpine-release=3.25.0_rc2-r0
+9,13c9,13
+< busybox=1.37.0-r32
+< busybox-binsh=1.37.0-r32
+< busybox-mdev-openrc=1.37.0-r32
+< busybox-openrc=1.37.0-r32
+< busybox-suid=1.37.0-r32
+---
+> busybox=1.38.0-r9
+> busybox-binsh=1.38.0-r9
+> busybox-mdev-openrc=1.38.0-r9
+> busybox-openrc=1.38.0-r9
+> busybox-suid=1.38.0-r9
+17c17
+< dbus-libs=1.16.2-r2
+---
+> dbus-libs=1.16.4-r1
+19,20c19,20
+< dnsmasq=2.92_p2-r0
+< dnsmasq-common=2.92_p2-r0
+---
+> dnsmasq=2.93-r0
+> dnsmasq-common=2.93-r0
+26c26
+< eudev-libs=3.2.14-r6
+---
+> eudev-libs=3.2.15-r0
+28c28
+< glib=2.88.4-r0
+---
+> glib=2.90.2-r0
+30c30
+< kmod-libs=34.2-r1
+---
+> kmod-libs=34.4-r0
+32,33c32,33
+< libblkid=2.42.3-r1
+< libcap2=2.78-r0
+---
+> libblkid=2.42.4-r3
+> libcap2=2.78-r1
+36,37c36,37
+< libeconf=0.8.3-r0
+< libedit=20260508.3.1-r1
+---
+> libeconf=0.8.8-r0
+> libedit=20260512.3.1-r0
+39c39
+< libffi=3.8.2-r0
+---
+> libffi=3.8.2-r1
+45,46c45,46
+< libmount=2.42.3-r1
+< libncursesw=6.6_p20260516-r0
+---
+> libmount=2.42.4-r3
+> libncursesw=6.6_p20261114-r0
+50,52c50,52
+< libuuid=2.42.3-r1
+< linux-pam=1.7.1-r2
+< mdev-conf=4.10-r0
+---
+> libuuid=2.42.4-r3
+> linux-pam=1.7.3-r0
+> mdev-conf=4.11-r0
+57,61c57,61
+< musl=1.2.6-r3
+< musl-utils=1.2.6-r3
+< ncurses-terminfo-base=6.6_p20260516-r0
+< openrc=0.63.2-r0
+< openrc-user=0.63.2-r0
+---
+> musl=1.2.6-r7
+> musl-utils=1.2.6-r7
+> ncurses-terminfo-base=6.6_p20261114-r0
+> openrc=0.64.3-r0
+> openrc-user=0.64.3-r0
+63,69c63,69
+< openssh-client-common=10.3_p1-r2
+< openssh-client-default=10.3_p1-r2
+< openssh-keygen=10.3_p1-r2
+< openssh-server=10.3_p1-r2
+< openssh-server-common=10.3_p1-r2
+< openssh-server-common-openrc=10.3_p1-r2
+< openssh-sftp-server=10.3_p1-r2
+---
+> openssh-client-common=10.6_p2-r0
+> openssh-client-default=10.6_p2-r0
+> openssh-keygen=10.6_p2-r0
+> openssh-server=10.6_p2-r0
+> openssh-server-common=10.6_p2-r0
+> openssh-server-common-openrc=10.6_p2-r0
+> openssh-sftp-server=10.6_p2-r0
+71c71
+< pkgconf=2.5.1-r0
+---
+> pkgconf=3.0.11-r0
+76,78c76,78
+< scanelf=1.3.9-r1
+< skalibs-libs=2.15.0.0-r0
+< ssl_client=1.37.0-r32
+---
+> scanelf=1.3.11-r0
+> skalibs-libs=2.16.0.0-r0
+> ssl_client=1.38.0-r9
+81c81
+< utmps-libs=0.1.3.3-r0
+---
+> utmps-libs=0.1.3.4-r1

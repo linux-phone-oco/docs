@@ -1,0 +1,21 @@
+== a: unpinned, scripts run, the release's index
+packages: 84
+== a2: the same again (what two unpinned installs differ in, but etc/machine-id)
+the same tree (contents, owners, modes, links)
+== j: the world written first (the base set, the order of the arguments), then every pin on a virtual package; index with newer releases
+install order: differs
+OK: 0 B in 0 packages
+DIFFERENT
+Only in a/bin: bbsuid
+Only in a/bin: busybox
+Only in a/bin: rc-status
+Only in a/bin: sh
+Only in a/bin: udevadm
+== k: the same, the world written sorted by name
+install order: differs
+DIFFERENT
+Only in a/bin: bbsuid
+Only in a/bin: busybox
+Only in a/bin: rc-status
+Only in a/bin: sh
+Only in a/bin: udevadm

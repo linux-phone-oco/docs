@@ -13642,10 +13642,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: From walleye's builder 2026-12-03 (google-walleye-lab #1818, research walleye-proven-2-root-repacked-with-runs): a fresh pack of proven/2's inputs is not byte-equal (rootfs 4de1c5b6 vs the kept e2cf1974) - only lpoco-health differs (0.59.28 -> 0.59.31; the pack takes the newest, no version pinned). A proven root's hash holds only until the next release of a package it carries. Raised by walleye's coordinator for lab-tools/osfact; walleye keeps the kept repack until then.
+: Done 2026-12-03, lab-tools #748 (main 805396b1, read back): a root says the version of every package it holds in usr/share/osfact/packages (kept as OUT/packages), and osfact pack now --pins FILE installs exactly those or stops naming what differs. Proof: osfact's tests/pack_pins_versions.rs, seen failing first; its real pack (ignored, run on the lab host twice): the pinned pack's rootfs.img, root.tar.gz and packages have the first pack's sha256, a moved musl pin stops the pack. The versions are in a file beside the composition, not in it (decision 2026-12-03-a-root-says-its-packages-versions-and-a-pack-is-pinned-to-them). For walleye: every root gains that file, so a proven root's hash changes once; keep OUT/packages with a proven root's inputs and repack with --pins. proven/2's own versions are not recorded anywhere but its kept root (its lib/apk/db/installed), and our repository no longer holds lpoco-health 0.59.28 (item lab-tools-apk-repository-keeps-released-versions). Left: osfact-deb-pack-installs-pinned-versions.
 
 Opened
 : 2026-12-03
@@ -13783,3 +13783,59 @@ Proof
 
 About
 : bringup-on-the-composed-base
+
+
+<a id="osfact-deb-pack-installs-pinned-versions"></a>
+### osfact's deb adapter installs a root's pinned versions, so a proven Debian root packs byte-equal later
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by osfact-pack-pins-package-versions (decision 2026-12-03-a-root-says-its-packages-versions-and-a-pack-is-pinned-to-them): a Debian root says its versions (usr/share/osfact/packages), and pack --pins is refused by the deb adapter naming this item. Not known yet: the way - a Debian archive keeps one version of a package, so the pins likely need the archive as it was (snapshot.debian.org at a time the root records) rather than NAME=VERSION; look around first. The lab host has no mmdebstrap, so the real proof needs a place that has.
+
+Opened
+: 2026-12-03
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: osfact's own test, failing first: a Debian root packed with --pins from an earlier pack's OUT/packages has the earlier pack's sha256 while the archive holds newer versions
+
+About
+: osfact-boot-and-pack
+
+
+<a id="lab-tools-apk-repository-keeps-released-versions"></a>
+### Our apk repository keeps every released version in its index, so a pinned pack finds the version a proven root holds
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Found by osfact-pack-pins-package-versions (research apk-installs-pinned-versions-as-the-unpinned-install-does, point 2): on 2026-12-03 the index at linux-phone-oco.github.io/lab-tools/alpine/v3.24/lab-tools held one lpoco-health (0.59.33-r0); proven/2 carries 0.59.28, so a pack pinned to proven/2's versions stops naming it. Next: the publishing step keeps earlier releases' .apk files and indexes them all (apk takes the newest unless pinned), or a kept copy the pin can name. Alpine's own mirror drops old revisions the same way: weigh one answer for both (a kept copy of each pinned package).
+
+Opened
+: 2026-12-03
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: apk policy lpoco-health against the published index lists more than one version after the next release, and osfact pack --pins of a root one release old succeeds
+
+About
+: osfact-boot-and-pack

@@ -1,0 +1,16 @@
+== a: unpinned, the release's index
+packages: 38
+== c: unpinned, the index gained newer releases (edge/main added)
+versions that moved without pins: 29
+< busybox=1.37.0-r32
+> busybox=1.38.0-r9
+< musl=1.2.6-r3
+> musl=1.2.6-r7
+== b: pinned to a's versions, same newer index
+a and b: the same tree
+== d: a pin the index does not hold
+    breaks: .osfact-pins-20261203.091034[musl=0.0.1-r0]
+  .osfact-pins-20261203.091034:
+    masked in: cache
+    satisfies: world[.osfact-pins=20261203.091034]
+status 0
