@@ -13189,10 +13189,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-12-02-system-relations-are-osfact-s-typed-model point 2. Prints each package and service in the distribution's names, each service's wiring (link or preset line), each file with the init or program that reads it, the ramdisk, the health ids. 15 walleye host tests read parts' TOML by grep/sed today (research typed-system-relations-osfact-is-the-model).
+: Done 2026-12-03, lab-tools #743 (main 90bf820f): osfact compose --device F --distro F [--commons D] [--with PARTS] --format json prints the composition - parts in composed order with each one's packages and services in the distribution's names, every service with its link or preset line, every file with mode and text, ramdisk, kernel asks, health ids; schema osfact/schema/composition.schema.json (osfact schema --kind composition), library osfact::composition::of. Proof: osfact/tests/composition_as_data.rs (11 tests: pinned walleye alpine and debian, schema validation, runs, no kernel tag). Not in the answer: a file's reader - not typed yet; osfact-check-sees-a-distribution-gap and osfact-file-names-its-reader add their field. Debian's pinned parts are core, display, modem only (lab/usb-access and nfc compose there though Debian cannot build them).
 
 Opened
 : 2026-12-02

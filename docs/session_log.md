@@ -10200,3 +10200,27 @@ Rejected
 
 About
 : attended-ask-outlasts-boot-fallback
+
+---
+
+
+<a id="2026-12-03-osfact-compose-format-json-the-composition-as"></a>
+### osfact compose --format json: the composition as data
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-03
+
+Done
+: Built item osfact-composition-as-data, lab-tools #743. New module osfact::composition (Composed and its parts, projected from compose::Image); composing now records what each part resolved to and each wired service; initsys::Wiring's two options became one enum Wired (link or preset line); pack::add_composition returns its line instead of printing, so data and pack add the same file. Test first, seen failing; reviewed by the programmer subagent - its must-fixes taken (a zip of two lists replaced by a lookup by name, a test with proving runs, wording that claimed pack's declaration refusals).
+
+Considered
+: A file's reader in the answer now: left to its own items, since no type holds it yet. Marking nullable fields required in the schema: schemars then drops null and the validator refused osfact's own output, so they stay optional. jsonschema as a dev-dependency (38 crates, tests only) to validate against the published schema.
+
+Rejected
+: Flattening provenance into one set_by field per package: two parts can want one package, so each part lists what it resolved to instead. An Origin enum and a version field in the output: not needed by any asker yet. Loosening deny_unknown_fields for forward compatibility: the house rule is that unknown keys are refused; an asker pins osfact's tag.
+
+About
+: osfact-composition-as-data
