@@ -12924,7 +12924,7 @@ Status
 : open
 
 Note
-: Decision 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure; now carries points 1a and 1c of decision 2026-12-02-system-relations-are-osfact-s-typed-model: InitSystem says which root paths its init reads; check refuses a part's file only another init reads. Failing test landed: lab-tools #717 (osfact/tests/init_reads.rs, ignored until this item). Measured 2026-12-02: osfact check says ok for walleye on both distributions, yet the Debian pack cannot bring usb0 up or install neard. The package half may need the index (network); the file half does not.
+: File half done 2026-12-03 (lab-tools #753, osfact 0.35.0): osfact/tests/init_reads.rs the_debian_gap_is_refused_naming_the_file_only_openrc_reads passes un-ignored; decision 2026-12-03-an-init-s-read-paths-are-the-folders-it-alone (etc/init.d is not refused). Left: the package half - a neutral name the distribution's index does not hold (neard in trixie) refused when the index is given. Not known yet, to decide before building: where the index comes from (a file given to check, or fetched from every repository the distribution names, ours included); osfact has no way to take packages from --built (it holds kernel, ramdisk and dtb), our .debs come by our repository, so the proof's '--built' needs rewording; the test's fixture is a captured index (trixie's Packages for arm64 is tens of MB - a captured part cannot show a name absent). Walleye: its lab's osfact check with distributions/debian now refuses lab/usb-access (etc/conf.d/dnsmasq) - the lane's to make neutral. Decision 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure; points 1a and 1c of 2026-12-02-system-relations-are-osfact-s-typed-model.
 
 Opened
 : 2026-12-02
@@ -13822,37 +13822,6 @@ About
 : osfact-boot-and-pack
 
 
-<a id="lab-tools-apk-repository-keeps-released-versions"></a>
-### Our apk repository keeps every released version in its index, so a pinned pack finds the version a proven root holds
-
-Project
-: linux-phone-oco/lab-tools
-
-Status
-: open
-
-Note
-: Found by osfact-pack-pins-package-versions (research apk-installs-pinned-versions-as-the-unpinned-install-does, point 2): on 2026-12-03 the index at linux-phone-oco.github.io/lab-tools/alpine/v3.24/lab-tools held one lpoco-health (0.59.33-r0); proven/2 carries 0.59.28, so a pack pinned to proven/2's versions stops naming it. Next: the publishing step keeps earlier releases' .apk files and indexes them all (apk takes the newest unless pinned), or a kept copy the pin can name. Alpine's own mirror drops old revisions the same way: weigh one answer for both (a kept copy of each pinned package).
-
-Opened
-: 2026-12-03
-
-Needs
-: build
-
-Device
-: google-walleye
-
-Proof
-: apk policy lpoco-health against the published index lists more than one version after the next release, and osfact pack --pins of a root one release old succeeds
-
-Rank
-: 12
-
-About
-: osfact-boot-and-pack
-
-
 <a id="kernel-assemble-record-check-reads-every-base"></a>
 ### lpoco bringup kernel assemble/propose's record check finds a list's carried topics' upstream-item rows in every base they live in (docs and the device's lab), or names one home
 
@@ -13873,3 +13842,37 @@ Proof
 
 About
 : bringup-on-the-composed-base
+
+
+<a id="lab-tools-apk-repository-keeps-released-versions"></a>
+### Our apk repository keeps every released version in its index, so a pinned pack finds the version a proven root holds
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Found by osfact-pack-pins-package-versions (research apk-installs-pinned-versions-as-the-unpinned-install-does, point 2): on 2026-12-03 the index at linux-phone-oco.github.io/lab-tools/alpine/v3.24/lab-tools held one lpoco-health (0.59.33-r0); proven/2 carries 0.59.28, so a pack pinned to proven/2's versions stops naming it. Read 2026-12-03 by lab-tools-builder: the publishing step is not lab-tools' - packages.yml calls the conveyor's alpine.yml@v1, whose step 'kept' fetches from the live index only packages whose origin differs from the released one (awk: $3 != name), so every earlier version of the released package is dropped at each deploy; its publish check compares the same way. The change is the conveyor's (keep the released package's earlier .apk files too, index them all; apk takes the newest unless pinned), its owner conveyor-builder; lab-tools then needs nothing, or one line of packaging/conveyor.toml if the conveyor makes it a choice. Alpine's own mirror drops old revisions the same way: weigh one answer for both (a kept copy of each pinned package).
+
+Opened
+: 2026-12-03
+
+Waits
+: the package conveyor (linux-package-distribution-oco/conveyor, owner conveyor-builder): its alpine.yml keeps only the packages whose origin is not the one being released
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: apk policy lpoco-health against the published index lists more than one version after the next release, and osfact pack --pins of a root one release old succeeds
+
+Rank
+: 12
+
+About
+: osfact-boot-and-pack
