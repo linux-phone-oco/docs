@@ -13717,3 +13717,47 @@ Proof
 
 About
 : typed-system-relations
+
+
+<a id="kernel-propose-records-a-booted-tag"></a>
+### lpoco bringup kernel propose records an existing tag that kernel assemble made and a keeper already booted, with that run's results
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's builder 2026-12-03 (google-walleye-lab #1825, decision 2026-12-03-walleye-a-tag-booted-before-its-record-is-written-known-good-by-hand): propose refuses an existing recipe and wants results naming its own N+1, so proven/1's and proven/2's entries were written by hand. Raised by walleye's coordinator.
+
+Opened
+: 2026-12-03
+
+Proof
+: lpoco-bringup's own test, failing first: a recipe whose tag exists and whose run passed is marked known-good by propose with that run (no new N+1, no refusal); the entry equals the hand-written one walleye landed in google-walleye-lab #1825
+
+About
+: bringup-on-the-composed-base
+
+
+<a id="kernel-assemble-same-tree-no-new-tag"></a>
+### lpoco bringup kernel assemble makes no new proven tag when the assembled tree equals the newest tag's (a known-good mark is not a new recipe)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's builder 2026-12-03 (google-walleye-lab #1825): with topic/walleye-pm-wakelocks marked known-good, assemble proven made /3 with tree 4946cfc5c857, equal to /2's - the state change counted as a new recipe. The builder ended it with rhizoid assemble --done and deleted the local tag; nothing pushed (origin has no /3). Raised by walleye's coordinator.
+
+Opened
+: 2026-12-03
+
+Proof
+: lpoco-bringup's own test, failing first: after a part of the newest tag is marked known-good, assemble proven makes no new tag and says the newest tag holds the tree; a changed part still makes N+1
+
+About
+: bringup-on-the-composed-base
