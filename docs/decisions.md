@@ -4959,3 +4959,28 @@ Rejected
 
 About
 : osfact-root-deb
+
+
+<a id="2026-12-03-check-reads-the-indexes-it-is-given"></a>
+### 2026-12-03-check-reads-the-indexes-it-is-given
+
+Brief
+: osfact check reads the package indexes it is given (--index FILES, unpacked, every repository's, ours included); it never fetches one, and --built holds no packages
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-03
+
+Decision
+: osfact check --distro FILE --index FILES takes the unpacked index of every repository the distribution takes packages from (deb: each component's Packages; apk: the APKINDEX inside APKINDEX.tar.gz), comma-separated, our own repository's among them. Each package-format adapter reads its own index (pkgformat index_names: a package's name and each name it provides, versions dropped); pkgformat::Index holds what the files hold and no more; compose::not_in_index refuses every package the distribution installs by itself and every one a part composed alone adds (its names in the distribution's, a service's init package) that no given index holds, naming who wants it, the distribution and the files read. Without --index check says nothing of packages, as before. The item's proof is reworded: our .debs and .apks are in our repository, so their index is one more file of --index; --built stays the kernel, ramdisk and dtb. The proof about the whole of trixie reads the archive itself (osfact/tests/index_holds.rs, ignored locally, run by CI's osfact-deb job); the kept fixtures are whole small indexes (trixie non-free-firmware arm64, our Alpine repository), each a true whole of what it names.
+
+Why
+: Point 1c of decision 2026-12-02-system-relations-are-osfact-s-typed-model says an adapter checks names against the distribution's index 'when given one'. check is the command that changes nothing and needs no network: every lab's host test calls it. Measured 2026-12-03: trixie main binary-arm64 Packages is 9.6 MB packed, 56 MB unpacked, 68200 packages, no neard (sha256 of Packages.xz 5b9a010e...8d3dab, as trixie's InRelease of 2026-11-21 names it); a cut of it cannot show a name absent, and lab-tools' largest tracked file is 113 KB.
+
+Rejected
+: Fetching the index of every repository the distribution names at check: it makes check need the network and a signature check of InRelease (the keyring is a pinned download of the build, not of check), and a host test's verdict would move with the mirror. Taking packages from --built: it holds the kernel, ramdisk and dtb; our packages come by our repository. Reading packed indexes (xz, gzip) in osfact: two decoders as dependencies for what xz -d and tar do in one command. A names-only cut of trixie's main index as a fixture (1.9 MB, 5 MB with Provides): 16 times the largest tracked file, and stale at the next point release. Keeping only provided names with one provider: apt may ask which is meant for a name several provide, but check says a name exists and the build says whether it installs (said in Index::holds).
+
+About
+: osfact-root-deb
