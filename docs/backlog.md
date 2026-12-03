@@ -13975,3 +13975,34 @@ Rank
 
 About
 : bringup-on-the-composed-base
+
+
+<a id="packages-one-pages-deploy-per-run"></a>
+### Two packages released in one run publish both: one Pages deploy per run, not one per package
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen by orchestration 2026-12-03 on lab-tools' Packages run for the 0.59.40 release (#764): lpoco-health and lpoco-console-scale both changed, each "check and publish" job of the package conveyor's reusable workflow uploads an artifact named github-pages in the same run, and actions/deploy-pages refuses: "Multiple artifacts named github-pages were unexpectedly found for this workflow run. Artifact count is 2" (3 after a rerun of the failed job). lpoco-health 0.59.40-r0 was published (the first deploy); lpoco-console-scale's job failed and the live aarch64 index still lists 0.59.13-r0. A rerun cannot fix it, each attempt adds an artifact. Find whose part it is (lab-tools' Packages workflow calling the conveyor per package, or linux-package-distribution-oco/conveyor's alpine.yml naming its artifact) - say which; if the conveyor's, it waits on conveyor-builder.
+
+Opened
+: 2026-12-03
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a Packages run where two packages change publishes both to the apk repository (both new versions in the live APKINDEX), seen in CI
+
+Rank
+: 12
+
+About
+: agnostic-layer
