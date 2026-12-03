@@ -4853,3 +4853,31 @@ About
 
 Research
 : attended-ask-races-the-image-s-own-reboot
+
+
+<a id="2026-12-03-console-scale-stays-in-kmscon-consult-first"></a>
+### 2026-12-03-console-scale-stays-in-kmscon-consult-first
+
+Brief
+: The size-to-font rule stays in kmscon as a lower bound; ask the maintainer built-in only or any plausible size before a PR
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-03
+
+Decision
+: The rule that turns a panel's physical size into a readable console font size stays in kmscon: a lower bound on the automatic size, max(current rule, 16 * scale), phoc's scale with the 360x540 cap. The kernel keeps the fact and is not asked for a new rule. The filter is one function, so 'built-in connectors only' (the maintainer's wording) and 'any connector with a plausible size' differ by one line. Before any pull request, the maintainer is asked four questions on #650 (DESIGN.md, REPLY-DRAFT.md). The author posts it. The topic branch topic/auto-font-size-physical-size in grenudi/kmscon (built-in only, densest screen sets the bound) is kept as a working draft, not opened upstream, and changes only after the answer.
+
+Why
+: The author, 2026-12-03: 'this should come with a proper design research, lookaround before we build anything. because i have some questions, of why making built in displays some special case, its a userspace program(or what) where the method for what we want is most fitting in it and so on.' The research shows: compositors do not use built-in as a trust test (phoc none; mutter and KWin filter by size); each carries its own copy of the filter; no shared library exists; kmscon already owns its font choice. The cap, not the connector type, limits the harm of a lying size (KDE bug 490777).
+
+Rejected
+: A: built-in only, fixed, as the final shape: it is a proxy for trust and it refuses dense external screens; kept as the safe default and asked. C: hostnamed chassis for the target density: a D-Bus dependency in a console, more than #650 needs. D: a shared library: no home (libdisplay-info parses EDID, sets no policy). E: the kernel (fbcon, drm_log): new kernel policy, does not reach kmscon. F: only a scale option: no help for the first screen on a phone without a keyboard.
+
+About
+: kmscon-auto-size-from-physical-size
+
+Research
+: kmscon-who-knows-the-panel-size,scale-rules-of-the-compositors,reported-panel-sizes-lie

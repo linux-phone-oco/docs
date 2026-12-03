@@ -11,7 +11,7 @@ The memory of linux-phone-oco, whose goal is Linux phones as good as Android for
 - [Chips](chips.md): 2
 - [Components](components.md): 25
 - [Concepts](concepts.md): 26
-- [Decisions](decisions.md): 179
+- [Decisions](decisions.md): 180
 - [Devices](devices.md): 3
 - [Feature Support](feature_support.md): 101
 - [Features](features.md): 46
@@ -25,10 +25,10 @@ The memory of linux-phone-oco, whose goal is Linux phones as good as Android for
 - [Milestones](milestones.md): 24
 - [Platforms](platforms.md): 7
 - [Problems](problems.md): 18
-- [Research](research.md): 126
-- [Session Log](session_log.md): 451
+- [Research](research.md): 129
+- [Session Log](session_log.md): 452
 - [Shell Releases](shell_releases.md): 2
-- [Sources](sources.md): 581
+- [Sources](sources.md): 590
 - [Step Status](step_status.md): 232
 - [Summaries](summaries.md): 16
 - [Support Status](support_status.md): 71
@@ -39,6 +39,6 @@ The memory of linux-phone-oco, whose goal is Linux phones as good as Android for
 - [Translations](translations.md): 204
 - [Turns](turns.md): 0
 - [Upstream Items](upstream_items.md): 45
-- [Upstreams](upstreams.md): 19
+- [Upstreams](upstreams.md): 20
 - [Wiki Claims](wiki_claims.md): 18
 - [Workings](workings.md): 17

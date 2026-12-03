@@ -10272,3 +10272,27 @@ Rejected
 
 About
 : docs-shell-logic-to-rust
+
+---
+
+
+<a id="2026-12-03-kmscon-design-research"></a>
+### kmscon font size: design research before building
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-03
+
+Done
+: Built the topic first (grenudi/kmscon topic/auto-font-size-physical-size, 13 of 13 meson tests, pushed; the tag int/kmscon/phone/main/1 was also pushed), then the author asked for research and design before anything is built. Left the rhizcut graph edges, list file and PR text out of this repository (parked in the Top's session notes). Read phoc, mutter, KWin, kernel and systemd sources, wrote three research rows, one decision, DESIGN.md (summary, mermaid layers diagram, folded details) and a reply draft that asks the maintainer four questions. The author's words, 2026-12-03, kept here because this base is pinned at idealkb 0.25.0 and has no turn record: 'this should come with a proper design research, lookaround before we build anything. because i have some questions, of why making built in displays some special case, its a userspace program(or what) where the method for what we want is most fitting in it and so on. planned for research and design, and a small summary from it with a diagram (in markdown) if it will be fitting we will prepare for reply upstream to consult on the design first.' Earlier, 2026-12-03: 'yes, and done properly as a rhizcut that will track upstream and these changes as a topic, branch that will not prevent us from tracking upstream(while there are no colliding merges), so that we could use it while the changes arent upstream.'
+
+Considered
+: Options A to F in DESIGN.md.
+
+Rejected
+: Opening a PR before consulting.
+
+About
+: kmscon-auto-size-from-physical-size

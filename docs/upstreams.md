@@ -307,3 +307,22 @@ Contacts
 
 Notes
 : No CONTRIBUTING file; unit tests in tests/test_*.c; meson build, parts moving to Rust (src/lib.rs). Fedora 45's console; Alpine has it in testing
+
+
+<a id="fork-kmscon"></a>
+### grenudi/kmscon (our kmscon, carrying our patches)
+
+Kind
+: code-project
+
+Address
+: https://github.com/grenudi/kmscon
+
+How
+: a fork of kmscon/kmscon whose main mirrors upstream's main, never edited; a topic branch per upstream item (topic/ITEM) off it; the pull request is opened by the author from the topic. A git-rhizoid cutting is being set up (hand-over in the session notes), not landed
+
+Notes
+: Made 2026-12-03 on the author's word
+
+Fork of
+: kmscon
