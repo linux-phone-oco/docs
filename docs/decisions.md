@@ -5119,6 +5119,9 @@ About
 Research
 : phone-screen-capture-over-usb
 
+Tracked by
+: lpoco-lab-screen-snapshot
+
 
 <a id="2026-12-03-the-phone-s-framebuffer-is-also-recorded-as-video"></a>
 ### 2026-12-03-the-phone-s-framebuffer-is-also-recorded-as-video
