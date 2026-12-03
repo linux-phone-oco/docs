@@ -13961,8 +13961,17 @@ Note
 Opened
 : 2026-12-03
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : lpoco-health's own test on an OpenRC root: after the report is written, rc-status shows the service started or stopped as declared (a oneshot), never crashed
+
+Rank
+: 13
 
 About
 : bringup-on-the-composed-base
