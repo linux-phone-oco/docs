@@ -10079,6 +10079,9 @@ Needs
 Device
 : google-walleye
 
+Rank
+: 18
+
 About
 : agnostic-layer
 
@@ -12070,6 +12073,9 @@ Device
 
 Proof
 : a compose test where two parts write /etc/x and /etc//x is refused
+
+Rank
+: 17
 
 About
 : osfact-file-paths-checked
