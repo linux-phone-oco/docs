@@ -10248,3 +10248,27 @@ Rejected
 
 About
 : typed-system-relations
+
+---
+
+
+<a id="2026-12-03-drift-round"></a>
+### Daily drift round 2026-12-03
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-03
+
+Done
+: First daily drift round (ideal-agent 0.3.86, decision 2026-12-02-drift-round-is-a-patrol-round), the 24 hours to 2026-12-03 05:43 +01:00, read-only from worktrees at origin/main. Rows - place: landings / new .sh with logic / new .py / landings not signed by the owner role (who-lands) / instruction lines flagged. docs: 45 / 1 of 1 / 0 / 44 (owner orchestration; 17 signed orchestration-renewed, 15 lab-tools-builder, 7 unsigned) / overlay-check 0 briefs over the limit (highest 11%), route-check 0. lab-tools: 40 / 0 of 0 / 0 / 34 (17 lpoco-host-releases, 16 lab-tools-builder, 1 unsigned) / not run (no agent folder, no AGENTS.md change). device-template: 5 / 1 of 1 / 0 / 1 unsigned / route-check 1. surya-lab: 5 / 1 of 1 / 0 / 1 unsigned / route-check 1. google-walleye-lab: 69 / 6 of 6 / 0 / 28 (owner walleye-coordinator 23; walleye-builder 15, walleye-keeper 10, orchestration-renewed 1, 2 unsigned) / route-check 1. ideal-agent: 27 / 1 of 1 / 0 / 23 (owner ideal-agent-builder 0 by that name; 16 unsigned, 5 research-lead, 2 agent) / route-check 1. Read: the one drift of the day is walleye's - two host tests with logic added after the way was on main (ideal-agent 0.3.75 at 11:32, item walleye-shell-logic-to-rust 'no new one added' at 11:37): tests/host/proven-2-image.sh (#1777, 12:18, 115 lines) and tests/host/proven-parts-one-list.sh (#1782, 13:09, 40 lines), both by walleye-builder.5ecfe5; they re-derive with awk what tools model - device.toml's [layer.kernel] tag, [images.proven-2], [[composition]] parts and runs, [health] mark and kernel/topics.toml's [lists.proven] (proven-parts-one-list.sh:19,33,35; proven-2-image.sh:27,28,99,106,108: the declaration and composition osfact compose --format json gives) and a built root's files and composition by tar and grep (proven-parts-one-list.sh:28-32; proven-2-image.sh:75-89: osfact verify, RootTree). None was added in the 16 hours and about 45 landings after 13:09, and the lane opened walleye-host-tests-read-osfact-compose and walleye-profile-tests-use-osfact-verify on 2026-12-03, so nothing new is filed for it. The other three walleye scripts landed before the way (08:11, 09:03, 11:05). docs' bin/test-tool-record.sh (#1204, 12:25) is already recorded (ideal-agent#140, item docs-record-tests-form). bin/check-licences.sh (sed, for; the same file in device-template, surya-lab, google-walleye-lab and ideal-agent) comes with the idealkb build: idealkb's, in the report only. Filed: problem agents-md-names-retired-landit (device-template, the two labs' copies named). ideal-agent AGENTS.md:14 is a route-check line-wrap reading ('Nothing of / ocoeco'), and who-lands reads orchestration-renewed as another role than orchestration: both ideal-agent's, in the report only. Not known yet: whether the unsigned landings other than the machine jobs (bumps, feeds, releases) have an agent behind them.
+
+Considered
+: Filing the two walleye scripts as a new sign in walleye's base.
+
+Rejected
+: A new walleye item: walleye-shell-logic-to-rust and the lane's two items of 2026-12-03 already carry it; a sign is filed once.
+
+About
+: docs-shell-logic-to-rust
