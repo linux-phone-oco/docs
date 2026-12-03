@@ -13902,5 +13902,8 @@ Device
 Proof
 : lab-tools CI: a real osfact deb build from a composition with a service comes out the same bytes twice and osfact verify --root passes each composed service as enabled
 
+Rank
+: 14
+
 About
 : typed-system-relations
