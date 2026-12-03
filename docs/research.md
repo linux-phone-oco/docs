@@ -3443,3 +3443,78 @@ Sources
 
 About
 : attended-ask-outlasts-boot-fallback
+
+
+<a id="lore-2026-12-03-q6afe-clk-vote-cve"></a>
+### lore-2026-12-03-q6afe-clk-vote-cve
+
+Brief
+: lore: q6afe clk-vote fix (Packett) is CVE-2026-142824, fixed in stable 7.3.4 and 7.4-rc1 (commit 4322459cc7a1)
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-03
+
+Question
+: What is new on lore for the q6afe clock vote fix our ADSP audio topic walleye-audio-adsp-q6 runs through (watch 2026-12-03)?
+
+Found
+: Greg Kroah-Hartman posted CVE-2026-142824 on 2026-12-03 03:25 UTC: ASoC: qcom: qdsp6: q6afe: fix clk vote response type mismatch (the response is one u32 client_handle, not opcode+status; the old read was out-of-bounds; reports of 'AFE failed to vote (3)' and 'Failed to prepare clk core: -110'). Fixed in 7.3.4 (4322459cc7a1e27abca472064ea44b8beaa04eef) and 7.4-rc1. Walleye is on v7.3, so a lane look is due on walleye-audio-adsp-q6: take it by moving to 7.3.4 or by the commit. Read through firecrawl (plain curl is 403). Not tested.
+
+Sources
+: https://lore.kernel.org/all/?q=s:q6afe+d:20261202..&x=A
+
+About
+: google-walleye
+
+
+<a id="lore-2026-12-03-ufs-qcom-opp-level-gear"></a>
+### lore-2026-12-03-ufs-qcom-opp-level-gear
+
+Brief
+: lore: ufs-qcom v2 (Goriparthi, 3 patches) sets the HS gear per OPP frequency from opp-level in the OPP table
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-03
+
+Question
+: What is new on lore touching drivers/ufs/host/ufs-qcom.c, which our UFS topics (walleye-ufs, ufs-match-android) change (watch 2026-12-03)?
+
+Found
+: Giri Prasad Goriparthi (Qualcomm) posted [PATCH v2 1/3] scsi: ufs: ufs-qcom: Add specified gear support for multi gear scaling on 2026-12-02 08:15 UTC: ufs_qcom_freq_to_gear_speed reads the gear from dev_pm_opp_get_level (opp-level in the DT OPP table) and falls back to the frequency-to-gear table when unset. It bears on the UFS OPP table and gear of walleye-ufs and ufs-match-android: a DT-side way to say which gear each frequency means. Only patch 1 was read. A lane look is due (adopt or not relevant). Read through firecrawl. Not tested.
+
+Sources
+: https://lore.kernel.org/all/?q=dfn:drivers/ufs/host/ufs-qcom.c+d:20261202..&x=A
+
+About
+: google-walleye
+
+
+<a id="lore-2026-12-03-pmi8998-vbus-binding-reviewed"></a>
+### lore-2026-12-03-pmi8998-vbus-binding-reviewed
+
+Brief
+: lore: pmi8998/pm660 usb-vbus-regulator binding v3 (Heidelberg, 12 patches) got Rob Herring's Reviewed-by on patch 1
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-03
+
+Question
+: What is new on lore on PMI8998 (watch 2026-12-03)?
+
+Found
+: Rob Herring reviewed [PATCH v3 01/12] regulator: dt-bindings: qcom,usb-vbus-regulator: Add pmi8998 and pm660 (David Heidelberg, v3 posted 2026-11-21) on 2026-12-02 14:54 UTC. It is a PMI8998 series from the author of the fuel-gauge RFC we carry (walleye-fuel-gauge-rfc); only patch 1 was read. No try proposed.
+
+Sources
+: https://lore.kernel.org/all/?q=s:pmi8998+d:20261202..&x=A
+
+About
+: google-walleye
