@@ -3686,3 +3686,28 @@ Found
 
 About
 : lpoco-health-service-reads-crashed-in-rc-status
+
+
+<a id="phone-screen-capture-over-usb"></a>
+### phone-screen-capture-over-usb
+
+Brief
+: The phone's screen can be captured over USB: /dev/fb0 over ssh for the console now; kmsgrab or grim once a graphical session runs; a capture never proves the panel lights
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-03
+
+Question
+: Can we capture the phone's screen contents over USB at our current stage, and how best?
+
+Found
+: Three levels, simplest first. (1) The framebuffer: the msm DRM driver's fbdev emulation gives /dev/fb0 (the tty1 console draws there); over the USB network, ssh phone cat /dev/fb0, its format from /sys/class/graphics/fb0 (virtual_size, stride, bits_per_pixel), converted to PNG on the host - about 8 MB a 1080x1920 frame raw, far less compressed (a console is mostly black). Works for the boot console, kmscon and test screenshots; once a graphical session takes the display (DRM master), fb0 no longer shows what is scanned out. (2) DRM: ffmpeg -f kmsgrab (root) reads the plane being scanned out whoever drew it; on Qualcomm a compositor's buffers are usually UBWC-compressed, which kmsgrab hands back undecoded - not known yet on walleye. (3) The compositor: wlroots screencopy (grim, wf-recorder) once Phosh or Sway runs - what Android's screenrecord and scrcpy are to Android. Streaming: encode on the phone and send over usb0 (ffmpeg | ssh, or RTP to ffplay); software encoding at reduced resolution suits the SD835; venus hardware encoding on msm8998 in mainline is not known yet; a UVC gadget function would make the phone a webcam to the host. LIMIT: a capture shows what was drawn, not that the panel lights it - a panel, backlight or DSI fault still captures perfectly - so eyes or a camera stay the proof for the glass. Not yet checked on walleye: that /dev/fb0 exists on proven/3 (the console on tty1 suggests fbdev emulation is on).
+
+Sources
+: openqa-docs
+
+About
+: lpoco-lab-screen-snapshot

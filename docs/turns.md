@@ -1,3 +1,18 @@
 <!-- Generated from data/ by tad. Do not edit by hand. -->
 
 # Turns
+
+<a id="2026-12-03-215118"></a>
+### 2026-12-03-215118
+
+At
+: 2026-12-03T21:51:18+01:00
+
+By
+: author
+
+Text
+: qued somewhere properly, as a tool in our toolset that agents will be able to use to check whats actually draws on the screen, the simple version for a buffer for now, and we dont need anything more yet since most of our work is nowhere close to needing something more than the tty
+
+About
+: 2026-12-03-agents-read-the-phone-s-screen-by-a-framebuffer-snapshot

@@ -5090,3 +5090,31 @@ About
 
 Research
 : openrc-oneshot-reads-crashed-under-start-stop-daemon
+
+
+<a id="2026-12-03-agents-read-the-phone-s-screen-by-a-framebuffer-snapshot"></a>
+### 2026-12-03-agents-read-the-phone-s-screen-by-a-framebuffer-snapshot
+
+Brief
+: Agents read the phone's screen by a framebuffer snapshot, a PNG beside a run's results; grim and streaming not now
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-03
+
+Decision
+: A framebuffer snapshot becomes a tool in the lab's toolset: lpoco lab reads /dev/fb0 over the phone's USB connection and saves a PNG beside a run's results, for agents and checks to see what is actually drawn. Not now: the graphical-session capture (grim, wlroots screencopy) and streaming - no rows filed for them. Carried out by lab-tools item lpoco-lab-screen-snapshot.
+
+Why
+: The author, 2026-12-03 (his turn, about this decision): a tool agents can use to check what is actually drawn, the simple buffer version for now, nothing more yet since the work is nowhere close to needing more than the tty. Research phone-screen-capture-over-usb.
+
+Rejected
+: grim/wlroots screencopy and kmsgrab: needed only once a graphical session owns the display; the work is at the tty. Streaming (ffmpeg over usb0, a UVC gadget): more than a check needs now. A capture as proof that the panel lights: it is not one - eyes or a camera stay that proof.
+
+About
+: lpoco-lab-screen-snapshot
+
+Research
+: phone-screen-capture-over-usb
