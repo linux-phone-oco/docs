@@ -13809,6 +13809,9 @@ Device
 Proof
 : osfact's own test, failing first: a Debian root packed with --pins from an earlier pack's OUT/packages has the earlier pack's sha256 while the archive holds newer versions
 
+Rank
+: 16
+
 About
 : osfact-boot-and-pack
 
@@ -13836,6 +13839,9 @@ Device
 
 Proof
 : apk policy lpoco-health against the published index lists more than one version after the next release, and osfact pack --pins of a root one release old succeeds
+
+Rank
+: 12
 
 About
 : osfact-boot-and-pack
