@@ -204,3 +204,13 @@ ref = "lineage-22.1"
 commit = "113bd1cfa6f5a688e605307df2cb3c0ae49c0b6b"
 tag = "reference/android-walleye/4.4.302-g113bd1cfa6f5"
 why = "EXTRA, not primary: the LineageOS kernel the Pixel 2 runs now (/proc/version); the author found its modem unstable"
+
+# rhizoid's CI runs its follow conformance test against an idealkb release: the clone line in its CI workflow is the
+# pin (decision 2026-12-03-ci-pins-idealkb, git-rhizoid.github.io)
+[[tool]]
+name = "idealkb-follow-conformance"
+source = "grenudi/ideal-knowledge-base"
+tag_prefix = "v"
+pin = ".github/workflows/ci.yml"
+line = '          git clone -q --depth 1 --branch v{version} https://github.com/grenudi/ideal-knowledge-base "$RUNNER_TEMP/idealkb"'
+followers = ["git-rhizoid/rhizoid"]
