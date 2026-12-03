@@ -10479,3 +10479,24 @@ Considered
 
 About
 : osfact-composition-unknown-distribution-refused
+
+---
+
+
+<a id="2026-12-03-lpoco-health-s-openrc-service-reads-started-not"></a>
+### lpoco-health's OpenRC service reads started, not crashed
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-03
+
+Done
+: Reproduced crashed on a real OpenRC (Alpine 3.24 container, OpenRC 0.63.2) with the script of lab-tools #676; found its stop did nothing either. Wrote the proof test first (health/tests/openrc_after_boot_state.rs, seen failing: status crashed, stop left the wait), then the script as a oneshot with its own start and stop; a CI job health-openrc runs the test with a musl build. Programmer review: nothing blocking; taken - stop waits for the process (--retry TERM/5), a poll in place of a fixed sleep, a longer settle time, an assertion that could not fail removed, the header reworded (systemd's oneshot here does not remain after exit). Landed lab-tools #763, read back from main.
+
+Rejected
+: Keeping start-stop-daemon's start and calling it with RC_SVCNAME unset, so it records nothing: rests on how it finds its service, which its manual does not state. Marking the service stopped from the process when the run ends (a wrapper calling rc-service): a service that changes its own state from inside, and a second program to keep. A start() that waits the 120 s itself: holds up the boot's remaining services. `lpoco-health after-boot` detaching and writing its pidfile itself: fork handling in Rust for what one shell line does; kept open if the pidfile's pid is ever seen given to another lpoco-health (it stays after the run). supervise-daemon: restarts what ends, the opposite of once. Shown stopped after the run, as systemd shows its oneshot inactive: OpenRC has no state a service enters by itself without one of the above.
+
+About
+: lpoco-health-service-reads-crashed-in-rc-status

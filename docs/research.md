@@ -3664,3 +3664,25 @@ About
 
 Material
 : research/typed-system-relations/2026-12-03/
+
+
+<a id="openrc-oneshot-reads-crashed-under-start-stop-daemon"></a>
+### openrc-oneshot-reads-crashed-under-start-stop-daemon
+
+Brief
+: OpenRC marks a service crashed when a daemon start-stop-daemon started is gone; a oneshot backgrounds its work in its own start() and writes its own stop()
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-03
+
+Question
+: Why does rc-status read lpoco-health as crashed after its one report, and how is a delayed oneshot written under OpenRC?
+
+Found
+: start-stop-daemon(8), OpenRC 0.63.2 (Alpine 3.24 openrc-doc): "If start-stop-daemon is used in an OpenRC service, then OpenRC can in turn check to see if the daemon is still running. If not, then the service is marked as crashed." It records what it started under /run/openrc/daemons/SERVICE (seen: 001 left there by the old lpoco-health script; rc-service status and rc-status read crashed one second after the run ended). A service whose start() runs or backgrounds its work itself records no daemon and stays started until stopped: the shape of a oneshot. The default stop() acts only on the command, procname or pidfile variables; with none set it does nothing. In a test container the first process must reap (docker run --init), or the ended run stays a zombie that OpenRC counts as running. Measured in alpine:3.24 containers on 2026-12-03 and by the programmer's review (also with --privileged, where OpenRC puts the child in the service's cgroup and it keeps running after start returns).
+
+About
+: lpoco-health-service-reads-crashed-in-rc-status
