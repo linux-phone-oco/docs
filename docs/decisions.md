@@ -5012,3 +5012,28 @@ About
 
 Research
 : debian-first-boot-preset-switches-on-more-than-ours
+
+
+<a id="2026-12-03-a-carried-topic-s-upstream-item-row-lives-where"></a>
+### 2026-12-03-a-carried-topic-s-upstream-item-row-lives-where
+
+Brief
+: A carried topic's upstream-item row lives where its work was done; the kernel record check reads docs and the device's lab base both
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-03
+
+Decision
+: A carried series' upstream-item row stays in the base where its work was recorded: docs for what helps every device, the device's lab base for what its lane found. lpoco bringup kernel assemble/propose's record check reads tad q carried of docs and of the device's own base, and refuses only a topic with a row in neither. Carried out by lab-tools item kernel-assemble-record-check-reads-every-base.
+
+Why
+: Decision 2026-11-17-commons-and-device-bases splits records by design, and decision 2026-12-02-one-is-the-join-among-owners makes the tools join owners rather than move rows. walleye's proven/3 (q6afe fix, a lab row) and the seven proven topics (docs rows) are split today, and moving rows to one home would undo the split each time a lane finds a fix.
+
+Rejected
+: One home in docs for every carried row: lanes would write to docs for each fix they find, against the commons-and-device-bases split. One home in the device's base: the seven proven topics serve every MSM8998 device and belong to the commons.
+
+About
+: bringup-on-the-composed-base
