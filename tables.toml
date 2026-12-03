@@ -1848,7 +1848,7 @@ key = ["project", "id"]
 name = "project"
 type = "string"
 required = true
-enum = ["linux-phone-oco/docs", "linux-phone-oco/lab-tools", "linux-phone-oco/surya-lab", "linux-phone-oco/device-template", "linux-phone-oco/google-walleye-lab", "linux-phone-oco/sxmo-deviceprofiles"]
+enum = ["linux-phone-oco/docs", "linux-phone-oco/lab-tools", "linux-phone-oco/surya-lab", "linux-phone-oco/device-template", "linux-phone-oco/google-walleye-lab", "linux-phone-oco/sxmo-deviceprofiles", "grenudi/rust-ide-one"]
 
 # the tool's name as its command or package is called: osfact, lpoco-health
 [[tables.tools.fields]]
