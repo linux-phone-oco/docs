@@ -14027,7 +14027,7 @@ Opened
 : 2026-12-03
 
 Waits
-: grenudi/rust-ide-one's item kernel-checks-in-the-table landing rust-ide-check (its note: starts after it)
+: kernel-ide, after UFS properly done (the author, 2026-12-03): google-walleye-lab's walleye-ufs-on-the-base-stage-go done - step 1 (read-only from RAM) and step 2 (the spare slot) both passed; and grenudi/rust-ide-one's item kernel-checks-in-the-table landing rust-ide-check
 
 Needs
 : build
@@ -14056,6 +14056,9 @@ Note
 
 Opened
 : 2026-12-03
+
+Waits
+: kernel-ide, after UFS properly done (the author, 2026-12-03): google-walleye-lab's walleye-ufs-on-the-base-stage-go done - step 1 (read-only from RAM) and step 2 (the spare slot) both passed
 
 Needs
 : build

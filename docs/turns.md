@@ -48,3 +48,19 @@ Text
 
 About
 : 2026-12-03-the-phone-s-screen-is-a-stream-and-its-consumers
+
+
+<a id="2026-12-03-231456"></a>
+### 2026-12-03-231456
+
+At
+: 2026-12-03T23:14:56+01:00
+
+By
+: author
+
+Text
+: ill call that direction kernel-ide to not confuse with general kernel work . ... can we que the kernel-ide direction to be after ufs properly done
+
+About
+: rust-ide-compdb-in-kernel-builds
