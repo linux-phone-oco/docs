@@ -1467,7 +1467,7 @@ Form
 : information
 
 State
-: sent
+: draft
 
 From work
 : kmscon-auto-size-from-physical-size
@@ -1488,13 +1488,13 @@ Forwarded
 : https://github.com/kmscon/kmscon/issues/650
 
 Waits
-: the maintainer's reply on #650
+: the author's reading of DESIGN.md and REPLY-DRAFT.md, then the maintainer's answer on #650
 
 Note
-: Posted by the author 2026-12-02 as kmscon#650 (text corrected in two lines: driver not upstream; numbers from the driver source, not modetest). Watched in upstream/lore-watch.toml (issue = 650). Next: on a yes, the PR from our kmscon fork with a unit test (first fork needs the author's go).
+: kdj0c on #650 (2026-12-02): feel free to send a PR; built-in only, filter known wrong values. The author asked for design research first (2026-12-03). Done: DESIGN.md and REPLY-DRAFT.md in this folder; the next step is the author's reading, then the reply on #650 (four questions), then the PR. The topic branch in grenudi/kmscon is a working draft and waits for the answer.
 
 Last update
-: 2026-12-02
+: 2026-12-03
 
 
 <a id="walleye-ufs"></a>

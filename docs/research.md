@@ -3518,3 +3518,78 @@ Sources
 
 About
 : google-walleye
+
+
+<a id="kmscon-who-knows-the-panel-size"></a>
+### kmscon-who-knows-the-panel-size
+
+Brief
+: The kernel owns the panel's size and passes it on unjudged; no layer between it and the text has a size-to-font rule, so kmscon's own font choice is the place
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-03
+
+Question
+: Which layer owns the fact of a panel's physical size, and which owns the choice of a readable console font?
+
+Found
+: Kernel (drm_edid.c, drm_connector.h): width_mm = width_cm * 10, no check; a fixed panel's driver sets it. fbcon: get_default_font(xres, yres), pixels only. drm_log: scale parameter, default 1, by hand. systemd 262: FONT_SCALE, by hand. libdisplay-info can tell EDID size from aspect ratio; the kernel does not. kmscon replaces fbcon and has had automatic size by default since #531. No shared library holds a scale rule (libdisplay-info parses EDID, sets no policy). So: fact in the kernel, decision in the program that draws the text. See DESIGN.md.
+
+Sources
+: kernel-drm-edid-size,kernel-get-default-font,drm-log-scale-param,vconsole-font-scale,libdisplay-info-screen-size,kmscon-650
+
+About
+: kmscon-auto-size-from-physical-size
+
+
+<a id="scale-rules-of-the-compositors"></a>
+### scale-rules-of-the-compositors
+
+Brief
+: phoc, mutter and KWin share one filter (zero, six aspect sizes, KWin under 3 mm) and none uses built-in as a trust test; KWin uses it for viewing distance
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-03
+
+Question
+: How do phoc, mutter and KWin choose a scale from the physical size, and is built-in the test?
+
+Found
+: phoc: ceil(dpi/180), cap 360x540, six aspect sizes, no built-in test. mutter: target 135 dpi (110 over 20 in), same six sizes and zero give 1; built-in only for name, lid, orientation. KWin: under 3 mm invalid; built-in picks the target density by device class (laptop 125, tablet 130, phone 135 from hostnamed Chassis; external 96; TV over 500 mm high 30.5). Read from each project's source on 2026-12-03. Three copies of one filter.
+
+Sources
+: phoc-compute-scale,mutter-calculate-scale,kwin-choose-scale
+
+About
+: kmscon-auto-size-from-physical-size
+
+
+<a id="reported-panel-sizes-lie"></a>
+### reported-panel-sizes-lie
+
+Brief
+: Reported sizes lie on external screens too (KDE bug 490777: 0.2 mm, not zero), so the real test is plausibility plus a cap, not the connector type
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-03
+
+Question
+: Is a reported size only untrustworthy off the built-in panel, and what bounds the harm?
+
+Found
+: KDE bug 490777 (2024): an external HDMI screen reported about 0.2 mm; both toolkits computed a huge dpi; KWin fixed it by rejecting sizes under 3 mm. #30 (2012) in kmscon had the same worry. A lower bound capped to keep 360x540 logical pixels limits the harm: on 1920x1080 the worst case is scale 3, 48 px. On a real dense external screen (15.6 in 4K, about 282 dpi) the rule gives 2, which built-in-only would refuse. Built-in is a cheap proxy that the size came from the panel's driver; it is the maintainer's wording, so it stays the default, and he is asked.
+
+Sources
+: kwin-bug-490777,kmscon-650,phoc-compute-scale
+
+About
+: kmscon-auto-size-from-physical-size

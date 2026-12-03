@@ -9470,25 +9470,6 @@ Takes
 : KernelCI boots integrated trees on every board and sends regressions against the last good result to regzbot
 
 
-<a id="phoc-compute-scale"></a>
-### phoc src/utils.c phoc_utils_compute_scale (main 5180895, 2026-11-27)
-
-Project
-: linux-phone-oco/docs
-
-Url
-: https://gitlab.gnome.org/World/Phosh/phoc/-/blob/main/src/utils.c
-
-Year
-: 2026
-
-By
-: Phosh project
-
-Takes
-: the phone ecosystem's output scale from physical size: ceil(dpi/180), capped so the logical screen stays >= 360x540
-
-
 <a id="kmscon-terminal-auto-font-size"></a>
 ### kmscon src/terminal.c terminal_get_auto_font_size (v10.1.2, 460e9fa)
 
@@ -9971,3 +9952,163 @@ By
 
 Takes
 : The host's 180 s only watches where the phone comes back after fastboot boot and ends as soon as it is seen; it restarts nothing
+
+
+<a id="phoc-compute-scale"></a>
+### phoc src/utils.c: phoc_utils_compute_scale
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://gitlab.gnome.org/World/Phosh/phoc/-/blob/main/src/utils.c
+
+Author
+: Phosh developers
+
+Takes
+: ceil(dpi/180) capped by 360x540 logical pixels; ignores six aspect-ratio sizes; no built-in test
+
+
+<a id="mutter-calculate-scale"></a>
+### mutter meta-monitor.c: calculate_scale
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://gitlab.gnome.org/GNOME/mutter/-/blob/main/src/backends/meta-monitor.c
+
+Author
+: GNOME
+
+Takes
+: target 135 dpi (110 over 20 inches); the same six aspect sizes, or a zero, give scale 1; built-in is used for the display name, the lid and the orientation, not for the scale
+
+
+<a id="kwin-choose-scale"></a>
+### KWin outputconfigurationstore.cpp: chooseScale
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://invent.kde.org/plasma/kwin/-/blob/master/src/outputconfigurationstore.cpp
+
+Author
+: KDE
+
+Takes
+: a size under 3 mm is invalid; built-in picks the target dpi by device class (laptop 125, tablet 130, phone 135, from hostnamed's Chassis); external 96, a TV over 500 mm high 30.5
+
+
+<a id="kwin-bug-490777"></a>
+### KDE bug 490777: default scale wrong for a screen that reports a tiny height
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://bugs.kde.org/show_bug.cgi?id=490777
+
+Author
+: KDE bugzilla
+
+Takes
+: an external HDMI screen reported a size of about 0.2 mm: a lie that is not zero; fixed by rejecting sizes under 3 mm
+
+
+<a id="kernel-get-default-font"></a>
+### Linux lib/fonts/fonts.c get_default_font, used by fbcon.c
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/torvalds/linux/blob/master/lib/fonts/fonts.c
+
+Author
+: Linux kernel
+
+Takes
+: fbcon picks its font from the pixel size only (xres, yres); fbcon=font:NAME overrides it
+
+
+<a id="kernel-drm-edid-size"></a>
+### Linux drm_edid.c update_display_info; drm_connector.h display_info
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/drm_edid.c
+
+Author
+: Linux kernel
+
+Takes
+: width_mm = width_cm * 10 with no check; for a panel without an EDID the driver sets width_mm and height_mm itself
+
+
+<a id="drm-log-scale-param"></a>
+### Linux drm_log.c: the scale module parameter
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/clients/drm_log.c
+
+Author
+: Linux kernel
+
+Takes
+: the kernel's own DRM console has an integer scale, default 1, set by hand
+
+
+<a id="vconsole-font-scale"></a>
+### vconsole.conf(5): FONT_SCALE (systemd 262)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://www.freedesktop.org/software/systemd/man/latest/vconsole.conf.html
+
+Author
+: systemd
+
+Takes
+: console font scaling of 100% or 200%, set by hand (also vconsole.font_scale= on the kernel command line)
+
+
+<a id="libdisplay-info-screen-size"></a>
+### libdisplay-info: di_edid_screen_size
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://emersion.pages.freedesktop.org/libdisplay-info/libdisplay-info/edid.h.html
+
+Author
+: libdisplay-info
+
+Takes
+: EDID 1.4: a zero byte means the other byte is an aspect ratio; the library tells size from aspect ratio, the kernel does not
+
+
+<a id="kmscon-650"></a>
+### kmscon/kmscon#650, with #30, #360 and #531
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/kmscon/kmscon/issues/650
+
+Author
+: kmscon
+
+Takes
+: the maintainer: only return a physical display size if connector is built-in, and filter-out known wrong values; #360 dropped --font-dpi; #531 made auto the default
