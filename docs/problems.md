@@ -335,3 +335,22 @@ By
 
 Kind
 : stale
+
+
+<a id="agents-md-names-retired-landit"></a>
+### agents-md-names-retired-landit
+
+Project
+: linux-phone-oco/device-template
+
+What
+: AGENTS.md still names the retired route landit: 'land with `land` (or `landit`)' at device-template AGENTS.md:25, and in the two labs made from it, surya-lab AGENTS.md:41 and google-walleye-lab AGENTS.md:40 (ideal-agent 0.3.86 scripts/route-check: 'landit - instead: a commit and land'; the lines date from 2026-11-17, outside the idealkb block, so each place's owner changes its own). Seen by the daily drift round of 2026-12-03.
+
+Seen
+: 2026-12-03
+
+By
+: patrol
+
+Kind
+: stale
