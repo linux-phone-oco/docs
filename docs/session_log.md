@@ -10224,3 +10224,27 @@ Rejected
 
 About
 : osfact-composition-as-data
+
+---
+
+
+<a id="2026-12-03-osfact-verify-root-built"></a>
+### osfact verify --root built and landed
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-03
+
+Done
+: lab-tools #745: osfact verify checks a built root against its composition and prints pass|fail lines; tried first on walleye's kept proven/2 root (38 answers, all pass), then pinned by tests/verify_root.rs on that root slimmed and on a debian:trixie container capture. Reviewed by the programmer subagent: nothing blocking; taken - an own temp folder per open root, a systemctl that cannot run fails instead of passing as absent, lib/systemd/system, --commons and --with refused beside --composition, tests for .. and link loops. The proof test was written after the code, not seen failing first for the missing command; each failing case was seen to fail by taking the item away.
+
+Considered
+: Reading a tar in memory with the tar and flate2 crates against unpacking it with the host's tar: unpacking, since the crate already calls tar, systemctl --root needs a folder, and one reader then serves both. What systemctl's word means for a preset: enabled passes; disabled passes only when the root's next boot is its first (machine-id(5)); static, masked or anything else fails.
+
+Rejected
+: The debian-packaging crate for dpkg's status: a large dependency (its archive, signing and network parts) for two fields of a stanza; our reader is 15 lines, tested on a captured status. Checking a file's mode: a tar unpacked by the host's user keeps neither mode nor owner faithfully; said as not checked. Building the fixtures' roots by hand: both are captured (a real pack; a container after apt-get install).
+
+About
+: typed-system-relations
