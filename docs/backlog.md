@@ -13837,8 +13837,17 @@ Note
 Opened
 : 2026-12-03
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : lpoco-bringup's own test, failing first: a list whose topics' rows are split between docs (OURS) and a lab base (FROMLIST) passes the record check; a topic with no row in either is still refused
+
+Rank
+: 9
 
 About
 : bringup-on-the-composed-base
