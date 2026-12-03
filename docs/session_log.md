@@ -10296,3 +10296,27 @@ Rejected
 
 About
 : kmscon-auto-size-from-physical-size
+
+---
+
+
+<a id="2026-12-03-osfact-pack-pins-package-versions"></a>
+### osfact pack pins package versions
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-03
+
+Done
+: lab-tools #748: the root build writes usr/share/osfact/packages and OUT/packages from the format's database; pack --pins FILE carries them as [[pinned]] into the composed distribution; the apk adapter installs them in four steps (empty database, world written, pins on the holder zz-osfact-pins, holder removed) and the build checks the root holds exactly its pins; the deb adapter refuses pins; a database that names a package without its version, or twice, is now refused instead of read short. Research apk-installs-pinned-versions-as-the-unpinned-install-does with its measures; two follow-up items. Reviewed by the programmer subagent: an empty pins file is refused, a pinned dry run says it lists the unpinned install.
+
+Considered
+: The class of the one stop on the way: the first measure ran apk with --no-scripts and found the pinned tree equal; the first real pack differed (a file's group, set by a script). An instrument that leaves out what the real run does cannot say the real run is equal: the later measures ran the scripts, and the ignored test is the real pack. Where else: any osfact measure taken with scripts off - none other known. The root: nothing cheaper than proving on the real pack, which the test does.
+
+Rejected
+: Three other ways to pin (the research, points 3-5); the versions inside the composition file (the decision).
+
+About
+: osfact-pack-pins-package-versions

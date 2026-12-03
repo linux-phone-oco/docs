@@ -3593,3 +3593,38 @@ Sources
 
 About
 : kmscon-auto-size-from-physical-size
+
+
+<a id="apk-installs-pinned-versions-as-the-unpinned-install-does"></a>
+### apk-installs-pinned-versions-as-the-unpinned-install-does
+
+Brief
+: apk installs a root's pinned versions byte-equal to the unpinned install: empty database, world written, pins on a holder package that sorts last, holder removed
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-03
+
+Question
+: How does osfact make apk install exactly the versions an earlier root held, leaving the same bytes, when the index holds newer releases?
+
+Found
+: Measured 2026-12-03 on the lab host with apk-tools-static 3.0.9-r0 (the sha256 the Alpine distribution file pins), each install as the root of a user namespace, Alpine v3.24 main+community as "the release's index" and edge/main added as "the index gained newer releases".
+1. Unpinned, the newer index moves 29 of 38 versions (musl 1.2.6-r3 -> r7, busybox 1.37.0-r32 -> 1.38.0-r9): a root's bytes hold only while no package it carries is released again (measure-2.out).
+2. Our own apk repository's index holds one version of lpoco-health (0.59.33-r0 on that day; `apk policy`): 0.59.28, which proven/2 carries, is gone from it. A pin to it cannot be installed from there (the last command of measure-1.sh; its output was read in the session, not kept).
+3. Way A - `add --initdb --virtual .osfact-pins NAME=VERSION...`, `add BASE`, `del .osfact-pins`: right versions, right world, but with scripts run usr/libexec/dbus-daemon-launch-helper is root:root instead of root:messagebus: the holder's name sorts first in the world, so the install is ordered by the pins' names and the file is unpacked before dbus's script makes the group (measure-3.out, tree b; the first real osfact pack with this way differed in the same file). Without scripts the trees were equal - that instrument could not see it.
+4. Way B - `add BASE NAME=VERSION...` in one command, then `add BASE`, then `del` of the others: the `del` moves most packages to the newer index (busybox, musl, openssh among them) (measure-3.out, tree c). Rejected.
+5. Way C - the world file written before `add --initdb --virtual`: `--initdb` does not keep it; the `del` then empties the root (measure-4.out).
+6. Way D, taken - `add --initdb` with no package (apk makes the empty database and a 1-byte world); etc/apk/world written, the base set one name a line; `add --virtual zz-osfact-pins NAME=VERSION...`; `del zz-osfact-pins`: install order the unpinned install's, and the tree the same - contents, owners, modes, links, the world apk wrote - against the newer index, scripts run (measure-6.out). With the holder named .osfact-pins the order differs again around dbus (measure-5.out): the holder must sort after every base package.
+7. The later apk commands leave lib/apk/db/lock, which the one-command install does not; two unpinned installs differ only in var/log/apk.log and etc/machine-id (measure-4.out, a against a2).
+8. A pin no index holds stops apk: "breaks: ...[musl=0.0.1-r0]" (measure-2.out, d).
+9. The real proof: osfact's ignored test pack_pins_versions (walleye's declaration, aarch64 under the emulator, our repository's packages): the pinned pack's rootfs.img, root.tar.gz and packages have the first pack's sha256; a moved musl pin stops the pack naming musl.
+Not known yet: the same on a deb distribution (an archive keeps one version; the way there is the archive as it was, a snapshot); whether a later apk-tools orders an install the same way - the tool is pinned by sha256, and the ignored test is what to run when that pin moves.
+
+About
+: osfact-boot-and-pack
+
+Material
+: research/osfact-boot-and-pack/2026-12-03/
