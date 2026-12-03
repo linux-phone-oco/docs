@@ -1467,7 +1467,7 @@ Form
 : information
 
 State
-: draft
+: under-review
 
 From work
 : kmscon-auto-size-from-physical-size
@@ -1488,10 +1488,10 @@ Forwarded
 : https://github.com/kmscon/kmscon/issues/650
 
 Waits
-: the author's reading of DESIGN.md and REPLY-DRAFT.md, then the maintainer's answer on #650
+: kdj0c's answers on #650 to the four design questions
 
 Note
-: kdj0c on #650 (2026-12-02): feel free to send a PR; built-in only, filter known wrong values. The author asked for design research first (2026-12-03). Done: DESIGN.md and REPLY-DRAFT.md in this folder; the next step is the author's reading, then the reply on #650 (four questions), then the PR. The topic branch in grenudi/kmscon is a working draft and waits for the answer.
+: kdj0c on #650 (2026-12-02): feel free to send a PR; built-in only, filter known wrong values. The author's reply (2026-12-03, comment 7374716902, text in REPLY-DRAFT.md) asks four questions: lower bound vs scale option; built-in only vs any connector passing the filter; densest screen vs per-screen bound; header plus tests/test_panel.c vs terminal.c/video.c. Working branch grenudi/kmscon topic/auto-font-size-physical-size; next: adjust it to the answers, then the PR. Watched via upstream/lore-watch.toml (issue = 650).
 
 Last update
 : 2026-12-03
