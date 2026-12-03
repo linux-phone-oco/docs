@@ -4825,3 +4825,31 @@ Scope
 
 Tracked by
 : osfact-check-sees-a-distribution-gap
+
+
+<a id="2026-12-02-a-person-is-never-asked-inside-a-running-self-reboot-window"></a>
+### 2026-12-02-a-person-is-never-asked-inside-a-running-self-reboot-window
+
+Brief
+: A person is never asked inside a running self-reboot window: lpoco-attended sends the image's declared self_reboot_hold first, and refuses the ask (dry run too) where the image declares none
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-02
+
+Decision
+: A person's answer has no bound, so the runner never waits for one while an image's self_reboot_window is open. An image declares what holds its own reboot ([images.NAME] self_reboot_hold, a script for the phone; walleye: touch /tmp/hold). A step that asks a person inside the window first sends it (the ask does not open if the phone did not take it) and the window is over from there. Where the image declares no hold the run is refused at that step, in the dry run too, so lpoco attended check finds it before the phone is touched: the ask belongs before the boot (way a). A bench that is not a person is not held to this.
+
+Why
+: walleye run 30 (2026-12-02): ask about 25 s after boot, the author's ok 166 s later, the phone had restarted itself at 180 s and the test never drew; run 31 passed only because the ok was written in advance. The window is the image's init, fixed at build; the hold is already in walleye's inits and was sent by hand in one procedure only. A refusal at the dry run makes the class impossible instead of fixing one procedure.
+
+Rejected
+: (b) the window follows the ask's declared timeout: the host cannot move a deadman baked into the image, and a bounded ask merely counted inside 180 s still races the person, which is run 30. (a) alone, as a rule in the briefs: nothing would refuse the next procedure that asks after its boot. (c) as a pause released after the answer: walleye's init reboots at once when the hold goes after its beats ran out, so the hold lasts to the way back. A hold in each procedure's own code (as pmic.rs): the fact is the image's, and the runner could not tell a held ask from a racing one. Lengthening devlab's 180 s watch: it is not the restart.
+
+About
+: attended-ask-outlasts-boot-fallback
+
+Research
+: attended-ask-races-the-image-s-own-reboot

@@ -13524,10 +13524,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: From walleye's runs 30 and 31 (Top, 2026-12-02). Run 30: the ntfy ask went out about 25 s after boot, the author's ok came 166 s later, and the phone restarts itself at 180 s (the boot-image procedure's own fallback), so the test never drew. Run 31 only worked because the ok was written in advance through the Top. A person's answer must not race a 3-minute fallback. Ways to weigh, and record the choice with the ones rejected: (a) ask before the boot - the ok given first, then the boot; (b) the fallback window follows the attended step's own declared timeout; (c) the fallback pauses while an ask is open. First find where the 180 s lives: devlab/src/fastboot.rs:278 waits 180 s on the host; the phone's own restart may be in the boot image's procedure (google-walleye-lab) - say which. Owner: lpoco-attended with the boot-image procedure (lpoco-attended has no tools row yet; lab-tools-tools-records).
+: Done 2026-12-03: lab-tools #737 (lpoco-manifest 0.63.0, [images.NAME] self_reboot_hold) and #741 (lpoco-attended 0.47.27, released by #742). A step that asks a person inside the booted image's self_reboot_window first sends the image's hold; with none declared the run is refused at the dry run - the ask belongs before the boot. Proof: attended/tests/ask_in_window.rs (7 tests; an answer one second past the window, on the init's rule scaled to 5 s, still draws). Decision 2026-12-02-a-person-is-never-asked-inside-a-running-self-reboot-window; research attended-ask-races-the-image-s-own-reboot. The 180 s is the image's init, not devlab's watch. Left for walleye's lane when it takes the pin: declare self_reboot_hold = touch /tmp/hold on its images that have it, or move touch-guided's ask before the boot; pmic.rs's hand-sent hold can go.
 
 Opened
 : 2026-12-02

@@ -10176,3 +10176,27 @@ Rejected
 
 About
 : console-readable-on-debian
+
+---
+
+
+<a id="2026-12-03-lab-tools-builder-an-ask-never-races-the-image-s-reboot"></a>
+### lab-tools-builder: an ask never races the image's own reboot
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-03
+
+Done
+: Two changes. lab-tools #737 (lpoco-manifest 0.63.0): [images.NAME] self_reboot_hold, the script that holds the image's own reboot; refused at read when empty or beside no self_reboot_window. lab-tools #741 (lpoco-attended): a step that asks a person while the booted image's window is open first sends the hold (the window is over from there; the ask is not opened when the phone did not take it; --until FIRST_PROMPT sends it before it stops; --export files it), and where the image declares none the run is refused at that step, dry run too. Proof attended/tests/ask_in_window.rs, 7 tests on the init's rule scaled from 180 s to 5 s: an answer one second past the window still draws. The first four were seen failing before the code; the three added after the review (failed hold, --until then --from, --export) and the bounded ask were written before their fixes but only the export one was run failing. Reviewed by the programmer subagent, both halves; its findings fixed (--until/--from went around the rule; a bounded ask was judged before its hold; export dropped the hold). Not re-reviewed after the fixes. GitHub Actions was out 18:48-19:12 UTC on 2026-12-02; the run was then held by the author's order and resumed on 2026-12-03. The class: a wait on a person, which has no bound, placed inside a device's own deadman. Where else: walleye's touch-guided procedure asks after its boot and its PMIC procedure sends touch /tmp/hold by hand (both google-walleye-lab, its lane's to change when it takes the pin); surya-lab: not known yet, not looked up. The root: the runner's refusal at the dry run, this change.
+
+Considered
+: A Rust fake of the phone in place of the test's inline sh stand-in (the reviewer's note on practice 21): it follows the 30 other stand-ins of attended/tests; a shared Rust stand-in is a gap for the crate, not bent around here. Tracking a window across steps --from skips: a skipped boot opens none, so a resumed ask is asked as before; the hold is sent at the --until stop instead.
+
+Rejected
+: See decision 2026-12-02-a-person-is-never-asked-inside-a-running-self-reboot-window: the window following the ask's timeout, the rule in prose only, a pause released after the answer, a hold in each procedure's code, a longer devlab watch.
+
+About
+: attended-ask-outlasts-boot-fallback
