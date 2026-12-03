@@ -4909,3 +4909,28 @@ About
 
 Research
 : apk-installs-pinned-versions-as-the-unpinned-install-does
+
+
+<a id="2026-12-03-a-boot-step-keeps-the-bound-it-is-given-as-its"></a>
+### 2026-12-03-a-boot-step-keeps-the-bound-it-is-given-as-its
+
+Brief
+: A boot step keeps the bound it is given as its deadline (gates, image ensure, wait); its window still counts its wait
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-03
+
+Decision
+: Step::within on a boot step (boot_once) sets the step's deadline like on any other step: its pre_boot gates, its image ensure, fastboot boot and the wait for the gadget are cut at the bound. The window the boot opens (self_reboot_window) still counts the boot's wait for the image, which starts at the boot, not its bound. A boot given no bound is held to none, as before. lab-tools #751, lpoco-attended 0.47.29.
+
+Why
+: The binary tests of item attended-bounds-binary-tests, seen failing: boot_once(z21).within(2) waited out a 30 s pre_boot gate and a 30 s image ensure and booted (exit 0). Step::within dropped a boot's bound (from #541, when a bound meant only the window), so the deadline of #633 never reached the only steps that run gates and ensure. No procedure on main of google-walleye-lab, surya-lab or device-template gives a boot a bound (read 2026-12-03), so no run changes.
+
+Rejected
+: Testing only the way_back step, where a bound already held: the item's proof names the bounded host command, and gates and ensure run only in a boot. The boot's wait (device_wait) as its deadline unasked: an image ensure may be a build of minutes, and it would cut every lab's boot. Counting the boot's bound in the window: the window starts at the boot, after gates and ensure.
+
+About
+: attended-bounds-cover-host-commands
