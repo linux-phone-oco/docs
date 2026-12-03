@@ -13220,10 +13220,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Decision 2026-12-02-system-relations-are-osfact-s-typed-model point 2. The format adapters read their database (dpkg status, apk installed; debian-packaging crate weighed against our own stanza reader); for systemd cross-check with systemctl --root is-enabled when the host has it. Replaces steps (3)-(6) of google-walleye-lab tests/host/osfact-debian-profile.sh and the root checks of osfact-alpine-profile.sh.
+: Done 2026-12-03, lab-tools #745 (main 8c2723ca): osfact verify --root DIR|TARBALL (--composition FILE | --device F --distro F [--commons D] [--with PARTS]) prints one pass|fail TEST COMPONENT detail line per thing the composition names - root-os-release (ID= the distribution's name), root-package (apk lib/apk/db/installed P:NAME; dpkg var/lib/dpkg/status, Status install ok installed - each pkgformat adapter reads its own, our own stanza reader), root-service (OpenRC: the runlevel link, its target, the init script in the root; systemd: the preset line, the unit in the root's unit path, and systemctl --root is-enabled when the host has it), root-file (present, text the composition's) - status 2 on any fail; links followed inside the root; library osfact::verify::root and root_tree::RootTree. Proof: osfact/tests/verify_root.rs (15 tests) on two captured roots: walleye's kept proven/2 Alpine root slimmed (38 answers pass on the whole root.tar.gz too, 0.26 s) and a debian:trixie container with the Debian composition's packages. Not said: boot, a service starting, a file's mode or owner, preset order across files, sbin/init, the messagebus user, ifup (osfact-file-names-its-reader). NOT KNOWN YET: verify on a Debian root osfact itself built (the lab host has no mmdebstrap). Found: osfact leaves a Debian root's etc/machine-id empty, which machine-id(5) says is not a first boot, so 50-osfact.preset alone switches nothing on - a unit runs only because its package's script enabled it; verify fails a unit that is disabled in such a root. Next: the walleye lane replaces steps (3)-(6) of tests/host/osfact-debian-profile.sh and the root checks of osfact-alpine-profile.sh with one verify call (its coordinator's row).
 
 Opened
 : 2026-12-02
