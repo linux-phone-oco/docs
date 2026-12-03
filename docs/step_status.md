@@ -155,7 +155,7 @@ Step id
 : dtbo-accepted
 
 Status
-: done
+: unknown
 
 Proof
 : tests/host/dtbo-overlay-merges.sh
@@ -163,14 +163,14 @@ Proof
 Run
 : walleye-s4-overlay-symbols-try
 
-Proven on
-: s4
+Topic
+: topic/walleye-board
 
 Notes
-: with the stock dtbo (entry 3); our own minimal dtbo is not tried (decision 2026-11-19-walleye-minimal-dtbo-try)
+: Proven on a one-off image (see the earlier proof); the composed base has not read it yet (decision 2026-12-01-bringup-on-the-composed-base), so not known yet.
 
 Updated
-: 2026-11-18
+: 2026-12-01
 
 
 ### Row 8
@@ -299,16 +299,22 @@ Status
 : done
 
 Proof
-: kernel-alive
+: touch-guided-on-the-pixel-2
 
 Run
-: walleye-y-tried
+: research walleye-touch-guided-run-21-proven
+
+Topic
+: topic/walleye-board
 
 Proven on
-: y2
+: proven/1
+
+Notes
+: Run 21: the composed kernel started the osfact init, which ran the guided test (17 of 17 steps).
 
 Updated
-: 2026-11-18
+: 2026-12-01
 
 
 ### Row 14
@@ -338,7 +344,7 @@ Step id
 : gadget-enumerates
 
 Status
-: done
+: unknown
 
 Proof
 : tests/host/mainline-light-up.sh
@@ -346,11 +352,14 @@ Proof
 Run
 : walleye-y-tried
 
-Proven on
-: y2
+Topic
+: topic/walleye-board
+
+Notes
+: Proven on a one-off image (see the earlier proof); the composed base has not read it yet (decision 2026-12-01-bringup-on-the-composed-base), so not known yet.
 
 Updated
-: 2026-11-18
+: 2026-12-01
 
 
 ### Row 16
@@ -386,7 +395,7 @@ Step id
 : shell-on-console
 
 Status
-: done
+: unknown
 
 Proof
 : tests/host/mainline-shell-read.sh
@@ -394,11 +403,14 @@ Proof
 Run
 : walleye-z6-tried
 
-Proven on
-: z6
+Topic
+: topic/walleye-board
+
+Notes
+: Proven on a one-off image (see the earlier proof); the composed base has not read it yet (decision 2026-12-01-bringup-on-the-composed-base), so not known yet.
 
 Updated
-: 2026-11-18
+: 2026-12-01
 
 
 ### Row 18
@@ -434,7 +446,7 @@ Step id
 : dmesg-clean
 
 Status
-: done
+: unknown
 
 Proof
 : tests/host/dmesg-clean-check.sh
@@ -442,11 +454,14 @@ Proof
 Run
 : walleye-z7-tried
 
-Proven on
-: z7
+Topic
+: topic/walleye-board
+
+Notes
+: Proven on a one-off image (see the earlier proof); the composed base has not read it yet (decision 2026-12-01-bringup-on-the-composed-base), so not known yet.
 
 Updated
-: 2026-11-18
+: 2026-12-01
 
 
 ### Row 20
@@ -458,7 +473,7 @@ Step id
 : pmic-bound
 
 Status
-: done
+: unknown
 
 Proof
 : pmic-bound
@@ -466,14 +481,14 @@ Proof
 Run
 : research walleye-pmic-wdt-v1-try-result
 
-Proven on
-: boot-wdt1-a.img (images-wdt1-sysfsless) sha256 9dfea09637a813fa677449780ac475a3b859e81135a056fadd8811dadc2f40b4
+Topic
+: topic/pmic-wdt-wake-in-suspend
 
 Notes
-: The PMIC and its watchdog bind on mainline (pm8916-wdt gen2: pmic=watchdog1 soc=watchdog0), S2 type 0x7 read back, the stop on reboot leaves S2 off.
+: Earlier proof was on a one-off image; not run on the composed base (decision 2026-12-01-bringup-on-the-composed-base), so not known yet. The topic is on proven/1 and in the composed boot, but no check there reads the PMIC or watchdog yet.
 
 Updated
-: 2026-11-19
+: 2026-12-01
 
 
 ### Row 21
@@ -539,7 +554,7 @@ Step id
 : storage-readonly
 
 Status
-: done
+: unknown
 
 Proof
 : ufs-matched-image-on-the-pixel-2
@@ -547,14 +562,14 @@ Proof
 Run
 : walleye-ufs-try-2-run-10-unpinned-ramp-passes-at-hs-gear3
 
-Proven on
-: ufs-match image sha256 461077869fb2
+Topic
+: topic/ufs-match-android
 
 Notes
-: Card read: UFS 3.1.0, 6 disks, GPT hashed equal before and after; unpinned ramp 64 to 2048 MiB read rc=0 at HS_GEAR3, shell answered every poll (run 10)
+: Earlier proof was on a one-off image; not run on the composed base (decision 2026-12-01-bringup-on-the-composed-base), so not known yet. Proven on the ufs-match image (run 10); UFS is not on the proven list.
 
 Updated
-: 2026-11-24
+: 2026-12-01
 
 
 ### Row 24
@@ -566,7 +581,7 @@ Step id
 : usb-network
 
 Status
-: done
+: unknown
 
 Proof
 : tests/host/gadget-up.sh
@@ -574,14 +589,14 @@ Proof
 Run
 : research walleye-z14-tried
 
-Proven on
-: boot-z14.img sha256 c2e616f872328b1a28df9ff37903796579e078a7a7ea2f66195a928beee64238
+Topic
+: topic/walleye-board
 
 Notes
-: ECM usb0 172.16.43.1 pings and telnet answers, 18 s after fastboot; every try since (z21, upstream-dts, L-images, the UFS try) used it.
+: Proven on a one-off image (see the earlier proof); the composed base has not read it yet (decision 2026-12-01-bringup-on-the-composed-base), so not known yet.
 
 Updated
-: 2026-11-19
+: 2026-12-01
 
 
 ### Row 25
@@ -593,7 +608,7 @@ Step id
 : rootfs-boots
 
 Status
-: done
+: unknown
 
 Proof
 : procedures/rootfs-boots-on-the-pixel-2.rs
@@ -601,14 +616,11 @@ Proof
 Run
 : walleye-rootfs-boots-run-6-passed-bootloader-not-reached
 
-Proven on
-: c3373d7199d26a403a7ac9b10c8c95f4dd17f41d358eb59de095efd6bb6c7ba9
-
 Notes
-: run 6: 26 of 26; bootloader way back not reached (forced reboot ran)
+: Earlier proof was on a one-off image; not run on the composed base (decision 2026-12-01-bringup-on-the-composed-base), so not known yet. Its proof ran on a one-off root image with UFS on; the base has UFS off until walleye-ufs-on-the-base-stage-go.
 
 Updated
-: 2026-11-23
+: 2026-12-01
 
 
 ### Row 26
@@ -635,7 +647,7 @@ Step id
 : battery-gauge-reads
 
 Status
-: done
+: unknown
 
 Proof
 : tests/host/fuel-gauge-check.sh
@@ -643,14 +655,14 @@ Proof
 Run
 : research walleye-fg1-tried-capacity-matches
 
-Proven on
-: boot-fg1.img sha256 9f6a7033ae13e532b91874bb90e8a08803172ccfa552bbe6eb53d7f07086b99b
+Topic
+: topic/walleye-fuel-gauge-rfc
 
 Notes
-: pmi8998-fg probes; capacity 99 percent and 4374 mV equal fastboot's 4374 mV.
+: Earlier proof was on a one-off image; not run on the composed base (decision 2026-12-01-bringup-on-the-composed-base), so not known yet. Its topic is not on [lists.proven]; the checks are walleye-charger-fg-checks-on-the-base.
 
 Updated
-: 2026-11-19
+: 2026-12-01
 
 
 ### Row 28
@@ -782,19 +794,22 @@ Status
 : done
 
 Proof
-: procedures/display-stripes-on-the-pixel-2.rs
+: touch-guided-on-the-pixel-2
 
 Run
-: research walleye-display-l7-looks-seen (lab PR 592, 594, 595)
+: research walleye-touch-guided-run-21-proven
+
+Topic
+: topic/walleye-panel-s6e3fa5
 
 Proven on
-: boot-l7.img sha256 643d1f83c6aea4ecb2d08e95aebc7fb2694d86c5c021e8463dc902eff5b9e711
+: proven/1
 
 Notes
-: The author saw the kernel log and four held vertical stripes on the glass, 2026-11-19, 'they look perfect'. The modules are loaded by the procedure in a hand-picked order; the display at boot in any order is not done (B2: items walleye-display-b2-dsi-clock-warning, walleye-display-dts-any-order).
+: The panel showed the guided test's asks and marks on the composed base (run 21); the author saw them and said the words are too small, a separate item.
 
 Updated
-: 2026-11-19
+: 2026-12-01
 
 
 ### Row 36
@@ -809,19 +824,19 @@ Status
 : done
 
 Proof
-: tests/attended/touch-try.rs
+: touch-guided-on-the-pixel-2
 
 Run
-: research walleye-z21-touch-events-pass (lab PR 485)
+: research walleye-touch-guided-run-31-words-drawn-five-asks-pass
 
 Proven on
-: boot-z21.img sha256 bdc0a89179d2d7fdb75e729515fcaadb9a501d4c6fdb835dc1fc3cff4639c7ff
+: proven/2
 
 Notes
-: Synaptics S3708AR probed; 3593 EV_ABS events read while the author swiped. No UI uses it yet.
+: guided test with drawn words, five asks pass on the author's touches (run 31); run 21 proved it on proven/1's base
 
 Updated
-: 2026-11-19
+: 2026-12-02
 
 
 ### Row 37
@@ -4517,7 +4532,7 @@ Notes
 : Not known yet: linux-phone-oco/surya-lab does not claim this step.
 
 Updated
-: 2026-12-01
+: 2026-12-03
 
 
 ### Row 231
@@ -4535,7 +4550,7 @@ Notes
 : Not known yet: linux-phone-oco/surya-lab does not claim this step.
 
 Updated
-: 2026-12-01
+: 2026-12-03
 
 
 ### Row 232
@@ -4553,4 +4568,4 @@ Notes
 : Not known yet: linux-phone-oco/surya-lab does not claim this step.
 
 Updated
-: 2026-12-01
+: 2026-12-03
