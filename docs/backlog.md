@@ -12974,7 +12974,7 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
 : Opened 2026-12-02 from research agents-route-around-the-model and decision 2026-12-02-ask-the-model-raise-the-gap (grenudi/ideal-agent): walleye's osfact-alpine/debian-profile.sh re-read parts' TOML with grep and sed because no command answers what a composition writes; osfact's lib (part, tree, compose, initsys) is public but nothing tells a test it may use it. Next: a command such as osfact show --device --distro --with (JSON) over compose, and the README's map saying how a test depends on osfact at the pinned tag.
