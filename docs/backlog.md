@@ -13650,8 +13650,17 @@ Note
 Opened
 : 2026-12-03
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : osfact's own test, failing first: a pack whose index gains a newer release of a part's package still installs the pinned version and is byte-equal to the earlier pack; the pinned versions are written into the root's composition
+
+Rank
+: 12
 
 About
 : osfact-boot-and-pack
