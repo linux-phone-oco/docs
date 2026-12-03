@@ -14158,3 +14158,47 @@ Rank
 
 About
 : test-layer
+
+
+<a id="device-manifest-takes-an-image-s-brought-up-part"></a>
+### The device manifest takes an image's brought-up part as a declared [images.NAME] key instead of refusing it
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's builder 2026-12-03 (google-walleye-lab #1864): the manifest refuses an unknown [images.NAME] key, so the brought-up part lives aside in tests/host/proven-images.toml. Raised by walleye's coordinator.
+
+Opened
+: 2026-12-03
+
+Proof
+: lpoco-lab's schema test, failing first: [images.proven-4] with its unproven part's key is read; an unknown key elsewhere is still refused
+
+About
+: bringup-on-the-composed-base
+
+
+<a id="rhizoid-assemble-carries-sibling-board-topic-resolutions"></a>
+### rhizoid assemble carries a resolution for sibling board topics that change neighbouring lines of one board file
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's builder 2026-12-03 (google-walleye-lab #1864): topic/walleye-ufs had to be remade and force-pushed (old tip archive/walleye-ufs-154117b633db) because it met the panel and touch topics in the board file; topic/walleye-nfc and topic/walleye-modem both append at its end and will meet it. For rhizoid's lane. Raised by walleye's coordinator.
+
+Opened
+: 2026-12-03
+
+Proof
+: rhizoid's test, failing first: two topics appending at the same board file's end assemble with the recorded resolution, without a force-pushed topic
+
+About
+: bringup-on-the-composed-base
