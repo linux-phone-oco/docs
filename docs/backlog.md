@@ -13944,3 +13944,25 @@ Rank
 
 About
 : typed-system-relations
+
+
+<a id="lpoco-health-service-reads-crashed-in-rc-status"></a>
+### rc-status reads the lpoco-health service as crashed after its one report on an OpenRC root
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's keeper runs 32 and 34 (google-walleye-lab #1821, #1857): the report is written and read, yet rc-status says crashed - why is not known yet (a oneshot declared as a daemon, or its pidfile). Raised by walleye's coordinator.
+
+Opened
+: 2026-12-03
+
+Proof
+: lpoco-health's own test on an OpenRC root: after the report is written, rc-status shows the service started or stopped as declared (a oneshot), never crashed
+
+About
+: bringup-on-the-composed-base
