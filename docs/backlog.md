@@ -13499,10 +13499,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Left by lab-tools #727 (osfact-device-proven-composition): a typo in distribution drops its table silently, so the device's proven runs vanish without a word.
+: Done in lab-tools #761, read back from main: osfact/tests/composition_distribution_known.rs passes - a fixture device.toml with [[composition]] distribution = "debain" fails osfact check --device naming debain and alpine, archlinux, debian, fedora. Known = the distributions osfact carries (distro::carried(), from the folder) and the one --distro gives (decision 2026-12-03, about typed-system-relations). Left open, not filed: pack and compose still drop a mistyped table silently when check is not run first.
 
 Opened
 : 2026-12-02
@@ -13910,6 +13910,34 @@ Proof
 
 Rank
 : 14
+
+About
+: typed-system-relations
+
+
+<a id="osfact-pack-refuses-unknown-distribution-table"></a>
+### osfact pack and compose refuse a device's [[composition]] of a distribution osfact does not know, as check does
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by lab-tools #761 (osfact-composition-unknown-distribution-refused): check --device refuses the table, but pack and compose still keep only the table of the image's distribution and drop a mistyped one without a word when check was not run first. Next: pack::declared_parts asks relations::composed_distributions (the image's own distribution as the one given) before it filters. Also open there: check takes one --distro, so a device with tables of two distributions of its own cannot pass - no such device yet.
+
+Opened
+: 2026-12-03
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: an osfact test: pack and compose from a fixture device.toml with [[composition]] distribution = debain are refused naming debain and the known distributions
 
 About
 : typed-system-relations

@@ -10458,3 +10458,24 @@ Rejected
 
 About
 : kernel-assemble-record-check-reads-every-base
+
+---
+
+
+<a id="2026-12-03-osfact-check-refuses-a-composition-of-an-unknown"></a>
+### osfact check refuses a composition of an unknown distribution
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-03
+
+Done
+: Built item osfact-composition-unknown-distribution-refused: the proof test (osfact/tests/composition_distribution_known.rs, from a device.toml, running the command) seen failing, then green; relations::composed_distributions, distro::carried() from a build script, lpoco-layer asking it; reviewed by the programmer subagent (its findings 1, 3 and 5 fixed); lab-tools #761 landed and read back from main.
+
+Considered
+: Review finding 4 (a declaration with a built-tree problem and an unknown distribution reports only the first) left: the second check reads the declaration again, so reporting both would repeat a parse refusal.
+
+About
+: osfact-composition-unknown-distribution-refused

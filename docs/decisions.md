@@ -5037,3 +5037,28 @@ Rejected
 
 About
 : bringup-on-the-composed-base
+
+
+<a id="2026-12-03-osfact-check-device-knows-the-distributions"></a>
+### 2026-12-03-osfact-check-device-knows-the-distributions
+
+Brief
+: osfact check --device knows the distributions osfact carries (compiled in from its folder) and the one --distro gives; a composition of any other is refused
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-03
+
+Decision
+: The distributions `osfact check --device` knows are the ones osfact carries - every osfact/distributions/NAME/distribution.toml, compiled in from the folder by osfact's build script and asked as `osfact::distro::carried()` - and the one given with --distro. A [[composition]] of any other distribution is refused, naming it and the known ones. lpoco-layer asks `carried()` too, instead of its own list of the four files, and refuses two carried distributions of one package format.
+
+Why
+: `check --device FILE` is run with the declaration alone, so the known names cannot come from a path it is not given; pack matches a table by the [distro] name, and check uses the same name. osfact's source may name no distribution (osfact/tests/no_names_in_source.rs), so the list is derived from the folder, not typed: a distribution added there is carried. lab-tools #761.
+
+Rejected
+: A typed list of include_str! lines in osfact's source (as lpoco-layer had): it names distributions in the source, which the seam check refuses, and is a second list to keep. A --distributions DIR flag: one more thing every caller must pass, and check --device alone would still know nothing. Reading the folders beside the --distro file: nothing to read when only --device is given. The include_dir crate: a new dependency for four files. Refusing at pack and compose too: the item names check; left open (a mistyped table still drops silently when check is not run first). Not solved: a device with tables of two distributions of its own cannot pass, since check takes one --distro - no such device exists yet.
+
+About
+: typed-system-relations
