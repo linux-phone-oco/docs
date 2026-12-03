@@ -3711,3 +3711,32 @@ Sources
 
 About
 : lpoco-lab-screen-snapshot
+
+
+<a id="phone-screen-capture-over-usb-with-video"></a>
+### phone-screen-capture-over-usb-with-video
+
+Brief
+: Phone screen over USB: fb0 snapshot now, video as repeated fb0 frames encoded on the host (about 3-4 raw frames/s over USB 2, more compressed); a capture never proves the panel lights
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-03
+
+Question
+: Can we capture the phone's screen contents over USB at our current stage, how best, and what does recording video from the framebuffer cost?
+
+Found
+: Three levels, simplest first. (1) The framebuffer: the msm DRM driver's fbdev emulation gives /dev/fb0 (the tty1 console draws there); over the USB network, ssh phone cat /dev/fb0, its format from /sys/class/graphics/fb0 (virtual_size, stride, bits_per_pixel), converted to PNG on the host - about 8 MB a 1080x1920 frame raw, far less compressed (a console is mostly black). Works for the boot console, kmscon and test screenshots; once a graphical session takes the display (DRM master), fb0 no longer shows what is scanned out. (2) DRM: ffmpeg -f kmsgrab (root) reads the plane being scanned out whoever drew it; on Qualcomm a compositor's buffers are usually UBWC-compressed, which kmsgrab hands back undecoded - not known yet on walleye. (3) The compositor: wlroots screencopy (grim, wf-recorder) once Phosh or Sway runs - what Android's screenrecord and scrcpy are to Android. Streaming: encode on the phone and send over usb0 (ffmpeg | ssh, or RTP to ffplay); software encoding at reduced resolution suits the SD835; venus hardware encoding on msm8998 in mainline is not known yet; a UVC gadget function would make the phone a webcam to the host. LIMIT: a capture shows what was drawn, not that the panel lights it - a panel, backlight or DSI fault still captures perfectly - so eyes or a camera stay the proof for the glass. Not yet checked on walleye: that /dev/fb0 exists on proven/3 (the console on tty1 suggests fbdev emulation is on).
+VIDEO FROM THE FRAMEBUFFER, its cost (2026-12-03, the author's addition): the snapshot's reader repeated - read /dev/fb0 at an interval for a duration, the host encodes the frames to a video (ffmpeg is on the lab host, /usr/bin/ffmpeg; a pinned encoder for CI is not settled) and saves it beside the run's results. A raw 1080x1920x32 frame is about 8.3 MB; USB 2.0 high-speed gives about 30-35 MB/s in practice, so raw frames reach about 3-4 per second; compressed on the phone (a console is mostly black) far more, at phone CPU cost - the rate actually reached on walleye is not known yet. What it adds beyond the snapshot: the frame loop and its timing (a frame's moment, frames dropped when the link is slower than the interval), a stop (duration, or the run's end), the encoder on the host and its test, and its own proof on the phone (a recording of a boot or a console change). Not large, but a second piece with its own measure and proof: as a second row right behind the snapshot it keeps the snapshot small and lands it first, and the video reuses the snapshot's reader and format.
+
+Sources
+: openqa-docs
+
+About
+: lpoco-lab-screen-snapshot
+
+Supersedes
+: phone-screen-capture-over-usb
