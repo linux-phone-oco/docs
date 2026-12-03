@@ -14026,6 +14026,9 @@ Note
 Opened
 : 2026-12-03
 
+Waits
+: grenudi/rust-ide-one's item kernel-checks-in-the-table landing rust-ide-check (its note: starts after it)
+
 Needs
 : build
 
@@ -14034,6 +14037,9 @@ Device
 
 Proof
 : a lab-tools test that the verb exits non-zero on a fixture series with a new warning and zero on a clean one, and prints which tools ran
+
+Rank
+: 14
 
 
 <a id="rust-ide-compdb-in-kernel-builds"></a>
@@ -14059,6 +14065,9 @@ Device
 
 Proof
 : a lab-tools test that a built kernel's worktree has the database and clangd answers references from it (rust-ide-one tests/kernel.rs)
+
+Rank
+: 14
 
 
 <a id="lpoco-lab-screen-snapshot"></a>
