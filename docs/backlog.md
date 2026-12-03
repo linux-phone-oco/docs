@@ -13679,10 +13679,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Found by lab-tools #745 (osfact verify --root, 2026-12-03). osfact leaves a Debian (systemd) root's etc/machine-id empty. machine-id(5): an empty file is not a first boot, so systemd does not apply presets at boot, and 50-osfact.preset alone switches nothing on; a unit runs only where its package's own script enabled it, and osfact verify fails a unit disabled in such a root. Ways to weigh, and record the choice with the one rejected: (a) write etc/machine-id as "uninitialized" (systemd 247+ treats it as first boot) or leave it absent; (b) apply the preset at build (systemctl --root ROOT preset-all). Kin: osfact-machine-id-absent-for-openrc (the Alpine side). Not known yet: verify on a Debian root osfact itself built - the lab host has no mmdebstrap (not in nixpkgs), so the fixture is a debian:trixie container capture.
+: Done by lab-tools #757 (main 3d97f9ab), decision 2026-12-03-osfact-switches-its-composed-units-on-at-build on research debian-first-boot-preset-switches-on-more-than-ours. The build applies the image's preset to the units the composition names and no other (systemctl --root TREE preset --preset-mode=enable-only UNIT...), then asks each to be on (is-enabled) and stops when one is not; the machine id stays empty. The host's systemctl is asked for before the install; an init osfact has no adapter for is refused when the profile is read. Proof: osfact tests/verify_root.rs, the_build_switches_on_the_composed_units_and_no_other_in_a_root_past_its_first_boot (failing first: the adapter had no such step) and tests/rootfs_deb.rs, a_dry_run_applies_the_images_preset_to_its_units_after_writing_it; osfact verify --root passes rmtfs as "systemctl says enabled". Not known yet: the step on a Debian root osfact built from a composition - item osfact-deb-root-with-services-built-and-verified-on-ci.
 
 Opened
 : 2026-12-03
@@ -13876,3 +13876,31 @@ Rank
 
 About
 : osfact-boot-and-pack
+
+
+<a id="osfact-deb-root-with-services-built-and-verified-on-ci"></a>
+### CI builds a Debian root from a composition with a service, and osfact verify --root passes on it
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by osfact-systemd-root-first-boot-applies-presets (lab-tools #757): the build step that applies the image's preset was proven on a debian:trixie container capture and in a dry run, never on a root osfact built - the lab host has no mmdebstrap, and CI's real deb build is of the shipped distribution alone, which composes no service and so has no preset file. Next: CI's real build (osfact/tests/rootfs_deb.rs, the ignored one, or a second one beside it) builds a Debian root from a composition with at least one service, twice the same bytes, and osfact verify --root passes on it.
+
+Opened
+: 2026-12-03
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools CI: a real osfact deb build from a composition with a service comes out the same bytes twice and osfact verify --root passes each composed service as enabled
+
+About
+: typed-system-relations

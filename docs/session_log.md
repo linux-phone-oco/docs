@@ -10410,3 +10410,27 @@ Rejected
 
 About
 : osfact-check-sees-a-distribution-gap
+
+---
+
+
+<a id="2026-12-03-osfact-switches-composed-units-on-at-build"></a>
+### osfact switches its composed systemd units on at build
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-03
+
+Done
+: Took the first ready lab-tools item, osfact-systemd-root-first-boot-applies-presets. Looked around: machine-id(5) and systemd's Building Images Safely; measured in a debian:trixie container what a first-boot preset would change (18 units Debian leaves off; output kept in research/typed-system-relations/2026-12-03/debian-trixie-first-boot-preset-all.txt). Built in osfact (lab-tools #757): the init adapter says the commands that switch the composed units on at build (InitSystem::switch_on_at_build - systemd: preset enable-only on the named units, then is-enabled of each; OpenRC: none), the root build runs them after the profile's files are written and asks for the host's systemctl before the install, and distro::read refuses an init without an adapter. Tests first, failing; fmt, clippy and the workspace's tests pass; reviewed by the programmer subagent, whose findings changed the change: the build's own is-enabled question, the early ask for systemctl, the unknown init refused at read, and a test that proves "no other" with a unit and an earlier preset of its own. CI's Debian-root job failed once on a mirror timeout (curl 28, mirrors.edge.kernel.org) and passed on its re-run.
+
+Considered
+: Running the root's own systemctl in a chroot under the emulator instead of the host's with --root; moving the fixture helpers of tests/verify_root.rs into tests/common (left: the new test sits in that file).
+
+Rejected
+: A machine id absent or "uninitialized", and preset-all at build: both switch on what Debian leaves off (the decision says it whole).
+
+About
+: typed-system-relations

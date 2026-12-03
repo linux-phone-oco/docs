@@ -1,0 +1,143 @@
+== systemd 257.13-1~deb13u1
+== machine-id: [291ebe4c2f624aed99528750688c48ea]
+== presets
+ls: cannot access '/etc/systemd/system-preset': No such file or directory
+/usr/lib/systemd/system-preset:
+90-systemd.preset
+enable remote-fs.target
+enable remote-cryptsetup.target
+enable machines.target
+enable getty@.service
+enable systemd-boot-update.service
+enable systemd-confext.service
+enable systemd-homed.service
+enable systemd-homed-activate.service
+enable systemd-journald-audit.socket
+enable systemd-mountfsd.socket
+enable systemd-network-generator.service
+enable systemd-networkd.service
+enable systemd-networkd-wait-online.service
+enable systemd-nsresourced.socket
+enable systemd-pstore.service
+enable systemd-resolved.service
+enable systemd-sysext.service
+enable systemd-timesyncd.service
+enable systemd-userdbd.socket
+disable console-getty.service
+disable debug-shell.service
+disable exit.target
+disable halt.target
+disable kexec.target
+disable poweroff.target
+enable reboot.target
+disable rescue.target
+disable proc-sys-fs-binfmt_misc.mount
+disable syslog.socket
+disable systemd-boot-check-no-failures.service
+disable systemd-journal-gatewayd.*
+disable systemd-journal-remote.*
+disable systemd-journal-upload.*
+disable systemd-time-wait-sync.service
+== our three before
+ModemManager.service                         enabled  enabled
+rmtfs.service                                enabled  enabled
+tqftpserv.service                            enabled  enabled
+Failed to preset unit: Unit /usr/lib/systemd/system/cryptdisks-early.service is masked
+Failed to preset unit: Unit /usr/lib/systemd/system/cryptdisks.service is masked
+Failed to preset unit: Unit /usr/lib/systemd/system/hwclock.service is masked
+Failed to preset unit: Unit /usr/lib/systemd/system/x11-common.service is masked
+Created symlink '/etc/systemd/system/ctrl-alt-del.target' → '/usr/lib/systemd/system/reboot.target'.
+Created symlink '/etc/systemd/system/local-fs.target.wants/run-lock.mount' → '/usr/lib/systemd/system/run-lock.mount'.
+Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-confext.service' → '/usr/lib/systemd/system/systemd-confext.service'.
+Created symlink '/etc/systemd/system/sockets.target.wants/systemd-journald-audit.socket' → '/usr/lib/systemd/system/systemd-journald-audit.socket'.
+Created symlink '/etc/systemd/system/systemd-journald.service.wants/systemd-journald-audit.socket' → '/usr/lib/systemd/system/systemd-journald-audit.socket'.
+Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-network-generator.service' → '/usr/lib/systemd/system/systemd-network-generator.service'.
+Created symlink '/etc/systemd/system/network-online.target.wants/systemd-networkd-wait-online.service' → '/usr/lib/systemd/system/systemd-networkd-wait-online.service'.
+Created symlink '/etc/systemd/system/dbus-org.freedesktop.network1.service' → '/usr/lib/systemd/system/systemd-networkd.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/systemd-networkd.service' → '/usr/lib/systemd/system/systemd-networkd.service'.
+Created symlink '/etc/systemd/system/sockets.target.wants/systemd-networkd.socket' → '/usr/lib/systemd/system/systemd-networkd.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/systemd-pcrextend.socket' → '/usr/lib/systemd/system/systemd-pcrextend.socket'.
+Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-pcrlock-file-system.service' → '/usr/lib/systemd/system/systemd-pcrlock-file-system.service'.
+Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-pcrlock-firmware-code.service' → '/usr/lib/systemd/system/systemd-pcrlock-firmware-code.service'.
+Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-pcrlock-firmware-config.service' → '/usr/lib/systemd/system/systemd-pcrlock-firmware-config.service'.
+Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-pcrlock-machine-id.service' → '/usr/lib/systemd/system/systemd-pcrlock-machine-id.service'.
+Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-pcrlock-make-policy.service' → '/usr/lib/systemd/system/systemd-pcrlock-make-policy.service'.
+Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-pcrlock-secureboot-authority.service' → '/usr/lib/systemd/system/systemd-pcrlock-secureboot-authority.service'.
+Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-pcrlock-secureboot-policy.service' → '/usr/lib/systemd/system/systemd-pcrlock-secureboot-policy.service'.
+Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-sysext.service' → '/usr/lib/systemd/system/systemd-sysext.service'.
+Created symlink '/etc/systemd/system/sockets.target.wants/systemd-sysext.socket' → '/usr/lib/systemd/system/systemd-sysext.socket'.
+Unit /usr/lib/systemd/system/cryptdisks-early.service is masked, ignoring.
+Unit /usr/lib/systemd/system/cryptdisks.service is masked, ignoring.
+Unit /usr/lib/systemd/system/hwclock.service is masked, ignoring.
+Unit /usr/lib/systemd/system/x11-common.service is masked, ignoring.
+Created symlink '/etc/systemd/system/sockets.target.wants/ssh.socket' → '/usr/lib/systemd/system/ssh.socket'.
+== diff enable-only
+21a22
+> dbus-org.freedesktop.network1.service        alias    -
+89c90
+< reboot.target                                disabled enabled
+---
+> reboot.target                                enabled  enabled
+97c98
+< run-lock.mount                               disabled enabled
+---
+> run-lock.mount                               enabled  enabled
+116c117
+< ssh.socket                                   disabled enabled
+---
+> ssh.socket                                   enabled  enabled
+142c143
+< systemd-confext.service                      disabled enabled
+---
+> systemd-confext.service                      enabled  enabled
+162c163
+< systemd-journald-audit.socket                disabled enabled
+---
+> systemd-journald-audit.socket                enabled  enabled
+175c176
+< systemd-network-generator.service            disabled enabled
+---
+> systemd-network-generator.service            enabled  enabled
+177c178
+< systemd-networkd-wait-online.service         disabled enabled
+---
+> systemd-networkd-wait-online.service         enabled  enabled
+179,181c180,182
+< systemd-networkd.service                     disabled enabled
+< systemd-networkd.socket                      disabled enabled
+< systemd-pcrextend.socket                     disabled enabled
+---
+> systemd-networkd.service                     enabled  enabled
+> systemd-networkd.socket                      enabled  enabled
+> systemd-pcrextend.socket                     enabled  enabled
+185,191c186,192
+< systemd-pcrlock-file-system.service          disabled enabled
+< systemd-pcrlock-firmware-code.service        disabled enabled
+< systemd-pcrlock-firmware-config.service      disabled enabled
+< systemd-pcrlock-machine-id.service           disabled enabled
+< systemd-pcrlock-make-policy.service          disabled enabled
+< systemd-pcrlock-secureboot-authority.service disabled enabled
+< systemd-pcrlock-secureboot-policy.service    disabled enabled
+---
+> systemd-pcrlock-file-system.service          enabled  enabled
+> systemd-pcrlock-firmware-code.service        enabled  enabled
+> systemd-pcrlock-firmware-config.service      enabled  enabled
+> systemd-pcrlock-machine-id.service           enabled  enabled
+> systemd-pcrlock-make-policy.service          enabled  enabled
+> systemd-pcrlock-secureboot-authority.service enabled  enabled
+> systemd-pcrlock-secureboot-policy.service    enabled  enabled
+212,213c213,214
+< systemd-sysext.service                       disabled enabled
+< systemd-sysext.socket                        disabled enabled
+---
+> systemd-sysext.service                       enabled  enabled
+> systemd-sysext.socket                        enabled  enabled
+Failed to preset unit: Unit /usr/lib/systemd/system/cryptdisks-early.service is masked
+Failed to preset unit: Unit /usr/lib/systemd/system/cryptdisks.service is masked
+Failed to preset unit: Unit /usr/lib/systemd/system/hwclock.service is masked
+Failed to preset unit: Unit /usr/lib/systemd/system/x11-common.service is masked
+Unit /usr/lib/systemd/system/cryptdisks-early.service is masked, ignoring.
+Unit /usr/lib/systemd/system/cryptdisks.service is masked, ignoring.
+Unit /usr/lib/systemd/system/hwclock.service is masked, ignoring.
+Unit /usr/lib/systemd/system/x11-common.service is masked, ignoring.
+== diff full vs enable-only

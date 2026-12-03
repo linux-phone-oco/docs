@@ -4984,3 +4984,31 @@ Rejected
 
 About
 : osfact-root-deb
+
+
+<a id="2026-12-03-osfact-switches-its-composed-units-on-at-build"></a>
+### 2026-12-03-osfact-switches-its-composed-units-on-at-build
+
+Brief
+: osfact applies its preset to the composed units alone at build (systemctl --root preset, enable-only); the machine id stays empty, no first boot
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-03
+
+Decision
+: A root osfact builds for an init that switches units on by preset (systemd) keeps its machine id as the distribution says (Debian: empty, so its boot is not a first boot), and the build itself applies the image's preset to the units the composition names and no other, with the init's own tool on the tree: systemctl --root TREE preset --preset-mode=enable-only UNIT... The init adapter says the command (osfact::initsys, switch_on_at_build); OpenRC, whose links in the root already do it, has none. A build with composed services on a host without systemctl fails, naming it.
+
+Why
+: An empty machine id is not a first boot (machine-id(5), rule 4), so 50-osfact.preset alone switched nothing on (found by osfact verify --root, lab-tools #745). Measured in a debian:trixie container: a first-boot preset of everything also switches on 18 units Debian leaves off, among them systemd-networkd beside ifupdown and ssh.socket beside ssh.service; the preset applied to our three units alone brought back only the link taken away. Debian's own packages enable their units at install and Debian applies no preset at boot: the image's units follow the distribution's way, and what the composition says is in the root at build, where osfact verify can read it as enabled.
+
+Rejected
+: (a) etc/machine-id absent or "uninitialized" (systemd's Building Images Safely, mkosi): the first boot presets every unit, the distribution's own choices over - 18 more units on Debian 13 - and what runs is known only after a boot. (b) systemctl --root preset-all at build: the same 18 units, at build. Links written by osfact's own code from each unit's [Install] section: systemd's logic retyped beside its tool. The root's own systemctl run in a chroot under the emulator: nearer the root's systemd version, but one more emulated run for a tool whose --root form reads only files; taken up if a version difference ever shows.
+
+About
+: typed-system-relations
+
+Research
+: debian-first-boot-preset-switches-on-more-than-ours
