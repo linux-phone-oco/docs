@@ -5062,3 +5062,31 @@ Rejected
 
 About
 : typed-system-relations
+
+
+<a id="2026-12-03-lpoco-health-s-openrc-service-is-a-oneshot"></a>
+### 2026-12-03-lpoco-health-s-openrc-service-is-a-oneshot
+
+Brief
+: lpoco-health's OpenRC service is a oneshot: started in the background by its own start(), no daemon for OpenRC to watch, so it reads started after its run, never crashed
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-03
+
+Decision
+: lpoco-health's OpenRC service is a oneshot: start() backgrounds `lpoco-health after-boot` itself and writes the pidfile, so OpenRC is given no daemon to watch; the service reads started once this boot's wait was started and stays so after the run, and stopped after stop. Its own stop() ends a wait still running (start-stop-daemon --stop by the pidfile, only if that process is still /usr/bin/lpoco-health, waiting up to 5 s for it to be gone). Whether the run was made and what it found is the report's to say, not the service state's.
+
+Why
+: walleye's keeper runs 32 and 34 (google-walleye-lab #1821, #1857) read crashed in rc-status although the report was written. start-stop-daemon(8) says a daemon it started in a service and that is gone marks the service crashed; reproduced in an Alpine 3.24 container (research openrc-oneshot-reads-crashed-under-start-stop-daemon). Proven on a real OpenRC by health/tests/openrc_after_boot_state.rs (lab-tools #763, CI job health-openrc).
+
+Rejected
+: Keeping start-stop-daemon's start and calling it with RC_SVCNAME unset, so it records nothing: rests on how it finds its service, which its manual does not state. Marking the service stopped from the process when the run ends (a wrapper calling rc-service): a service that changes its own state from inside, and a second program to keep. A start() that waits the 120 s itself: holds up the boot's remaining services. `lpoco-health after-boot` detaching and writing its pidfile itself: fork handling in Rust for what one shell line does; kept open if the pidfile's pid is ever seen given to another lpoco-health (it stays after the run). supervise-daemon: restarts what ends, the opposite of once. Shown stopped after the run, as systemd shows its oneshot inactive: OpenRC has no state a service enters by itself without one of the above.
+
+About
+: lpoco-health-service-reads-crashed-in-rc-status
+
+Research
+: openrc-oneshot-reads-crashed-under-start-stop-daemon

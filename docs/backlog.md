@@ -13953,10 +13953,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: From walleye's keeper runs 32 and 34 (google-walleye-lab #1821, #1857): the report is written and read, yet rc-status says crashed - why is not known yet (a oneshot declared as a daemon, or its pidfile). Raised by walleye's coordinator.
+: Landed lab-tools #763: health/suite/lpoco-health.initd is a oneshot - start backgrounds `lpoco-health after-boot` itself (no start-stop-daemon start, so OpenRC watches no daemon), its own stop ends a wait still running by the pidfile and waits for it to be gone. Cause: start-stop-daemon(8) of OpenRC 0.63.2 - a daemon it started and that is gone marks the service crashed; the old default stop also did nothing (no command or pidfile set). After the report the service reads started; after stop, stopped. Proof health/tests/openrc_after_boot_state.rs on a real OpenRC (Alpine 3.24 container), seen failing on the old script, passing in CI job health-openrc on #763. Takes effect on a phone with the next lpoco-health release in its root; not yet seen on walleye itself - its keeper's next run on a root with that release shows it.
 
 Opened
 : 2026-12-03
