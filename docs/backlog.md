@@ -14175,8 +14175,17 @@ Note
 Opened
 : 2026-12-03
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : lpoco-lab's schema test, failing first: [images.proven-4] with its unproven part's key is read; an unknown key elsewhere is still refused
+
+Rank
+: 13
 
 About
 : bringup-on-the-composed-base
@@ -14197,8 +14206,14 @@ Note
 Opened
 : 2026-12-03
 
+Waits
+: rhizoid's lane (git-rhizoid/rhizoid, the rhizoid coordinator): assemble is rhizoid's, not a lab-tools builder's
+
 Proof
 : rhizoid's test, failing first: two topics appending at the same board file's end assemble with the recorded resolution, without a force-pushed topic
+
+Rank
+: 13
 
 About
 : bringup-on-the-composed-base
