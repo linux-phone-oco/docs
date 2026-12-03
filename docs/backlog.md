@@ -14226,3 +14226,25 @@ Rank
 
 About
 : bringup-on-the-composed-base
+
+
+<a id="lpoco-health-settle-declared-by-the-device"></a>
+### A device declares lpoco-health's after-boot settle in a form every base reads (not etc/conf.d, OpenRC-only)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's builder 2026-12-04 (google-walleye-lab #1872, research walleye-suite-reports-late-by-the-services-120-s-settle): the 120 s default settle from ~30 s uptime makes every composed root report at ~150 s; a 30 s settle reports at ~82 s. The only knob today is etc/conf.d/lpoco-health, which osfact refuses for Debian. Raised by walleye's coordinator; not urgent for walleye's UFS step 2 (walleye-ram-boot-held-by-a-host-lease removes the 180 s race).
+
+Opened
+: 2026-12-03
+
+Proof
+: lpoco-health's test, failing first: a device's declared settle (e.g. in health.env or the part's data) is used on an OpenRC and a systemd root; osfact check with distributions/debian accepts the part
+
+About
+: bringup-on-the-composed-base
