@@ -5146,3 +5146,9 @@ About
 
 Research
 : phone-screen-capture-over-usb-with-video
+
+Amends
+: 2026-12-03-agents-read-the-phone-s-screen-by-a-framebuffer-snapshot
+
+Tracked by
+: lpoco-lab-screen-video
