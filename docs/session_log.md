@@ -10386,3 +10386,27 @@ Rejected
 
 About
 : osfact-check-sees-a-distribution-gap
+
+---
+
+
+<a id="2026-12-03-osfact-check-index-the-package-half-of-the"></a>
+### osfact check --index: the package half of the distribution gap
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-03
+
+Done
+: lab-tools #755: pkgformat index_names for deb and apk, pkgformat::Index, compose::not_in_index, check --index FILES; tests/index_holds.rs seen failing first (no Index, no not_in_index), then passing, the ignored one against trixie's real indexes too; CI's osfact-deb job runs it. Review by the programmer subagent: no blocking finding; taken from it - an empty --index list is refused, an index that does not read is one more refusal beside what composing found, tests for a service's init package, the apk side and one refusal per name. land refused twice before the merge: a commit title of 102 characters, then the PR title made from the branch name (two commits) and the two captured indexes not covered by REUSE.toml.
+
+Considered
+: Where the index comes from, the fixture's size and what --built means: decision 2026-12-03-check-reads-the-indexes-it-is-given.
+
+Rejected
+: A names-only cut of trixie's main index as the fixture; fetching at check.
+
+About
+: osfact-check-sees-a-distribution-gap

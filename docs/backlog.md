@@ -12921,10 +12921,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: File half done 2026-12-03 (lab-tools #753, osfact 0.35.0): osfact/tests/init_reads.rs the_debian_gap_is_refused_naming_the_file_only_openrc_reads passes un-ignored; decision 2026-12-03-an-init-s-read-paths-are-the-folders-it-alone (etc/init.d is not refused). Left: the package half - a neutral name the distribution's index does not hold (neard in trixie) refused when the index is given. Not known yet, to decide before building: where the index comes from (a file given to check, or fetched from every repository the distribution names, ours included); osfact has no way to take packages from --built (it holds kernel, ramdisk and dtb), our .debs come by our repository, so the proof's '--built' needs rewording; the test's fixture is a captured index (trixie's Packages for arm64 is tens of MB - a captured part cannot show a name absent). Walleye: its lab's osfact check with distributions/debian now refuses lab/usb-access (etc/conf.d/dnsmasq) - the lane's to make neutral. Decision 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure; points 1a and 1c of 2026-12-02-system-relations-are-osfact-s-typed-model.
+: Done 2026-12-03. File half: lab-tools #753 (osfact 0.35.0), decision 2026-12-03-an-init-s-read-paths-are-the-folders-it-alone. Package half: lab-tools #755, osfact check --distro FILE --index FILES; proof osfact/tests/index_holds.rs neard_is_refused_in_trixie_when_its_indexes_are_given (reads trixie's main and non-free-firmware arm64 indexes from the archive: neard alone refused, qrtr-tools and the distribution's own packages held; ignored locally, passed 2026-12-03 on the lab host and in CI's osfact-deb job) and seven tests on whole captured indexes. Decision 2026-12-03-check-reads-the-indexes-it-is-given (given, never fetched; the proof's '--built' is our repository's index as one more file). For the walleye lane, in its own base: its lab's osfact check with distributions/debian can now be given trixie's indexes and ours; lab/usb-access (etc/conf.d/dnsmasq) is still the lane's to make neutral.
 
 Opened
 : 2026-12-02
