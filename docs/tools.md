@@ -19,3 +19,22 @@ Owner
 
 About
 : os-factory: a device's installable image and its install command, from a device declaration, a distro profile and the parts; a Rust crate and command in lab-tools/osfact
+
+
+<a id="rust-ide-one"></a>
+### rust-ide-one
+
+Project
+: grenudi/rust-ide-one
+
+Models
+: A Rust workspace's symbols, their references and definitions, types and diagnostics, as rust-analyzer knows them (one rust-analyzer per worktree, reading one settings file); rename as a workspace edit. Relations: a reference belongs to the symbol it refers to - two functions named read are two symbols; a diagnostic belongs to a file and a line
+
+Ask
+: The plugin rust-ide-one (/plugin marketplace add grenudi/rust-ide-one, then /plugin install rust-ide-one --marketplace grenudi/rust-ide-one): its MCP server `rust` answers tools/list (rename_symbol, references, definition, hover, diagnostics, edit_file); ask by position (hover/definition/rename_symbol; `references` by name failed where position worked, 2026-12-03). Claude Code's LSP tool reads the same rust-analyzer. A version: nix eval --raw .#packages.x86_64-linux.rust-analyzer-bare.version in the repository, or `~/.local/share/rust-ide-one/current/bin/rust-ide-analyzer --version`. The row names no version (flake.lock owns them). Not yet seen in a real model session: the lab CLI is not logged in.
+
+Owner
+: builder (rust-ide-one-builder)
+
+About
+: The composed Rust IDE: Zed, rust-analyzer and a bridge so agents rename and find references through rust-analyzer instead of grep; repository grenudi/rust-ide-one

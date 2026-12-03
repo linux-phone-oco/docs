@@ -36,6 +36,10 @@ tad q tools --project linux-phone-oco/lab-tools --format csv | grep -q '^linux-p
 tad q tools --project lab-tools --format csv | grep -q 'probe-t1' || fail "tad q tools --project without the prefix does not return the tool"
 if tad q tools --project lab-tools --format csv | grep -q 'probe-t3'; then fail "tad q tools --project returned another place's tool"; fi
 tad q tools --format csv | grep -q 'probe-t3' || fail "tad q tools without a place does not return every tool"
+tad r tool --project grenudi/rust-ide-one --id probe-t4 --models "m" --ask "a" --owner builder > /dev/null || fail "an outside repository by its owner/name was refused"
+[ "$(jq -r 'select(.id == "probe-t4") | .project' data/tools.json)" = "grenudi/rust-ide-one" ] || fail "an outside repository was not kept by its owner/name"
+tad q tools --project grenudi/rust-ide-one --format csv | grep -q '^grenudi/rust-ide-one,probe-t4,' || fail "tad q tools --project owner/name does not return the outside tool"
+if tad r tool --project rust-ide-one --id probe-t5 --models "m" --ask "a" --owner builder > /dev/null 2>&1; then fail "an outside repository without its owner was accepted"; fi
 tad check > /dev/null || fail "the rows do not check"
 grep -q '^| .*tad q tools' AGENTS.md || fail "AGENTS.md's 'linux-phone's own' table does not name tad q tools"
 echo "PASS: ikb tool records one tool of a place, replaces it by place and id, refuses a row missing models or ask and an unknown place; tad q tools reads it by place; AGENTS.md names it"
