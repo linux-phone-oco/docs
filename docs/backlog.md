@@ -14009,3 +14009,53 @@ Rank
 
 About
 : agnostic-layer
+
+
+<a id="kernel-gate-in-lab-tools"></a>
+### lpoco bringup: a kernel check verb runs the gate at range scope in the sandbox: rust-ide-check checkpatch --strict on the commit range, the W=1 LLVM=1 build of the touched directories, dtbs_check W=1 for touched dtbs, dt_binding_check for touched bindings (the existing dt-check), and prints the run record naming the tools that ran; coccinelle and sparse pinned beside the build's tools
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Origin: grenudi/rust-ide-one #38 and #39 (decisions 2026-12-03-kernel-tools-by-when-they-help, 2026-12-03-kernel-is-a-pack-of-the-one-composition; pack kernel). Filed only; starts after rust-ide-one's item kernel-checks-in-the-table lands rust-ide-check. The run record feeds the Assisted-by trailer (decision 2026-12-03-kernel-trailers-assisted-by). The pack holds how a check runs; lab-tools runs it, as it runs rust-ide-compdb.
+
+Opened
+: 2026-12-03
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a lab-tools test that the verb exits non-zero on a fixture series with a new warning and zero on a clean one, and prints which tools ran
+
+
+<a id="rust-ide-compdb-in-kernel-builds"></a>
+### The kernel build tooling runs rust-ide-compdb after a build, writing compile_commands.json into the source worktree's root
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Origin: grenudi/rust-ide-one #36 (the C step) and #38. Filed only. rust-ide-compdb --objtree O --write FILE exists in rust-ide-one.
+
+Opened
+: 2026-12-03
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a lab-tools test that a built kernel's worktree has the database and clangd answers references from it (rust-ide-one tests/kernel.rs)
