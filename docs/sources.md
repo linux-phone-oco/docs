@@ -9939,3 +9939,35 @@ By
 
 Takes
 : where systemd reads units (etc, run, usr/lib, lib) and drop-ins; never conf.d or runlevels
+
+
+<a id="walleye-init-late-petter"></a>
+### google-walleye-lab build/initramfs-mainline/init-late: the petter and its self-reboot, held while /tmp/hold exists
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://github.com/linux-phone-oco/google-walleye-lab/blob/main/build/initramfs-mainline/init-late
+
+By
+: walleye lane
+
+Takes
+: The 180 s is the image's own init (90 pets of 2 s, then reboot -f), and it already has a hold: the loop goes on while /tmp/hold exists
+
+
+<a id="devlab-fastboot-boot-watch"></a>
+### lab-tools devlab/src/fastboot.rs boot(): the host watches where the phone goes for up to 180 s
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://github.com/linux-phone-oco/lab-tools/blob/main/devlab/src/fastboot.rs
+
+By
+: lab-tools
+
+Takes
+: The host's 180 s only watches where the phone comes back after fastboot boot and ends as soon as it is seen; it restarts nothing

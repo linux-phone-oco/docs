@@ -3418,3 +3418,28 @@ About
 
 Material
 : research/typed-system-relations/2026-12-02/
+
+
+<a id="attended-ask-races-the-image-s-own-reboot"></a>
+### attended-ask-races-the-image-s-own-reboot
+
+Brief
+: The 180 s that cut run 30's ask is the image's init (90 pets, reboot -f), not devlab's watch; walleye's inits already hold it while /tmp/hold exists; lpoco-attended judged no ask against the window
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-02
+
+Question
+: Where does the 180 s live that cut walleye's run 30 while the author's ok was awaited, and what already exists to keep an ask from racing it?
+
+Found
+: Two 180 s exist. devlab/src/fastboot.rs boot() watches for up to 180 s where the phone goes after fastboot boot and ends when it is seen: it restarts nothing. The restart is the image's own init: walleye's inits pet the SoC watchdog 90 times 2 s and then reboot -f, and device.toml declares it per image ([images.NAME] self_reboot_window = 180; lab-tools #537, #541). lpoco-attended sums the bounds of the steps after a boot against that window and refuses a run that passes it, but an ask of a person has no bound, counted as 0 s, so run 30's ask (ok 166 s after it) was never judged. A hold exists already: the same inits keep on while /tmp/hold exists (init-late, init-display, init-wdt1/2), and walleye's PMIC procedure sends touch /tmp/hold by hand before a prompt (procedures/steps/src/pmic.rs, s2_type_is_seven). Released after the beats ran out the init reboots at once, so a hold lasts to the run's way back. The window itself is fixed in the image at build: the host cannot lengthen it.
+
+Sources
+: walleye-init-late-petter,devlab-fastboot-boot-watch
+
+About
+: attended-ask-outlasts-boot-fallback
