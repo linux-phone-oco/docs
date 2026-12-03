@@ -14090,3 +14090,37 @@ Rank
 
 About
 : test-layer
+
+
+<a id="lpoco-lab-screen-video"></a>
+### lpoco lab records the phone's framebuffer as a video beside a run's results, from the snapshot's reader
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-03-the-phone-s-framebuffer-is-also-recorded-as-video (the author's addition, research phone-screen-capture-over-usb-with-video). Reuse lpoco-lab-screen-snapshot's fb0 reader and format; read at an interval for a duration or to the run's end, encode on the host, write the rate reached. Not known yet: the rate walleye's link gives raw and compressed. A second row, not part of the snapshot: its own measure and proof, and the snapshot lands first.
+
+Opened
+: 2026-12-03
+
+Blocked by
+: lpoco-lab-screen-snapshot
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a lab-tools test (stand-in transport, a known sequence of fb0 dumps) makes a video of that many frames at the declared rate; then a walleye keeper run records the tty1 console through a change (a boot or a login) and the video shows it, with the frame rate reached on the link written beside it
+
+Rank
+: 22
+
+About
+: test-layer

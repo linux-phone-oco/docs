@@ -5118,3 +5118,31 @@ About
 
 Research
 : phone-screen-capture-over-usb
+
+
+<a id="2026-12-03-the-phone-s-framebuffer-is-also-recorded-as-video"></a>
+### 2026-12-03-the-phone-s-framebuffer-is-also-recorded-as-video
+
+Brief
+: The framebuffer is also recorded as video, beside a run's results, after the snapshot; only the graphical-session capture (grim) stays not now
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-03
+
+Decision
+: Amends 2026-12-03-agents-read-the-phone-s-screen-by-a-framebuffer-snapshot: the same lab tool also records the phone's framebuffer as a video - fb0 frames read over the same link as the snapshot, encoded on the host, saved beside a run's results - as lab-tools item lpoco-lab-screen-video, right behind lpoco-lab-screen-snapshot. Video from the framebuffer is in; only the graphical-session capture (grim, wlroots screencopy) stays not now.
+
+Why
+: The author, 2026-12-03 (his turn, about this decision): the ability to stream as a video, if not too much trouble, so videos can be recorded through it when needed. Research phone-screen-capture-over-usb-with-video weighs it: not large, but its own measure (the frame rate the link gives) and proof, so a second row after the snapshot.
+
+Rejected
+: Video in the snapshot's row: it would hold the snapshot until the frame rate is measured and the encoder settled. grim or kmsgrab for video: only once a graphical session owns the display; the work is at the tty. A UVC gadget (the phone as a webcam): more than recording a run needs.
+
+About
+: lpoco-lab-screen-video
+
+Research
+: phone-screen-capture-over-usb-with-video

@@ -16,3 +16,19 @@ Text
 
 About
 : 2026-12-03-agents-read-the-phone-s-screen-by-a-framebuffer-snapshot
+
+
+<a id="2026-12-03-215452"></a>
+### 2026-12-03-215452
+
+At
+: 2026-12-03T21:54:52+01:00
+
+By
+: author
+
+Text
+: with ability to stream as a video, if that wouldnt be too much trouble, so we could actually record videos through it if needed
+
+About
+: 2026-12-03-the-phone-s-framebuffer-is-also-recorded-as-video
