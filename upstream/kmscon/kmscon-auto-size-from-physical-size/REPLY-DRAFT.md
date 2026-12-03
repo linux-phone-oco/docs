@@ -1,6 +1,7 @@
-# Draft reply on kmscon/kmscon#650: consult on the design first
+# Reply on kmscon/kmscon#650: consult on the design first
 
-For the author to read and post himself. Nothing here has been posted, and no pull request is opened. The design behind it is in `DESIGN.md` in this folder.
+Posted by the author on 2026-12-03 10:05 UTC: https://github.com/kmscon/kmscon/issues/650#issuecomment-7374716902
+It answers kdj0c's comment of 2026-12-02 ("Feel free to send a PR for this", built-in connectors only, known wrong values filtered). The design behind it is `DESIGN.md` in this folder. Below is the text as posted, read back from GitHub.
 
 ---
 
@@ -19,4 +20,9 @@ So my questions:
 
 I have a working branch (tests pass, `meson test` 13 of 13, and the numbers check out against the 1080x1920, 62x110 mm panel in the issue: scale 3, 48 px), and I'll adjust it to your answers before opening the PR.
 
+The full design analysis, with where each fact lives, how phoc, mutter and KWin decide, and the options I weighed, is here: https://github.com/linux-phone-oco/docs/blob/main/upstream/kmscon/kmscon-auto-size-from-physical-size/DESIGN.md
+
+The working branch: https://github.com/grenudi/kmscon/tree/topic/auto-font-size-physical-size
+
 (Prepared with the help of an AI assistant.)
+

@@ -10320,3 +10320,21 @@ Rejected
 
 About
 : osfact-pack-pins-package-versions
+
+---
+
+
+<a id="2026-12-03-author-replies-on-kmscon-650"></a>
+### The author posts his design consult on kmscon #650
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-03
+
+Done
+: The author posted his reply on kmscon/kmscon#650 himself on 2026-12-03 (https://github.com/kmscon/kmscon/issues/650#issuecomment-7374716902): REPLY-DRAFT.md plus links to DESIGN.md (docs #1231) and the working branch grenudi/kmscon topic/auto-font-size-physical-size. It answers kdj0c's go of 2026-12-02 with four design questions before the PR. Recorded as a session log because docs is pinned to idealkb 0.25.0, which has no ikb turn record.
+
+About
+: kmscon-auto-size-from-physical-size
