@@ -13664,3 +13664,56 @@ Rank
 
 About
 : osfact-boot-and-pack
+
+
+<a id="osfact-systemd-root-first-boot-applies-presets"></a>
+### osfact's systemd root boots as a first boot, so its preset switches its services on
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Found by lab-tools #745 (osfact verify --root, 2026-12-03). osfact leaves a Debian (systemd) root's etc/machine-id empty. machine-id(5): an empty file is not a first boot, so systemd does not apply presets at boot, and 50-osfact.preset alone switches nothing on; a unit runs only where its package's own script enabled it, and osfact verify fails a unit disabled in such a root. Ways to weigh, and record the choice with the one rejected: (a) write etc/machine-id as "uninitialized" (systemd 247+ treats it as first boot) or leave it absent; (b) apply the preset at build (systemctl --root ROOT preset-all). Kin: osfact-machine-id-absent-for-openrc (the Alpine side). Not known yet: verify on a Debian root osfact itself built - the lab host has no mmdebstrap (not in nixpkgs), so the fixture is a debian:trixie container capture.
+
+Opened
+: 2026-12-03
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: osfact's own test, failing first: a Debian root osfact builds has etc/machine-id absent or 'uninitialized' (or its services enabled at build, as decided), and osfact verify --root passes each composed service as enabled
+
+Rank
+: 13
+
+About
+: typed-system-relations
+
+
+<a id="osfact-distribution-names-its-os-release-id"></a>
+### A distribution names its os-release ID when it differs from its directory name (Arch's is arch)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by lab-tools #745: osfact verify takes the distribution's directory name for the os-release ID it expects. Arch Linux's ID is "arch", not archlinux; a distribution whose name differs from its ID needs a field (e.g. os_release_id in the distribution's table), defaulting to the name. Needed when an Arch root is first built.
+
+Opened
+: 2026-12-03
+
+Proof
+: an osfact test: verify of a root whose os-release says ID=arch passes against distributions/archlinux declaring that ID, and fails when the ID differs
+
+About
+: typed-system-relations
