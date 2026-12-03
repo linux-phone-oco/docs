@@ -14059,3 +14059,34 @@ Device
 
 Proof
 : a lab-tools test that a built kernel's worktree has the database and clangd answers references from it (rust-ide-one tests/kernel.rs)
+
+
+<a id="lpoco-lab-screen-snapshot"></a>
+### lpoco lab takes a framebuffer snapshot of the phone's screen as a PNG beside a run's results, for agents and checks to read
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-03-agents-read-the-phone-s-screen-by-a-framebuffer-snapshot (the author's word, research phone-screen-capture-over-usb). Read /dev/fb0 and its format (/sys/class/graphics/fb0: virtual_size, stride, bits_per_pixel) over the phone's connection, convert on the host, save beside the run's results; say not known yet when fb0 is absent. Not that the panel lights: eyes or a camera stay that proof. Waits behind the current rows.
+
+Opened
+: 2026-12-03
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a lab-tools test (stand-in transport, a known fb0 dump and its sysfs format) makes the expected PNG; then a walleye keeper run saves the snapshot of the tty1 console beside its results and the PNG shows the login prompt
+
+Rank
+: 21
+
+About
+: test-layer
