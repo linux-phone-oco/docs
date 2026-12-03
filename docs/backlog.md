@@ -13761,3 +13761,25 @@ Proof
 
 About
 : bringup-on-the-composed-base
+
+
+<a id="device-toml-schema-line-moved-by-rhizoid"></a>
+### A device.toml's '#:schema' lpoco-lab line is moved by rhizoid with the lpoco-lab pin, not by hand in feature PRs
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's builder 2026-12-03 (google-walleye-lab #1830): the line had to move 0.59.28 -> 0.59.33 by hand (0.59.28 does not read self_reboot_hold); it has no rhizoid edge. Raised by walleye's coordinator.
+
+Opened
+: 2026-12-03
+
+Proof
+: rhizoid's recipe test, failing first: a lpoco-lab bump moves the '#:schema' line of google-walleye-lab's device.toml in the same chore(deps) PR
+
+About
+: bringup-on-the-composed-base
