@@ -13829,10 +13829,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: From walleye's builder 2026-12-03 (google-walleye-lab #1837, research walleye-proven-3-carries-q6afe-fix): lpoco-bringup 0.59.34 refuses proven/2's list + topic/q6afe-clk-vote-packett - the seven proven topics' rows are docs', q6afe's is the lab's, and the check reads tad q carried of one base. Where a carried series' row lives (docs or the device's base) is orchestration's to say, as docs' owner; walleye's proven/3 waits on either answer. Raised by walleye's coordinator.
+: Done in lab-tools #759 (decision 2026-12-03-a-carried-topic-s-upstream-item-row-lives-where): --records / LPOCO_RECORDS takes DOCS:LAB as in PATH, tad q carried runs in each base and the items are joined; a topic with a row in no base is still refused (exit 1); an item two bases carry, or a base named twice, ends 2 naming them. Proof: bringup/tests/kernel.rs a_list_whose_rows_are_split_between_docs_and_the_lab_base_passes_the_record_check and a_topic_with_a_row_in_neither_base_is_still_refused, seen failing first; on the real bases at main, list ufs-off-upstream-tries is refused with docs alone (4 topics with lab rows) and passes with docs:google-walleye-lab. Next, walleye's own: its assemble/propose commands pass --records DOCS:LAB once the lpoco-bringup release holding #759 is pinned.
 
 Opened
 : 2026-12-03

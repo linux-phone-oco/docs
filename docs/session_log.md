@@ -10434,3 +10434,27 @@ Rejected
 
 About
 : typed-system-relations
+
+---
+
+
+<a id="2026-12-03-the-kernel-record-check-reads-docs-and-the-lab"></a>
+### The kernel record check reads docs and the lab base both
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-03
+
+Done
+: lab-tools #759: lpoco-bringup kernel assemble/propose --records takes several bases, DOCS:LAB; proof tests first, seen failing; checked on the real docs and google-walleye-lab bases with a stand-in rhizoid (nothing tagged). Reviewed by the programmer subagent: a base named twice now says so, the two-bases test pins the item and the order.
+
+Considered
+: A second option --lab-records; deriving the lab base from the lists file's repository; several --records. One PATH-like value was taken: one declared input, the same in LPOCO_RECORDS, and nothing guessed from a file's place.
+
+Rejected
+: Letting the first base win when two carry an item: the decision gives a row one home, and two rows drift apart unseen - refused, naming both. A split-bases test of propose: both verbs read the bases in one shared line before they part, so the assemble tests cover it.
+
+About
+: kernel-assemble-record-check-reads-every-base
