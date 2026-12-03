@@ -4934,3 +4934,28 @@ Rejected
 
 About
 : attended-bounds-cover-host-commands
+
+
+<a id="2026-12-03-an-init-s-read-paths-are-the-folders-it-alone"></a>
+### 2026-12-03-an-init-s-read-paths-are-the-folders-it-alone
+
+Brief
+: An init's read paths are the folders it alone reads: etc/init.d is in neither list, systemd's are its own folders whole
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-03
+
+Decision
+: osfact's init adapter (initsys.rs InitSystem::reads) lists the root folders its init alone reads: OpenRC etc/conf.d, etc/rc.conf, etc/runlevels; systemd etc/systemd, usr/local/lib/systemd, usr/lib/systemd, lib/systemd. Composing a part refuses a [[file]] under a folder only another known init reads, naming part, file, that init and the distribution's init (lab-tools #753, osfact 0.35.0). The known inits are one table (INITS) that for_init and the refusal read. Amends point 1a of 2026-12-02-system-relations-are-osfact-s-typed-model, which listed etc/init.d for OpenRC.
+
+Why
+: systemd-sysv-generator(8) of trixie's systemd 257 (manpages.debian.org, read 2026-12-03): it makes wrapper units for System V init scripts in /etc/init.d/*, so a script there is read under systemd too and refusing it would refuse a root Debian can build. openrc-run(8) FILES (same site): ../conf.d/SVCNAME and /etc/rc.conf. systemd.unit(5) table 1 and systemd.preset(5): every unit and preset folder an image keeps is under systemd's own folders. Found by the programmer review of the branch.
+
+Rejected
+: etc/init.d as OpenRC's alone, as the decision worded it: a false refusal on Debian while its SysV generator stands (the page calls it deprecated and scheduled for removal - when Debian's systemd drops it, the folder joins OpenRC's list). An openrc-run script there does nothing under systemd, but telling it from a SysV script means reading the file's first line: not built, no part writes one. systemd's unit and preset folders listed one by one: user units, user-preset, initrd-preset and system.control slipped through. A list KNOWN beside for_init's match: two lists to keep in step.
+
+About
+: osfact-root-deb

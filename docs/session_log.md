@@ -10362,3 +10362,27 @@ Rejected
 
 About
 : attended-bounds-binary-tests
+
+---
+
+
+<a id="2026-12-03-osfact-check-refuses-a-part-s-file-only-another"></a>
+### osfact check refuses a part's file only another init reads
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-03
+
+Done
+: lab-tools #753, released as osfact 0.35.0 (#754): InitSystem::reads, initsys::Reads, the refusal in compose's add_part; init_reads.rs un-ignored and one test more (a unit on an openrc distribution); the suite, fmt and clippy pass; read back from main. The first ready item, lab-tools-apk-repository-keeps-released-versions, was not built: its change is in the package conveyor, another owner's - the item now says so and waits on it.
+
+Considered
+: The package half (index): left, three things not known yet are in the item's note. The programmer's review: etc/init.d out of OpenRC's list (the SysV generator), systemd's folders whole, etc/rc.conf added from openrc-run(8), one table of inits, the init resolved once per part.
+
+Rejected
+: Changing the conveyor's workflow from this session: not this role's place. Building the index check on a typed or cut fixture: it could not show a name absent.
+
+About
+: osfact-check-sees-a-distribution-gap
