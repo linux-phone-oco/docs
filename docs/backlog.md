@@ -12101,10 +12101,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Left by lab-tools #633: unit tests cover host_call and retry only. Next: binary-level tests that a bounded step's run_argv and image ensure stop at its deadline with CallError, and that the way back runs past it.
+: Done in lab-tools #751, released as lpoco-attended 0.47.29 (#752), read back from main. attended/tests/attended.rs runs examples/library.rs against the stand-ins: a bounded boot's pre_boot gate and its image ensure are cut at the bound naming it and nothing is booted; a bounded way_back command is cut; a way back owed by a cut step runs past that bound. The first two failed first: a boot dropped its bound (decision 2026-12-03-a-boot-step-keeps-the-bound-it-is-given-as-its). Not tested: that the cut command's process is gone (the typed 'the call was cut' is what is asserted).
 
 Opened
 : 2026-12-01

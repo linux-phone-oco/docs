@@ -10338,3 +10338,27 @@ Done
 
 About
 : kmscon-auto-size-from-physical-size
+
+---
+
+
+<a id="2026-12-03-lab-tools-builder-attended-s-bounds-tested-at"></a>
+### lab-tools-builder: attended's bounds tested at the binary; a boot keeps its bound
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-03
+
+Done
+: attended-bounds-binary-tests: five binary tests (gate, image ensure, way_back command cut at a 2 s bound; an owed way back past it; a bounded boot inside its bound and its window). Two failed first and showed Step::within dropped a boot's bound; fixed, README says it. lab-tools #751, lpoco-attended 0.47.29 (#752). programmer review: a passing case moved off a 2 s bound (flake), a dead stand-in branch removed, README's 'a gate has no timeout' corrected.
+
+Considered
+: A test that the cut process is killed (a file it would leave later): the test ends before it could show; the typed error is asserted instead.
+
+Rejected
+: Leaving the boot unbounded and marking the item done on the way_back tests alone: the proof names a bounded step's host command, and the done item of #633 claims gates and ensure are held.
+
+About
+: attended-bounds-binary-tests
