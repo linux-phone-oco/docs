@@ -13633,3 +13633,25 @@ Proof
 
 About
 : typed-system-relations
+
+
+<a id="osfact-pack-pins-package-versions"></a>
+### osfact pack pins the version of every package it installs, so a proven root packs byte-equal from the same inputs later
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's builder 2026-12-03 (google-walleye-lab #1818, research walleye-proven-2-root-repacked-with-runs): a fresh pack of proven/2's inputs is not byte-equal (rootfs 4de1c5b6 vs the kept e2cf1974) - only lpoco-health differs (0.59.28 -> 0.59.31; the pack takes the newest, no version pinned). A proven root's hash holds only until the next release of a package it carries. Raised by walleye's coordinator for lab-tools/osfact; walleye keeps the kept repack until then.
+
+Opened
+: 2026-12-03
+
+Proof
+: osfact's own test, failing first: a pack whose index gains a newer release of a part's package still installs the pinned version and is byte-equal to the earlier pack; the pinned versions are written into the root's composition
+
+About
+: osfact-boot-and-pack
