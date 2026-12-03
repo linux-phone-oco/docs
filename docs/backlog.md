@@ -13851,3 +13851,25 @@ Rank
 
 About
 : osfact-boot-and-pack
+
+
+<a id="kernel-assemble-record-check-reads-every-base"></a>
+### lpoco bringup kernel assemble/propose's record check finds a list's carried topics' upstream-item rows in every base they live in (docs and the device's lab), or names one home
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's builder 2026-12-03 (google-walleye-lab #1837, research walleye-proven-3-carries-q6afe-fix): lpoco-bringup 0.59.34 refuses proven/2's list + topic/q6afe-clk-vote-packett - the seven proven topics' rows are docs', q6afe's is the lab's, and the check reads tad q carried of one base. Where a carried series' row lives (docs or the device's base) is orchestration's to say, as docs' owner; walleye's proven/3 waits on either answer. Raised by walleye's coordinator.
+
+Opened
+: 2026-12-03
+
+Proof
+: lpoco-bringup's own test, failing first: a list whose topics' rows are split between docs (OURS) and a lab base (FROMLIST) passes the record check; a topic with no row in either is still refused
+
+About
+: bringup-on-the-composed-base
