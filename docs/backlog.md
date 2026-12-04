@@ -14248,3 +14248,25 @@ Proof
 
 About
 : bringup-on-the-composed-base
+
+
+<a id="osfact-install-plan-renews-a-lease"></a>
+### osfact's install plan renews a device's boot lease while it works and lets it lapse at its end ([install] lease: path, reach, period)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's builder 2026-12-04 (google-walleye-lab #1876, decision 2026-12-04-walleye-the-lease-is-an-uptime-deadline-read-by-a-petter-that-enters-the-root): tools/walleye-petter keeps the SoC watchdog past 180 s only while /run/walleye/lease's uptime deadline is ahead, never past a hard limit. lpoco-attended's self_reboot_hold is one send, not a renewal. The author's turn 2026-12-04 asked for a boot the keeper reads live, still falling back by itself. Raised by walleye's coordinator.
+
+Opened
+: 2026-12-04
+
+Proof
+: osfact's own test, failing first: a plan with [install.lease] writes the uptime deadline over the root connection every period while its steps run, stops at the plan's end, and refuses a lease longer than the device's declared hard limit; the plan knows the petter holds the root's mount once entered
+
+About
+: bringup-on-the-composed-base
