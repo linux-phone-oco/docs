@@ -14410,5 +14410,8 @@ Device
 Proof
 : osfact's test: [install.lease] with path is refused naming [install.lease.IMAGE], and no of_the_device is left in osfact/src
 
+Rank
+: 19
+
 About
 : test-layer
