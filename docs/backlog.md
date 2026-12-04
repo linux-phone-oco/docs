@@ -14305,8 +14305,17 @@ Note
 Opened
 : 2026-12-04
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : lpoco-manifest's and osfact's tests, failing first: a plan packed for an image without a petter carries no lease; an image's declared hard_limit is the one the plan's waits are checked against
+
+Rank
+: 12
 
 About
 : bringup-on-the-composed-base
