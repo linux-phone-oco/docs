@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.22.0](https://github.com/linux-phone-oco/docs/compare/v0.21.0...v0.22.0) (2026-12-04)
+
+
+### Features
+
+* the tables for things and their answers, as idealkb's next release lays them ([#1242](https://github.com/linux-phone-oco/docs/issues/1242)) ([be47d7d](https://github.com/linux-phone-oco/docs/commit/be47d7d2d675e9b28f3fe65adb5cce5ef6a79ba8))
+* **tools:** a tools table - what each tool models and how to ask it (ikb tool, tad q tools) ([#1204](https://github.com/linux-phone-oco/docs/issues/1204)) ([87a69ae](https://github.com/linux-phone-oco/docs/commit/87a69ae81ed9814a15c8ca7bda44b336650200fc))
+* turns table, the author's turns as said (idealkb ikb turn) ([#1210](https://github.com/linux-phone-oco/docs/issues/1210)) ([a0a9c32](https://github.com/linux-phone-oco/docs/commit/a0a9c32287dfd3a5b8b74a639a0b2a7d97d24eaa))
+
 ## [0.21.0](https://github.com/linux-phone-oco/docs/compare/v0.20.0...v0.21.0) (2026-12-01)
 
 
