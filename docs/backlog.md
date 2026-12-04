@@ -14243,8 +14243,17 @@ Note
 Opened
 : 2026-12-03
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : lpoco-health's test, failing first: a device's declared settle (e.g. in health.env or the part's data) is used on an OpenRC and a systemd root; osfact check with distributions/debian accepts the part
+
+Rank
+: 15
 
 About
 : bringup-on-the-composed-base
@@ -14265,8 +14274,17 @@ Note
 Opened
 : 2026-12-04
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : osfact's own test, failing first: a plan with [install.lease] writes the uptime deadline over the root connection every period while its steps run, stops at the plan's end, and refuses a lease longer than the device's declared hard limit; the plan knows the petter holds the root's mount once entered
+
+Rank
+: 9
 
 About
 : bringup-on-the-composed-base
