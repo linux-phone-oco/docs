@@ -14288,3 +14288,25 @@ Rank
 
 About
 : bringup-on-the-composed-base
+
+
+<a id="install-lease-and-hard-limit-per-image"></a>
+### [install.lease] and an image's hard limit are per image in the device manifest, not per device
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's builder 2026-12-04 (google-walleye-lab #1879): [install.lease] is per device, so plans packed for proven-1..4 (no petter, 180 s) carry it too; the manifest has no key for an image's hard limit (walleye's 900 s lives in the init line). Raised by walleye's coordinator.
+
+Opened
+: 2026-12-04
+
+Proof
+: lpoco-manifest's and osfact's tests, failing first: a plan packed for an image without a petter carries no lease; an image's declared hard_limit is the one the plan's waits are checked against
+
+About
+: bringup-on-the-composed-base
