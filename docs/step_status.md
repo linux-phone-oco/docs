@@ -554,22 +554,22 @@ Step id
 : storage-readonly
 
 Status
-: unknown
+: done
 
 Proof
-: ufs-matched-image-on-the-pixel-2
+: ufs-sustained-read
 
 Run
-: walleye-ufs-try-2-run-10-unpinned-ramp-passes-at-hs-gear3
+: research walleye-proven-4-run-35-ufs-reads-on-the-composed-base
 
-Topic
-: topic/ufs-match-android
+Proven on
+: proven-4 boot.img bfc323a947174364bd8830cfa2e7680ce8d061a235b6f8f1c493b3121bfc33b2
 
 Notes
-: Earlier proof was on a one-off image; not run on the composed base (decision 2026-12-01-bringup-on-the-composed-base), so not known yet. Proven on the ufs-match image (run 10); UFS is not on the proven list.
+: run 35: the composed base with UFS reads 1344 MiB of the card from RAM, rc=0 each step, boot chain equal after; the two UFS topics are still trying in [lists.proven] (a builder's to write known-good)
 
 Updated
-: 2026-12-01
+: 2026-12-03
 
 
 ### Row 24
@@ -827,16 +827,16 @@ Proof
 : touch-guided-on-the-pixel-2
 
 Run
-: research walleye-touch-guided-run-31-words-drawn-five-asks-pass
+: research walleye-touch-guided-run-33-picture-owns-the-glass
 
 Proven on
 : proven/2
 
 Notes
-: guided test with drawn words, five asks pass on the author's touches (run 31); run 21 proved it on proven/1's base
+: guided test with drawn words, five asks pass on the author's touches (runs 31 and 33); run 33 also measures the picture owning the glass (fbcon unbound, 12 screens read back equal); run 21 proved it on proven/1's base
 
 Updated
-: 2026-12-02
+: 2026-12-03
 
 
 ### Row 37
@@ -4532,7 +4532,7 @@ Notes
 : Not known yet: linux-phone-oco/surya-lab does not claim this step.
 
 Updated
-: 2026-12-03
+: 2026-12-04
 
 
 ### Row 231
@@ -4550,7 +4550,7 @@ Notes
 : Not known yet: linux-phone-oco/surya-lab does not claim this step.
 
 Updated
-: 2026-12-03
+: 2026-12-04
 
 
 ### Row 232
@@ -4568,4 +4568,4 @@ Notes
 : Not known yet: linux-phone-oco/surya-lab does not claim this step.
 
 Updated
-: 2026-12-03
+: 2026-12-04
