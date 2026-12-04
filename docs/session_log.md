@@ -10587,3 +10587,27 @@ Considered
 
 About
 : install-lease-and-hard-limit-per-image
+
+---
+
+
+<a id="2026-12-04-drift-round"></a>
+### Daily drift round 2026-12-04
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-04
+
+Done
+: Daily drift round (ideal-agent 0.3.94, decision 2026-12-02-drift-round-is-a-patrol-round), the 24 hours to 2026-12-04 05:43 +01:00, read-only from worktrees at origin/main. Rows - place: landings / new .sh with logic / new .py / landings not signed by the owner role (who-lands) / instruction lines flagged. docs: 51 / 7 of 7 / 0 / 27 (owner orchestration 23; lab-tools-builder 12, walleye-coordinator 7, agent 2, six roles 1 each) / overlay-check 0 briefs over the limit (highest 11%), route-check 0. lab-tools: 31 / 0 of 0 / 0 / 27 (lab-tools-builder 21, lpoco-host-releases 6; owner orchestration 1) / not run (no agent folder, no AGENTS.md change). device-template: 3 / 0 of 0 / 0 / 1 (agent) / route-check 0 new (the landit line filed 2026-12-03 stands). surya-lab: 2 / 0 of 0 / 0 / 1 (agent) / route-check 1, the landit line at AGENTS.md:41, filed 2026-12-03 as agents-md-names-retired-landit. google-walleye-lab: 60 / 4 of 7 / 0 / 21 (owner walleye-coordinator 35; walleye-builder 15, walleye-keeper 3, research-lead 1, orchestration 1, agent 1) / route-check 0 new. ideal-agent: 12 / 0 of 0 / 0 / 11 (agent 10, research-lead 1; the owner ideal-agent-builder 0 by that name) / route-check 0 over the ten changed cards and skills. Read by the round itself, one session (the author's one-agent-at-a-time). Walleye: tests/host/proven-3-image.sh (#1852, 2026-12-03 19:19, 128 lines, walleye-builder.f6fe43) is a third shell copy that reads device.toml's [images.proven-3] and kernel/topics.toml's [lists.proven] with awk (lines 31, 32, 104, 111, 113) - carried by the lane's own item walleye-proven-image-checks-one-tool, opened in the same landing, and by 22:54 the proven-4 check came as a Rust tool (tools/walleye-proven-image, #1864): the way reached the lane within the day. The one drift nobody carried: #1849 (18:13, walleye-builder.a7a5e5) added tests/host/power-supply-root.sh (a while-read parse of phone text, lines 7-13), battery-capacity-selftest.sh (57 lines) and charger-online-selftest.sh (42 lines) - new host logic in shell after the rule that a new script with logic starts in Rust (practice 21), while lab-tools proves its health checks from Rust tests; filed in walleye's base as walleye-health-selftests-in-rust. Docs: six research/osfact-boot-and-pack/2026-12-03/measure-N.sh (#1233, lab-tools-builder.e36649) are a research's own measures kept beside their .out, run once and named by no workflow - read as evidence, not drift; bin/check-licences.sh (29 lines, a for loop and sed) came with the build of ideal-knowledge-base 0.32.0 (#1236), idealkb's own file - in the report only. Signing: ideal-agent's ten landings and the four 'tables for things' landings (docs #1242, device-template #52, surya-lab #483, google-walleye-lab #1842) carry Landed-by agent.d2219f and agent.2fe271, a run with no role name, nine of them after ideal-agent #163 answered the first round's count - ideal-agent's, in the report only. Things (practice 49, idealkb 0.33.0, on main since 2026-12-03 15:28): tad q unanswered is empty in docs, surya-lab and google-walleye-lab and each base's things page holds 0 things, so what the day made (walleye-petter and the lease, osfact's lease and pins) against the eleven questions is not known yet.
+
+Considered
+: Filing proven-3-image.sh and the six research measures as signs; filing the unsigned landings in docs.
+
+Rejected
+: proven-3-image.sh: walleye-proven-image-checks-one-tool carries it and a sign is filed once. The measures: one-off research evidence, no standing code. The unsigned landings and check-licences.sh: ideal-agent's and idealkb's, outside what this patrol files.
+
+About
+: docs-shell-logic-to-rust
