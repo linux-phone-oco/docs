@@ -3764,3 +3764,28 @@ Not known yet: any of it on the phone - the keeper's run of walleye-ram-boot-hel
 
 About
 : osfact-install-plan-renews-a-lease
+
+
+<a id="lore-2026-12-04-ufs-qcom-phy-link-active"></a>
+### lore-2026-12-04-ufs-qcom-phy-link-active
+
+Brief
+: lore: ufs-qcom fix (Zapolskiy) keeps the PHY powered while the UFS link is active (rpm/spm_lvl 0 and 2); ICE runtime-PM v3 (Singh)
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-04
+
+Question
+: What is new on lore touching drivers/ufs/host/ufs-qcom.c since 2026-12-03 (watch 2026-12-04)?
+
+Found
+: Vladimir Zapolskiy (Linaro) posted [PATCH] scsi: ufs: qcom: Keep the PHY powered while the link is active on 2026-12-03 10:43 UTC: since 77d2fa54a945 ufs_qcom_setup_clocks powers the PHY off whenever host clocks go off, which loses the link when the PM levels keep it active (rpm_lvl/spm_lvl 0 and 2); on SM8650 requests stall 8-11 s after runtime suspend. The fix powers the PHY off/on only when the link is not active. It bears on walleye-ufs PM levels and suspend. Also Kuldeep Singh (Qualcomm) [PATCH v3 5/6] ice: Link storage consumers for runtime PM, 2026-12-03 12:23 UTC: drops qcom_ice_resume/suspend from ufs-qcom and sdhci-msm; rebase only. No replies seen. Nothing new on msm8998 subjects, pm8916_wdt, pmi8998, tas2557 or sm7150 since 2026-12-03 (the q6afe CVE mail was already recorded). A lane look is due on Zapolskiy: adopt, try or not relevant. Read through firecrawl, since lore answers plain curl with 403.
+
+Sources
+: https://lore.kernel.org/all/?q=dfn:drivers/ufs/host/ufs-qcom.c+d:20261203..&x=A
+
+About
+: google-walleye
