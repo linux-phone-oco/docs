@@ -14359,10 +14359,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Seen 2026-12-04: lpoco-lab 0.60.0 (#771, [install.lease] per image) is breaking; google-walleye-lab's check 'device.toml is read by its pinned lpoco-lab and the newest' then refused every PR - the pinned 0.59.42 reads only the old form, 0.60.0 only the new - and rhizoid's bump moves a pin line, never a table. Walleye unblocked by one builder PR moving both pins by hand with the rename (orchestration's word). Weigh: a one-release grace read with warning; a migration command (lpoco lab migrate) that rhizoid's bump could run; or the follower's check reading 'newest' as a warning, not a refusal - record the choice with those rejected.
+: Done 2026-12-04 (lab-tools #779, main 7c8406f1; decision 2026-12-04-a-breaking-device-toml-change-is-read-one-release-more-with-a-warning). Chosen: the grace read. osfact::previous_form holds each replaced form with the release that refuses it; [install.lease] as one lease of the whole device is read until osfact 0.40 as osfact 0.38 read it, osfact pack says the warning, and lpoco-lab manifest check passes on it and prints the warning on stderr. Proof read: devlab/tests/manifest_check.rs the_previous_form_of_the_lease_passes_with_a_named_warning, seen failing first on 0.60.0 (exit 1) and passing after; osfact/tests/previous_form.rs (6 tests); the built lpoco-lab passes google-walleye-lab's whole device.toml at d1f5fc95 with the warning, exit 0. The fixture is that lab's own table, captured. Rejected with reasons in the decision: a migration command, the follower's check as a warning. Not done here: the JSON schemas describe only the form of today, so an editor marks the old form; the old form is read without the manifest's image cross-check, as before #771. Left: osfact-previous-lease-form-taken-out.
 
 Opened
 : 2026-12-04
@@ -14378,6 +14378,37 @@ Proof
 
 Rank
 : 11
+
+About
+: test-layer
+
+
+<a id="osfact-previous-lease-form-taken-out"></a>
+### osfact: the previous form of the lease ([install.lease] of the whole device) and its reader are taken out once osfact 0.40 refuses it
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by manifest-breaking-change-keeps-followers-landing (lab-tools #779). From osfact 0.40 the reader refuses [install.lease] as one lease of the whole device by itself (previous_form::LEASE_OF_THE_DEVICE, refused_from 0.40) and the tests follow the version, so nothing breaks at that release; what is left is dead code. Next, once osfact 0.40 is released: take out the entry, Leases' of_the_device and its branch in the reader, the version branches of osfact/tests/previous_form.rs and devlab/tests/manifest_check.rs (keeping one test that the old table is refused naming the new form), and the fixture; previous_form.rs stays for the next form. No tripwire test was made on purpose: a test failing at the release would stall release-plz's unattended release change.
+
+Opened
+: 2026-12-04
+
+Waits
+: osfact 0.40 released (its next breaking release)
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: osfact's test: [install.lease] with path is refused naming [install.lease.IMAGE], and no of_the_device is left in osfact/src
 
 About
 : test-layer

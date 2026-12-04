@@ -10611,3 +10611,27 @@ Rejected
 
 About
 : docs-shell-logic-to-rust
+
+---
+
+
+<a id="2026-12-04-lab-tools-builder-a-replaced-device-toml-form-is"></a>
+### lab-tools builder: a replaced device.toml form is read one release more
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-04
+
+Done
+: lab-tools #779: a device.toml form a breaking release replaced is read one breaking release more with a warning (osfact::previous_form; first entry the device-wide [install.lease], until osfact 0.40); lpoco-lab manifest check passes on it and warns. Proof test seen failing first; fixture captured from google-walleye-lab's device.toml at d1f5fc95; the real binary passes that whole file. A review by the programmer subagent found a worse error for a table of both forms: fixed with a test before landing. manifest/README.md says the rule for the next breaking change.
+
+Considered
+: A grace read, a migration command, the follower's check as a warning (the item's three); for the grace's end: a named release enforced by the reader itself, a tripwire test at that release, or a note for a person.
+
+Rejected
+: Migration: this change needs the image's name, which only the lab knows, and rhizoid moves a pin line, never a table. The follower's check as a warning: it weakens every lab's check for the tool's own break. A tripwire test: it would stall release-plz's unattended release change. Regenerating the JSON schemas to admit the old form: the schema is the form of today.
+
+About
+: test-layer
