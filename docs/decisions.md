@@ -5214,3 +5214,31 @@ Rejected
 
 About
 : bringup-on-the-composed-base
+
+
+<a id="2026-12-04-osfact-keeps-a-boot-lease-as-plan-data-install"></a>
+### 2026-12-04-osfact-keeps-a-boot-lease-as-plan-data-install
+
+Brief
+: osfact keeps a boot lease as plan data: [install.lease] path, reach, period, hard_limit, written on a fixed beat over a second connection, from the connection's answer to the plan's end
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-04
+
+Decision
+: The thing: the host's side of a lease on one RAM boot (the lease itself is the device's, decided in its lab). Whose: osfact's install run owns the writes; the device's reader only reads. Declared once, in device.toml [install.lease]: path (the file, the same in the booted image and in the root), reach (seconds ahead each write sets the deadline), period (seconds between writes), hard_limit (the uptime past which the device holds no boot). osfact's declaration reader checks it, pack carries it into install.toml, install now keeps it: a second connection of its own is opened before anything is booted (Device::second; none stops the run there); the first write goes when the booted image's shell answers, then one every period on a fixed beat - in that shell, over the root's ssh once the root has taken over (the shell is tried after it only while still open, never opened again) - and the writes stop, the one in hand ended first, before a failed step's way back and at the plan's end. Then the lease lapses: a device left in its root (after = stay) falls back by itself within reach, and the run and the dry run say so. Refused at read, naming the values: no [install.connection]; a path that is not an absolute file in a folder; a reach not more than two periods and the 10 s one write may take (one lost write would let it lapse); a reach not short of hard_limit; declared waits (connection, pushes, the root's sshd, checks) that alone sum past hard_limit. A write that fails does not stop the run: the count and the last failure are said at the end and in a failed step's error; every write is in install.log, marked second:. The plan knows the reader holds the root's mount once entered: osfact unmounts none, and the dry run says it.
+
+Why
+: Item osfact-install-plan-renews-a-lease, raised by walleye's coordinator for the author's turn 2026-12-04-003501 (a boot the keeper reads live, still falling back by itself). A step holds the run's connection for up to a minute, so the lease cannot be renewed between operations. The programmer review of the first cut found the gap between writes was period plus the write's own time, the dead shell retried for 10 s exactly while the root's sshd came up, the declaration's own check not reading the lease, and stay said beside a lease that ends: each is in the rule now.
+
+Rejected
+: Renewing between the run's own operations: gaps of a check try (60 s). A loop started on the device: a quiet host would never be followed by the fall back. lpoco-attended renewing its self_reboot_hold: the root's check runs inside osfact install, not in attended. Refusing a reach not past period plus the root's sshd wait: inside the image's own window the handover needs no lease, osfact does not know that window, and walleye's plan would be refused; said in the dry run instead. Reading the hard limit from [images.NAME]: lpoco-manifest's table, not osfact's; the device's own test ties the two. Counting undeclared step time into the bounds: not declared, so the error says the waits alone. Stopping the run when no write succeeded for a reach: the device restarts and the step fails by itself, with the lease's failure in its error.
+
+About
+: osfact-install-plan-renews-a-lease
+
+Research
+: osfact-lease-kept-beside-the-steps

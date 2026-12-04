@@ -14266,10 +14266,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: From walleye's builder 2026-12-04 (google-walleye-lab #1876, decision 2026-12-04-walleye-the-lease-is-an-uptime-deadline-read-by-a-petter-that-enters-the-root): tools/walleye-petter keeps the SoC watchdog past 180 s only while /run/walleye/lease's uptime deadline is ahead, never past a hard limit. lpoco-attended's self_reboot_hold is one send, not a renewal. The author's turn 2026-12-04 asked for a boot the keeper reads live, still falling back by itself. Raised by walleye's coordinator.
+: Done 2026-12-04 (lab-tools #767, released as osfact-v0.38.0 by #768; decision 2026-12-04-osfact-keeps-a-boot-lease-as-plan-data-install, research osfact-lease-kept-beside-the-steps). Proof, read back from main: osfact/tests/install_lease.rs (18 tests, seen failing first, each from a device.toml through pack) - [install.lease] path, reach, period, hard_limit packs into the plan; the deadline line of the petter's usage is written every period beside a push (the ramdisk's shell) and beside the root's check (ssh); the writes stop before a failed step's way back and at the plan's end; a reach not short of hard_limit, a reach one lost write would outlast, waits that sum past hard_limit, a relative path and a lease with no connection are refused; the dry run says the reader holds the root's mount. tests/install_live.rs: the live device's second shell session over real sockets. Not known yet: any of it on a phone. Next, in walleye's lane (not a lab-tools row): device.toml [install.lease] with reach short of the petter's --lease-ahead and more than two periods plus 10 s, hard_limit the petter's, a test tying both to the image's bounds, osfact pinned at 0.38.0, then the keeper's run of walleye-ram-boot-held-by-a-host-lease. From walleye's builder 2026-12-04 (google-walleye-lab #1876); raised by walleye's coordinator for the author's turn 2026-12-04-003501.
 
 Opened
 : 2026-12-04
