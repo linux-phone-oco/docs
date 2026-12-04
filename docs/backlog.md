@@ -14350,3 +14350,34 @@ Rank
 
 About
 : osfact-boot-and-pack
+
+
+<a id="manifest-breaking-change-keeps-followers-landing"></a>
+### A breaking device.toml change never cuts a lab off from main: the newest lpoco-lab reads the old form one release with a warning, or ships its migration
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen 2026-12-04: lpoco-lab 0.60.0 (#771, [install.lease] per image) is breaking; google-walleye-lab's check 'device.toml is read by its pinned lpoco-lab and the newest' then refused every PR - the pinned 0.59.42 reads only the old form, 0.60.0 only the new - and rhizoid's bump moves a pin line, never a table. Walleye unblocked by one builder PR moving both pins by hand with the rename (orchestration's word). Weigh: a one-release grace read with warning; a migration command (lpoco lab migrate) that rhizoid's bump could run; or the follower's check reading 'newest' as a warning, not a refusal - record the choice with those rejected.
+
+Opened
+: 2026-12-04
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: an lpoco-lab test, failing first: a device.toml in the previous release's form passes the newest lpoco-lab's check with a named warning (or its migration command rewrites it to the new form byte-exact), so a follower's 'pinned and newest' check passes during the move
+
+Rank
+: 11
+
+About
+: test-layer
