@@ -5267,3 +5267,28 @@ Rejected
 
 About
 : install-lease-and-hard-limit-per-image
+
+
+<a id="2026-12-04-a-breaking-device-toml-change-is-read-one-release-more-with-a-warning"></a>
+### 2026-12-04-a-breaking-device-toml-change-is-read-one-release-more-with-a-warning
+
+Brief
+: A device.toml form a breaking release replaces is read one breaking release more with a named warning, and ends by itself at the release it names
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-04
+
+Decision
+: A form of device.toml that a breaking release replaces is read one breaking release more, with a warning. The newest lpoco-lab's manifest check passes on the old form and says, on stderr, which form it is, what replaced it and which release refuses it; the old form keeps the meaning it had. Each such form is an entry of osfact::previous_form (for osfact's tables) naming the release that refuses it, and it ends by itself at that release: the reader compares the entry with the crate's own version, so nobody has to remember to end it, and its tests follow the version. A change that replaces a form adds the entry and the old form's reader in the same change, with a test that starts from the old form as a lab wrote it. A lab then moves its pin first (rhizoid's bump, a pin line) and its file after. First entry: [install.lease] as one lease of the whole device, read until osfact 0.40.
+
+Why
+: Seen 2026-12-04: lpoco-lab 0.60.0 (lab-tools #771) read only [install.lease.IMAGE], the pinned 0.59.42 only [install.lease], so google-walleye-lab's check 'device.toml is read by its pinned lpoco-lab and the newest' refused every change until one builder change moved both pins by hand with the rename (google-walleye-lab #1892). A lab follows two releases at once, so some form of the file must be read by both at every moment of a move; only the newer release can be made to read two forms. It is also how the tools a reader already knows do it: Cargo reads a replaced manifest key with a deprecation warning and refuses it at a later edition (from memory of Cargo's behaviour, not re-read for this decision). Proof: the real lpoco-lab binary passes google-walleye-lab's whole device.toml at d1f5fc95 (the old form) with the warning, exit 0.
+
+Rejected
+: A migration command (lpoco lab migrate) that rhizoid's bump would run: this very change cannot be migrated by a program - the new form needs the name of the image whose init reads the lease, which only the lab knows - and it would need rhizoid to rewrite tables, which it does not (it moves a pin line), and a byte-exact rewrite of a commented TOML file. The follower's check reading 'newest' as a warning, not a refusal: it weakens the one check that tells a lab its file is about to stop being read, in every lab, to cover the tool's own break. A grace with no named end, or an end a person must remember: a test that fails at the ending release would stall release-plz's unattended release change; an end nobody enforces is never carried out.
+
+About
+: test-layer
