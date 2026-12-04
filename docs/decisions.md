@@ -5242,3 +5242,28 @@ About
 
 Research
 : osfact-lease-kept-beside-the-steps
+
+
+<a id="2026-12-04-a-boot-lease-is-one-image-s-install-lease-image"></a>
+### 2026-12-04-a-boot-lease-is-one-image-s-install-lease-image
+
+Brief
+: A boot lease is one image's: [install.lease.IMAGE], osfact's table; osfact pack --image NAME carries it; the manifest ties the name to [images.NAME]
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-04
+
+Decision
+: The thing: the host's side of a boot lease, as declared. Whose: the image's whose init reads it - one device has images that read a lease and images that do not. Declared in device.toml as [install.lease.IMAGE], one table per image (path, reach, period, hard_limit: that image's own hard limit), IMAGE the name the lab's [images.IMAGE] gives it. The table stays osfact's: osfact alone reads it, and it reads no [images] table. osfact pack now --image NAME says which image is packed: the plan carries that image's lease and its waits are checked against that image's hard_limit; an image that declares none packs a plan without a lease, and pack says which of the two before anything is built, naming the images that do declare one. A pack that names no image is refused where any image declares a lease. The per-device table (osfact 0.38) is refused naming the new form. install.toml is unchanged: one plan, one [install.lease]. Where the two owners meet: lpoco-manifest's Manifest::check_leases takes osfact's leases by image and refuses one whose image the manifest does not declare, or whose hard_limit is not past that image's self_reboot_window; lpoco-lab manifest check calls it.
+
+Why
+: Item install-lease-and-hard-limit-per-image, raised by walleye's coordinator (google-walleye-lab #1879): with [install.lease] per device the plans packed for proven-1..4, whose inits have no petter, carried the lease too, and walleye's 900 s lived only in the init line. google-walleye-lab's device.toml at 1e2871e1 declares [images.proven-4] and [images.proven-4-lease] on one kernel: the lease is a fact of the image's init. A programmer review of the branch found no fault in the reader; its findings on a test that could not fail and a stale message are taken.
+
+Rejected
+: [images.NAME.lease] or a hard_limit key in [images.NAME], read by osfact: [images] is lpoco-manifest's table, and osfact would become its second reader (decision 2026-11-28-osfact-s-tables-in-device-toml-are-read-and; the same reason the earlier lease decision gave). A list of image names inside one [install.lease]: one hard limit for all, and the item asks for the image's own. Choosing the lease by the packed boot image's sha256 against [images.NAME] sha256: the row is written after the pack, and it is the manifest's table again. A pack without --image packing no lease silently: a lease image would then boot to its 180 s window with nobody told why. osfact refusing an --image name that no image declares: it cannot know the images; a slip is said in pack's own line (lease for image X: none, declared for Y) and is safe - the boot ends at the image's window. Removing pack::plan_text: it is the form for a pack that names no image, used by the tests of devices without a lease. Leaving the window tie to each device's own test (the earlier decision): the rule is the same for every device, so it is the manifest's.
+
+About
+: install-lease-and-hard-limit-per-image
