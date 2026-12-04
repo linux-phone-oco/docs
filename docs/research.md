@@ -3740,3 +3740,27 @@ About
 
 Supersedes
 : phone-screen-capture-over-usb
+
+
+<a id="osfact-lease-kept-beside-the-steps"></a>
+### osfact-lease-kept-beside-the-steps
+
+Brief
+: A lease can only be kept beside the steps: an osfact step holds the run's one connection up to 60 s, and the reader (walleye's petter) never weighs again a deadline written too far ahead
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-04
+
+Question
+: How can osfact's install plan keep walleye's boot lease ahead while its steps run, and what must it refuse?
+
+Found
+: What is: osfact's run (lab-tools osfact/src/install.rs) asks the device one thing at a time over one connection - the ramdisk's telnet shell, then ssh once a switch-root's root has taken over; a push waits its declared wait, an enter's check try up to 60 s (root_shell(c, 60)), and walleye's check_wait is 300 s. The reader (google-walleye-lab tools/walleye-petter at 6383b42d, decision 2026-12-04-walleye-the-lease-is-an-uptime-deadline-read-by-a-petter-that-enters-the-root): one line, a deadline in whole seconds of the phone's uptime; its usage gives the write (mkdir -p FOLDER && echo $(( $(cut -d. -f1 /proc/uptime) + N )) > FILE, N short of --lease-ahead); a deadline further ahead than --lease-ahead is refused and never weighed again; nothing holds past --hard-limit; it reads the same path in the ramdisk and in the root it entered, and holds that mount. lpoco-attended's self_reboot_hold is one send. osfact reads device.toml's [install] tables only; [images.NAME] (self_reboot_window) is lpoco-manifest's.
+So: renewals between the run's own operations would leave gaps of a minute; the write must go over a connection of its own. The deadline is computed on the device, so neither the host's clock nor the link's delay is in it. During a switch-root's handover neither shell answers (sshd answers about 41 s after boot on walleye): the deadline before it must reach across, or the handover lie inside the image's window (180 s), which osfact does not know.
+Not known yet: any of it on the phone - the keeper's run of walleye-ram-boot-held-by-a-host-lease reads it.
+
+About
+: osfact-install-plan-renews-a-lease

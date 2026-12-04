@@ -10548,3 +10548,21 @@ Rejected
 
 About
 : bringup-on-the-composed-base
+
+---
+
+
+<a id="2026-12-04-lab-tools-builder-osfact-keeps-a-boot-lease"></a>
+### lab-tools-builder: osfact keeps a boot lease beside its steps
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-04
+
+Done
+: Item osfact-install-plan-renews-a-lease built and released (lab-tools #767, osfact-v0.38.0 by #768). New osfact/src/lease.rs: the Lease of [install.lease] with its checks and the line it writes, and a keeper that writes it on a fixed beat from a thread over the device's second connection (Device::second; device::Live opens a second session, log::Logged marks its lines second: in install.log). install.rs: the plan's lease, the read refusals, the dry run's lines, the run starting the keeper after the boot step and ending it before any way back. declaration.rs and pack.rs carry the table from device.toml; the three schemas regenerated (lpoco-manifest's device schema takes the table). Proof test first, failing (osfact/tests/install_lease.rs). A programmer review of the branch changed: the beat (was period plus the write's own time), the reach rule (more than two periods and a write's 10 s), no reconnect to the ramdisk's shell after the handover, the declaration's own check, the wording of stay beside a lease, a poisoned tally. lab-tools' CI started on #767 only 10 minutes after the pull request opened (land stopped once on no checks; a rerun landed it) and one job stuck in progress was rerun by land. Main's push CI of #766 failed in the Debian root job at its e2fsprogs step: not this change's, not read further.
+
+About
+: osfact-install-plan-renews-a-lease
