@@ -14297,10 +14297,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: From walleye's builder 2026-12-04 (google-walleye-lab #1879): [install.lease] is per device, so plans packed for proven-1..4 (no petter, 180 s) carry it too; the manifest has no key for an image's hard limit (walleye's 900 s lives in the init line). Raised by walleye's coordinator.
+: Done 2026-12-04 (lab-tools #771, read back from main b0903abb): the lease is [install.lease.IMAGE] in device.toml, osfact's table; osfact pack now --image NAME carries that image's lease into its plan and checks the plan's waits against that image's hard_limit; an image that declares none packs a plan without one; lpoco-manifest's check_leases and lpoco-lab manifest check tie each lease to a declared [images.NAME] (decision 2026-12-04-a-boot-lease-is-one-image-s-install-lease-image). Proof: osfact/tests/install_lease.rs (a_plan_packed_for_an_image_that_declares_no_lease_carries_none, each_image_is_held_to_its_own_hard_limit), osfact/tests/pack_walleye.rs (from a device.toml, at the command), manifest/tests/image_lease.rs, devlab/tests/manifest_check.rs. Left for walleye's lane (its own base): device.toml's [install.lease] becomes [install.lease.proven-4-lease] and its packs name --image, with the osfact release that carries #771. Not checked by anyone: an --image name no [images] table holds (osfact does not read that table; pack says the lease it found and for which images one is declared).
 
 Opened
 : 2026-12-04
@@ -14319,3 +14319,25 @@ Rank
 
 About
 : bringup-on-the-composed-base
+
+
+<a id="osfact-install-live-never-listens-test-races-for-its-port"></a>
+### osfact's install_live test for a receiver that never listens frees a port another test may take
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen 2026-12-04 in a full cargo test --workspace on the lab host (lab-tools-builder, item install-lease-and-hard-limit-per-image): osfact/tests/install_live.rs a_receiver_that_never_listens_is_named_after_the_wait failed once and passes alone. It binds 127.0.0.1:0, drops the listener and expects nobody to listen on that port; a test running beside it may be given the port. Next: a port nobody can take (a listener kept bound and never accepted has another meaning; look first).
+
+Opened
+: 2026-12-04
+
+Proof
+: the test passes in 50 full workspace runs, or by its form cannot be given a listener
+
+About
+: osfact-boot-and-pack

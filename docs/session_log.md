@@ -10566,3 +10566,24 @@ Done
 
 About
 : osfact-install-plan-renews-a-lease
+
+---
+
+
+<a id="2026-12-04-lab-tools-builder-a-boot-lease-is-one-image-s"></a>
+### lab-tools-builder: a boot lease is one image's, and the emulator pin moved
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-04
+
+Done
+: Item install-lease-and-hard-limit-per-image. Tests first (the manifest's and the devlab one seen failing for the missing check; osfact's failed as not compiling, the new call not there yet), then: osfact's declaration reads [install.lease.IMAGE] (a table per image, the old per-device table refused naming the new form), pack takes --image and says the lease it carries before anything is built, Manifest::check_leases and its call in lpoco-lab manifest check; schemas regenerated, osfact's README and docs/README. Landed as lab-tools #771 and read back from main. On the way CI's foreign-root build failed on every pull request: Alpine v3.24 community had dropped qemu-aarch64-11.0.3-r0, the pinned emulator; the pin moved to 11.0.5-r0 (the same sha256 from two mirrors, tests/root_scripts.rs passing on the lab host) as lab-tools #774, landed first. In the full workspace run osfact/tests/install_live.rs a_receiver_that_never_listens_is_named_after_the_wait failed once and passes alone: it frees a port and expects nobody to take it, which a parallel test may.
+
+Considered
+: A programmer review of the branch: no fault in the reader or the pack path; taken - a manifest test that could not fail (now hard_limit 180 with no window), a message still saying the device's hard limit. Kept and named in the decision: the hard_limit-past-the-window refusal, pack::plan_text, and that osfact cannot check an --image name.
+
+About
+: install-lease-and-hard-limit-per-image
