@@ -24,15 +24,15 @@ Rows are components, columns devices. ✅ works · 🟡 partial · ❌ broken ·
 
 | Components | [Google Pixel 2 XL](devices.md#google-taimen) | [Google Pixel 2](devices.md#google-walleye) | [Xiaomi POCO X3 NFC](devices.md#xiaomi-surya) |
 |---|---|---|---|
-| [Display panel](components.md#display-panel) | [❔](support_status.md#display-panel--google-taimen) | [🟡](support_status.md#display-panel--google-walleye) | [✅](support_status.md#display-panel--xiaomi-surya) |
+| [Display panel](components.md#display-panel) | [❔](support_status.md#display-panel--google-taimen) | [🟡](support_status.md#display-panel--google-walleye) | [❔](support_status.md#display-panel--xiaomi-surya) |
 | [Graphics (GPU)](components.md#gpu) | ❔ | [❔](support_status.md#gpu--google-walleye) | [❔](support_status.md#gpu--xiaomi-surya) |
 
 ### Input
 
 | Components | [Google Pixel 2 XL](devices.md#google-taimen) | [Google Pixel 2](devices.md#google-walleye) | [Xiaomi POCO X3 NFC](devices.md#xiaomi-surya) |
 |---|---|---|---|
-| [Touchscreen](components.md#touchscreen) | [❔](support_status.md#touchscreen--google-taimen) | [✅](support_status.md#touchscreen--google-walleye) | [✅](support_status.md#touchscreen--xiaomi-surya) |
-| [Haptics (vibration motor)](components.md#haptics) | [❔](support_status.md#haptics--google-taimen) | [🟡](support_status.md#haptics--google-walleye) | [✅](support_status.md#haptics--xiaomi-surya) |
+| [Touchscreen](components.md#touchscreen) | [❔](support_status.md#touchscreen--google-taimen) | [✅](support_status.md#touchscreen--google-walleye) | [❔](support_status.md#touchscreen--xiaomi-surya) |
+| [Haptics (vibration motor)](components.md#haptics) | [❔](support_status.md#haptics--google-taimen) | [🟡](support_status.md#haptics--google-walleye) | [❔](support_status.md#haptics--xiaomi-surya) |
 | [Fingerprint or face unlock](features.md#fingerprint) | [❔](support_status.md#fingerprint--google-taimen) | [❔](support_status.md#fingerprint--google-walleye) | [❌](support_status.md#fingerprint--xiaomi-surya) |
 | [Buttons (power, volume)](components.md#buttons) | ❔ | [❔](support_status.md#buttons--google-walleye) | [❔](support_status.md#buttons--xiaomi-surya) |
 
@@ -59,8 +59,8 @@ Rows are components, columns devices. ✅ works · 🟡 partial · ❌ broken ·
 
 | Components | [Google Pixel 2 XL](devices.md#google-taimen) | [Google Pixel 2](devices.md#google-walleye) | [Xiaomi POCO X3 NFC](devices.md#xiaomi-surya) |
 |---|---|---|---|
-| [USB OTG](components.md#usb-otg) | [❔](support_status.md#usb-otg--google-taimen) | [❔](support_status.md#usb-otg--google-walleye) | [✅](support_status.md#usb-otg--xiaomi-surya) |
-| [Fastboot / bootloader](components.md#fastboot) | [❔](support_status.md#fastboot--google-taimen) | [❔](support_status.md#fastboot--google-walleye) | [✅](support_status.md#fastboot--xiaomi-surya) |
+| [USB OTG](components.md#usb-otg) | [❔](support_status.md#usb-otg--google-taimen) | [❔](support_status.md#usb-otg--google-walleye) | [❔](support_status.md#usb-otg--xiaomi-surya) |
+| [Fastboot / bootloader](components.md#fastboot) | [❔](support_status.md#fastboot--google-taimen) | [❔](support_status.md#fastboot--google-walleye) | [❔](support_status.md#fastboot--xiaomi-surya) |
 | [Deep sleep that wakes for calls and messages](features.md#deep-sleep) | [❔](support_status.md#deep-sleep--google-taimen) | [❔](support_status.md#deep-sleep--google-walleye) | [❌](support_status.md#deep-sleep--xiaomi-surya) |
 | [Battery and charging](components.md#battery) | ❔ | [❔](support_status.md#battery--google-walleye) | [❔](support_status.md#battery--xiaomi-surya) |
 
@@ -236,19 +236,19 @@ Deep sleep that wakes for calls and messages × Google Pixel 2
 
 <a id="gnss--google-walleye"></a>
 Location (GNSS) × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-04 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-05 — judged: unknown
 
 <a id="gpu--google-walleye"></a>
 Graphics (GPU) × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-04 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-05 — judged: unknown
 
 <a id="battery--google-walleye"></a>
 Battery and charging × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-04 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-05 — judged: unknown
 
 <a id="buttons--google-walleye"></a>
 Buttons (power, volume) × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-04 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-05 — judged: unknown
 
 <a id="audio-speaker--xiaomi-surya"></a>
 Speaker × Xiaomi POCO X3 NFC
@@ -276,15 +276,15 @@ Rear camera(s) × Xiaomi POCO X3 NFC
 
 <a id="display-panel--xiaomi-surya"></a>
 Display panel × Xiaomi POCO X3 NFC
-: works — notes: Video-mode panel fixes and panel regulator/variant support landed (6.7.4, 6.13.2). — updated: 2026-11-04 — judged: works — measured: backlight pass (present) 20261117-185149, panel-connected pass (present) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-05 — judged: unknown
 
 <a id="touchscreen--xiaomi-surya"></a>
 Touchscreen × Xiaomi POCO X3 NFC
-: works — notes: nt36xxx touchscreen driver rewrite for xiaomi-surya landed (6.7.4). — updated: 2026-11-04 — judged: works — measured: touch-device pass (present) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-05 — judged: unknown
 
 <a id="haptics--xiaomi-surya"></a>
 Haptics (vibration motor) × Xiaomi POCO X3 NFC
-: works — notes: awinic,aw8624 haptics driver added (6.2.0). — updated: 2026-11-04 — judged: works — measured: vibrator pass (present) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-05 — judged: unknown
 
 <a id="modem-data--xiaomi-surya"></a>
 Mobile data × Xiaomi POCO X3 NFC
@@ -320,11 +320,11 @@ Accelerometer / gyroscope / other sensors × Xiaomi POCO X3 NFC
 
 <a id="usb-otg--xiaomi-surya"></a>
 USB OTG × Xiaomi POCO X3 NFC
-: works — notes: OTG support added (6.13.2). — updated: 2026-11-04 — judged: works — measured: usb-awake pass (works) 20261117-185149, usb-role pass (present) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-05 — judged: unknown
 
 <a id="fastboot--xiaomi-surya"></a>
 Fastboot / bootloader × Xiaomi POCO X3 NFC
-: works — notes: Required for Nura to be installable at all, and for lab-agent's own boot-and-test loop. — updated: 2026-11-04 — judged: works
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-05 — judged: unknown
 
 <a id="deep-sleep--xiaomi-surya"></a>
 Deep sleep that wakes for calls and messages × Xiaomi POCO X3 NFC
@@ -332,20 +332,20 @@ Deep sleep that wakes for calls and messages × Xiaomi POCO X3 NFC
 
 <a id="kernel--xiaomi-surya"></a>
 Kernel (boots without unexpected warnings) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-04 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-05 — judged: unknown
 
 <a id="gnss--xiaomi-surya"></a>
 Location (GNSS) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-04 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-05 — judged: unknown
 
 <a id="gpu--xiaomi-surya"></a>
 Graphics (GPU) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-04 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-05 — judged: unknown
 
 <a id="battery--xiaomi-surya"></a>
 Battery and charging × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-04 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-05 — judged: unknown
 
 <a id="buttons--xiaomi-surya"></a>
 Buttons (power, volume) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-04 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-05 — judged: unknown
