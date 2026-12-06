@@ -64,3 +64,19 @@ Text
 
 About
 : rust-ide-compdb-in-kernel-builds
+
+
+<a id="2026-12-06-000000"></a>
+### 2026-12-06-000000
+
+At
+: 2026-12-06T00:00:00+00:00
+
+By
+: author
+
+Text
+: pause schedules and lanes for now
+
+About
+: 2026-12-01-lanes-hand-the-slot-to-each-other-directly
