@@ -14415,3 +14415,31 @@ Rank
 
 About
 : test-layer
+
+
+<a id="land-sees-a-completed-run-at-once"></a>
+### land re-runs at once a check whose run GitHub already completed, and says what it waits on
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Read off the data, not a timer: a run completed while its job shows in_progress is stuck by definition, so re-run it on the first look, not after 3 x usual. The timer stays for runs not completed. While waiting, land says each minute which checks it waits on and since when, so a stall shows itself. Seen: problem land-waits-on-a-completed-runs-stale-job.
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: grenudi/lab-machine tests/land-stuck.sh gains a case: a completed run with one check IN_PROGRESS is re-run on the first poll, before LAND_STUCK_AFTER; a run not completed still waits for the limit
+
+About
+: land-reruns-a-stuck-check
