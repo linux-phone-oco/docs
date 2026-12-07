@@ -354,3 +354,22 @@ By
 
 Kind
 : stale
+
+
+<a id="land-waits-on-a-completed-runs-stale-job"></a>
+### land-waits-on-a-completed-runs-stale-job
+
+Project
+: linux-phone-oco/lab-tools
+
+What
+: conveyor PR #38 (2026-12-07): run 47818791926 was completed/success at 12:21 UTC, its shell job concluded success but still showed in_progress, so the check stayed pending. land counts its stall limit (3 x usual + 120 s) from when it starts watching, so it waited on a check that was already certainly stuck; the builder re-ran it by hand at 12:44 when the Top saw it. About 23 minutes lost; nothing showed the stall until the author asked.
+
+Seen
+: 2026-12-07
+
+By
+: top-coordinator
+
+Kind
+: lacking
