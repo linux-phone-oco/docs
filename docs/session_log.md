@@ -10635,3 +10635,27 @@ Rejected
 
 About
 : test-layer
+
+---
+
+
+<a id="2026-12-07-certify-mode-for-signing-identity"></a>
+### Certify mode for the author's signing identity
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-07
+
+Done
+: On the author's ask (through the Top Coordinator), kernel-signing.sh gained 'certify FPR FILE.asc': rebuild the identity key (passphrase2pgp -c BE10...590D), check FILE holds FPR, gpg -u FPR! --quick-sign-key, export back over FILE, check-sigs must show a good sig from B81624403236590D, then remove only the primary's secret file (exit trap removes it on any stop) and require sec# with the signing subkey kept. Tested end to end in a throwaway GNUPGHOME with test words and a fake pinentry fixture: success, wrong words refused (exit 2, nothing imported), a file holding another key stopped at step 2 with the identity key removed. First use: the osctrl-arch packaging key B56544700E568C00613D8C329ACDD0882B1B1821.
+
+Considered
+: A sibling script; keeping the identity key on disk between certifications
+
+Rejected
+: A sibling script: the mode shares the build, self-test and salt/date steps, so it fits next to check/extend. Keeping the identity key on disk: the identity lives offline, so every certification rebuilds it and removes it again.
+
+About
+: upstream-forks

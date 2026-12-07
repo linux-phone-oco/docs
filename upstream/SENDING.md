@@ -15,7 +15,7 @@ salt or private key. They stay with him, on paper, or in files that only he can 
 | Public key | keys.openpgp.org, email verified; `~/signing-tools/public-BE108B81.asc` | |
 | Revocation certificate | `~/signing-tools/revoke-BE108B81.asc` (mode 600), and his USB stick | private: it can cancel the key |
 | Key rebuild tool | `~/signing-tools/passphrase2pgp-1.3.0/` (binary plus Go module sources; rebuilt offline 2026-11-30), and his USB stick | |
-| His procedure | `~/signing-tools/kernel-signing.sh check\|setup\|restore\|extend`, `kernel-signing-revoke.sh` (revoke the whole identity for good if the words are compromised) (asks before each step; builds the tool from git or the offline copy) and `passphrase2pgp-algorithm.md` (the derivation, with check values), also in his KeePass | no secret in either |
+| His procedure | `~/signing-tools/kernel-signing.sh check\|setup\|restore\|extend\|certify`, `kernel-signing-revoke.sh` (revoke the whole identity for good if the words are compromised) (asks before each step; builds the tool from git or the offline copy) and `passphrase2pgp-algorithm.md` (the derivation, with check values), also in his KeePass | no secret in either |
 | Sending | b4 0.15.2, patatt 0.8.0 (distro packages). `b4.send-endpoint-web = https://lkml.kernel.org/_b4_submit` | web auth verified for grenudi@gmail.com 2026-11-30 |
 
 Proven on 2026-11-30:
@@ -121,6 +121,13 @@ on 2026-11-30 (250).
   again.
 - **A Nitrokey 3C NFC later** (OpenPGP; not the FIDO-only Yubico Security Key): move the signing subkey to it
   with `gpg --edit-key`, `keytocard`. The identity does not change.
+- **Certify another key** (a package repository key, e.g. one `conveyor init-repo` makes):
+  `bash ~/signing-tools/kernel-signing.sh certify FINGERPRINT FILE.asc`. It rebuilds the identity key from the words,
+  and refuses unless it is BE10…590D. It checks that FILE holds FINGERPRINT, runs `gpg --quick-sign-key`, writes the
+  key back over FILE, and stops unless `--check-sigs` shows a good certification from B81624403236590D. Then it
+  removes the identity key again, and an exit trap removes it on any stop. The signing subkey stays, and `gpg -K`
+  must show `sec#`. Tested end to end on 2026-12-07 with a throwaway keyring and test words. Wrong words, and a file
+  holding another key, both stop it with the identity key off disk.
 - **New email or name:** `gpg --quick-add-uid`, re-upload the public key, and verify the new address with
   keys.openpgp.org and with the endpoint (`--web-auth-new`). The kernel's `.mailmap` joins the old and new
   identity.
