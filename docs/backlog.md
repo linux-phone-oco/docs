@@ -14605,3 +14605,25 @@ Proof
 
 About
 : lpoco-host
+
+
+<a id="lab-tools-files-name-their-schema"></a>
+### osfact's install plans and composition JSON, and bringup's device.toml, name their generated schema; the 31 osfact pins at main move to a tag
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Asked by grenudi/ideal-agent (item data-schemas-owners; decision 2026-12-08-a-data-file-names-its-generated-schema, taken by the author on 2026-12-08) for the software-engineering canon's practice schema-from-the-types - read it there by id; what to copy is ideal-agent's skill write-code-by-the-canon, schema.md. lab-tools already keeps the practice for osfact parts and device.toml (osfact/tests/schema.rs, manifest/tests/schema.rs). Left, as research data-schemas measured on 2026-12-08: 18 of 19 osfact install plans and 3 composition JSON (written by osfact pack.rs and distro.rs) and surya-lab's device.toml written by bringup (propose.rs) name no schema - the writer writes the line, at its release tag; 31 files pin osfact's schemas at main (part 20, distro 8, declaration 2, install 1) - pins move to the lpoco-lab tag, as device.toml's do (item device-toml-schema-line-moved-by-rhizoid). ideal-agent's land guard (0.3.106) refuses a new data file naming none; a changed one is said, not refused.
+
+Opened
+: 2026-12-08
+
+Proof
+: ideal-agent schemas in lab-tools, surya-lab and the device repositories: no file naming no schema, none at main
+
+About
+: manifest-one-schema
