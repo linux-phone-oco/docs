@@ -14443,3 +14443,59 @@ Proof
 
 About
 : land-reruns-a-stuck-check
+
+
+<a id="land-reads-a-lock-change-as-a-change"></a>
+### land tells a Cargo.lock whose lines were removed by a dependency change from a stale tree, and lands it
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen 2026-12-08 on grenudi/rust-lowering-chains-lensed #6: moving a dependency onto a cut tag removed Cargo.lock lines, and land refused them as taking out lines of a stale tree. A lock file's lines follow its manifest; land's stale-tree check should read a lock change that matches the manifest change as part of it, not as lines lost. Reported by that lane's owner.
+
+Opened
+: 2026-12-08
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: grenudi/lab-machine tests: a branch changing Cargo.toml and removing Cargo.lock lines in step lands; a branch removing lines of a file main changed since still refuses
+
+About
+: land-sees-a-completed-run-at-once
+
+
+<a id="land-squash-title-is-conventional"></a>
+### land's squash commit title is a conventional commit
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen 2026-12-08 on grenudi/rust-lowering-chains-lensed #6: the squash title was the branch name (builder/ra fork pin cut tag), not a conventional commit, so release tooling and commitlint read it wrong. Take the title from the branch's first conventional commit or the PR title. Reported by that lane's owner.
+
+Opened
+: 2026-12-08
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: grenudi/lab-machine tests: a branch whose commit is feat(x): y lands as feat(x): y, not as the branch name
+
+About
+: land-sees-a-completed-run-at-once
