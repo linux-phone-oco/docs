@@ -14577,3 +14577,31 @@ Proof
 
 About
 : lpoco-host
+
+
+<a id="lpoco-host-prepare-keeps-a-paused-timer"></a>
+### lpoco host prepare enables only the timers a pause has not stopped
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen 2026-12-08: lpoco host prepare now (run by builder--lab-machine--land-three-items to install land at c58344e) ran systemctl --user enable --now rhizoid-bump.timer, which the author had stopped for the lanes' pause (turn 2026-12-06-000000, 'pause schedules and lanes for now'); it ran at 20:54 and landed lab-machine #250 (rhizoid 0.3.15 -> 0.3.16, harmless). The Top disabled it again and asked for this item. The pause is recorded only as his turn, in words: where a pause is recorded so a tool can read it is not known yet - the first step is to choose it (a [pause] table in lab.toml naming the stopped timers, landed like any pin, read by prepare and plan). Next: plan names a paused timer as 'paused, left disabled'; prepare installs its units, never enables it, and says so. Rejected: prepare leaving every disabled timer alone (a timer never enabled yet would then never start - the stop must be a declared act, not a unit's state).
+
+Opened
+: 2026-12-08
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools test: with a declared timer stopped by a recorded pause, prepare now installs its units but does not enable it, and says so; with the pause lifted, prepare enables it
+
+About
+: lpoco-host
