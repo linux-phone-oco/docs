@@ -14445,8 +14445,8 @@ About
 : land-reruns-a-stuck-check
 
 
-<a id="land-reads-a-lock-change-as-a-change"></a>
-### land tells a Cargo.lock whose lines were removed by a dependency change from a stale tree, and lands it
+<a id="land-moves-into-rust"></a>
+### land's logic moves from shell into Rust
 
 Project
 : linux-phone-oco/lab-tools
@@ -14455,7 +14455,7 @@ Status
 : open
 
 Note
-: Seen 2026-12-08 on grenudi/rust-lowering-chains-lensed #6: moving a dependency onto a cut tag removed Cargo.lock lines, and land refused them as taking out lines of a stale tree. A lock file's lines follow its manifest; land's stale-tree check should read a lock change that matches the manifest change as part of it, not as lines lost. Reported by that lane's owner.
+: Filed 2026-12-08 by decision 2026-12-08-land-stays-shell-for-three-fixes-its-move-to-rust-is-an-item. bin/land in grenudi/lab-machine is ~340 lines of sh that parse git and gh output in loops (stale-tree guards, check waiting and re-runs, release landing, approvals). Next: choose its home - a verb of the lpoco family in lab-tools, or ideal-agent's program, which every agent already runs - look around (gh's own merge queue, existing landers), then carry each tests/land-*.sh case over as a Rust test with captured gh output as fixtures.
 
 Opened
 : 2026-12-08
@@ -14467,7 +14467,29 @@ Device
 : google-walleye
 
 Proof
-: grenudi/lab-machine tests: a branch changing Cargo.toml and removing Cargo.lock lines in step lands; a branch removing lines of a file main changed since still refuses
+: every case of grenudi/lab-machine tests/land-*.sh holds against the Rust land, and one real landing and one release PR land through it
+
+About
+: land-approves-release-pr-runs
+
+
+<a id="land-approves-release-pr-runs"></a>
+### land approves a release PR's waiting workflow runs before it waits on them
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: done
+
+Note
+: Landed 2026-12-08 as grenudi/lab-machine #248, installed through the lab.toml pin (#249, lpoco host prepare now; ~/.local/bin/land at c58344e). For a release PR by github-actions or release-plz, land lists the runs on the PR's head commit in action_required (by commit: a held run's headBranch may name an older release branch, argenv run 43900966701), approves each (POST .../actions/runs/ID/approve, the author's gh login), says so, and waits for the checks they register; it looks a minute before believing 'no checks' (held runs register late), asks gh again on a failed read, and stops on a refused approval. The approval setting is never changed. Proof in tests/land-approve.sh (fake gh); the real proof is argenv's next release PR (its item release-pr-ci-fails), told to argenv's owner.
+
+Opened
+: 2026-12-08
+
+Proof
+: a release-plz PR's CI and PR Title run and pass under land with approval_policy first_time_contributors unchanged
 
 About
 : land-sees-a-completed-run-at-once
@@ -14480,10 +14502,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Seen 2026-12-08 on grenudi/rust-lowering-chains-lensed #6: the squash title was the branch name (builder/ra fork pin cut tag), not a conventional commit, so release tooling and commitlint read it wrong. Take the title from the branch's first conventional commit or the PR title. Reported by that lane's owner.
+: Landed 2026-12-08 as grenudi/lab-machine #246 (installed at c58344e). land gives the squash merge --subject: the PR's title when conventional, else the branch's first conventional commit title, with ' (#N)' (not doubled). tests/land-title.sh holds it. The same change brought tests/land-push.sh's fake gh up to land's open_pr: it had stopped most of its cases silently since #45.
 
 Opened
 : 2026-12-08
@@ -14501,23 +14523,29 @@ About
 : land-sees-a-completed-run-at-once
 
 
-<a id="land-approves-release-pr-runs"></a>
-### land approves a release PR's waiting workflow runs before it waits on them
+<a id="land-reads-a-lock-change-as-a-change"></a>
+### land tells a Cargo.lock whose lines were removed by a dependency change from a stale tree, and lands it
 
 Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Measured 2026-12-08 on argenv-opencommons/argenv by its lane owner: with approval_policy first_time_contributors, GitHub holds every run on a release-plz PR (actor github-actions[bot]) as action_required, and it fails when the approval expires (argenv #57, #62; lab-tools has the same setting and the same failures). POST /repos/O/R/actions/runs/ID/approve with the author's gh login is accepted for such a run (201): run 43900966278 (PR Title on a release-plz PR) then ran and passed. The author chose this way 2026-12-08 (no new secret, the setting stays strict). Next: before land waits on a PR's checks, it lists the head's runs in action_required (gh run list --branch HEAD --status action_required) and approves each, only for a PR by github-actions[bot] or release-plz's own identity.
+: Landed 2026-12-08 as grenudi/lab-machine #247 (installed at c58344e). The stale-tree guard leaves a Cargo.lock's taken-out lines to the change when it also changes a Cargo.toml in the lock's folder or under it; the guard against putting back what main changed since the cut still reads the lock. tests/land-guard.sh case 8 (a-e).
 
 Opened
 : 2026-12-08
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
-: a release-plz PR's CI and PR Title run and pass under land with approval_policy first_time_contributors unchanged
+: grenudi/lab-machine tests: a branch changing Cargo.toml and removing Cargo.lock lines in step lands; a branch removing lines of a file main changed since still refuses
 
 About
 : land-sees-a-completed-run-at-once

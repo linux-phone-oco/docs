@@ -10659,3 +10659,27 @@ Rejected
 
 About
 : upstream-forks
+
+---
+
+
+<a id="2026-12-08-land-three-items"></a>
+### land: release-PR approvals, squash title, Cargo.lock
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-08
+
+Done
+: Three items of land, each test first and landed with the branch's own land: #246 squash title, #247 Cargo.lock in step, #248 release-PR runs held for approval approved. Pinned at c58344e (#249) and installed with lpoco host prepare now (which also enabled the declared rhizoid-bump.timer). This record landed with the installed land. A programmer review found a race (held runs register after land's first look) and three smaller points; all fixed before landing.
+
+Considered
+: Moving land into Rust first (decision 2026-12-08-land-stays-shell-for-three-fixes-its-move-to-rust-is-an-item); taking land-sees-a-completed-run-at-once too.
+
+Rejected
+: land-sees-a-completed-run-at-once left open: it changes the watch loop into a poll that reports each minute, larger than these three, and it is better done in the Rust move. Waiving the lock check on any Cargo.toml in the diff: a manifest elsewhere would let an unrelated lock through; paired by folder instead.
+
+About
+: land-approves-release-pr-runs
