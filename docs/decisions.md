@@ -5292,3 +5292,28 @@ Rejected
 
 About
 : test-layer
+
+
+<a id="2026-12-08-land-stays-shell-for-three-fixes-its-move-to-rust-is-an-item"></a>
+### 2026-12-08-land-stays-shell-for-three-fixes-its-move-to-rust-is-an-item
+
+Brief
+: land's three fixes (release-PR approvals, squash title, Cargo.lock) go into its shell now; moving its logic into Rust is filed as item land-moves-into-rust
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-08
+
+Decision
+: The three items (land-approves-release-pr-runs, land-squash-title-is-conventional, land-reads-a-lock-change-as-a-change) are made in grenudi/lab-machine bin/land as it is, each test first in its tests/ (land-approve.sh, land-title.sh, land-guard.sh case 8). Moving land's logic (its guards, check waiting, release landing: about 340 lines of sh with loops over git and gh output, and 8 test scripts with fake gh) into Rust is filed as its own item, land-moves-into-rust, not done in this run.
+
+Why
+: Practice 21 holds land to shell only as one-off glue, and land is not: it parses git diffs, loops over checks and runs, keeps state. So it should move. But the move is large - every agent lands through it, every guard and its fake-gh tests would be rewritten and re-proved on real landings - and the brief of 2026-12-08 says: if the move is large, do the three in the shell now and file the move. The three fixes are small and each is held by a test the move can carry over.
+
+Rejected
+: Moving land into Rust first, then the three: blocks argenv's release PRs and two lanes' landings on a rewrite of the tool every landing depends on. Keeping land in shell for good: against practice 21, and its parsing (git diff hunks in awk, gh JSON in -q filters) is where its bugs were (a stale fake gh hid that land-push.sh had stopped running most of its cases). A Python rewrite: practice 21.
+
+About
+: land-approves-release-pr-runs
