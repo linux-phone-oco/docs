@@ -14549,3 +14549,31 @@ Proof
 
 About
 : land-sees-a-completed-run-at-once
+
+
+<a id="arch-repository-takes-a-release-at-once"></a>
+### a release of a project [grenudi] takes is served without waiting for arch-repository's cron
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen 2026-12-08: grenudi/rust-ide-one v0.1.1-1 was published 19:14:55Z, its Arch release run (workflow_dispatch, started by hand) attached the packages at 19:17:23Z, but grenudi/arch-repository takes only on its cron ('17 */6 * * *', last run 18:22), so pacman -Syu found nothing; the Top ran gh workflow run repos.yml -R grenudi/arch-repository (run 48145961531) and [grenudi] then served rust-ide-one-0.1.1-1. The author, as relayed by the Top: a release never reaching [grenudi] by itself is a stall he will not wait on. Asked first of land (start repos.yml when land lands a release in a [[take]] project); not built there, because land does not see these releases: rust-ide-one has no release-plz, its release is a dispatched workflow, and the packages are attached minutes after the merge, so a dispatch at land's merge would come too early. Proposed way: an lpoco host timer beside 'releases' (no root, the gh login land uses, no new secret): for each [[take]] of the declared arch repository, compare the newest release matching its pattern whose arch-packages.sha256 is attached with what [grenudi]'s database serves, and on a difference run gh workflow run repos.yml there and say so. Rejected: a dispatch from the conveyor's arch-release.yml (another repository's dispatch needs a stored token, which the author keeps out); shortening the cron (still a wait, and runs for nothing).
+
+Opened
+: 2026-12-08
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a release of a [[take]] project (grenudi/arch-repository packaging/conveyor.toml) is served by [grenudi] within one timer period of its packages being attached, with no hand-run of repos.yml
+
+About
+: lpoco-host
