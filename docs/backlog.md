@@ -14499,3 +14499,25 @@ Proof
 
 About
 : land-sees-a-completed-run-at-once
+
+
+<a id="land-approves-release-pr-runs"></a>
+### land approves a release PR's waiting workflow runs before it waits on them
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Measured 2026-12-08 on argenv-opencommons/argenv by its lane owner: with approval_policy first_time_contributors, GitHub holds every run on a release-plz PR (actor github-actions[bot]) as action_required, and it fails when the approval expires (argenv #57, #62; lab-tools has the same setting and the same failures). POST /repos/O/R/actions/runs/ID/approve with the author's gh login is accepted for such a run (201): run 43900966278 (PR Title on a release-plz PR) then ran and passed. The author chose this way 2026-12-08 (no new secret, the setting stays strict). Next: before land waits on a PR's checks, it lists the head's runs in action_required (gh run list --branch HEAD --status action_required) and approves each, only for a PR by github-actions[bot] or release-plz's own identity.
+
+Opened
+: 2026-12-08
+
+Proof
+: a release-plz PR's CI and PR Title run and pass under land with approval_policy first_time_contributors unchanged
+
+About
+: land-sees-a-completed-run-at-once
