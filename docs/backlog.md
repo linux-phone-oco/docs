@@ -14819,3 +14819,34 @@ Rank
 
 About
 : lpoco-host
+
+
+<a id="lpoco-default-lab-toml-moved"></a>
+### lpoco's default lab.toml path is ~/Projects/grenudi/lab-machine/lab.toml
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: lab-tools half of one-research's lab-machine-clone-moved, handed 2026-12-09 by b-or-o--builder--one-research--owner: lab-machine's half landed (grenudi/lab-machine#259, 0db1bbd), the clone is at ~/Projects/grenudi/lab-machine. Change host/src/cli.rs and main.rs, their tests and README. A symlink ~/Projects/lab-machine bridges until this lands; when it lands tell b-lm-o--builder--lab-machine--owner (removes the symlink) and b-or-o--builder--one-research--owner (records it).
+
+Opened
+: 2026-12-09
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: grep finds no ~/Projects/lab-machine in lab-tools, and lpoco host plan with no --lab reads ~/Projects/grenudi/lab-machine/lab.toml
+
+Rank
+: 10
+
+About
+: lpoco-host
