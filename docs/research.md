@@ -3789,3 +3789,28 @@ Sources
 
 About
 : google-walleye
+
+
+<a id="lore-2026-12-09-pmi8998-fuel-gauge-v1"></a>
+### lore-2026-12-09-pmi8998-fuel-gauge-v1
+
+Brief
+: lore: PMI8998/PM660 Gen3 fuel gauge v1 (Heidelberg, 10 patches, not RFC) posted; PMI8998 haptics v9 reviewed
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-09
+
+Question
+: What is new on lore touching our watched subjects since 2026-12-04 (watch 2026-12-09)?
+
+Found
+: David Heidelberg posted [PATCH 00/10] Add Qualcomm Gen3 (PMI8998/PM660) SPMI PMIC fuel gauge support on 2026-12-09 01:15 UTC (msgid 20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz): a mainline port of qpnp-fg-gen3 as qcom_fg_gen3, with binding, pmi8998/pm660 nodes, board enablement for beryllium, axolotl, judyln, sdm845-google (blueline/crosshatch 2nd gauge) and sdm670-google; it is the non-RFC successor of the 2025-11-24 RFC our walleye-fuel-gauge-rfc item carries. Walleye (msm8998) is not among the boards enabled, so a walleye node would be ours to add. Only a sashiko-bot review so far. A lane look is due: try (b4 shazam on the walleye fuel-gauge topic), adopt or not relevant. Also: Heidelberg PMI8998/PM660 haptics v9 (Kozlowski replied on bindings 2026-12-07, Derkach on the driver) - not walleye's DRV2624 haptics, noted only; Andersson applied a subset of the PMI8998 VBUS v3 series on 2026-12-07. No new replies on Baryshkov's msm8998 clocks or interconnect threads since the author's Tested-by of 2026-11-30; nothing new on tas2557, s6e3fa5, pm8916_wdt or ufs-qcom since 2026-12-04 except Grigore's generic UFS unipro v12 (not ours). sm7150 hits were generic SM7250 and IPA mails. Read through firecrawl since lore answers plain curl with 403. Sent and carried series have no lore message-ids recorded on their upstream items, so only the listed ones were followed.
+
+Sources
+: https://lore.kernel.org/all/20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz/
+
+About
+: google-walleye
