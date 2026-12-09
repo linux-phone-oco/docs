@@ -20,8 +20,8 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
  docs/sxmo.7.scd                            |  4 +
  scripts/core/sxmo_autosuspend.sh           | 25 ++++++-
- spec/scripts/core/sxmo_autosuspend_spec.sh | 86 ++++++++++++++++++++++
- 3 files changed, 111 insertions(+), 4 deletions(-)
+ spec/scripts/core/sxmo_autosuspend_spec.sh | 84 ++++++++++++++++++++++
+ 3 files changed, 109 insertions(+), 4 deletions(-)
  create mode 100644 spec/scripts/core/sxmo_autosuspend_spec.sh
 
 diff --git a/docs/sxmo.7.scd b/docs/sxmo.7.scd
@@ -90,9 +90,7 @@ new file mode 100644
 index 0000000..f99b05f
 --- /dev/null
 +++ b/spec/scripts/core/sxmo_autosuspend_spec.sh
-@@ -0,0 +1,86 @@
-+# SPDX-License-Identifier: AGPL-3.0-only
-+# Copyright (c) 2026 Sxmo Contributors
+@@ -0,0 +1,84 @@
 +
 +# Shellspec formatting confuses shellcheck, so we have to disbale some checks
 +# SC2317: Command appears to be unreachable
