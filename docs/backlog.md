@@ -14328,10 +14328,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Seen 2026-12-04 in a full cargo test --workspace on the lab host (lab-tools-builder, item install-lease-and-hard-limit-per-image): osfact/tests/install_live.rs a_receiver_that_never_listens_is_named_after_the_wait failed once and passes alone. It binds 127.0.0.1:0, drops the listener and expects nobody to listen on that port; a test running beside it may be given the port. Stopped 2026-12-06 at the author's pause, not landed: the fix is one commit (d50281c4) on lab-tools branch builder/install-live-never-listens-port - the port held by a socket2 socket bound without SO_REUSEADDR and never listening, and the test asserts a listener's bind beside it is refused (AddrInUse; seen failing on the old form); fmt, clippy -D warnings and 10 osfact test runs pass. Left: the programmer review of the branch (started, stopped unanswered at the pause), then land it, read main back and mark this done with the proof (by its form the port cannot be given a listener).
+: Landed 2026-12-09 as lab-tools #784 (487c5dd3) after a programmer review; read back from main.
 
 Opened
 : 2026-12-04
@@ -14642,10 +14642,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Asked 2026-12-09 by builder--ideal-agent--checks-declared-once (one-research item checks-declared-once, the author's go 2026-12-09 'Yes, start it'). ci.yml has 25 run steps; pr-title.yml 2 (land checks titles itself: the builder's call whether it stays). Recipe and traps (tools under the cache, never ~/.local/bin; CARGO_TARGET_DIR; cargo --locked): the Top's notes folder, checks-declared-once-for-owners.md. Done the same way in ideal-agent #205, one-research #67, tad-engine, ideal-knowledge-base #154.
+: Landed 2026-12-09 as lab-tools #783 (10392a41), read back from main: Makefile land-check (build + changelog parts; the four runner-only jobs - osfact scripts, osfact deb, arm64 deb, OpenRC - are parts picked by LAND_CHECK_PART, so every PR job runs make land-check); ideal-agent checks-declared --check passes; land --route local ran make land-check on the merged tree. pr-title.yml dropped: land checks the title itself, its changelog rule is land-check-changelog (HEAD^..HEAD); the per-commit subject check for PRs not opened by land is gone (.github/commit-kind.regex stays). health/build.sh has the same stale devlab-cross toolchain (1.99.1 vs host 1.100.1) that the Makefile now self-heals.
 
 Opened
 : 2026-12-09
