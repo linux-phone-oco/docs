@@ -14828,7 +14828,7 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
 : lab-tools half of one-research's lab-machine-clone-moved, handed 2026-12-09 by b-or-o--builder--one-research--owner: lab-machine's half landed (grenudi/lab-machine#259, 0db1bbd), the clone is at ~/Projects/grenudi/lab-machine. Change host/src/cli.rs and main.rs, their tests and README. A symlink ~/Projects/lab-machine bridges until this lands; when it lands tell b-lm-o--builder--lab-machine--owner (removes the symlink) and b-or-o--builder--one-research--owner (records it).
