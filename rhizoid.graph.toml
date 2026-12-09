@@ -169,7 +169,7 @@ follower = "grenudi/lab-machine"
 file = "lab.toml"
 table = "tools"
 git_only = false
-unpinned = { land = "a script pinned at a git rev (its rev is the pin), not a release", agent-env = "a script pinned at a git rev (its rev is the pin), not a release", nfpm = "its asset name holds the version, so tag and asset move together - one edge cannot move both yet", oco-work = "not known yet: no living repository to pin it to" }
+unpinned = { land = "a script pinned at a git rev (its rev is the pin), not a release", nfpm = "its asset name holds the version, so tag and asset move together - one edge cannot move both yet", tad = "pinned by hand for now; an edge comes with lab-machine item host-tad-follows", shellcheck = "its asset name holds the version, as nfpm's does - one edge cannot move tag and asset yet", oco-work = "not known yet: no living repository to pin it to" }
 
 [[pins]]
 follower = "linux-phone-oco/google-walleye-lab"
