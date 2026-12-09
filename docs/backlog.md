@@ -14441,6 +14441,9 @@ Device
 Proof
 : grenudi/lab-machine tests/land-stuck.sh gains a case: a completed run with one check IN_PROGRESS is re-run on the first poll, before LAND_STUCK_AFTER; a run not completed still waits for the limit
 
+Rank
+: 18
+
 About
 : land-reruns-a-stuck-check
 
@@ -14578,6 +14581,9 @@ Device
 Proof
 : a release of a [[take]] project (grenudi/arch-repository packaging/conveyor.toml) is served by [grenudi] within one timer period of its packages being attached, with no hand-run of repos.yml
 
+Rank
+: 19
+
 About
 : lpoco-host
 
@@ -14689,6 +14695,68 @@ Device
 
 Proof
 : health/build.sh aarch64-unknown-linux-musl succeeds on a host whose rustc is newer than the devlab-cross toolchain with the target
+
+About
+: lpoco-host
+
+
+<a id="pr-commit-subjects-checked-in-land-check"></a>
+### land-check checks each commit subject of a PR, as pr-title.yml did
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Gap left by lab-tools #783 (2026-12-09, checks declared once): pr-title.yml was dropped because land checks the PR title, but its per-commit subject check for PRs not opened by land went with it. The builder reported it.
+
+Opened
+: 2026-12-09
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a land-check part refuses a branch whose commit subject is not conventional, seen failing on such a branch
+
+Rank
+: 20
+
+About
+: land-approves-release-pr-runs
+
+
+<a id="health-build-sh-follows-the-pinned-toolchain"></a>
+### health/build.sh builds with the pinned toolchain, as the Makefile does
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen 2026-12-09 by the lab-tools checks-declared-once builder (#783): health/build.sh uses a stale devlab-cross toolchain (1.99.1 vs host 1.100.1); the Makefile self-heals, build.sh does not.
+
+Opened
+: 2026-12-09
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: health/build.sh with a stale devlab-cross toolchain fetches or refuses, never builds with it; seen failing with 1.99.1 against the host's 1.100.1
+
+Rank
+: 16
 
 About
 : lpoco-host
