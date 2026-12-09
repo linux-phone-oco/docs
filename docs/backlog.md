@@ -14679,10 +14679,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Seen 2026-12-09 (b-lt--builder--lab-tools--checks-declared-once): health/build.sh builds with ~/.local/share/devlab-cross/rustup when the system rustc lacks the target's std, as cargo +$(rustc -V version). The only toolchain there with aarch64-unknown-linux-musl is 1.99.1; the host's rustc is 1.100.1, so the build fails (E0463 can't find crate core). lab-tools' Makefile (build-ffs-acm-aarch64, #783) now runs rustup target add --toolchain for the host's version first. Next: the same in build.sh, or one shared command both call (a make target); then lpoco-health's aarch64 build is proven on a host that moved on.
+: Duplicate of health-build-sh-follows-the-pinned-toolchain (filed in #1304 the same hour); that row carries the work.
 
 Opened
 : 2026-12-09
@@ -14760,3 +14760,31 @@ Rank
 
 About
 : lpoco-host
+
+
+<a id="osfact-root-scripts-ci-pin-404"></a>
+### osfact-scripts CI job fails: the pinned apk-tools-static-3.0.9-r0.apk is gone from the Alpine mirror (404)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen 2026-12-09 on release PR lab-tools #785, run 48280579235: root_scripts fetches https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/apk-tools-static-3.0.9-r0.apk, 404 (a mirror keeps only the current revision). Not caused by #783 (the make land-check job reached the test; the error is osfact's own, its message names the fix). Next: keep our copy of the pinned file and name it in the pin (kept = URL), as the error says; or bump the pin; then the job passes again.
+
+Opened
+: 2026-12-09
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: cargo test -p osfact --test root_scripts -- --ignored passes with the pin served from our kept copy
+
+About
+: osfact-boot-and-pack
