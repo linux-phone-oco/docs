@@ -6,3 +6,4 @@
 {"id":"2026-12-07-140302","at":"2026-12-07T14:03:02+01:00","by":"author","text":"why is this taking so long ? is this thanks to the state of things that ONE is aimed to prevent ?","about":"land-reruns-a-stuck-check","after":null}
 {"id":"2026-12-07-140445","at":"2026-12-07T14:04:45+01:00","by":"author","text":"Yes, record it","about":"land-reruns-a-stuck-check","after":"2026-12-07-140302"}
 {"id":"2026-12-08-203907","at":"2026-12-08T20:39:07+01:00","by":"author","text":"Yes, start it","about":"land-approves-release-pr-runs","after":null}
+{"id":"2026-12-09-004726","at":"2026-12-09T00:47:26.485+00:00","by":"author","text":"Yes, switch","about":"land-moves-into-rust","after":null}
