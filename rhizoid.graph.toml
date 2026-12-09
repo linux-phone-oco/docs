@@ -211,6 +211,6 @@ why = "EXTRA, not primary: the LineageOS kernel the Pixel 2 runs now (/proc/vers
 name = "idealkb-follow-conformance"
 source = "grenudi/ideal-knowledge-base"
 tag_prefix = "v"
-pin = ".github/workflows/ci.yml"
-line = '          git clone -q --depth 1 --branch v{version} https://github.com/grenudi/ideal-knowledge-base "$RUNNER_TEMP/idealkb"'
+pin = "Makefile"
+line = 'IDEALKB_VERSION := {version}'
 followers = ["git-rhizoid/rhizoid"]
