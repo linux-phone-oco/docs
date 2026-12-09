@@ -7,9 +7,9 @@ Both panel variants (Huaxing and Tianma) have their own compatible, so each has 
 beryllium does. Values from a running Sxmo on the Huaxing variant: DSI-1, the PMIC power key and
 resin plus gpio-keys for volume, scale 3 for the 1080x2400 6.67" panel, the aw8695 haptics.
 ---
- .../sxmo_deviceprofile_xiaomi,surya-huaxing.sh         | 10 ++++++++++
- .../sxmo_deviceprofile_xiaomi,surya-tianma.sh          | 10 ++++++++++
- 2 files changed, 20 insertions(+)
+ .../sxmo_deviceprofile_xiaomi,surya-huaxing.sh         |  8 ++++++++
+ .../sxmo_deviceprofile_xiaomi,surya-tianma.sh          |  8 ++++++++
+ 2 files changed, 16 insertions(+)
  create mode 100755 scripts/deviceprofiles/sxmo_deviceprofile_xiaomi,surya-huaxing.sh
  create mode 100755 scripts/deviceprofiles/sxmo_deviceprofile_xiaomi,surya-tianma.sh
 
@@ -18,11 +18,9 @@ new file mode 100755
 index 0000000..16f7fe2
 --- /dev/null
 +++ b/scripts/deviceprofiles/sxmo_deviceprofile_xiaomi,surya-huaxing.sh
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,8 @@
 +#!/bin/sh
 +# poco x3 nfc (huaxing panel)
-+# SPDX-License-Identifier: AGPL-3.0-only
-+# Copyright 2026 Sxmo Contributors
 +
 +export SXMO_MONITOR="DSI-1"
 +export SXMO_POWER_BUTTON="0:0:pm8941_pwrkey"
@@ -34,11 +32,9 @@ new file mode 100755
 index 0000000..92f6bd6
 --- /dev/null
 +++ b/scripts/deviceprofiles/sxmo_deviceprofile_xiaomi,surya-tianma.sh
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,8 @@
 +#!/bin/sh
 +# poco x3 nfc (tianma panel)
-+# SPDX-License-Identifier: AGPL-3.0-only
-+# Copyright 2026 Sxmo Contributors
 +
 +export SXMO_MONITOR="DSI-1"
 +export SXMO_POWER_BUTTON="0:0:pm8941_pwrkey"
