@@ -14600,6 +14600,9 @@ Note
 Opened
 : 2026-12-08
 
+Waits
+: folded into host-timers-replace-cron (its [pause] record); closes when that lands
+
 Needs
 : build
 
@@ -14785,3 +14788,34 @@ Proof
 
 About
 : osfact-boot-and-pack
+
+
+<a id="host-timers-replace-cron"></a>
+### GitHub cron jobs become lpoco host timers, and a pause is a declared [pause] record in lab.toml
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Handed 2026-12-09 by b-or-o--builder--one-research--owner on the Top's word: one-research backlog host-timers-replace-cron (rank 5 there; tad q row --id host-timers-replace-cron in grenudi/one-research). GitHub cron jobs (gathers, feeds, Pages refresh, watchers) become lpoco host timers; a pause is a declared record ([pause] in lab.toml) that prepare and plan read. Folds lpoco-host-prepare-keeps-a-paused-timer. The row stays recorded in one-research too: tell its owner when it lands. Related: lab-machine-clone-moved (one-research rank 6, lab-machine's builder) may bring lab-tools a half, lpoco's default lab.toml path.
+
+Opened
+: 2026-12-09
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lpoco host plan lists every former cron job as a timer and a paused one as 'paused, left disabled'; prepare enables none of the paused
+
+Rank
+: 11
+
+About
+: lpoco-host
