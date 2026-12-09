@@ -14427,7 +14427,7 @@ Status
 : open
 
 Note
-: Read off the data, not a timer: a run completed while its job shows in_progress is stuck by definition, so re-run it on the first look, not after 3 x usual. The timer stays for runs not completed. While waiting, land says each minute which checks it waits on and since when, so a stall shows itself. Seen: problem land-waits-on-a-completed-runs-stale-job.
+: Not covered by the Rust land (ideal-agent 0.3.111, checked 2026-12-09 in src/land/github.rs): a check stuck in_progress is looked at only once the watch passes LAND_STUCK_AFTER (3 x usual + 120 s). A run already completed is then re-run without a cancel (tests/land/stuck.rs, case 8), but not on the first poll, and land does not say each minute what it waits on. The work moved with land: it is made in grenudi/ideal-agent src/land/github.rs, with a case in tests/land/stuck.rs: a completed run with a job in_progress re-run on the first poll, before LAND_STUCK_AFTER.
 
 Opened
 : 2026-12-07
@@ -14452,10 +14452,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Filed 2026-12-08 by decision 2026-12-08-land-stays-shell-for-three-fixes-its-move-to-rust-is-an-item. bin/land in grenudi/lab-machine is ~340 lines of sh that parse git and gh output in loops (stale-tree guards, check waiting and re-runs, release landing, approvals). Next: choose its home - a verb of the lpoco family in lab-tools, or ideal-agent's program, which every agent already runs - look around (gh's own merge queue, existing landers), then carry each tests/land-*.sh case over as a Rust test with captured gh output as fixtures.
+: Done 2026-12-09. land's home is ideal-agent's program (src/land.rs, decision 2026-12-09-land-is-ideal-agents-verb there), and from ideal-agent 0.3.111 (grenudi/ideal-agent#208, tag v0.3.111) it is every session's land: lab-machine's [tools.land] installs ideal-agent's scripts/land at 011c626 (grenudi/lab-machine#252), and lpoco host check reads it ok. The shell bin/land and its tests/land-*.sh retired. Every case of those tests holds as Rust in ideal-agent's tests/land/ (56 cases, with the local route's and the cache's), the fakes being the test program itself. Landed through it: ideal-agent#208 by the local route, lab-machine#252 by the github route, and this change by the installed land. The author's word: "Yes, switch" (turn 2026-12-09T00:47).
 
 Opened
 : 2026-12-08
