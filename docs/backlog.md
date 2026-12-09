@@ -14664,3 +14664,31 @@ Rank
 
 About
 : land-approves-release-pr-runs
+
+
+<a id="health-build-sh-devlab-cross-toolchain-stale"></a>
+### health/build.sh builds with a devlab-cross toolchain that is a version behind the host's rustc
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen 2026-12-09 (b-lt--builder--lab-tools--checks-declared-once): health/build.sh builds with ~/.local/share/devlab-cross/rustup when the system rustc lacks the target's std, as cargo +$(rustc -V version). The only toolchain there with aarch64-unknown-linux-musl is 1.99.1; the host's rustc is 1.100.1, so the build fails (E0463 can't find crate core). lab-tools' Makefile (build-ffs-acm-aarch64, #783) now runs rustup target add --toolchain for the host's version first. Next: the same in build.sh, or one shared command both call (a make target); then lpoco-health's aarch64 build is proven on a host that moved on.
+
+Opened
+: 2026-12-09
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: health/build.sh aarch64-unknown-linux-musl succeeds on a host whose rustc is newer than the devlab-cross toolchain with the target
+
+About
+: lpoco-host
