@@ -1,6 +1,3 @@
-# SPDX-FileCopyrightText: 2026 grenudi
-# SPDX-License-Identifier: CC-BY-SA-4.0
-#
 # lore-watch.toml - what the daily upstream watch reads (research lore-tracking-design-2026-11-29)
 #
 # Kept by the upstreams lane. Each [[watch]] is one subject:
