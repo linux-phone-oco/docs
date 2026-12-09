@@ -10683,3 +10683,27 @@ Rejected
 
 About
 : land-approves-release-pr-runs
+
+---
+
+
+<a id="2026-12-09-licence-said-once"></a>
+### docs and device-template are 0BSD (licence-said-once)
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-09
+
+Done
+: By the practice licence-said-once (creation-guidelines/software-engineering-canon #57, the author's go 2026-12-09), docs and device-template now say their licence once: LICENSE is 0BSD, the same file as grenudi/one-research's. Removed: LICENSE-MIT, LICENSE-APACHE, LICENSES/, REUSE.toml, bin/check-licences.sh, bin/licence-check, their Makefile verify line, and device-template's licences CI job. SPDX lines are gone from our own files.
+
+Considered
+: Kept: the GPL-2.0 lines on 3 kernel-derived patches and DTS in docs, and the AGPL-3.0-only lines in the two sxmo-utils patches, which add files to third-party AGPL code headed upstream (decision 2026-11-19: third-party code keeps its own licence). The SPDX words in the 2026-11-19 decision's text are history and stay.
+
+Rejected
+: Landing google-walleye-lab and surya-lab here: their lane coordinators own them, and the phone conveyor is paused; they go through the Top.
+
+About
+: agent-folder
