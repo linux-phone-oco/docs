@@ -14469,6 +14469,9 @@ Device
 Proof
 : every case of grenudi/lab-machine tests/land-*.sh holds against the Rust land, and one real landing and one release PR land through it
 
+Rank
+: 30
+
 About
 : land-approves-release-pr-runs
 
@@ -14603,6 +14606,9 @@ Device
 Proof
 : lab-tools test: with a declared timer stopped by a recorded pause, prepare now installs its units but does not enable it, and says so; with the pause lifted, prepare enables it
 
+Rank
+: 13
+
 About
 : lpoco-host
 
@@ -14627,3 +14633,34 @@ Proof
 
 About
 : manifest-one-schema
+
+
+<a id="lab-tools-checks-declared-once"></a>
+### lab-tools declares its checks once, as make land-check, and ci.yml runs only that
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Asked 2026-12-09 by builder--ideal-agent--checks-declared-once (one-research item checks-declared-once, the author's go 2026-12-09 'Yes, start it'). ci.yml has 25 run steps; pr-title.yml 2 (land checks titles itself: the builder's call whether it stays). Recipe and traps (tools under the cache, never ~/.local/bin; CARGO_TARGET_DIR; cargo --locked): the Top's notes folder, checks-declared-once-for-owners.md. Done the same way in ideal-agent #205, one-research #67, tad-engine, ideal-knowledge-base #154.
+
+Opened
+: 2026-12-09
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: ideal-agent checks-declared --root . --check passes on lab-tools main; ci.yml's pull-request job is checkout, toolchain and make land-check; a land by land-local --route local runs land-check on the merged tree and is read back
+
+Rank
+: 10
+
+About
+: land-approves-release-pr-runs
