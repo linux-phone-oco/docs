@@ -14769,10 +14769,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Seen 2026-12-09 on release PR lab-tools #785, run 48280579235: root_scripts fetches https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/apk-tools-static-3.0.9-r0.apk, 404 (a mirror keeps only the current revision). Not caused by #783 (the make land-check job reached the test; the error is osfact's own, its message names the fix). Next: keep our copy of the pinned file and name it in the pin (kept = URL), as the error says; or bump the pin; then the job passes again.
+: Landed 2026-12-09 as lab-tools #786 (f93f5c2b): kept = URL in the alpine pin and the alpine-scripts fixture, our copy published as release kept-apk-tools-static-3.0.9-r0 (sha256 matched the pin; notes name the GPL-2.0 source). Release #785 then landed (osfact-v0.39.2), read back from main.
 
 Opened
 : 2026-12-09
