@@ -1,10 +1,10 @@
-#:schema https://raw.githubusercontent.com/grenudi/ideal-knowledge-base/v0.38.1/schema/idealkb.schema.json
+#:schema https://raw.githubusercontent.com/grenudi/ideal-knowledge-base/v0.39.0/schema/idealkb.schema.json
 # This knowledge base follows grenudi/ideal-knowledge-base at the release named here: the generic named
 # statements, and AGENTS.md's and tables.toml's part between idealkb:begin and idealkb:end. Its weekly pin
 # job (idealkb's bin/update-pins.sh) moves it; own names the generic files this base keeps as its own.
 # docs is one database of several places: its records take --project, its about query also reads the
 # support matrix and the tests, and its standing tables carry project, needs and proof - so those are its own.
-version = "0.38.1"
+version = "0.39.0"
 own = ["queries/about.sql", "records/decision.sql", "records/research.sql", "records/backlog.sql", "records/session-log.sql", "records/source.sql", "tables.toml"]
 # Records kept for machines - feeds, derivations, a run filed, a filing from a script: ikb runs them like any
 # other but leaves them out of ikb --help and ikb help.
