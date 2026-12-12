@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.0](https://github.com/linux-phone-oco/docs/compare/v0.22.0...v0.23.0) (2026-12-12)
+
+
+### Features
+
+* **decisions:** a start is a declared step; the way back reaches the bootloader first ([#1333](https://github.com/linux-phone-oco/docs/issues/1333)) ([338caae](https://github.com/linux-phone-oco/docs/commit/338caaea1b5f33ab48f5083a0a1c30923b7897a5))
+
 ## [0.22.0](https://github.com/linux-phone-oco/docs/compare/v0.21.0...v0.22.0) (2026-12-09)
 
 
