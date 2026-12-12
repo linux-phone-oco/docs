@@ -195,3 +195,19 @@ Text
 
 About
 : lab-host-health
+
+
+<a id="2026-12-12-190609"></a>
+### 2026-12-12-190609
+
+At
+: 2026-12-12T19:06:09+01:00
+
+By
+: author
+
+Text
+: ye, we should also consider just making a proper packaging for distros that we use through osfact, alpine, deb, arch etc , and maybe even reconsider proper ways how what are software does should be done in each distro, like we have discovered with the lighthouse that arch doesnt need poop scripts shenanigans to setup the system for a package, that it has user.d or something and so on, and i suppose, each distro has its own ways
+
+About
+: packages-set-up-the-distribution-way
