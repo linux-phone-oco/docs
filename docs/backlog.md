@@ -15133,3 +15133,65 @@ Rank
 
 About
 : osfact-boot-and-pack
+
+
+<a id="osfact-way-back-from-the-image-shell"></a>
+### osfact brings a device to its bootloader from the started image's own shell, before the root has taken over
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by osfact-starts-from-the-slot-it-wrote (lab-tools #799, docs #1333): the way back sends [install.way_back.to_bootloader]'s tool over the root's ssh, so a partition not named, a failed mount or an sshd that never answers end in the hand step (nothing restarted). Wanted: the same tool reached through the image's own connection before switch-root. Rank after walleye's first step-2 run shows whether that path is hit.
+
+Opened
+: 2026-12-12
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: on the stand-in phone, a plan whose [install.partition_root] mount fails ends with the device in its bootloader and the slot set back, not the hand step
+
+Rank
+: 4
+
+About
+: osfact-boot-and-pack
+
+
+<a id="osfact-image-proves-its-started-slot"></a>
+### The started image proves which slot it started from (not known yet today), and osfact's plan checks it before entering the root
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen in osfact-starts-from-the-slot-it-wrote's landing (#799): the plan reads the slot from the bootloader before start, but nothing from the image itself says which slot booted (e.g. androidboot.slot_suffix in /proc/cmdline).
+
+Opened
+: 2026-12-12
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: osfact install now on the stand-in refuses to enter a root when the image reports a slot other than {other}
+
+Rank
+: 5
+
+About
+: osfact-boot-and-pack
