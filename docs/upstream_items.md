@@ -1581,7 +1581,7 @@ Form
 : finding
 
 State
-: ready
+: landed
 
 From work
 : device-toml-schema-line-moved-by-rhizoid
@@ -1590,7 +1590,7 @@ About
 : lpoco-host
 
 Note
-: Wanted in git-rhizoid's backlog, ranked so the next move goes through rhizoid (the Top, 2026-12-12). Seen: google-walleye-lab's device.toml first line names lpoco-lab's schema by version (0.60.0); rhizoid bump --only linux-phone-oco/google-walleye-lab lists no lpoco-lab pin, so it was moved by hand twice (#1830, 0.59.28->0.59.33; 2026-12-12, 0.60.0->0.60.5 for [install.android], accepted once by the Top in docs #1336). Failing test first: rhizoid's recipe test - with lpoco-lab's latest release newer than the '#:schema' line's version, rhizoid bump lists a pin kind=schema-line for that follower as behind, and bump now moves the line on a rhizoid/bump branch; surya-lab's device.toml the same.
+: Taken by git-rhizoid's lane as bump-moves-schema-lines (done): an ordinary line pin already does it; git-rhizoid/rhizoid#91 proves it by a recipe test. The edge landed in docs' rhizoid.graph.toml.
 
 Last update
 : 2026-12-12

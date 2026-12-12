@@ -214,3 +214,11 @@ tag_prefix = "v"
 pin = "Makefile"
 line = 'IDEALKB_VERSION := {version}'
 followers = ["git-rhizoid/rhizoid"]
+
+[[tool]]
+name = "lpoco-lab"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "lpoco-lab-v"
+pin = "device.toml"
+line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/lpoco-lab-v{version}/manifest/device.schema.json'
+followers = ["linux-phone-oco/google-walleye-lab"]
