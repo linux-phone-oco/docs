@@ -373,3 +373,22 @@ By
 
 Kind
 : lacking
+
+
+<a id="builder-turn-ends-before-land"></a>
+### builder-turn-ends-before-land
+
+Project
+: linux-phone-oco/docs
+
+What
+: Two lab-tools builder turns in a row (lab-tools #796, #799; 2026-12-12) ended with the PR open and checks pending, no land, no report; each landed only when orchestration sent it back. builder.md says land and read back, but a turn can end while land's wait is still to come.
+
+Seen
+: 2026-12-12
+
+By
+: orchestration
+
+Kind
+: unclear
