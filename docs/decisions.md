@@ -5516,3 +5516,31 @@ About
 
 Research
 : packaging-the-distribution-way-2026-12-12
+
+
+<a id="2026-12-12-ufs-step-2-by-osfact-carrying-out-declared-steps"></a>
+### 2026-12-12-ufs-step-2-by-osfact-carrying-out-declared-steps
+
+Brief
+: walleye's UFS step 2 waits on osfact carrying out the device's declared install steps (lab-tools, rank 1); not a second install beside osfact, and not folded into #1329's package items
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-12
+
+Decision
+: lab-tools builds osfact-carries-out-declared-install-steps first (rank 1): osfact runs what device.toml declares - write to a place, activate a slot, start from the slot's boot, enter a root on a partition - under its lease. #1329's items (suite-put-installs-packages-only, health-device-package, host-system-files-as-a-package) and #1328's (host-user-units-read, host-leftovers) stay their own pieces, ranked after it.
+
+Why
+: UFS step 2 is the weakest link: walleye-ufs-on-the-base-stage-go and the kernel-ide items wait on it, and google-walleye-lab #1924 found osfact types the declared steps but never carries them out. It is the same principle as #1329 - what is declared is carried out by the tool that owns it, never by a hand script - but another layer: #1329 is how packages set themselves up inside a root (the package manager, suite put); this is how a root and a boot image reach a phone's partitions (osfact's plan). Different code (osfact plan vs lpoco lab suite put and lpoco layer), different proof (a dry-run plan vs a phone's installed packages), so one PR would hold two unrelated changes.
+
+Rejected
+: (b) a second install beside osfact in walleye's procedures/steps (Install, FlashBoot, mounting the partition over the ramdisk's telnet shell): builds beside the tool that owns installing and keeps the lease outside it - practice 13. Folding the osfact piece and #1329's package items into one piece: they share a principle, not code or proof. Ranking #1329's items first: no phone waits on them today.
+
+About
+: osfact-carries-out-declared-install-steps
+
+Research
+: packages-set-up-the-distribution-way
