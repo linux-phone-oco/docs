@@ -496,28 +496,6 @@ About
 : agent-folder
 
 
-<a id="orchestration-how-it-stands"></a>
-### orchestration-how-it-stands
-
-Brief
-: Paused 2026-11-22 for the structure review: nothing of orchestration runs; resume from lab-tools host-follows-releases (1) and phone-declared-transport (2)
-
-Project
-: linux-phone-oco/docs
-
-Date
-: 2026-11-22
-
-Question
-: Where does orchestration's work stand, for a fresh orchestration session to take it up without the old session's long context?
-
-Found
-: How it stands at the pause for the author's structure review (2026-11-22). Running: nothing of orchestration; the host's lpoco host follow and clones timers keep running (follow installs only when both keeper leases are free; clones fast-forwards only clean commons clones). Host: lpoco family 0.42.x. Since the walleye-only resume (2026-11-21) lab-tools released v0.39.2-v0.42.2 for walleye's stage 1. Resume (tad q ready --for builder): host-follows-releases (1: lease held during install, rate limit of every, cargo fallback, follow reads only lpoco's version), phone-declared-transport (2: provision is postmarketOS-specific, kernel try boot-entry based, reboot bootloader untried on a phone), attended-lift-sees-groups (4), lpoco-layer-pack (7), kernel-try-heartbeat (8), lpoco-health-suspend-trace-hook (8), lpoco-host-rest (9); a flock for keeper release's tombstone restore (noted on keeper-release-hardening); walleye-install-steps-lift waits on walleye's proven code. docs: weigh-built-against-shelf (research, 9); #557 dependabot open. Waiting on others: ideal-knowledge-base (go_until in ready; upstream-item --file under upstream/ and its AGENTS.md line), lab-machine-builder (the retired lab-agent service). Surya paused since 2026-11-20. Session logs 2026-11-20-orchestration-pause and 2026-11-22-orchestration-pause-for-structure-review.
-
-About
-: agent-folder
-
-
 <a id="2026-11-17-lpoco-health-landscape"></a>
 ### 2026-11-17-lpoco-health-landscape
 
@@ -3814,3 +3792,28 @@ Sources
 
 About
 : google-walleye
+
+
+<a id="orchestration-how-it-stands"></a>
+### orchestration-how-it-stands
+
+Brief
+: Lanes resumed 2026-12-12 on the author's word; renewed at ~232k. Next: lab-tools follow-ups go to b-lt-o--builder--lab-tools--owner; walleye resumes UFS (known-good, then step 2).
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-12
+
+Question
+: Where does orchestration's work stand, for a renewed o-lpoco-o--orchestrator--linux-phone-oco--owner to take it up without the old session's context?
+
+Found
+: Role: linux-phone-oco's one lasting owner (o-lpoco-o--orchestrator--linux-phone-oco--owner, AGENTS.md Owner line in docs, lab-tools, device-template); reports to c-t-o--coordinator--top--owner (local_12b18c70). Owns docs' base and briefs, rhizoid.graph.toml, lab.toml's docs-side edges, lab-tools' queue order (ranks). ideal-agent 0.3.122: owner renews past 150k by read-weight; keeps one background sleep 900 while work it started runs (decision 2026-12-10-a-coordinator-watches-by-a-sleep); background jobs need timeout (2026-12-10-no-background-job-without-an-end); name sessions by ikb name / ABBR--ROLE--DOMAIN--PURPOSE. Sessions relied on: b-lt-o--builder--lab-tools--owner (standing lab-tools owner; lab-tools follow-ups go to it by message, it holds host-timers-replace-cron rank 11, lab-tools #795 timers); lc-w-o--lane-coordinator--walleye--owner (local_1b9aaf08; walleye lane); b-lm-o--builder--lab-machine--owner (lab.toml, lab-machine clone at ~/Projects/grenudi/lab-machine); b-ia-zbe (licence: only it does licence work). Slot rule (decisions 2026-12-01-lanes-hand-the-slot-to-each-other-directly, 2026-12-02-a-queued-slot-pass-is-checked-against-what-runs): lanes alternate; on a lab-tools turn's end send walleye's coordinator 'Slot passed: lab-tools' turn ended (PR); walleye's turn. Start walleye's next row.'; on 'Slot passed' check list_sessions, rank unranked rows (ready puts unranked first), run_scheduled_task lab-tools-builder. Where it stood at the pause (2026-12-06) and since: walleye UFS step 1 passed (run 35), host lease proven (run 36); next walleye marks UFS topics known-good, then UFS step 2; screen-stream research (lab-tools row screen-stream-and-its-consumers rank 21, brief research-brief-screen-stream.md in the Top's notes) after that; kernel-ide (rust-ide-compdb-in-kernel-builds, kernel-gate-in-lab-tools) waits on UFS done - clear their waits when walleye reports walleye-ufs-on-the-base-stage-go done. Landed 2026-12-09: lab-tools #783 checks declared once (make land-check), #784 port-race fix (row done), #788/#789 owner line and default lab.toml at ~/Projects/grenudi/lab-machine/lab.toml (lpoco 0.60.3 installed); docs #1301 rhizoid idealkb pin in Makefile, clones grenudi/lab-machine, unpinned tad/shellcheck; tad-engine #103 backlog update-pins-in-its-own-worktree (update-pins.sh left docs' shared clone detached; release timer then skipped docs - the clone was put back on main). Licence: docs and device-template are 0BSD; no record of a change may exist anywhere (memory licence-is-just-0bsd); the old decision 2026-11-19-licences-for-our-repositories is b-ia-zbe's to settle. Coming: Monday 06:07 update-pins moves bases to tad 0.19.x (render removed, tad fmt/view/export); docs' and device-template's CI still run tad render and will refuse - fix them as they break (the author's word). Host tad is 0.13.0, ikb 0.12.2 (records run only tad canon). Not to repeat: never move a pin by hand (rhizoid-bump; ask for a bump); read a run's own timestamps before judging another tool; a refused archive never holds a slot pass; start_session is refused on peer-message turns - write a brief in the Top's notes folder; one agent at a time; nothing upstream without the author's word; never read a shared clone; Takes-out lines when removing recently added files.
+
+About
+: agent-folder
+
+Supersedes
+: orchestration-how-it-stands
