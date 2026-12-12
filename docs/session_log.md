@@ -10761,3 +10761,27 @@ Rejected
 
 About
 : osfact-carries-out-declared-install-steps
+
+---
+
+
+<a id="2026-12-12-osfact-starts-from-the-slot-it-wrote"></a>
+### osfact starts a device from the slot it wrote and enters the root on its partition
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-12
+
+Done
+: lab-tools #799: slot_start.rs (partition root, way to the bootloader), SlotStep::Start, Device::root_send, pack's steps plan for an image (lease), the lease's first write before start returns, the stand-in phone shared in tests/common/phone.rs; 13 tests, whole workspace green; programmer review, its should-fix findings in. land refused the moved stand-in as a revert of #796's lines: landed with LAND_REVERT_OK=1, the move meant. docs-release-prs-land-by-timer was first in the query (in-progress) and waits on an event, not a build: no docs release PR was opened since v0.22.0 because no feat or fix commit landed on docs main; this record's commit is a feat, so the next release PR is its proof to read.
+
+Considered
+: Checking /proc/cmdline for androidboot.slot_suffix as the proof of the slot started: not built, walleye's images cut the bootloader's command line and no captured text says what stays.
+
+Rejected
+: Twice a .rs file was changed by a shell command (sd for three field lines in pack.rs, a here-document that rebuilt install_slot_steps.rs's head): against decision 2026-12-08-rust-through-the-ide; the rest by Edit and Write.
+
+About
+: osfact-boot-and-pack

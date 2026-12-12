@@ -5544,3 +5544,31 @@ About
 
 Research
 : packages-set-up-the-distribution-way
+
+
+<a id="2026-12-12-a-start-is-a-declared-step-and-the-way-back-reaches-the-bootloader-first"></a>
+### 2026-12-12-a-start-is-a-declared-step-and-the-way-back-reaches-the-bootloader-first
+
+Brief
+: osfact: the start from the slot written is a declared step; its root is the partition read-only under a tmpfs overlay; the way back reaches the bootloader by a lab's tool before any restart
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-12
+
+Decision
+: A declaration says the start as its last [[install.step]] (start = "{other}", via fastboot), the root as [install.partition_root] and the way to the bootloader as [install.way_back.to_bootloader] (file, sha256, to, command). The plan keeps slot steps and RAM steps apart: a plan of slot steps has no boot-from-ram step. A way back after a start never restarts the device before the bootloader read back the slot it ran from; where the bootloader is not reached it stops and says the hand step.
+
+Why
+: walleye's answers (google-walleye-lab research step-2-slot-start-answers, #1928): a plain restart starts the slot written again, busybox reboot drops its argument, the ramdisk has no udev, the card takes nothing beyond the declared writes. A start changes what the device runs, so it is said as a step of its own (practice 8), in the order of the steps. The programmer review (lab-tools #799) added: the tool held to its sha256 before the first write, the lease kept until the device was told to leave its image.
+
+Rejected
+: [install.slot_start] as a table (walleye's proposal): it has no key of its own - the connection and the lease are already declared - and a table does not say where in the order the start comes. mount = ro and overlay = tmpfs as keys: one way is carried out, a key with one value says nothing. A chroot into the partition: no ssh, so no way for the tool; not needed by walleye. The tool as a separate [tool] table beside the command: file, sha256, to and command are one fact, and the command must run the file sent. Sending the tool through the ramdisk's shell too (nc receiver): left as a gap, not built - it needs a declared receiver and port, raised to orchestration. Ending the lease before the way back, as a RAM plan does: a lapse would restart into the slot written under the tool.
+
+About
+: osfact-boot-and-pack
+
+Research
+: step-2-slot-start-answers
