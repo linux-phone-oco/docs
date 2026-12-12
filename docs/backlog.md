@@ -15077,13 +15077,16 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: From google-walleye-lab research walleye-ufs-step-2-needs-osfact-to-carry-out-install-steps (#1924): osfact 0.39.2 types the declared steps (InstallStep) but its plan has only boot-from-ram, push and enter-into-tmpfs. Wanted: plan steps write-to-place (with read-back, never a mark of success) and activate, a start from the slot's own boot beside boot-from-ram, an enter whose root is a mounted partition; pack builds the plan from [[install.step]]. walleye then adds install-step-2.toml, its check lines and a host test. Decision 2026-12-12-ufs-step-2-by-osfact-carrying-out-declared-steps.
+: From google-walleye-lab research walleye-ufs-step-2-needs-osfact-to-carry-out-install-steps (#1924): osfact 0.39.2 types the declared steps (InstallStep) but its plan has only boot-from-ram, push and enter-into-tmpfs. Wanted: plan steps write-to-place (with read-back, never a mark of success) and activate, a start from the slot's own boot beside boot-from-ram, an enter whose root is a mounted partition; pack builds the plan from [[install.step]]. walleye then adds install-step-2.toml, its check lines and a host test. Decision 2026-12-12-ufs-step-2-by-osfact-carrying-out-declared-steps. 2026-12-12, first landing (lab-tools #796): pack makes OUT/install-steps.toml of a declaration's [[install.step]] where the device also declares [install.android] (stage, by_name, wait, write_wait), [install.from_android] and the way back's back_on - without [install.android] pack says no plan is made and why; osfact install now --plan install-steps.toml [--dry-run] lists and runs them (osfact/src/slot.rs): the slot read by the bootloader and by Android, which must agree; rootfs to system_{other} by android-dd (staged, one dd as root, read back by sha256 in the same script), boot to boot_{other} by fastboot flash (read back from Android after a restart), activate {other} by set_active (read back from the bootloader's current slot); a place that is not NAME_{other} does not parse; once an activation was sent the way back sets the slot again and reads it back before any restart, and restarts nothing where it cannot. Proven on a stand-in phone only (osfact/tests/install_slot_steps.rs, from walleye's fixture device.toml; the scripts run by sh on files): no phone ran it, NOT KNOWN YET there. The proof's dry-run half holds; walleye's own half (its device.toml gaining [install.android], its plan and host test) is its lane's. Left, as item osfact-starts-from-the-slot-it-wrote: a start from the slot written and the entry of a root on a partition, under the lease.
 
 Opened
 : 2026-12-12
+
+Blocked by
+: osfact-starts-from-the-slot-it-wrote
 
 Needs
 : build
@@ -15096,6 +15099,34 @@ Proof
 
 Rank
 : 1
+
+About
+: osfact-boot-and-pack
+
+
+<a id="osfact-starts-from-the-slot-it-wrote"></a>
+### osfact starts a device from the slot it wrote and enters a root on a partition, under the lease it keeps
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by osfact-carries-out-declared-install-steps' first landing (lab-tools #796): a plan of slot steps (write to NAME_{other}, read back, activate) has no other step - osfact refuses one naming this item. Wanted: after the activation a start from the slot's own boot (fastboot reboot, the declared connection answering) beside boot-from-ram, the lease kept from that answer, an enter whose root is the partition written (mounted, then chroot or switch-root), its check, and a way back that reaches the bootloader from the booted image and sets the slot again before the restart. Not known yet, walleye's to say before the design: which root step 2 writes (proven-4 or proven-4-lease), whether the partition root is mounted rw or read-only under an overlay, how the booted image is told to reach its bootloader (its reboot tool), and how a device declares these (no key of [install] says them today). Research walleye-ufs-step-2-needs-osfact-to-carry-out-install-steps (google-walleye-lab #1924).
+
+Opened
+: 2026-12-12
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: osfact's own test from a device.toml, failing first: a plan of slot steps followed by a start from the slot written and an enter whose root is a partition (mounted, not unpacked) runs on the stand-in under its lease, and its dry run lists them; install::read no longer refuses 'a plan of slot steps has no other step'
 
 About
 : osfact-boot-and-pack

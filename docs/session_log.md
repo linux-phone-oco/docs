@@ -10737,3 +10737,27 @@ Rejected
 
 About
 : agent-folder
+
+---
+
+
+<a id="2026-12-12-osfact-carries-out-declared-steps-first-landing"></a>
+### osfact carries out declared install steps: write, read back, activate (first landing)
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-12
+
+Done
+: lab-tools #796: osfact/src/slot.rs and its hooks in install, pack, device, log and declaration; install-steps.toml beside install.toml; tests/install_slot_steps.rs (a stand-in phone on slot b, 14 cases, from walleye's fixture device.toml) and the scripts run by sh on files; the manifest's device schema regenerated. Reviewed by the programmer subagent: no way found to write the running slot or restart into the written one; its findings went in (tests of a slot that cannot be set back and of a slot that moved after its reading, the plan's sha256 checked as 64 lowercase hex, one value for the slot to set back, a staged copy removed after a failed push, no connection or lease in a plan of slot steps). land's check failed once on lpoco-attended's timing test (item attended-call-limit-test-flaky), passed on the next run.
+
+Considered
+: Looked around first: walleye's research walleye-ufs-step-2-needs-osfact-to-carry-out-install-steps, its proven procedures install-rootfs-on-the-pixel-2 and install-boot-on-the-pixel-2, and lab-tools' own lpoco-attended adb_write_partition - the write script, the slot read two ways and the set_active with its way back are theirs, lifted. The slot steps are a list of their own in the plan ([[install.slot_step]], an enum read by try_from) rather than new kinds of the flat RAM Step. The adb and fastboot calls are an adapter in code, as fastboot boot and ssh already are; the device declares only its values ([install.android]).
+
+Rejected
+: Carrying out all four parts in one landing: the start from the slot and the partition root wait on what walleye has not said (which root, rw or overlay, how the booted image reaches its bootloader) - orchestration's word was the plan types and the dry run first. Tightening declaration::check to refuse a place that is not NAME_{other}: another device's declaration may name one, so pack refuses it when it makes the plan. An allow-list of places in the plan: the list of writes is that list, and the lab's host test pins it. Guards the lab's procedures hold beyond these (battery, stored backup, GPT before and after the switch): they stay the lab's, run around the plan. iflag=direct on the read-back (the review's suspicion of a cached read): not known whether the phone's dd takes it; the proven script is kept as it is.
+
+About
+: osfact-carries-out-declared-install-steps
