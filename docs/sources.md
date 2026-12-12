@@ -10144,3 +10144,152 @@ By
 
 Takes
 : An image for many machines resets /etc/machine-id (removed, or "uninitialized"), so each makes its own id at first boot; mkosi implements the page. It does not weigh a distribution whose packages enable their units themselves.
+
+
+<a id="lava-state-machine"></a>
+### LAVA documentation: State machine
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://docs.lavasoftware.org/lava/technical-references/state-machine.html
+
+Author
+: LAVA team
+
+Year
+: 2026
+
+Takes
+: read 2026-12-12: a device has a health (Good, Unknown, Looping, Bad, Maintenance, Retired); the scheduler schedules health checks first and gives test jobs only to Idle devices in good health
+
+
+<a id="lava-users-health-check-boot-tests"></a>
+### lava-users: health check and lava-test-case result
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://lists.lavasoftware.org/archives/list/lava-users@lists.lavasoftware.org/thread/JZTOAHN2RIBUCMPFS7BGAAMOB3GL2KVX/
+
+Author
+: LAVA users list
+
+Takes
+: read 2026-12-12 (excerpt): early LAVA health checks were only boot tests - if the device deployed and booted, the infrastructure was deemed to be working
+
+
+<a id="fleet-policies-yes-no"></a>
+### Fleet: policies are yes or no questions you ask your hosts
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://fleetdm.com/securing/end-user-self-remediation
+
+Author
+: Fleet Device Management
+
+Year
+: 2026
+
+Takes
+: read 2026-12-12 (excerpt): Fleet, built on osquery, expresses fleet health as policies - SQL queries answered yes or no per host; a failing policy can trigger a script
+
+
+<a id="osctrl-posture-readme"></a>
+### osctrl v0.7.1 pkg/posture/README.md: device risk evidence
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/jmpsec/osctrl/blob/8921eea6adb4567882e117e95473f76aeb93b359/pkg/posture/README.md
+
+Author
+: jmpsec
+
+Year
+: 2026
+
+Takes
+: read 2026-12-12: osctrl scores posture from scheduled osquery checks per profile (systemd_units for auditd, system_controls, selinux/apparmor); its alert rules match result_log, status_log and node_inactive sources
+
+
+<a id="osctrl-pr-1296-review"></a>
+### jmpsec/osctrl PR 1296 review: keys osctrl does not store
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/jmpsec/osctrl/pull/1296
+
+Author
+: javuto
+
+Year
+: 2026
+
+Takes
+: read 2026-12-12: javuto's review of 2026-12-11 says osquery config keys osctrl doesn't store (file_paths, yara, events, views) are refused, so osquery's file_events FIM cannot be configured through osctrl 0.7.1
+
+
+<a id="arch-osquery-pkgbuild"></a>
+### Arch Linux osquery PKGBUILD (5.23.1-2)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://gitlab.archlinux.org/archlinux/packaging/packages/osquery/-/raw/main/PKGBUILD
+
+Author
+: Arch Linux (Anatol Pomozov, Carl Smedstad)
+
+Year
+: 2026
+
+Takes
+: read 2026-12-12: x86_64 only, built against about 45 system libraries (aws-sdk-cpp, rocksdb, boost, thrift, yara, sleuthkit, glibc) with a patchset to use system libraries; no aarch64, no musl
+
+
+<a id="alpine-pkgs-osquery"></a>
+### Alpine packages search: osquery, edge, aarch64
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://pkgs.alpinelinux.org/packages?name=osquery&branch=edge&arch=aarch64
+
+Author
+: Alpine Linux
+
+Year
+: 2026
+
+Takes
+: read 2026-12-12: no osquery package in Alpine edge (main, community or testing), so none for postmarketOS
+
+
+<a id="osquery-issue-4694-alpine"></a>
+### osquery issue 4694: build fails on alpine linux
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/osquery/osquery/issues/4694
+
+Author
+: osquery users
+
+Year
+: 2020
+
+Takes
+: read 2026-12-12: the only Alpine report upstream is a build failure, closed, last updated 2020-09-09; issue 6286 (importing system libraries in CMake) is still open, last updated 2026-10-06

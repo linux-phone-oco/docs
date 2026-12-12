@@ -5292,3 +5292,115 @@ Rejected
 
 About
 : land-approves-release-pr-runs
+
+
+<a id="2026-12-12-osquery-reads-the-lab-machine-not-the-phones"></a>
+### 2026-12-12-osquery-reads-the-lab-machine-not-the-phones
+
+Brief
+: osquery is the lab machine's first health reader, as one-research decided for the OS description; the phones keep lpoco-health, and are not osquery nodes
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-12
+
+Decision
+: Carried from one-research's decision 2026-12-07-osquery-is-the-first-reader into linux-phone-oco: on the lab machine, a health fact osquery has a table for is read by an osqueryi --json select run as the lab user, with no code of ours; our Rust reads only what osquery lacks. The phones keep lpoco-health, their own suite, results as test_results rows, and the keeper's report after each change; they are not enrolled as osquery nodes. Revisit when an Alpine (musl) osquery package exists, or upstream's aarch64 build is measured running on postmarketOS with its RAM and battery cost.
+
+Why
+: The author asked (2026-12-12) how we get system health and what part osquery can do, how better and why. Research system-health-and-osquery-2026-12-12: the phones are already measured well and the lab machine is not; osquery answers the lab machine's listeners, processes, mounts, containers and files in under a second as the lab user. For phones: no Alpine package, the only Alpine report upstream is a build failure, Arch builds against about 45 system libraries, upstream aarch64 is glibc, and a node needs the network and a TLS enrollment that early boot and a kernel try lack.
+
+Rejected
+: Phones as osquery nodes enrolled in osctrl: no musl build, cost not known, and it duplicates lpoco-health without seeing the moments that matter (early boot, a try). A lighter phone reader beside lpoco-health: lpoco-health is that reader. osquery as the place questions are joined: one-research rejected it (no references, comma lists, a second SQL beside DuckDB). Deciding the first reader again: it is one-research's.
+
+About
+: lab-host-health
+
+Research
+: system-health-and-osquery-2026-12-12
+
+
+<a id="2026-12-12-health-facts-land-as-a-named-select-history-stays-in-osctrl"></a>
+### 2026-12-12-health-facts-land-as-a-named-select-history-stays-in-osctrl
+
+Brief
+: One route to typed rows: a named osquery select answered live (a tad table answered by its owner once tad can); history is osctrl's differential results, read when asked, never copied
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-12
+
+Decision
+: A lane gets the lab machine's state now from a named select its owner keeps, answered live by osqueryi --json as the lab user, deserialized into the owner's typed rows (in Rust); when tad grows tables answered by their owner (one-research tad-joins-another-owners-answer) the same select becomes that table's answer. What changed over time is osctrl's: scheduled differential queries land in its result logs and alerts, and are read there when asked. Nothing is exported per run into tad.
+
+Why
+: Research system-health-and-osquery-2026-12-12 and one-research decision 2026-12-07-osquery-is-the-first-reader (history stays in osctrl, not copied). osqueryi needs no credential and answers in 0.36 s; osctrl's API needs a JWT from an admin login, and its on-demand queries reach a node after about 2 minutes (jmpsec/osctrl#1304).
+
+Rejected
+: osctrl's result logs as the lanes' source for current state: a credential per agent, a 2-minute wait, a server in the path. Exporting results per run into tad rows: a copy of state with a second owner. Agents asking osctrl through its MCP server: osctrl-mcp is not packaged here and needs an admin-issued token; reconsider when it ships with a scoped read-only token. Two routes for the same fact.
+
+About
+: lab-host-health
+
+Research
+: system-health-and-osquery-2026-12-12
+
+
+<a id="2026-12-12-leftovers-are-a-query-of-the-lab-host"></a>
+### 2026-12-12-leftovers-are-a-query-of-the-lab-host
+
+Brief
+: What a run left running (practice 48) is a query lpoco host answers: listeners, transient units, containers, RAM disks, worktrees, stray processes - empty means clean
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-12
+
+Decision
+: lpoco host gains leftovers: one view of what is running on the lab machine with no owner's end in sight - listening sockets of the lab user's processes, transient system units (run-*), the lab user's own systemd units and timers, docker containers, tmpfs RAM disks, agent worktrees, long-lived processes outside any unit - each row naming what it is and the owner it claims. osquery answers the system side (listening_ports with processes, systemd_units, docker_containers, mounts, file); a small Rust reader over the user manager's D-Bus answers the lab user's units, which osquery cannot see. Its shape is a Fleet policy: rows are findings, none is clean. Patrol reads it instead of looking by hand.
+
+Why
+: Research system-health-and-osquery-2026-12-12: on 2026-12-12 the lab machine held 24 listeners, 17 transient units, 10 containers and 140 worktrees, and no tool counted them; practice 48 asks that a measure show what ended runs left; decision 2026-11-23-a-try-ends-by-itself has patrol report load nobody owns by eye. osquery's systemd_units lists 459 system units and none of the user manager's.
+
+Rejected
+: A shell script of ps, ss and docker ps: parses text, practice 21. osquery alone: it cannot see systemd --user, where our timers and tries run. A daemon or a scheduled history of leftovers: a question asked when needed needs no store. Putting it in patrol's own code: lpoco host owns the lab host's checks.
+
+About
+: lab-host-health
+
+Research
+: system-health-and-osquery-2026-12-12
+
+
+<a id="2026-12-12-lab-integrity-is-a-scheduled-snapshot-in-osctrl"></a>
+### 2026-12-12-lab-integrity-is-a-scheduled-snapshot-in-osctrl
+
+Brief
+: Secrets' modes, ~/.claude settings and hooks, sudoers and disk use are scheduled osquery snapshots in osctrl; a change shows in its result logs and alerts. Secrets are never hashed
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-12
+
+Decision
+: In osctrl's environment local on the lab machine, a few cheap scheduled queries: hourly, the mode, owner and mtime of ~/.config/devlab/*/ secrets and the mode, owner and sha256 of ~/.claude/settings.json, the hooks it names and /etc/sudoers.d/*; daily, mounts with used and free space. osquery reports only what changed, so a secret leaving mode 600 or a hook changing outside a landing is one result row, which an osctrl result_log alert rule can match. Secret files are read for metadata only, never hashed.
+
+Why
+: Research system-health-and-osquery-2026-12-12: osctrl 0.7.1 refuses file_paths and events in an environment's config, so file_events FIM is out and a differential file/hash snapshot is the way; its alert rules already match result_log; the cost is a few small queries an hour. Practice 9 keeps secrets mode 600 but nothing checks it.
+
+Rejected
+: osquery file_events FIM: osctrl cannot carry its config. Hashing secret files: a hash of a low-entropy secret can be guessed offline and would sit in osctrl's database. USB connect and disconnect through osquery hardware_events: needs osqueryd's events flags, and devlab already sees a phone's link when it acts, with the kernel journal timing each drop. A separate disk-trend store: osctrl's daily differential mounts row is that history.
+
+About
+: lab-host-health
+
+Research
+: system-health-and-osquery-2026-12-12

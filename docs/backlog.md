@@ -14850,3 +14850,91 @@ Rank
 
 About
 : lpoco-host
+
+
+<a id="lab-host-health"></a>
+### The lab machine's health is measured and asked like the phones': what it runs, what was left running, what changed
+
+Project
+: linux-phone-oco/docs
+
+Status
+: in-progress
+
+Note
+: Research system-health-and-osquery-2026-12-12 and its decisions of 2026-12-12 set the path: the lab machine's own state read through osquery as the lab user (one-research's first reader), our Rust only where osquery lacks; history in osctrl, read on ask. Next: host-leftovers (lab-tools), then lab-integrity-schedule (Lighthouse).
+
+Opened
+: 2026-12-12
+
+About
+: lpoco-host
+
+
+<a id="host-user-units-read"></a>
+### lpoco host reads the lab user's own systemd units and timers over the user manager's D-Bus, as typed rows
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-12-leftovers-are-a-query-of-the-lab-host: osquery's systemd_units sees only the system manager (459 units on 2026-12-12, none of lpoco-host-*.timer, plasma-health or systemd-run --user tries). A small Rust reader (zbus, org.freedesktop.systemd1 on the user bus) answers id, active state, sub state, last trigger and result. For the lab-tools builder.
+
+Opened
+: 2026-12-12
+
+Proof
+: host/tests/user_units.rs: user_units_lists_a_transient_unit_the_test_started - starts systemd-run --user --unit lpoco-test-UNIQUE sleep 60, expects that unit active in the reader's rows, stops it; fails today: no reader
+
+About
+: lab-host-health
+
+
+<a id="host-leftovers"></a>
+### lpoco host leftovers: what is running on the lab machine with no owner's end in sight, as rows; none means clean
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-12-leftovers-are-a-query-of-the-lab-host. Rows: listening sockets of the lab user's processes, run-* system units, the lab user's units and timers (host-user-units-read), docker containers, tmpfs RAM disks, agent worktrees, long-lived processes outside any unit; each names what it is and the owner it claims. System side through osqueryi --json selects kept in lab-tools (decision 2026-12-12-health-facts-land-as-a-named-select-history-stays-in-osctrl), deserialized in Rust; no ps/ss/docker text parsed. Patrol then reads it instead of looking by hand (ideal-agent's patrol role). Measured 2026-12-12: 24 listeners, 17 transient units, 10 containers, 140 worktrees.
+
+Opened
+: 2026-12-12
+
+Blocked by
+: host-user-units-read
+
+Proof
+: host/tests/leftovers.rs: leftovers_lists_a_listener_and_a_user_unit_the_test_started - binds a TcpListener on 127.0.0.1:0 and starts systemd-run --user --unit lpoco-test-UNIQUE sleep 60, runs lpoco host leftovers --json, expects a row with its port and one with its unit, then ends both; fails today: no leftovers command
+
+About
+: lab-host-health
+
+
+<a id="lab-integrity-schedule"></a>
+### osctrl's environment local schedules the lab machine's integrity snapshot: secrets' modes, ~/.claude settings and hooks, sudoers.d, daily mounts
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: Decision 2026-12-12-lab-integrity-is-a-scheduled-snapshot-in-osctrl. Owner: Lighthouse (osctrl on the lab machine, grenudi/osctrl-arch). osctrl-cli --db env add-scheduled-query, no hand edits; secrets read for mode, owner and mtime only, never hashed; an osctrl result_log alert rule for a secret leaving mode 600. Cost: three small queries an hour and one a day.
+
+Opened
+: 2026-12-12
+
+Proof
+: on the lab machine: a canary file ~/.config/devlab/canary/password made mode 600, then chmod 644, shows exactly one added row for it in osctrl's result logs for node grig within the hourly interval, and chmod 600 back shows one removed row
+
+About
+: lab-host-health

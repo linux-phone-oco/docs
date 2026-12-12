@@ -179,3 +179,19 @@ Text
 
 About
 : 2026-12-01-lanes-hand-the-slot-to-each-other-directly
+
+
+<a id="2026-12-12-185423"></a>
+### 2026-12-12-185423
+
+At
+: 2026-12-12T18:54:23+01:00
+
+By
+: author
+
+Text
+: and lets make a research for lpoco/docs/ composed there into descissions somewhere, the right way. reflecting on how we get system health and what part of it can osquery do, how better and why . do you get the idea, can you fillout the gaps that i may have missed ?
+
+About
+: lab-host-health

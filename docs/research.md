@@ -3817,3 +3817,28 @@ About
 
 Supersedes
 : orchestration-how-it-stands
+
+
+<a id="system-health-and-osquery-2026-12-12"></a>
+### system-health-and-osquery-2026-12-12
+
+Brief
+: Phones' health is well measured (lpoco-health, watch, keeper reports); the lab machine's is not. osquery fits the lab machine, not the phones: no musl build, and lpoco-health already reads them
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-12
+
+Question
+: How does linux-phone-oco know the health of the lab machine, the test phones and the runs on them, and which part should osquery (with osctrl, installed here) carry, building on one-research's decision 2026-12-07-osquery-is-the-first-reader?
+
+Found
+: WHAT WE HAVE. Phones: lpoco-health (lab-tools health/), a static musl Rust runner with shell checks in postmarketOS's test shape, run by a timer 120 s after every boot, one report /var/lib/lpoco-health/RUN.jsonl in the device base's test_results shape, switches with reasons, gaps kept apart from ill health; docs holds 58 tests rows and items health, health-on-phone, health-after-change (every change ends with the health report), health-watch-notifies-a-change (lpoco-lab watch publishes a regression or well-again), health-coverage-query. Reached by lpoco lab test|health|watch and lpoco mcp's health_* and kernel_try tools; kernel tries are one-shot by boot counting and fall back by themselves. Lab machine: lpoco host check (declared device nodes open, tools at their pins, the share), lpoco host follow (refuses while a keeper lease is held), user timers lpoco-host-clones/follow/releases, rhizoid-bump, idealkb/tad update-pins, plasma-health (heals plasmashell); patrol rounds (session logs, last 2026-11-19) and drift rounds (2026-12-03, 2026-12-04) are agent rounds whose findings land as session-log rows. NOT MEASURED (not known yet, practice 12): what is left running on the lab machine (practice 48) - measured 2026-12-12 with osqueryi as the lab user: 24 listening sockets of uid 1000, 17 transient run-* system units, 10 docker containers (the tad-viewer trial, which has its own stop timer), 140 agent worktrees; no tool counts these, patrol reports load nobody owns by hand (decision 2026-11-23-a-try-ends-by-itself); whether secrets stay mode 600 and ~/.claude settings and hooks stay as landed; disk and RAM-disk use over time; whether the lab user's own timers succeed. OSQUERY ON THE LAB MACHINE: osquery 5.23.1 (Arch), enrolled in osctrl as node grig; osqueryd's cgroup used 34.6 MB (peak 78 MB) and 4.0 s CPU over 7 h on 2026-12-12; osqueryi answers listening_ports in 0.36 s; listening_ports, processes, mounts, docker_containers, file and hash answer as the lab user (suid_bin and some mounts need root). It CANNOT see the lab user's systemd --user manager: systemd_units listed 459 system units and none of the user timers (lpoco-host-*, plasma-health) nor systemd-run --user tries. osctrl 0.7.1: on-demand queries through osctrl-cli --db reach a node only after about 2 minutes (jmpsec/osctrl#1304); scheduled queries are differential and land in osctrl's result logs; its alert rules match result_log, status_log and node_inactive; it refuses file_paths, events, yara and views in an environment's config (PR 1296 review), so file_events FIM is out and integrity is a scheduled file/hash snapshot; osctrl-mcp exists (tools run_query, get_query_results, search_nodes, list_osquery_tables, write tools) but osctrl-arch packages only tls, api, cli and the UI, and every API call needs a JWT from an admin login. OSQUERY ON THE PHONES: no Alpine package (edge, any repo); the only Alpine report upstream is a build failure (issue 4694, closed); Arch builds x86_64 only against about 45 system libraries (aws-sdk-cpp, rocksdb, boost, thrift); upstream's aarch64 builds are glibc; whether they run on postmarketOS through gcompat, and a phone node's RAM, CPU and battery cost, are not known yet; a node needs the network and a TLS enrollment to osctrl at boot, which early boot and a kernel try do not have. HOW OTHERS DO IT: LAVA gives a device a health (Good, Bad, Looping ...) and schedules health checks first, test jobs only on Idle devices in good health; its health checks began as boot tests. Fleet expresses host health as policies, osquery queries answered yes or no per host; osctrl's posture does the same with scheduled checks. Our lpoco-health with the keeper's report after each change is already the LAVA shape for phones; the lab machine has no such check, and an empty-or-not osquery select is the Fleet-policy shape for it. PRIVACY AND LIMITS: results are stored where they land (the useful-queries test stored 50 lines of shell history in osctrl's database); hashing a secret file would send a guessable hash of a low-entropy secret, so secrets get mode, owner and mtime only; osqueryd runs as root with an exposed TLS client and its own extensions socket; it sees no kernel internals during a boot try and nothing before it starts.
+
+Sources
+: lava-state-machine,lava-users-health-check-boot-tests,fleet-policies-yes-no,osctrl-posture-readme,osctrl-pr-1296-review,osquery-issue-4694-alpine,arch-osquery-pkgbuild,alpine-pkgs-osquery
+
+About
+: lab-host-health
