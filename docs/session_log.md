@@ -10665,3 +10665,27 @@ Rejected
 
 About
 : land-approves-release-pr-runs
+
+---
+
+
+<a id="2026-12-12-system-health-and-osquery"></a>
+### System health and osquery: researched and decided
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-12
+
+Done
+: Research lead (Lighthouse), on the author's turn of 2026-12-12 (moment an upper bound, from the brief's file time). Inventoried how health is known: phones by lpoco-health, the watch and the keeper's report; the lab machine by lpoco host check and timers only. Measured with osqueryi as the lab user what is left running (24 listeners, 17 transient units, 10 containers, 140 worktrees) and found osquery blind to the systemd --user manager. Checked osquery for postmarketOS (no Alpine package, build failure upstream) and osqueryd's cost here (34.6 MB, 4.0 s CPU in 7 h). Recorded research system-health-and-osquery-2026-12-12 with 8 sources, decisions 2026-12-12-osquery-reads-the-lab-machine-not-the-phones, -health-facts-land-as-a-named-select-history-stays-in-osctrl, -leftovers-are-a-query-of-the-lab-host, -lab-integrity-is-a-scheduled-snapshot-in-osctrl, and items lab-host-health, host-user-units-read, host-leftovers (lab-tools, failing tests named as proofs, for the lab-tools builder) and lab-integrity-schedule (Lighthouse). No phone or lab service touched.
+
+Considered
+: Phones as osctrl nodes; agents through osctrl's MCP server; USB events through osquery; a disk-trend store; osquery file_events FIM; exporting results per run into tad.
+
+Rejected
+: Each with its reason in the decisions: no musl build and lpoco-health already reads the phones; osctrl-mcp not packaged and needs an admin token; devlab and the kernel journal already see a phone's link; osctrl's daily differential is the trend; osctrl refuses file_paths and events; a copy of state with a second owner.
+
+About
+: lab-host-health
