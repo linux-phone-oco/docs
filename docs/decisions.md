@@ -5404,3 +5404,115 @@ About
 
 Research
 : system-health-and-osquery-2026-12-12
+
+
+<a id="2026-12-12-a-package-sets-itself-up-its-family-s-way"></a>
+### 2026-12-12-a-package-sets-itself-up-its-family-s-way
+
+Brief
+: What we install sets itself up with its family's declarative means (units, sysusers, tmpfiles, conffiles, -openrc); scripts only where a family has no such means; never by hand over ssh
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-12
+
+Decision
+: Everything linux-phone-oco installs on a phone or the lab machine is a package of that root's family, and its setup is the family's own: on systemd families, units under /usr/lib/systemd, users in sysusers.d, directories and modes in tmpfiles.d, settings as conffiles (backup= on Arch, /etc conffiles on Debian, %config on Fedora); on Alpine and postmarketOS, the init script in an -openrc subpackage and users by pre-install. Enabling follows the family: osfact's composition wires services at image time, Debian's debhelper enables, postmarketOS enables in the -openrc post-install, Arch leaves it to the admin or to a conditional unit started on purpose (osctrl-arch's osctrl.target). A tool never writes a package's files or enables its service over ssh. Each family's way is research packaging-the-distribution-way-2026-12-12, written once; osfact's distribution files are where a family's names already live.
+
+Why
+: The author (2026-12-12): no setup scripts shenanigans, each distro has its own ways - as osctrl-arch showed for Arch. Research packaging-the-distribution-way-2026-12-12: lpoco lab suite put, provision and lpoco host prepare write files and enable services as root, which leaves files no package owns and hid the package's own units.
+
+Rejected
+: One setup script per tool, kept portable across families: it fights every family and leaves files nobody owns. Enabling in every package's post-install: against Arch's way and fails across inits (pmaports#3045). Waiting for a whole new installer: the families already have the means.
+
+About
+: packages-set-up-the-distribution-way
+
+Research
+: packaging-the-distribution-way-2026-12-12
+
+
+<a id="2026-12-12-a-phone-s-health-suite-arrives-as-packages-only"></a>
+### 2026-12-12-a-phone-s-health-suite-arrives-as-packages-only
+
+Brief
+: lpoco-health reaches a phone as packages only: the generic suite, plus the device's checks and health.env as the device's own package; suite put stops laying files with tar and enabling by ssh
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-12
+
+Decision
+: The phone's health suite is two packages: lpoco-health (generic, as today) and DEVICE-health, made by lpoco layer from the lab's [health] checks and manifest - the phone's own checks under /usr/lib/lpoco-health/device and /etc/lpoco-health/health.env as a conffile, with the timer enabled the family's way (an -openrc subpackage's post-install on postmarketOS's OpenRC, osfact's wiring on systemd roots). lpoco lab suite put becomes adding the repository and installing or upgrading those two packages; the tarball, the root tar -xf and systemctl enable go. Trying an unreleased check stays possible as a locally built DEVICE-health package.
+
+Why
+: Research packaging-the-distribution-way-2026-12-12: today the device's checks and health.env are put by a tarball extracted as root over the installed package, then the timer is enabled by systemctl over ssh, and the code already has to delete hand-put units that hid the package's own. lpoco layer already packs a device's layer per family.
+
+Rejected
+: Keeping the tarball for the device's part: files outside the package database, surviving uninstall. Putting every device's checks into lpoco-health: the generic package would carry every lab's files. A per-device repository first: the device's own package can ride the lab's existing repository.
+
+About
+: packages-set-up-the-distribution-way
+
+Research
+: packaging-the-distribution-way-2026-12-12
+
+
+<a id="2026-12-12-the-lab-host-s-system-files-are-a-package-its-tools-stay-pinned"></a>
+### 2026-12-12-the-lab-host-s-system-files-are-a-package-its-tools-stay-pinned
+
+Brief
+: lpoco host builds the lab machine's system files (udev rules, modules-load, polkit) as an Arch package under /usr/lib; the tools themselves stay at lab.toml's pins through follow
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-12
+
+Decision
+: lpoco host prepare stops writing /etc/udev/rules.d, /etc/modules-load.d and the polkit rule as root: it builds them from lab.toml and each device's declaration into one package of the lab machine's family (lpoco-lab-host, Arch now), with the files under /usr/lib/udev/rules.d, /usr/lib/modules-load.d and /usr/share/polkit-1/rules.d, which pacman's hooks apply and pacman removes. The standing sudoers grant stays the admin's (revoke now). The family's tools stay installed by lpoco host follow at their pins, waiting for keeper leases.
+
+Why
+: Research packaging-the-distribution-way-2026-12-12: the files lpoco host writes today are owned by no package and stay after the tools go; Arch applies udev, modules and polkit files from /usr/lib through its own hooks. lpoco host follow's lease-aware install at pins is deliberate: pacman -Syu knows no keeper lease.
+
+Rejected
+: Packaging the tools too and updating them by pacman: an upgrade could land while a keeper holds a phone. Keeping root writes into /etc: /etc is the admin's, and nothing cleans them. A generic installer for every family at once: Arch is the only lab machine family today.
+
+About
+: packages-set-up-the-distribution-way
+
+Research
+: packaging-the-distribution-way-2026-12-12
+
+
+<a id="2026-12-12-osquery-needs-no-package-of-ours"></a>
+### 2026-12-12-osquery-needs-no-package-of-ours
+
+Brief
+: No osquery package of ours: the lab machine takes Arch's (5.24 awaited, flagged), systemd targets take upstream's deb/rpm if ever needed, phones none; the conveyor builds no osquery
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-12
+
+Decision
+: The conveyor builds no osquery. The lab machine keeps Arch extra's osquery; pacman's packages are read by a libalpm reader until Arch ships 5.24 or later (one-research osquery-5-24-on-arch). A Debian or Fedora root that ever needs osquery takes upstream's signed .deb/.rpm (amd64, arm64). Phones get none, as decided in 2026-12-12-osquery-reads-the-lab-machine-not-the-phones; revisit when Alpine packages it.
+
+Why
+: Research packaging-the-distribution-way-2026-12-12: upstream ships deb and rpm for both architectures; Arch's package is already flagged out of date; Alpine has no package and upstream's only Alpine report is a build failure; Arch builds osquery against about 45 system libraries, a long C++ build to own for one table.
+
+Rejected
+: The conveyor building osquery for Alpine/musl: a 45-library C++ chain with no aport and a known build failure, for phones we chose not to enrol. osctrl-arch carrying osquery 5.24.1: owning a long build for one table, while Arch's package is flagged and a libalpm reader covers it.
+
+About
+: packages-set-up-the-distribution-way
+
+Research
+: packaging-the-distribution-way-2026-12-12

@@ -10293,3 +10293,117 @@ Year
 
 Takes
 : read 2026-12-12: the only Alpine report upstream is a build failure, closed, last updated 2020-09-09; issue 6286 (importing system libraries in CMake) is still open, last updated 2026-10-06
+
+
+<a id="arch-wiki-systemd-presets"></a>
+### ArchWiki: systemd - Enable installed units by default; systemd-tmpfiles
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://wiki.archlinux.org/title/Systemd
+
+Author
+: ArchWiki
+
+Year
+: 2026
+
+Takes
+: read 2026-12-12 (excerpt): by default Arch does not use systemd presets and does not enable most services on installation; tmpfiles.d is applied after install by a pacman hook. On the lab machine, /usr/share/libalpm/hooks holds 20-systemd-sysusers, 21-systemd-tmpfiles, 30-systemd-daemon-reload-system/-user and 35-systemd-udev-reload
+
+
+<a id="apkbuild-5"></a>
+### APKBUILD(5): the abuild build file
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://man.archlinux.org/man/APKBUILD.5.en
+
+Author
+: abuild (Alpine)
+
+Year
+: 2026
+
+Takes
+: read 2026-12-12: subpackages ending in -openrc are split by default_openrc, whose install_if is "openrc ${subpkgname%-openrc}=$pkgver-r$pkgrel": the init script comes only where OpenRC is installed; depends_openrc and depends_systemd; install scripts are named in install=
+
+
+<a id="pmaports-3045-openrc-subpackages"></a>
+### pmaports issue 3045: add openrc subpackages for all pmaports packages that run rc-update
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://gitlab.postmarketos.org/postmarketOS/pmaports/-/issues/3045
+
+Author
+: postmarketOS
+
+Year
+: 2026
+
+Takes
+: read 2026-12-12 (excerpt): install scripts that run rc-update fail on a systemd install; enabling moves into -openrc subpackages, as postmarketos-base-openrc.post-install does (rc-update add udev sysinit ...)
+
+
+<a id="dh-installsystemd-trixie"></a>
+### dh_installsystemd(1), debhelper, Debian trixie
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://manpages.debian.org/trixie/debhelper/dh_installsystemd.1.en.html
+
+Author
+: debhelper
+
+Year
+: 2026
+
+Takes
+: read 2026-12-12: installs a package's units and generates the maintainer-script snippets that enable and start them; --no-enable and --no-start opt out; the package's own postinst stays free of systemctl
+
+
+<a id="osquery-release-5-24-1"></a>
+### osquery 5.24.1 release assets
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/osquery/osquery/releases/tag/5.24.1
+
+Author
+: osquery
+
+Year
+: 2026
+
+Takes
+: read 2026-12-12: published 2026-10-29 with .deb (amd64, arm64), .rpm (x86_64, aarch64) and linux tar.gz (x86_64, aarch64), all glibc builds; no apk, no musl
+
+
+<a id="arch-osquery-package"></a>
+### Arch Linux extra/osquery package
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://archlinux.org/packages/extra/x86_64/osquery/
+
+Author
+: Arch Linux
+
+Year
+: 2026
+
+Takes
+: read 2026-12-12: 5.23.1-2, x86_64 only, flagged out of date since 2026-10-21, last updated 2026-11-10; Debian's archive has no osquery source package (sources.debian.org 404) and Arch Linux ARM has none for aarch64

@@ -10689,3 +10689,27 @@ Rejected
 
 About
 : lab-host-health
+
+---
+
+
+<a id="2026-12-12-packaging-the-distribution-way"></a>
+### Packaging the distribution's way: researched and decided
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-12
+
+Done
+: Research lead (Lighthouse), on the author's turn of 2026-12-12 (moment an upper bound: when it reached this session). Read osfact's four distributions, each family's own setup means (Arch hooks on the lab machine, APKBUILD(5), pmaports#3045, dh_installsystemd), where lab-tools fights them (suite put, provision, host prepare, layer's post-install), and osquery's packages per family. Recorded research packaging-the-distribution-way-2026-12-12 (6 new sources), four decisions, items packages-set-up-the-distribution-way, health-device-package, suite-put-installs-packages-only and host-system-files-as-a-package (lab-tools, failing tests named as proofs, for the lab-tools builder). Nothing installed, no service changed.
+
+Considered
+: The conveyor building osquery per family; osctrl-arch carrying osquery 5.24.1; packaging the lab tools for pacman; a portable setup script per tool.
+
+Rejected
+: Each in the decisions: a 45-library C++ chain for phones we do not enrol; a long build for one table; pacman -Syu knows no keeper lease; it fights every family.
+
+About
+: packages-set-up-the-distribution-way

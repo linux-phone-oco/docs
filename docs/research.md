@@ -3842,3 +3842,28 @@ Sources
 
 About
 : lab-host-health
+
+
+<a id="packaging-the-distribution-way-2026-12-12"></a>
+### packaging-the-distribution-way-2026-12-12
+
+Brief
+: Each family sets a package up with declarative files its manager applies; we fight that where devlab and lpoco host write files and enable services as root over ssh. osquery needs no package of ours
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-12
+
+Question
+: Should osquery be packaged for each distribution osfact knows, and does our own software set itself up the way each distribution does it, or by scripts and hand steps (the author's turn of 2026-12-12, after osctrl-arch showed Arch needs no setup scripts)?
+
+Found
+: THE FAMILIES osfact KNOWS (lab-tools osfact/distributions): alpine 3.24 (apk, OpenRC), archlinux rolling, debian trixie and fedora 45 (systemd). EACH ONE'S OWN WAY, WRITTEN ONCE. Arch: the package ships units in /usr/lib/systemd/system, users in sysusers.d, directories and modes in tmpfiles.d, config in /etc listed in backup= (kept as .pacnew on upgrade); pacman hooks apply them (20-systemd-sysusers, 21-systemd-tmpfiles, daemon-reload, 35-systemd-udev-reload); Arch uses no presets and does not enable services on install - the admin does; one-time setup is a conditional unit the admin starts (osctrl-arch's osctrl.target); a .install script is for messages and rare cases. Debian: debhelper generates the maintainer-script snippets - dh_installsystemd installs units and enables and starts them (--no-enable, --no-start), dh_installsysusers and dh_installtmpfiles apply sysusers.d and tmpfiles.d, files under /etc are conffiles; the package's own postinst stays minimal (osfact knows first_install = old-version-empty, Policy 6.5). Alpine and postmarketOS: abuild APKBUILD; an -openrc subpackage (default_openrc, install_if openrc) carries the init script so it comes only where OpenRC runs; users and groups by pre-install (addgroup -S, adduser -S), there being no sysusers on OpenRC; Alpine leaves enabling to the admin, while postmarketOS enables its base and UI services in the -openrc subpackage's post-install (postmarketos-base-openrc.post-install: rc-update add ...), and moved rc-update out of plain install scripts because they fail on a systemd install (pmaports#3045). Fedora: systemd presets through the %systemd_post scriptlets, sysusers in rpm. WHERE WE FIGHT IT TODAY (lab-tools at origin/main 7b414813). (1) lpoco lab suite put now (devlab/src/suite.rs): adds the apk key by a heredoc and the repository by echo, apk add lpoco-health, then lays the phone's own checks and /etc/lpoco-health/health.env over it from a tarball extracted as root, and runs systemctl daemon-reload and systemctl enable lpoco-health.timer; the code itself removes units in /etc/systemd/system because hand-put files hid the package's own. The package (packaging/alpine/APKBUILD, packaging/deb/lpoco-health.nfpm.yaml) ships only files: no enabling in an -openrc post-install, no conffile for health.env, no tmpfiles for /var/lib/lpoco-health. (2) lpoco lab provision now (devlab/src/provision.rs): apk add of a package list over ssh after flashing, Alpine only, beside osfact, which already composes the root's packages. (3) lpoco host prepare now: writes /etc/udev/rules.d/70-lpoco-CODENAME.rules, /etc/modules-load.d/lpoco.conf, a polkit rule and /etc/sudoers.d/lab-agent as root on the Arch lab machine; nothing owns those files and nothing removes them with the tools; Arch would take them as a package's files under /usr/lib (udev rules, modules-load.d, polkit rules.d) applied by its hooks. (4) lpoco layer (layer/src/lib.rs): nfpm packages whose post-install runs systemctl preset on systemd roots and rc-update add on OpenRC (the firmware service); osfact's composition already wires each service at image time (initsys::Wired: a link or a preset line), and on Arch a package enabling a service is against the family's way. KEPT ON PURPOSE: lpoco host follow installs the family's tools at lab.toml's pins from release assets with their hashes, only when no keeper lease is held - pacman -Syu knows no lease. osctrl-arch is the example that went right (sysusers.d, tmpfiles.d, backup=, units, osctrl.target of conditional units, no install script). OSQUERY PER FAMILY: Arch extra 5.23.1-2, x86_64 only, flagged out of date since 2026-10-21 (pacman_packages needs 5.24); upstream 5.24.1 ships .deb amd64/arm64, .rpm x86_64/aarch64 and tarballs, all glibc; Debian's archive has none; Arch Linux ARM has none for aarch64; Alpine has none, and the only Alpine report upstream is a build failure; Arch builds against about 45 system libraries. NOT KNOWN YET: whether upstream's aarch64 build runs on postmarketOS through gcompat; how postmarketOS's systemd edition enables a package's services (presets or post-install).
+
+Sources
+: arch-wiki-systemd-presets,apkbuild-5,pmaports-3045-openrc-subpackages,dh-installsystemd-trixie,osquery-release-5-24-1,arch-osquery-package,arch-osquery-pkgbuild,alpine-pkgs-osquery,osquery-issue-4694-alpine
+
+About
+: packages-set-up-the-distribution-way

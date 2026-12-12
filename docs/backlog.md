@@ -14938,3 +14938,88 @@ Proof
 
 About
 : lab-host-health
+
+
+<a id="packages-set-up-the-distribution-way"></a>
+### What we install sets itself up the distribution's own way: declarative files its package manager applies, never a setup script over ssh
+
+Project
+: linux-phone-oco/docs
+
+Status
+: in-progress
+
+Note
+: Research packaging-the-distribution-way-2026-12-12 and its decisions of 2026-12-12. Next: health-device-package (lab-tools), then host-system-files-as-a-package (lab-tools).
+
+Opened
+: 2026-12-12
+
+About
+: lpoco-host
+
+
+<a id="health-device-package"></a>
+### lpoco layer packs DEVICE-health: the phone's own checks and health.env as a conffile, the timer enabled the family's way; suite put installs packages only
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-12-a-phone-s-health-suite-arrives-as-packages-only. Today devlab/src/suite.rs lays the checks and health.env with tar as root and runs systemctl enable over ssh. For the lab-tools builder; then suite put shrinks to repository + apk add/apt install of lpoco-health and DEVICE-health.
+
+Opened
+: 2026-12-12
+
+Proof
+: layer/tests/health_package.rs: a_device_health_package_carries_its_checks_and_env_as_a_conffile - from google-walleye's [health] fixture, the apk and deb it packs list /usr/lib/lpoco-health/device/*/*.sh and /etc/lpoco-health/health.env, the latter as a conffile (apk: backup-style config, deb: conffiles), and the apk's -openrc subpackage post-install enables lpoco-health; fails today: lpoco layer packs no health package
+
+About
+: packages-set-up-the-distribution-way
+
+
+<a id="suite-put-installs-packages-only"></a>
+### lpoco lab suite put installs lpoco-health and DEVICE-health from the repository; no tarball, no root tar -xf, no systemctl enable
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Opened
+: 2026-12-12
+
+Blocked by
+: health-device-package
+
+Proof
+: devlab/tests: suite_put_script_installs_packages_only - the root script suite put sends holds apk add of both packages and no tar -xf, no systemctl enable
+
+About
+: packages-set-up-the-distribution-way
+
+
+<a id="host-system-files-as-a-package"></a>
+### lpoco host builds lpoco-lab-host, an Arch package of the lab machine's udev rules, modules-load and polkit rule under /usr/lib; prepare stops writing /etc as root
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Decision 2026-12-12-the-lab-host-s-system-files-are-a-package-its-tools-stay-pinned. The tools stay with follow at their pins.
+
+Opened
+: 2026-12-12
+
+Proof
+: host/tests/system_package.rs: lab_host_package_holds_the_udev_rules_under_usr_lib - from a lab.toml and walleye's device.toml fixture, the package lists usr/lib/udev/rules.d/70-lpoco-google-walleye.rules and usr/lib/modules-load.d/lpoco.conf and no file under etc/; fails today
+
+About
+: packages-set-up-the-distribution-way
