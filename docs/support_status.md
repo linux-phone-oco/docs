@@ -8,7 +8,7 @@ Rows are components, columns devices. ✅ works · 🟡 partial · ❌ broken ·
 
 | Components | [Google Pixel 2 XL](devices.md#google-taimen) | [Google Pixel 2](devices.md#google-walleye) | [Xiaomi POCO X3 NFC](devices.md#xiaomi-surya) |
 |---|---|---|---|
-| [Speaker](components.md#audio-speaker) | [❔](support_status.md#audio-speaker--google-taimen) | [❔](support_status.md#audio-speaker--google-walleye) | [✅](support_status.md#audio-speaker--xiaomi-surya) |
+| [Speaker](components.md#audio-speaker) | [❔](support_status.md#audio-speaker--google-taimen) | [❔](support_status.md#audio-speaker--google-walleye) | [❔](support_status.md#audio-speaker--xiaomi-surya) |
 | [Headphone output (3.5mm)](components.md#audio-headphone) | [❔](support_status.md#audio-headphone--google-taimen) | [❔](support_status.md#audio-headphone--google-walleye) | [❔](support_status.md#audio-headphone--xiaomi-surya) |
 | [Microphone](components.md#audio-mic) | [❔](support_status.md#audio-mic--google-taimen) | [❔](support_status.md#audio-mic--google-walleye) | [✅](support_status.md#audio-mic--xiaomi-surya) |
 | [Earpiece (call speaker)](components.md#audio-earpiece) | [❔](support_status.md#audio-earpiece--google-taimen) | [❔](support_status.md#audio-earpiece--google-walleye) | [✅](support_status.md#audio-earpiece--xiaomi-surya) |
@@ -17,8 +17,8 @@ Rows are components, columns devices. ✅ works · 🟡 partial · ❌ broken ·
 
 | Components | [Google Pixel 2 XL](devices.md#google-taimen) | [Google Pixel 2](devices.md#google-walleye) | [Xiaomi POCO X3 NFC](devices.md#xiaomi-surya) |
 |---|---|---|---|
-| [Front camera](components.md#camera-front) | [❔](support_status.md#camera-front--google-taimen) | [❔](support_status.md#camera-front--google-walleye) | [❌](support_status.md#camera-front--xiaomi-surya) |
-| [Rear camera(s)](components.md#camera-rear) | [❔](support_status.md#camera-rear--google-taimen) | [❔](support_status.md#camera-rear--google-walleye) | [❌](support_status.md#camera-rear--xiaomi-surya) |
+| [Front camera](components.md#camera-front) | [❔](support_status.md#camera-front--google-taimen) | [❔](support_status.md#camera-front--google-walleye) | [❔](support_status.md#camera-front--xiaomi-surya) |
+| [Rear camera(s)](components.md#camera-rear) | [❔](support_status.md#camera-rear--google-taimen) | [❔](support_status.md#camera-rear--google-walleye) | [❔](support_status.md#camera-rear--xiaomi-surya) |
 
 ### Display
 
@@ -33,7 +33,7 @@ Rows are components, columns devices. ✅ works · 🟡 partial · ❌ broken ·
 |---|---|---|---|
 | [Touchscreen](components.md#touchscreen) | [❔](support_status.md#touchscreen--google-taimen) | [✅](support_status.md#touchscreen--google-walleye) | [❔](support_status.md#touchscreen--xiaomi-surya) |
 | [Haptics (vibration motor)](components.md#haptics) | [❔](support_status.md#haptics--google-taimen) | [🟡](support_status.md#haptics--google-walleye) | [❔](support_status.md#haptics--xiaomi-surya) |
-| [Fingerprint or face unlock](features.md#fingerprint) | [❔](support_status.md#fingerprint--google-taimen) | [❔](support_status.md#fingerprint--google-walleye) | [❌](support_status.md#fingerprint--xiaomi-surya) |
+| [Fingerprint or face unlock](features.md#fingerprint) | [❔](support_status.md#fingerprint--google-taimen) | [❔](support_status.md#fingerprint--google-walleye) | [❔](support_status.md#fingerprint--xiaomi-surya) |
 | [Buttons (power, volume)](components.md#buttons) | ❔ | [❔](support_status.md#buttons--google-walleye) | [❔](support_status.md#buttons--xiaomi-surya) |
 
 ### Connectivity
@@ -43,8 +43,8 @@ Rows are components, columns devices. ✅ works · 🟡 partial · ❌ broken ·
 | [Mobile data](components.md#modem-data) | [❔](support_status.md#modem-data--google-taimen) | [❔](support_status.md#modem-data--google-walleye) | [✅](support_status.md#modem-data--xiaomi-surya) |
 | [Phone calls](components.md#modem-calls) | [❔](support_status.md#modem-calls--google-taimen) | [❔](support_status.md#modem-calls--google-walleye) | [✅](support_status.md#modem-calls--xiaomi-surya) |
 | [SMS](components.md#modem-sms) | [❔](support_status.md#modem-sms--google-taimen) | [❔](support_status.md#modem-sms--google-walleye) | [✅](support_status.md#modem-sms--xiaomi-surya) |
-| [Wi-Fi](features.md#wifi) | [❔](support_status.md#wifi--google-taimen) | [❔](support_status.md#wifi--google-walleye) | [✅](support_status.md#wifi--xiaomi-surya) |
-| [Bluetooth](features.md#bluetooth) | [❔](support_status.md#bluetooth--google-taimen) | [❔](support_status.md#bluetooth--google-walleye) | [🟡](support_status.md#bluetooth--xiaomi-surya) |
+| [Wi-Fi](features.md#wifi) | [❔](support_status.md#wifi--google-taimen) | [❔](support_status.md#wifi--google-walleye) | [❔](support_status.md#wifi--xiaomi-surya) |
+| [Bluetooth](features.md#bluetooth) | [❔](support_status.md#bluetooth--google-taimen) | [❔](support_status.md#bluetooth--google-walleye) | [❔](support_status.md#bluetooth--xiaomi-surya) |
 | [NFC](features.md#nfc) | [❔](support_status.md#nfc--google-taimen) | [❔](support_status.md#nfc--google-walleye) | [❔](support_status.md#nfc--xiaomi-surya) |
 | [Location (GNSS)](components.md#gnss) | ❔ | [❔](support_status.md#gnss--google-walleye) | [❔](support_status.md#gnss--xiaomi-surya) |
 
@@ -52,7 +52,7 @@ Rows are components, columns devices. ✅ works · 🟡 partial · ❌ broken ·
 
 | Components | [Google Pixel 2 XL](devices.md#google-taimen) | [Google Pixel 2](devices.md#google-walleye) | [Xiaomi POCO X3 NFC](devices.md#xiaomi-surya) |
 |---|---|---|---|
-| [Accelerometer / gyroscope / other sensors](components.md#sensors) | [❔](support_status.md#sensors--google-taimen) | [❔](support_status.md#sensors--google-walleye) | [❌](support_status.md#sensors--xiaomi-surya) |
+| [Accelerometer / gyroscope / other sensors](components.md#sensors) | [❔](support_status.md#sensors--google-taimen) | [❔](support_status.md#sensors--google-walleye) | [❔](support_status.md#sensors--xiaomi-surya) |
 | [Kernel (boots without unexpected warnings)](components.md#kernel) | [❔](support_status.md#kernel--google-taimen) | [🟡](support_status.md#kernel--google-walleye) | [❔](support_status.md#kernel--xiaomi-surya) |
 
 ### Power
@@ -236,27 +236,27 @@ Deep sleep that wakes for calls and messages × Google Pixel 2
 
 <a id="gnss--google-walleye"></a>
 Location (GNSS) × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-11 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-12 — judged: unknown
 
 <a id="gpu--google-walleye"></a>
 Graphics (GPU) × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-11 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-12 — judged: unknown
 
 <a id="battery--google-walleye"></a>
 Battery and charging × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-11 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-12 — judged: unknown
 
 <a id="buttons--google-walleye"></a>
 Buttons (power, volume) × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-11 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-12 — judged: unknown
 
 <a id="audio-speaker--xiaomi-surya"></a>
 Speaker × Xiaomi POCO X3 NFC
-: works — notes: Stereo, both speakers, verified by ear on 2026-11-09 through PipeWire (left-only tone from the top speaker, right-only from the bottom). Needs two fixes not yet upstream: the tas2562 amplifier driver set 32-bit I2S slots on a link clocked for 16-bit, so the right channel fell outside the frame (kernel patch on linux-phone-oco/linux branch fix/tas2562-i2s-slot-length); and the packaged UCM profile is mono with no amplifier channel setup (stereo profile in surya-lab ucm/). Also needs the ADSP sensors service off (adsp-sensor-crash-loop). Both fixes are installed on the test phone, over package files a system update would replace. Measured 2026-11-11 with a microphone placed at the bottom: the right channel is the bottom speaker (7 dB louder there). — updated: 2026-11-11 — judged: works — measured: adsp-running pass (present) 20261117-185149, amp-channels pass (present) 20261117-185149, amp-volume-0x4c pass (present) 20261117-185149, amp-volume-0x4d pass (present) 20261117-185149, default-output pass (present) 20261117-185149, sound-card pass (present) 20261117-185149, speaker-stereo pass (present) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said works on 2026-11-11, more than 30 days ago. — updated: 2026-12-12 — judged: unknown
 
 <a id="audio-headphone--xiaomi-surya"></a>
 Headphone output (3.5mm) × Xiaomi POCO X3 NFC
-: unknown — notes: The headset jack's detector is present. Sound through it needs a person and a pair of headphones: a witnessed test, not done yet. — updated: 2026-11-11 — judged: unknown — measured: jack-detector pass (present) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-11, more than 30 days ago. — updated: 2026-12-12 — judged: unknown
 
 <a id="audio-mic--xiaomi-surya"></a>
 Microphone × Xiaomi POCO X3 NFC
@@ -268,23 +268,23 @@ Earpiece (call speaker) × Xiaomi POCO X3 NFC
 
 <a id="camera-front--xiaomi-surya"></a>
 Front camera × Xiaomi POCO X3 NFC
-: broken — notes: The camera pipeline and its three control buses work; the phone's description lists no image sensor, which alone is why the cameras are dark. The vendor's kernel gives the wiring of seven sensor slots and names no model. Next: power a slot and ask the chip what it is (surya-lab, research/cameras.md). — updated: 2026-11-11 — judged: broken — measured: image-sensor fail (present) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-12 — judged: unknown
 
 <a id="camera-rear--xiaomi-surya"></a>
 Rear camera(s) × Xiaomi POCO X3 NFC
-: broken — notes: The camera pipeline and its three control buses work; the phone's description lists no image sensor, which alone is why the cameras are dark. The vendor's kernel gives the wiring of seven sensor slots and names no model. Next: power a slot and ask the chip what it is (surya-lab, research/cameras.md). — updated: 2026-11-11 — judged: broken — measured: image-sensor fail (present) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-12 — judged: unknown
 
 <a id="display-panel--xiaomi-surya"></a>
 Display panel × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-11 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-12 — judged: unknown
 
 <a id="touchscreen--xiaomi-surya"></a>
 Touchscreen × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-11 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-12 — judged: unknown
 
 <a id="haptics--xiaomi-surya"></a>
 Haptics (vibration motor) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-11 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-12 — judged: unknown
 
 <a id="modem-data--xiaomi-surya"></a>
 Mobile data × Xiaomi POCO X3 NFC
@@ -300,31 +300,31 @@ SMS × Xiaomi POCO X3 NFC
 
 <a id="wifi--xiaomi-surya"></a>
 Wi-Fi × Xiaomi POCO X3 NFC
-: works — notes: Joins a network, holds an address, and its gateway answers - checked after every start. Speed and the 5 GHz band are not measured. — updated: 2026-11-11 — judged: works — measured: wifi-connected pass (works) 20261117-185149, wifi-interface pass (present) 20261117-185149, wifi-reaches-gateway pass (works) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said works on 2026-11-11, more than 30 days ago. — updated: 2026-12-12 — judged: unknown
 
 <a id="bluetooth--xiaomi-surya"></a>
 Bluetooth × Xiaomi POCO X3 NFC
-: partial — notes: The adapter is powered and hears nearby devices (five on 2026-11-11) - checked after every start. Pairing, and sound over Bluetooth, have not been tried. — updated: 2026-11-11 — judged: partial — measured: bt-controller pass (present) 20261117-185149, bt-powered pass (present) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said partial on 2026-11-11, more than 30 days ago. — updated: 2026-12-12 — judged: unknown
 
 <a id="nfc--xiaomi-surya"></a>
 NFC × Xiaomi POCO X3 NFC
-: unknown — notes: The controller is seen by the kernel. No tool on the phone reads a tag yet. — updated: 2026-11-11 — judged: unknown — measured: nfc-device pass (present) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-11, more than 30 days ago. — updated: 2026-12-12 — judged: unknown
 
 <a id="fingerprint--xiaomi-surya"></a>
 Fingerprint or face unlock × Xiaomi POCO X3 NFC
-: broken — notes: No fingerprint reader is exposed by the kernel. — updated: 2026-11-11 — judged: broken — measured: reader-exposed fail (present) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-12 — judged: unknown
 
 <a id="sensors--xiaomi-surya"></a>
 Accelerometer / gyroscope / other sensors × Xiaomi POCO X3 NFC
-: broken — notes: No motion, light or proximity sensor is exposed to the system. The sensor hub's service is masked on purpose: with it running, the audio processor crashed at every suspend. — updated: 2026-11-11 — judged: broken — measured: motion-and-light fail (present) 20261117-185149, proximity-reads fail (present) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-12 — judged: unknown
 
 <a id="usb-otg--xiaomi-surya"></a>
 USB OTG × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-11 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-12 — judged: unknown
 
 <a id="fastboot--xiaomi-surya"></a>
 Fastboot / bootloader × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-11 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-12 — judged: unknown
 
 <a id="deep-sleep--xiaomi-surya"></a>
 Deep sleep that wakes for calls and messages × Xiaomi POCO X3 NFC
@@ -332,20 +332,20 @@ Deep sleep that wakes for calls and messages × Xiaomi POCO X3 NFC
 
 <a id="kernel--xiaomi-surya"></a>
 Kernel (boots without unexpected warnings) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-11 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-12 — judged: unknown
 
 <a id="gnss--xiaomi-surya"></a>
 Location (GNSS) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-11 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-12 — judged: unknown
 
 <a id="gpu--xiaomi-surya"></a>
 Graphics (GPU) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-11 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-12 — judged: unknown
 
 <a id="battery--xiaomi-surya"></a>
 Battery and charging × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-11 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-12 — judged: unknown
 
 <a id="buttons--xiaomi-surya"></a>
 Buttons (power, volume) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-11 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-12 — judged: unknown
