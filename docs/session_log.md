@@ -10713,3 +10713,27 @@ Rejected
 
 About
 : packages-set-up-the-distribution-way
+
+---
+
+
+<a id="2026-12-12-orchestration-renewed-osfact-install-steps-first"></a>
+### Orchestration renewed; osfact carrying out declared install steps ranked first in lab-tools
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-12
+
+Done
+: Renewed o-lpoco-o from the hand-over at ~232k; the old session confirmed nothing in flight. Gave walleye's renewed coordinator the slot (UFS known-good run 35, then step 2). Step 2's builder found it waits on osfact (google-walleye-lab #1924); recorded lab-tools item osfact-carries-out-declared-install-steps at rank 1 with decision 2026-12-12-ufs-step-2-by-osfact-carrying-out-declared-steps; ranked lighthouse's #1328/#1329 items 12-21.
+
+Considered
+: On the Top's question, whether the osfact piece and #1329's package items are one piece.
+
+Rejected
+: One piece (a shared principle, not shared code or proof); a lab-side second install beside osfact.
+
+About
+: agent-folder

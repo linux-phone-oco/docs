@@ -14886,8 +14886,17 @@ Note
 Opened
 : 2026-12-12
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : host/tests/user_units.rs: user_units_lists_a_transient_unit_the_test_started - starts systemd-run --user --unit lpoco-test-UNIQUE sleep 60, expects that unit active in the reader's rows, stops it; fails today: no reader
+
+Rank
+: 20
 
 About
 : lab-host-health
@@ -14911,8 +14920,17 @@ Opened
 Blocked by
 : host-user-units-read
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : host/tests/leftovers.rs: leftovers_lists_a_listener_and_a_user_unit_the_test_started - binds a TcpListener on 127.0.0.1:0 and starts systemd-run --user --unit lpoco-test-UNIQUE sleep 60, runs lpoco host leftovers --json, expects a row with its port and one with its unit, then ends both; fails today: no leftovers command
+
+Rank
+: 21
 
 About
 : lab-host-health
@@ -14974,8 +14992,17 @@ Note
 Opened
 : 2026-12-12
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : layer/tests/health_package.rs: a_device_health_package_carries_its_checks_and_env_as_a_conffile - from google-walleye's [health] fixture, the apk and deb it packs list /usr/lib/lpoco-health/device/*/*.sh and /etc/lpoco-health/health.env, the latter as a conffile (apk: backup-style config, deb: conffiles), and the apk's -openrc subpackage post-install enables lpoco-health; fails today: lpoco layer packs no health package
+
+Rank
+: 12
 
 About
 : packages-set-up-the-distribution-way
@@ -14996,8 +15023,17 @@ Opened
 Blocked by
 : health-device-package
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : devlab/tests: suite_put_script_installs_packages_only - the root script suite put sends holds apk add of both packages and no tar -xf, no systemctl enable
+
+Rank
+: 12
 
 About
 : packages-set-up-the-distribution-way
@@ -15018,8 +15054,48 @@ Note
 Opened
 : 2026-12-12
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : host/tests/system_package.rs: lab_host_package_holds_the_udev_rules_under_usr_lib - from a lab.toml and walleye's device.toml fixture, the package lists usr/lib/udev/rules.d/70-lpoco-google-walleye.rules and usr/lib/modules-load.d/lpoco.conf and no file under etc/; fails today
 
+Rank
+: 19
+
 About
 : packages-set-up-the-distribution-way
+
+
+<a id="osfact-carries-out-declared-install-steps"></a>
+### osfact carries out a device's declared [[install.step]] rows: write an output to a place, activate a slot, start from the slot's own boot, enter a root on a partition - under the lease it keeps
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From google-walleye-lab research walleye-ufs-step-2-needs-osfact-to-carry-out-install-steps (#1924): osfact 0.39.2 types the declared steps (InstallStep) but its plan has only boot-from-ram, push and enter-into-tmpfs. Wanted: plan steps write-to-place (with read-back, never a mark of success) and activate, a start from the slot's own boot beside boot-from-ram, an enter whose root is a mounted partition; pack builds the plan from [[install.step]]. walleye then adds install-step-2.toml, its check lines and a host test. Decision 2026-12-12-ufs-step-2-by-osfact-carrying-out-declared-steps.
+
+Opened
+: 2026-12-12
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: osfact install now --plan install-step-2.toml --dry-run on walleye's device.toml lists rootfs->system_{other} (android-dd), boot->boot_{other} (fastboot), activate {other}, each with its read-back; a host test refuses a plan naming any place but system_{other} and boot_{other}
+
+Rank
+: 1
+
+About
+: osfact-boot-and-pack
