@@ -15128,5 +15128,8 @@ Device
 Proof
 : osfact's own test from a device.toml, failing first: a plan of slot steps followed by a start from the slot written and an enter whose root is a partition (mounted, not unpacked) runs on the stand-in under its lease, and its dry run lists them; install::read no longer refuses 'a plan of slot steps has no other step'
 
+Rank
+: 2
+
 About
 : osfact-boot-and-pack
