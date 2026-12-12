@@ -15204,3 +15204,31 @@ Rank
 
 About
 : osfact-boot-and-pack
+
+
+<a id="manifest-names-an-image-s-root-sum"></a>
+### The device manifest names an image's root sum (beside its boot image's), so a lab's check ties a packed plan's rootfs to the declaration, not to a lab file
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Gap raised by walleye's builder 2026-12-13 (google-walleye-lab #1938, research step-2-plan-packed): the manifest has no key for a root's sum, so the step 2 root 8b06d486 stands in the lab's tests/host/proven-images.toml (steps_rootfs_sha256), tied to the lab's own word and the built file only; the boot image's sum is declared. Filed by the walleye coordinator; walleye holds no piece on it (the lab's check holds the sum meanwhile).
+
+Opened
+: 2026-12-12
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lpoco-lab's schema and osfact's declaration read a root sum key for an image; osfact pack refuses, and its dry run names, a packed root whose sha256 differs; walleye's proven-4-lease steps_rootfs_sha256 moves from tests/host/proven-images.toml into device.toml
+
+About
+: osfact-boot-and-pack
