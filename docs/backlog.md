@@ -13776,13 +13776,22 @@ Status
 : open
 
 Note
-: From walleye's builder 2026-12-03 (google-walleye-lab #1830): the line had to move 0.59.28 -> 0.59.33 by hand (0.59.28 does not read self_reboot_hold); it has no rhizoid edge. Raised by walleye's coordinator.
+: From walleye's builder 2026-12-03 (google-walleye-lab #1830): the line had to move 0.59.28 -> 0.59.33 by hand; it has no rhizoid edge (rhizoid bump lists no lpoco-lab pin for google-walleye-lab). Seen again 2026-12-12: walleye-install-android-table needs lpoco-lab >= 0.60.5 ([install.android]); 0.60.0 refuses it. Orchestration's word: walleye moves the '#:schema' line in that feature branch, naming this item, since no tool can move it yet; ranked 3 so the next such move is rhizoid's.
 
 Opened
 : 2026-12-03
 
+Needs
+: build
+
+Device
+: google-walleye
+
 Proof
 : rhizoid's recipe test, failing first: a lpoco-lab bump moves the '#:schema' line of google-walleye-lab's device.toml in the same chore(deps) PR
+
+Rank
+: 3
 
 About
 : bringup-on-the-composed-base
