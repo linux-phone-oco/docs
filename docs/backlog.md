@@ -15244,10 +15244,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: From walleye's step 2 QEMU proof (google-walleye-lab #1941, 4 of 4): busybox's mount ends 255 on a bad option. Before walleye's keeper runs step 2 on the phone under the author's stage go, osfact must be known to stop at a failing [install.partition_root] command/check line rather than go on to switch-root. First answer whether it does (read install::enter and its tests); if not, make it stop, failing test first. Ranked 1: it bears on the first phone run.
+: From walleye's step 2 QEMU proof (google-walleye-lab #1941, 4 of 4): busybox's mount ends 255 on a bad option. Before walleye's keeper runs step 2 on the phone under the author's stage go, osfact must be known to stop at a failing [install.partition_root] command/check line rather than go on to switch-root. First answer whether it does (read install::enter and its tests); if not, make it stop, failing test first. Ranked 1: it bears on the first phone run. Answered 2026-12-13 (lab-tools-builder, lab-tools #803, b83caa8f): it does stop, and did before - no source change. Every line of the entry (mkdir, the partition's mount, the tmpfs, the layers, the overlay's mount) goes through install::held, which ends the run on any status but 0; the error says the line, its status and what it said; nothing is handed over to; the way back from before the handover is taken, which today is the hand step said and nothing restarted (osfact-way-back-from-the-image-shell is the tool-driven one). Proof: osfact/tests/install_slot_start.rs a_mount_the_image_refuses_stops_the_entry_at_that_line_with_its_status - the stand-in answers the overlay's mount with status 255 and busybox's words as walleye's image gave them in QEMU (google-walleye-lab bd44d007, research step-2-enter-in-qemu, made-up-option/telnet.txt); seen failing against a mutant that ignored the line's status. The live shell's test (install_live.rs) now carries a 255 over its socket too. The check line is covered already (a_root_whose_check_fails_...). One line is outside this: the switch_root itself, see osfact-a-failing-switch-root-says-nothing.
 
 Opened
 : 2026-12-13
@@ -15328,3 +15328,31 @@ Rank
 
 About
 : lpoco-host
+
+
+<a id="osfact-a-failing-switch-root-says-nothing"></a>
+### A switch_root that fails says nothing: osfact learns it only from the root's sshd not answering, its words lost
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen by the review of lab-tools #803 (osfact-stops-at-a-failing-enter-line): the start line is 'setsid switch_root PATH COMMAND > /dev/null 2>&1 &' (osfact/src/slot_start.rs RootLines::of, src/install.rs Started::run). Backgrounded, it always ends 0, and what switch_root says goes to /dev/null; the handed-over mark is already set. A switch_root that fails at once (a command that is not there, a root that is no mount point) is so known only when the root's sshd has not answered within [install.root_connection] wait (60 s for walleye), and the way back then goes to the root's ssh first. Not known yet: how busybox's switch_root on walleye's image fails and with what words - capture it first (walleye's QEMU tool can). For orchestration to rank; it does not bear on a run whose root and command are right.
+
+Opened
+: 2026-12-13
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: on the stand-in phone, a switch_root that ends non-zero at once (no init at the path) ends the run naming that line's status and words, without waiting out the root connection's wait
+
+About
+: osfact-boot-and-pack
