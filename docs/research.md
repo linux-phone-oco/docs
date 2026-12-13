@@ -3867,3 +3867,25 @@ About
 
 Supersedes
 : orchestration-how-it-stands
+
+
+<a id="switch-root-on-walleye-s-image-background-and-foreground"></a>
+### switch-root-on-walleye-s-image-background-and-foreground
+
+Brief
+: walleye's image answers switch_root itself: in the foreground a root with no init ends 2 with its reason, in the background the same line ends 0 and says nothing
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-13
+
+Question
+: How does switch_root on walleye's image fail at once, with what status and words, and does a line in the foreground still hand over?
+
+Found
+: No phone touched: google-walleye-lab's tools/walleye-enter-qemu (at 9eb1508f) on the lab host, 2026-12-13, boot.img 9cc8c10a with rootfs.img 8b06d486 as system_b, QEMU 11.1.2. In this image switch_root is the lab's own program (build/initramfs-osfact-display/walleye-switch-root): the telnet shell is not PID 1, so it checks the root and the command and asks PID 1 to hand over, or ends 2 with its reason. Three runs: (1) osfact 0.41.1's line 'setsid switch_root /mm /sbin/no-init > /dev/null 2>&1 &' (the packed plan with command = /sbin/no-init) ended 0 and said nothing, and the root's init never came; (2) 'switch_root /mm /sbin/no-init' in the foreground ended 2 with 'walleye-switch-root: /mm/sbin/no-init is not an executable of the root (/mm/sbin/no-init)'; (3) 'switch_root /mm /sbin/init' in the foreground, the plan as packed, ended 0 with 'walleye-switch-root: asked PID 1 to hand over to /mm /sbin/init', the console showed OpenRC 0.63.2 starting and the tool's 4 checks passed. The three telnet texts are kept in lab-tools, osfact/tests/fixtures/switch-root (SOURCES.md there), not in a research folder of docs. Not known yet: what busybox's own switch_root says in a shell that is not PID 1 on another image; what the phone itself says (a keeper's run). Seen in passing: walleye-enter-qemu judges 8 lines' statuses and not the hand-over line's, so run (2) said 'every line ends 0'.
+
+About
+: osfact-a-failing-switch-root-says-nothing

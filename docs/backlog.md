@@ -15275,10 +15275,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Seen by the review of lab-tools #803 (osfact-stops-at-a-failing-enter-line): the start line is 'setsid switch_root PATH COMMAND > /dev/null 2>&1 &' (osfact/src/slot_start.rs RootLines::of, src/install.rs Started::run). Backgrounded, it always ends 0, and what switch_root says goes to /dev/null; the handed-over mark is already set. A switch_root that fails at once (a command that is not there, a root that is no mount point) is so known only when the root's sshd has not answered within [install.root_connection] wait (60 s for walleye), and the way back then goes to the root's ssh first. Not known yet: how busybox's switch_root on walleye's image fails and with what words - capture it first (walleye's QEMU tool can). For orchestration to rank; it does not bear on a run whose root and command are right.
+: Done 2026-12-13 (lab-tools-builder, lab-tools #807 at 68c599b2, osfact 0.41.2): the hand-over line is 'switch_root PATH COMMAND' in the foreground with its words kept; a status the shell says ends the run at that line with status and words, the root's sshd not waited for, the handed-over mark taken back (decision 2026-12-13-osfact-sends-switch-root-in-the-foreground). Proof: osfact/tests/install_slot_start.rs a_switch_root_that_fails_at_once_ends_the_run_with_its_status_and_words, on the stand-in phone answering from walleye's image's own words in QEMU (research switch-root-on-walleye-s-image-background-and-foreground), seen failing against the old line. Left to walleye's lane: the pin bump to osfact 0.41.2 (the dry run's line changes), its wrapper's comment naming the old line, and a phone run, which is its keeper's.
 
 Opened
 : 2026-12-13

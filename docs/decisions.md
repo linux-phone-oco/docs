@@ -5572,3 +5572,31 @@ About
 
 Research
 : step-2-slot-start-answers
+
+
+<a id="2026-12-13-osfact-sends-switch-root-in-the-foreground"></a>
+### 2026-12-13-osfact-sends-switch-root-in-the-foreground
+
+Brief
+: osfact sends 'switch_root PATH COMMAND' in the foreground with its words kept; a status the shell says ends the run there and the handed-over mark is taken back
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-13
+
+Decision
+: The line that hands an image's place to a root is 'switch_root PATH COMMAND', in the foreground, for a root on a partition and a pushed root alike (osfact 0.41.2, lab-tools #807). A status other than 0 that the shell itself says ends the run at that line with the status and what it said; the root's sshd is not waited for; the handed-over mark is taken back, so the way back is the one from before the handover. A line whose answer is lost is still no failure (the sshd answering is the proof), and where the sshd then never answers the error says how the line's answer was lost. The chroot start keeps 'setsid ... > /dev/null 2>&1 &': its command is the root's init and does not end.
+
+Why
+: Started in the background the line always ended 0 and its words went to /dev/null: a switch_root that failed at once was known only after [install.root_connection] wait (60 s for walleye), and the way back went to the root's ssh first. On walleye's image in QEMU the foreground line ended 2 with its reason, and the good plan still handed over, 4 of 4 checks.
+
+Rejected
+: Keeping the background start and writing its status and words to files in the image, read by a second line: it needs a writable place every image has (a device value osfact does not know), a wait to poll, and two lines where one answers. Taking the mark back only for a status under 128: no image is known whose shell stays alive while a signal ends the line mid-handover; noted in the code as not known yet. Setting the mark only after the line answered: a line that hangs up to its 60 s would leave the lease's writes on a shell that may be gone.
+
+About
+: osfact-a-failing-switch-root-says-nothing
+
+Research
+: switch-root-on-walleye-s-image-background-and-foreground
