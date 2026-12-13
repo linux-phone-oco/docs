@@ -15230,5 +15230,39 @@ Device
 Proof
 : lpoco-lab's schema and osfact's declaration read a root sum key for an image; osfact pack refuses, and its dry run names, a packed root whose sha256 differs; walleye's proven-4-lease steps_rootfs_sha256 moves from tests/host/proven-images.toml into device.toml
 
+Rank
+: 6
+
+About
+: osfact-boot-and-pack
+
+
+<a id="osfact-stops-at-a-failing-enter-line"></a>
+### osfact stops a plan at an enter line that fails (non-zero exit), and takes the way back - not known yet whether it does today
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's step 2 QEMU proof (google-walleye-lab #1941, 4 of 4): busybox's mount ends 255 on a bad option. Before walleye's keeper runs step 2 on the phone under the author's stage go, osfact must be known to stop at a failing [install.partition_root] command/check line rather than go on to switch-root. First answer whether it does (read install::enter and its tests); if not, make it stop, failing test first. Ranked 1: it bears on the first phone run.
+
+Opened
+: 2026-12-13
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a stand-in phone test where the partition_root command exits 255: osfact install now stops before switch-root, says which line failed with its exit code, and takes the way back
+
+Rank
+: 1
+
 About
 : osfact-boot-and-pack
