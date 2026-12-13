@@ -14014,68 +14014,6 @@ About
 : agnostic-layer
 
 
-<a id="kernel-gate-in-lab-tools"></a>
-### lpoco bringup: a kernel check verb runs the gate at range scope in the sandbox: rust-ide-check checkpatch --strict on the commit range, the W=1 LLVM=1 build of the touched directories, dtbs_check W=1 for touched dtbs, dt_binding_check for touched bindings (the existing dt-check), and prints the run record naming the tools that ran; coccinelle and sparse pinned beside the build's tools
-
-Project
-: linux-phone-oco/lab-tools
-
-Status
-: open
-
-Note
-: Origin: grenudi/rust-ide-one #38 and #39 (decisions 2026-12-03-kernel-tools-by-when-they-help, 2026-12-03-kernel-is-a-pack-of-the-one-composition; pack kernel). Filed only; starts after rust-ide-one's item kernel-checks-in-the-table lands rust-ide-check. The run record feeds the Assisted-by trailer (decision 2026-12-03-kernel-trailers-assisted-by). The pack holds how a check runs; lab-tools runs it, as it runs rust-ide-compdb.
-
-Opened
-: 2026-12-03
-
-Waits
-: kernel-ide, after UFS properly done (the author, 2026-12-03): google-walleye-lab's walleye-ufs-on-the-base-stage-go done - step 1 (read-only from RAM) and step 2 (the spare slot) both passed; and grenudi/rust-ide-one's item kernel-checks-in-the-table landing rust-ide-check
-
-Needs
-: build
-
-Device
-: google-walleye
-
-Proof
-: a lab-tools test that the verb exits non-zero on a fixture series with a new warning and zero on a clean one, and prints which tools ran
-
-Rank
-: 14
-
-
-<a id="rust-ide-compdb-in-kernel-builds"></a>
-### The kernel build tooling runs rust-ide-compdb after a build, writing compile_commands.json into the source worktree's root
-
-Project
-: linux-phone-oco/lab-tools
-
-Status
-: open
-
-Note
-: Origin: grenudi/rust-ide-one #36 (the C step) and #38. Filed only. rust-ide-compdb --objtree O --write FILE exists in rust-ide-one.
-
-Opened
-: 2026-12-03
-
-Waits
-: kernel-ide, after UFS properly done (the author, 2026-12-03): google-walleye-lab's walleye-ufs-on-the-base-stage-go done - step 1 (read-only from RAM) and step 2 (the spare slot) both passed
-
-Needs
-: build
-
-Device
-: google-walleye
-
-Proof
-: a lab-tools test that a built kernel's worktree has the database and clangd answers references from it (rust-ide-one tests/kernel.rs)
-
-Rank
-: 14
-
-
 <a id="lpoco-lab-screen-snapshot"></a>
 ### lpoco lab takes a framebuffer snapshot of the phone's screen as a PNG beside a run's results, for agents and checks to read
 
@@ -15359,3 +15297,62 @@ Rank
 
 About
 : osfact-boot-and-pack
+
+
+<a id="rust-ide-compdb-in-kernel-builds"></a>
+### The kernel build tooling runs rust-ide-compdb after a build, writing compile_commands.json into the source worktree's root
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Origin: grenudi/rust-ide-one #36 (the C step) and #38. Filed only. rust-ide-compdb --objtree O --write FILE exists in rust-ide-one. The author's wait (kernel-ide after UFS properly done, 2026-12-03) is met: step 1 (run 35) and step 2 (run 38, google-walleye-lab #1948) both passed on the phone; walleye cleared its own kernel-ide rows on the same reading (#1950).
+
+Opened
+: 2026-12-03
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a lab-tools test that a built kernel's worktree has the database and clangd answers references from it (rust-ide-one tests/kernel.rs)
+
+Rank
+: 14
+
+
+<a id="kernel-gate-in-lab-tools"></a>
+### lpoco bringup: a kernel check verb runs the gate at range scope in the sandbox: rust-ide-check checkpatch --strict on the commit range, the W=1 LLVM=1 build of the touched directories, dtbs_check W=1 for touched dtbs, dt_binding_check for touched bindings (the existing dt-check), and prints the run record naming the tools that ran; coccinelle and sparse pinned beside the build's tools
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Origin: grenudi/rust-ide-one #38 and #39 (decisions 2026-12-03-kernel-tools-by-when-they-help, 2026-12-03-kernel-is-a-pack-of-the-one-composition; pack kernel). Filed only; starts after rust-ide-one's item kernel-checks-in-the-table lands rust-ide-check. The run record feeds the Assisted-by trailer (decision 2026-12-03-kernel-trailers-assisted-by). The pack holds how a check runs; lab-tools runs it, as it runs rust-ide-compdb. UFS part of the wait met 2026-12-13: step 1 (run 35) and step 2 (run 38, google-walleye-lab #1948) passed on the phone.
+
+Opened
+: 2026-12-03
+
+Waits
+: grenudi/rust-ide-one's item kernel-checks-in-the-table landing rust-ide-check
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a lab-tools test that the verb exits non-zero on a fixture series with a new warning and zero on a clean one, and prints which tools ran
+
+Rank
+: 14
