@@ -392,3 +392,28 @@ By
 
 Kind
 : unclear
+
+
+<a id="builder-reports-to-old-title"></a>
+### builder-reports-to-old-title
+
+Project
+: linux-phone-oco/docs
+
+What
+: builder.md's Reports-to title for lab-tools-builder was 'Orchestration of linux-phone-oco', not the owner's title o-lpoco-o--orchestrator--linux-phone-oco--owner (decision 2026-12-09-one-lasting-owner-per-project).
+
+Seen
+: 2026-12-13
+
+By
+: lab-tools-builder
+
+Countermeasure
+: builder.md names the owner's title.
+
+Handled
+: 2026-12-13
+
+Kind
+: stale

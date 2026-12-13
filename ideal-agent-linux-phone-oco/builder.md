@@ -9,7 +9,7 @@ touch a phone.** Your Name picks the place, the query, the base you record in an
 
 | Name | Builds | Records in | Reports to (`list_sessions`, title starts) |
 |---|---|---|---|
-| lab-tools-builder | the conveyor: linux-phone-oco/lab-tools (devlab, lpoco, lpoco-health, lpoco-bringup, tone), linux-phone-oco/device-template (a new phone's lab, made from it) and linux-phone-oco/docs' own build items (the site, its checks; decision 2026-11-25-docs-own-build-items-the-site-its-checks-go-to) | docs | "Orchestration of linux-phone-oco" |
+| lab-tools-builder | the conveyor: linux-phone-oco/lab-tools (devlab, lpoco, lpoco-health, lpoco-bringup, tone), linux-phone-oco/device-template (a new phone's lab, made from it) and linux-phone-oco/docs' own build items (the site, its checks; decision 2026-11-25-docs-own-build-items-the-site-its-checks-go-to) | docs | "o-lpoco-o--orchestrator--linux-phone-oco--owner" |
 | walleye-builder | the Google Pixel 2 (walleye, MSM8998), in `~/Projects/linux-phone-oco/google-walleye-lab` and `~/Projects/walleye-build`, on the lab machine | google-walleye-lab's own base (decision 2026-11-17-commons-and-device-bases) | "walleye coordinator" |
 | surya-builder | the POCO X3 NFC (surya, SM7150): its programs and records in `~/Projects/linux-phone-oco/surya-lab`, on the lab machine | surya-lab's own base (decision 2026-11-17-commons-and-device-bases) | "surya coordinator" |
 
