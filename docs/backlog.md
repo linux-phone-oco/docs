@@ -15356,3 +15356,31 @@ Proof
 
 Rank
 : 14
+
+
+<a id="osfact-says-the-slot-s-retry-count"></a>
+### osfact reads back and says a slot's retry count (and unbootable, successful) after its set_active, and can start a slot and stay out of it (no hand-over, nothing sent) as a declared step
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Gap raised by walleye's builder 2026-12-14 (google-walleye-lab #1959, research slot-fallback-prepared): osfact has no start-and-stay of its own and does not say the retry count after set_active, so walleye's slot fall-back declares its tries (1) from flags the phone printed and carries the no-hand-over start in its own procedure. Filed by the walleye coordinator; walleye's fall-back run does not wait on it.
+
+Opened
+: 2026-12-13
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: osfact's own test on the stand-in: after activate, install.log names the slot's retry count, unbootable and successful as fastboot getvar printed them; a plan whose last step is a start with no hand-over runs and its dry run lists it
+
+About
+: osfact-boot-and-pack
