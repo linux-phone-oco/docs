@@ -10833,3 +10833,27 @@ Rejected
 
 About
 : osfact-stops-at-a-failing-enter-line
+
+---
+
+
+<a id="2026-12-13-osfact-a-failing-switch-root-says-its-status-and"></a>
+### osfact: a failing switch_root says its status and words
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-13
+
+Done
+: Captured first, in QEMU with walleye's own tool: the backgrounded line ended 0 and said nothing with no init at the command. Changed the line to the foreground (lab-tools #807, osfact 0.41.2), test first and seen failing; the same tool then showed status 2 with the wrapper's reason, and the packed plan still handing over (4 of 4). Review by the programmer subagent: nothing blocking; taken: a lost answer is now said in the sshd error, the stand-in answers the good case from the passing capture, the capture is cut at the tool's own echo line.
+
+Considered
+: A status-and-words file in the image read by a second line; setting the handed-over mark only after the answer.
+
+Rejected
+: Both, see decision 2026-12-13-osfact-sends-switch-root-in-the-foreground. A RAM-path test of a failing line was not added: both paths build the line and run it through the same two functions.
+
+About
+: osfact-a-failing-switch-root-says-nothing
