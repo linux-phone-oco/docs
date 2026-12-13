@@ -15266,3 +15266,25 @@ Rank
 
 About
 : osfact-boot-and-pack
+
+
+<a id="surya-attended-tag-written-once"></a>
+### surya-lab writes lpoco-attended's tag once, in its pin, so rhizoid bump can move it
+
+Project
+: linux-phone-oco/surya-lab
+
+Status
+: open
+
+Note
+: Seen 2026-12-13 by lab-machine's owner: the 19:01 rhizoid-bump refused surya-lab's lpoco-attended pin because the tag is also written in procedures/attended-session.rs:20. That line should read the pinned version (or be a rhizoid reference), not repeat it. surya's lane is paused; this waits for it.
+
+Opened
+: 2026-12-13
+
+Proof
+: rhizoid bump --only linux-phone-oco/surya-lab moves lpoco-attended without a refusal
+
+About
+: base-graph
