@@ -15297,3 +15297,34 @@ Rank
 
 About
 : base-graph
+
+
+<a id="rust-script-cache-owned"></a>
+### lab-tools owns its rust-script cache: one builder per entry (a lock or a cache dir per entry) and a prune bound, as land owns ~/.cache/land
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen 2026-12-13: a land-check failed linking lpoco-attended's tests/export.rs in ~/.cache/rust-script ('ld terminated with signal 7 [Bus error]'); the same check passed alone. Two runs built one entry at once. The cache is 118 GB, unbounded. The tool that writes a cache declares its lifetime (ideal-agent decision 2026-12-09-land-is-the-rust-one-and-owns-its-cache); lab-machine adds a host-wide rule only if lab-tools asks (b-lm-o, 2026-12-13).
+
+Opened
+: 2026-12-13
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: two land-checks started together both pass; ~/.cache/rust-script stays under its declared bound after a prune
+
+Rank
+: 3
+
+About
+: lpoco-host
