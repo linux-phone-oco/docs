@@ -417,3 +417,22 @@ Handled
 
 Kind
 : stale
+
+
+<a id="ready-shows-a-held-row"></a>
+### ready-shows-a-held-row
+
+Project
+: linux-phone-oco/docs
+
+What
+: 2026-12-13: osfact-stops-at-a-failing-enter-line was held by a lab-tools builder (commit e73f1cb7 on its branch, make land-check running as a background job while its session showed idle) yet tad q ready still showed it ready, status open; orchestration read the idle session as stopped and launched a second builder, which found the hold and took nothing. A builder that takes an item marks nothing until it lands, and a session waiting on a background job looks idle.
+
+Seen
+: 2026-12-13
+
+By
+: orchestration
+
+Kind
+: unclear
