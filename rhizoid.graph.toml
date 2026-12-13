@@ -169,7 +169,7 @@ follower = "grenudi/lab-machine"
 file = "lab.toml"
 table = "tools"
 git_only = false
-unpinned = { land = "a script pinned at a git rev (its rev is the pin), not a release", nfpm = "its asset name holds the version, so tag and asset move together - one edge cannot move both yet", tad = "pinned by hand for now; an edge comes with lab-machine item host-tad-follows", shellcheck = "its asset name holds the version, as nfpm's does - one edge cannot move tag and asset yet", oco-work = "not known yet: no living repository to pin it to" }
+unpinned = { nfpm = "its asset name holds the version, so tag and asset move together - one edge cannot move both yet", tad = "pinned by hand for now; an edge comes with lab-machine item host-tad-follows", shellcheck = "its asset name holds the version, as nfpm's does - one edge cannot move tag and asset yet", oco-work = "not known yet: no living repository to pin it to" }
 
 [[pins]]
 follower = "linux-phone-oco/google-walleye-lab"
@@ -222,3 +222,12 @@ tag_prefix = "lpoco-lab-v"
 pin = "device.toml"
 line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/lpoco-lab-v{version}/manifest/device.schema.json'
 followers = ["linux-phone-oco/google-walleye-lab"]
+
+[[tool]]
+name = "land"
+source = "grenudi/ideal-agent"
+tag_prefix = "v"
+pin = "lab.toml"
+key = "tools.land.version"
+rev_key = "tools.land.rev"
+followers = ["grenudi/lab-machine"]
