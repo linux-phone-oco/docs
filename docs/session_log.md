@@ -10785,3 +10785,27 @@ Rejected
 
 About
 : osfact-boot-and-pack
+
+---
+
+
+<a id="2026-12-13-docs-release-prs-land-by-timer-proof"></a>
+### docs' release PR 0.23.0 landed by the release timer: item done
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-13
+
+Done
+: lab-tools-builder took the first ready build item, docs-release-prs-land-by-timer (in progress, waiting only on its proof). Read the proof from what ran: docs #1334 (release 0.23.0) opened 2026-12-12T22:20:57Z, merged 22:30:50Z (gh pr list), landed by lpoco-host-releases.service (journal: 'docs: release PR #1334 (release-please--branches--main) landed' at 23:30:53 local; the run after it 'docs: no release PR'). 9 min 53 s, under the proof's 10 minutes; nothing built, the item marked done.
+
+Considered
+: The run that landed it started at 23:20:08 local and ended 23:30:53: one run of the timer's service took 10 min 45 s, most of it land's wait on the checks, so the margin under 10 minutes is 7 s. A release PR opened just after a run starts its docs turn would wait for the next run and take longer; not measured, so not known yet whether 10 minutes holds every time.
+
+Rejected
+: Waiting for a second release PR before closing: the proof asks for one landed by the timer, and it was; a tighter bound is a new item if orchestration wants one.
+
+About
+: docs-release-prs-land-by-timer
