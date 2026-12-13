@@ -10857,3 +10857,27 @@ Rejected
 
 About
 : osfact-a-failing-switch-root-says-nothing
+
+---
+
+
+<a id="2026-12-13-quiet-window-for-the-author-s-game-test"></a>
+### Lab machine's user timers paused for the author's game test
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-13
+
+Done
+: On the Top's word, the orchestrator stopped seven user timers at 20:12:35 UTC (arch-update, idealkb-update-pins, lpoco-host-clones, lpoco-host-follow, lpoco-host-releases, rhizoid-bump, tad-update-pins); quiet was read (load 0.32 then 0.06, no cargo/land/make, tvt-* containers idle); the test hung on pw-top and the Top stopped it; all seven restarted 21:00:33 UTC, is-active 7 active.
+
+Considered
+: Asking the lab-machine owner (b-lm-o) to pause them, as its resource
+
+Rejected
+: Waiting on the owner: its session refused messages (workspace trust approval), and the Top asked for the pause explicitly; the owner is told afterwards
+
+About
+: lab-host-health

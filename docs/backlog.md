@@ -15373,14 +15373,14 @@ Note
 Opened
 : 2026-12-13
 
-Needs
-: build
-
 Device
 : google-walleye
 
 Proof
 : osfact's own test on the stand-in: after activate, install.log names the slot's retry count, unbootable and successful as fastboot getvar printed them; a plan whose last step is a start with no hand-over runs and its dry run lists it
+
+Rank
+: 2
 
 About
 : osfact-boot-and-pack
