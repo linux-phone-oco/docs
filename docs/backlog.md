@@ -15278,13 +15278,22 @@ Status
 : open
 
 Note
-: Seen 2026-12-13 by lab-machine's owner: the 19:01 rhizoid-bump refused surya-lab's lpoco-attended pin because the tag is also written in procedures/attended-session.rs:20. That line should read the pinned version (or be a rhizoid reference), not repeat it. surya's lane is paused; this waits for it.
+: Seen 2026-12-13 by lab-machine's owner: the 19:01 rhizoid-bump refused surya-lab's lpoco-attended pin because the tag is copied by hand in procedures/attended-session.rs:20. One source for the tag: that line reads the pinned version, not a copy. Orchestration's call (2026-12-13): built when surya next takes the slot (first in surya's build queue); walleye's UFS step 2 is the weakest link now and agents run one at a time.
 
 Opened
 : 2026-12-13
 
+Needs
+: build
+
+Device
+: xiaomi-surya
+
 Proof
 : rhizoid bump --only linux-phone-oco/surya-lab moves lpoco-attended without a refusal
+
+Rank
+: 1
 
 About
 : base-graph
