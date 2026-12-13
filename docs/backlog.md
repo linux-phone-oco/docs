@@ -15278,7 +15278,7 @@ Status
 : open
 
 Note
-: Seen 2026-12-13 by lab-machine's owner: the 19:01 rhizoid-bump refused surya-lab's lpoco-attended pin because the tag is copied by hand in procedures/attended-session.rs:20. One source for the tag: that line reads the pinned version, not a copy. Orchestration's call (2026-12-13): built when surya next takes the slot (first in surya's build queue); walleye's UFS step 2 is the weakest link now and agents run one at a time.
+: Seen 2026-12-13 by lab-machine's owner: the 19:01 rhizoid-bump refused surya-lab's lpoco-attended pin because the tag is copied by hand in procedures/attended-session.rs:20. One source for the tag: that line reads the pinned version, not a copy. Queued: surya's lane stays paused (the author's turn 2026-12-13, surya not connected); first in surya's build queue when he brings surya back. Walleye and lab-tools hold the conveyor.
 
 Opened
 : 2026-12-13
