@@ -10809,3 +10809,27 @@ Rejected
 
 About
 : docs-release-prs-land-by-timer
+
+---
+
+
+<a id="2026-12-13-osfact-stops-at-a-failing-enter-line"></a>
+### osfact stops at a failing entry line: answered yes, held by a stand-in test
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-13
+
+Done
+: Read slot_start::enter, install::held, Started::run, run_slot_steps and the live device's status reader: every entry line's status is checked, so a mount ending 255 stops the run before switch_root. Added the stand-in fault overlay_mount_is_refused (status 255 and busybox's words from walleye's QEMU capture) and the test a_mount_the_image_refuses_stops_the_entry_at_that_line_with_its_status; the live shell test carries 255 over its socket. No source change; the test was seen failing against a mutant. Reviewed by the programmer subagent: nothing blocking; its two small points taken (255 through the live reader; the expected line taken from what was sent, not retyped). Landed lab-tools #803 (b83caa8f), read back from main. Left: osfact-a-failing-switch-root-says-nothing.
+
+Considered
+: land stopped twice before it went through: once on my own 9-minute bound (land-check takes longer), once in land-check on lpoco-attended tests/export.rs with 'ld terminated with signal 7 [Bus error]' linking a rust-script binary under the shared ~/.cache/rust-script (118 GB that day); disk and memory were free and the same check passed alone and on the next land. Not known yet why - perhaps two sessions building the same rust-script binary at once.
+
+Rejected
+: Changing the source to make the stop 'more explicit': it already stops, names the line and its status; a change would be for nothing. Making the hand step a tool-driven way back here: that is osfact-way-back-from-the-image-shell, its own item.
+
+About
+: osfact-stops-at-a-failing-enter-line
