@@ -15354,5 +15354,8 @@ Device
 Proof
 : on the stand-in phone, a switch_root that ends non-zero at once (no init at the path) ends the run naming that line's status and words, without waiting out the root connection's wait
 
+Rank
+: 2
+
 About
 : osfact-boot-and-pack
