@@ -1,7 +1,7 @@
 #!/bin/sh
-# The pages tad render does not draw - one page per table is all it draws - made from the same rows, never by hand
+# The pages made from the rows (tad draws none since tad 0.16.0), never by hand
 # (backlog bringup-guidebook): docs/guidebook.md; and the graph's data, face/graph/bringup.json, which the Graph tab of the steps page draws (face/graph/graph.js; backlog
-# bringup-graph-page). make render runs it after tad render, and make verify
+# bringup-graph-page). make render runs it, and make verify
 # runs it again to see the pages are as the rows leave them. A page is written whole or not at all.
 #   bin/render-pages.sh
 set -eu
