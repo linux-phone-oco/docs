@@ -2,8 +2,6 @@
 # tables.toml declares the tables and the rules across them.
 SHELL := /bin/bash
 TAD ?= tad
-# The format of the rendered pages: md (the default), rst, or both as md,rst.
-export DOCS_FORMAT ?= md
 
 .PHONY: setup check canon render feeds sql verify land-regen
 setup:            ## install tad from its pinned release (its checksum checked)
@@ -14,8 +12,7 @@ check:            ## every row and every rule across tables (tables.toml)
 	$(TAD) check
 canon:            ## rewrite data/ in canonical form (only when it checks out)
 	$(TAD) canon
-render:           ## data/ -> docs/ (a page per table, then the pages bin/render-pages.sh makes)
-	$(TAD) render
+render:           ## data/ -> the pages bin/render-pages.sh makes (tad draws no pages since tad 0.16.0)
 	./bin/render-pages.sh
 feeds:            ## refresh the tables the feeds fill (records/feed-*.sql), then canonicalize and check
 	./bin/run-feeds.sh
@@ -31,9 +28,9 @@ land-check:  ## the graph readable by this host's rhizoid
 	@v=$$(rhizoid --version | cut -d' ' -f2); [ "$$(printf '%s\n' 0.4.0 "$$v" | sort -V | head -1)" = 0.4.0 ] || { echo "land-check: rhizoid $$v predates check (0.4.0) - install the pinned rhizoid first" >&2; exit 1; }
 	@rhizoid check --graph rhizoid.graph.toml
 
-verify: check     ## what CI runs: data is valid and canonical, docs are fresh
+verify: check     ## what CI runs: data is valid and canonical, the made pages fresh
 	@before="$$(find data docs face/graph -type f -print0 | sort -z | xargs -0 sha256sum)"; \
-	$(TAD) canon && $(TAD) render && ./bin/render-pages.sh || exit 1; \
+	$(TAD) canon && ./bin/render-pages.sh || exit 1; \
 	after="$$(find data docs face/graph -type f -print0 | sort -z | xargs -0 sha256sum)"; \
 	if [ "$$before" != "$$after" ]; then \
 	  echo "data/ or docs/ was not canonical/fresh and has been rewritten. Review and commit:"; \
