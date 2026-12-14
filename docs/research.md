@@ -3844,31 +3844,6 @@ About
 : packages-set-up-the-distribution-way
 
 
-<a id="orchestration-how-it-stands"></a>
-### orchestration-how-it-stands
-
-Brief
-: The author gave UFS step 2's go (after the lab machine's reboot); walleye holds the slot for the keeper run, started on the Top's word once the machine is up. Bench limits accepted.
-
-Project
-: linux-phone-oco/docs
-
-Date
-: 2026-12-13
-
-Question
-: Where does orchestration's work stand, for a renewed o-lpoco-o--orchestrator--linux-phone-oco--owner to take it up without the old session's context?
-
-Found
-: Role: linux-phone-oco's one lasting owner (o-lpoco-o--orchestrator--linux-phone-oco--owner); reports to c-t-o--coordinator--top--owner (local_12b18c70). Owns docs' base and briefs, rhizoid.graph.toml, lab-tools' queue ranks. This session local_83bfb8b1 ran 2026-12-12..13. Sessions: lc-w-o--lane-coordinator--walleye--owner = local_c69f96be; b-lm-o--builder--lab-machine--owner = local_de72f782; lc-gr-o--lane-coordinator--git-rhizoid--owner = local_885f201e. lab-tools builds: run_scheduled_task lab-tools-builder, then message the Launcher session its item; a builder session waiting on a background land-check shows idle - check its worktree and processes before launching another (problem ready-shows-a-held-row); builders have ended turns before land (problem builder-turn-ends-before-land): nudge them to land. Slot rule unchanged (lanes alternate; one agent at a time). Pins: rhizoid bump now --only FOLLOWER from a docs worktree, land each rhizoid/bump/* branch from a worktree (rebase first); host rhizoid 0.4.0; edges now cover device.toml's lpoco-lab '#:schema' line (docs #1338) and lab.toml's land rev+version (docs #1345, first bump lab-machine #280); docs' land-check wants rhizoid >= 0.4.0. Done 2026-12-12..13: osfact carries out declared install steps, starts from the slot it wrote, stops at a failing enter line (lab-tools #796, #799, #803; osfact 0.41.0 pinned gwl #1932); walleye step 2 declared and packed (gwl #1937, #1938), enter proven in QEMU 4/4 (gwl #1941). Now: the author's go for UFS step 2 'Yes, after reboot' (2026-12-13); walleye's keeper runs it once the Top confirms the machine is back; bench limits accepted for this run: a failed enter ends in the hand step (lab-tools osfact-way-back-from-the-image-shell, rank 4) and a failing switch_root shows only as sshd silent 60 s (osfact-a-failing-switch-root-says-nothing, rank 2). lab-tools queue next: 2 switch-root-says, 3 rust-script-cache-owned (ld bus error in the 118 GB ~/.cache/rust-script), 4 way-back, 5 osfact-image-proves-its-started-slot, 6 manifest-names-an-image-s-root-sum, 9-10 weigh-built-against-shelf / lpoco-nura-names-one-place, 11 host-timers-replace-cron (lab-tools #795 open since 2026-12-09; docs worktree builder/host-timers-pause 30 behind with uncommitted decisions - ask its owner), 12 suite-put-installs-packages-only / health-device-package, 19-21 host-system-files-as-a-package, host-user-units-read, host-leftovers. surya: the author's turn 2026-12-13 - not connected, lane stays paused; surya-attended-tag-written-once queued first for its return. Coming: Monday 2026-12-14 06:07 update-pins moves bases to tad 0.19.x (render removed); docs' and device-template's CI still run tad render - fix as they break; until then every docs record needs tad render before land. kernel-ide waits clear when walleye reports walleye-ufs-on-the-base-stage-go done. Not to repeat: never move a pin by hand; read a run's own timestamps; one agent at a time; nothing upstream without the author's word; never read a shared clone.
-
-About
-: agent-folder
-
-Supersedes
-: orchestration-how-it-stands
-
-
 <a id="switch-root-on-walleye-s-image-background-and-foreground"></a>
 ### switch-root-on-walleye-s-image-background-and-foreground
 
@@ -3889,3 +3864,25 @@ Found
 
 About
 : osfact-a-failing-switch-root-says-nothing
+
+
+<a id="orchestration-how-it-stands"></a>
+### orchestration-how-it-stands
+
+Brief
+: Lanes paused 2026-12-14 on a stable state, by the author's word: UFS stage done (runs 35, 38, 39), osfact 0.42.0 pinned in walleye, the run's story in docs/stories. Nothing runs.
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-14
+
+Question
+: Where does orchestration's work stand, for a renewed o-lpoco-o--orchestrator--linux-phone-oco--owner to take it up without the old session's context?
+
+Found
+: Role: linux-phone-oco's one lasting owner (o-lpoco-o--orchestrator--linux-phone-oco--owner); reports to c-t-o--coordinator--top--owner (local_12b18c70). Owns docs' base and briefs, rhizoid.graph.toml, lab-tools' queue ranks. Session local_83bfb8b1 ran 2026-12-12..14. Sessions: lc-w-o--lane-coordinator--walleye--owner = local_c69f96be; b-lm-o--builder--lab-machine--owner = local_de72f782 (needed workspace trust to receive messages; reachable again 2026-12-14). PAUSED 2026-12-14 by the author's turn (docs #1359: wrap to a pause on a working stable state, and a story of the run). Stop point reached: lab-tools #811 = osfact 0.42.0 (#812; docs #1360: after set_active osfact says slot-retry-count/unbootable/successful; a start step with hand_over = false starts a slot and sends nothing); walleye's pins by rhizoid: osfact 0.42.0 (gwl #1962), lpoco-bringup 0.60.8 (#1963), lpoco-lab 0.60.8 (#1964). The story: docs #1361, docs/stories/2026-12-14-the-pixel-2-boots-from-its-own-storage.md (decision 2026-12-14-a-run-s-story-lives-in-docs-stories). Walleye: UFS stage go DONE (runs 35, 38, 39; run 39: a failed boot of slot a fell back to Android by the retry count in 205 s, no hand; gwl #1960, #1961); phone on Android slot b; queued for after the pause: walleye-slot-fallback-sets-its-serial, walleye-slot-fallback-takes-the-hand-over-false-plan (gwl #1965). surya: not connected, lane paused (author's turn 2026-12-13). On resume, lab-tools queue: 3 host-quiet-window (lpoco host quiet now --until TIME, from lab-machine #284; until it exists a quiet window goes through b-lm-o: send it start and end times), 4 rust-script-cache-owned (unlanded commit f5fb78dc on lab-tools branch builder/rust-script-cache-owned, worktree ~/.local/share/agent-worktrees/lab-tools/builder/rust-script-cache-owned; one paired land-check failed attended/tests/groups.rs:457, an 18 s bound with the cold build, at load 21 - not yet shown passing; ~/.cache/rust-script 122 GB untouched), 5 osfact-way-back-from-the-image-shell, 6 osfact-image-proves-its-started-slot, 7 manifest-names-an-image-s-root-sum, then 11 host-timers-replace-cron (lab-tools #795 open since 2026-12-09; docs worktree builder/host-timers-pause dirty - ask its owner), 12 suite-put-installs-packages-only / health-device-package, 14 kernel-gate-in-lab-tools / rust-ide-compdb-in-kernel-builds, 19-21 host-system-files-as-a-package, host-user-units-read, host-leftovers. Ways: lab-tools builds by run_scheduled_task lab-tools-builder then message the Launcher its item; a builder waiting on a background land shows idle - check its land process before nudging (problems ready-shows-a-held-row, builder-turn-ends-before-land). Slot rule: lanes alternate, one agent at a time. Pins: rhizoid bump now --only FOLLOWER from a docs worktree, land each rhizoid/bump/* branch from its own worktree (rebase first). Quiet window of 2026-12-13 recorded (docs #1357). Monday 2026-12-14 06:07: update-pins moves bases to tad 0.19.x - docs' and device-template's CI may need fixing then; walleye's tad pin (0.8.0) is tad-update-pins', not rhizoid's.
+
+About
+: agent-folder
