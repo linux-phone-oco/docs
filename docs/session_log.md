@@ -10881,3 +10881,27 @@ Rejected
 
 About
 : lab-host-health
+
+---
+
+
+<a id="2026-12-14-osfact-says-the-slot-s-retry-count"></a>
+### osfact says a slot's tries after its activation; a start with no hand-over
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-14
+
+Done
+: lab-tools #811, osfact 0.42.0 (#812). Flags read back after set_active and said; hand_over = false on a start step, end to end from device.toml to the plan, the dry run and the run; lpoco-manifest's schema regenerated with osfact's (the first land stopped on it: the whole workspace's tests are run before land, not only osfact's). Review by the programmer subagent before landing: a failure-path test, the refusals and the flag's two forms were added from it. Also built in this run and NOT landed (the lanes' pause, docs #1359): rust-script-cache-owned, one commit f5fb78dc on lab-tools branch builder/rust-script-cache-owned, unpushed - the tests' rust-script cache under the target folder, and bringup/tests/ensure.rs's Nix store paths made the process's own; two pairs of make land-check started together showed no link failure, the ensure clash (fixed), and one run failing attended/tests/groups.rs:457, an 18 s wall-clock bound that holds the script's cold build, at load 21.
+
+Considered
+: A pack option that makes the no-hand-over plan from a device.toml whose start hands over (so one declaration packs both plans); judging the retry count against a declared number of tries.
+
+Rejected
+: The pack option: not asked by the item's proof, and the lane's procedure works on the plan; named for walleye's lane. Judging the count: how many tries a set_active gives is the device's own (1 on the Pixel 2, 7 in Qualcomm's source), so osfact says and the lab judges. Failing the activation when a flag is not named: a bootloader without these variables would then never be activated.
+
+About
+: osfact-says-the-slot-s-retry-count

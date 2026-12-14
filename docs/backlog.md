@@ -15353,10 +15353,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Gap raised by walleye's builder 2026-12-14 (google-walleye-lab #1959, research slot-fallback-prepared): osfact has no start-and-stay of its own and does not say the retry count after set_active, so walleye's slot fall-back declares its tries (1) from flags the phone printed and carries the no-hand-over start in its own procedure. Filed by the walleye coordinator; walleye's fall-back run does not wait on it.
+: Done 2026-12-14: lab-tools #811, released as osfact 0.42.0 (#812, tag osfact-v0.42.0). After its set_active is read back osfact asks fastboot getvar slot-retry-count:SLOT, slot-unbootable:SLOT and slot-successful:SLOT and the run says them (the log holds the bootloader's own lines); said, never judged, and one the bootloader does not name is said not known. A start step with hand_over = false (a device's [[install.step]], carried by pack into the plan's [[install.slot_step]]) starts the slot, hears its image answer and sends nothing: no lease, no root, no tool; its plan refuses a hand-over's tables by name and its after is stay; the dry run lists it. Proof: osfact/tests/install_slot_flags.rs on the stand-in (6 tests, seen failing first), on the flags the Pixel 2 printed after run 9's set_active a. Not known yet: fastboot's own line for these variables as this phone prints it (NAME: VALUE is read, not captured). Left for walleye's lane: its fall-back procedure can now take the plan with hand_over = false instead of taking tables out by hand; one device.toml packs one plan, so a second plan of the same declaration still needs its step changed (a pack option was not built).
 
 Opened
 : 2026-12-13
