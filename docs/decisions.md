@@ -5600,3 +5600,28 @@ About
 
 Research
 : switch-root-on-walleye-s-image-background-and-foreground
+
+
+<a id="2026-12-14-a-run-s-story-lives-in-docs-stories"></a>
+### 2026-12-14-a-run-s-story-lives-in-docs-stories
+
+Brief
+: A run's story for a wide audience lives in docs/stories/ (one dated file per run, listed by its index), diagrams as Mermaid blocks drawn on GitHub's view; the Jekyll site shows them as code
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-14
+
+Decision
+: Stories of the runs go in docs/docs/stories/DATE-TITLE.md, a folder the Jekyll site serves, listed newest first by docs/stories/index.md and named in MAP.md's flow table. Every claim links by absolute https://github.com URL, so the same file reads as a public gist. Diagrams are Mermaid code blocks (a timeline, a flowchart at most), which GitHub draws in files and gists; the living version named at the top is the file's GitHub view. The site's own layout is not changed: it shows a Mermaid block as code.
+
+Why
+: The author, 2026-12-14 (google-walleye-lab turns 2026-12-14-004000 to -010000): a story in .md for a wide audience, 'somewhere like docs/progress_log_stories', also posted as a gist, and native Markdown diagrams. docs/docs is the site's source and already holds hand-written pages beside the rendered ones (picture.md); GitHub renders Mermaid natively, text selectable, light and dark.
+
+Rejected
+: A top-level progress_log_stories/: not served by the site and nobody links to it. Adding the story to docs/index.md: that page is written by tad render. SVG files with raw URLs: images to keep in step, text not selectable (the author's question). Adding Mermaid to the site's layout: a third-party script loaded from a CDN on every page, for two diagrams that GitHub already draws - not a small, clean change here.
+
+About
+: self-explaining-structure
