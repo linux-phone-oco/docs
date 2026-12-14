@@ -15097,9 +15097,6 @@ Note
 Opened
 : 2026-12-12
 
-Needs
-: build
-
 Device
 : google-walleye
 
@@ -15107,7 +15104,7 @@ Proof
 : on the stand-in phone, a plan whose [install.partition_root] mount fails ends with the device in its bootloader and the slot set back, not the hand step
 
 Rank
-: 4
+: 5
 
 About
 : osfact-boot-and-pack
@@ -15128,9 +15125,6 @@ Note
 Opened
 : 2026-12-12
 
-Needs
-: build
-
 Device
 : google-walleye
 
@@ -15138,7 +15132,7 @@ Proof
 : osfact install now on the stand-in refuses to enter a root when the image reports a slot other than {other}
 
 Rank
-: 5
+: 6
 
 About
 : osfact-boot-and-pack
@@ -15159,9 +15153,6 @@ Note
 Opened
 : 2026-12-12
 
-Needs
-: build
-
 Device
 : google-walleye
 
@@ -15169,7 +15160,7 @@ Proof
 : lpoco-lab's schema and osfact's declaration read a root sum key for an image; osfact pack refuses, and its dry run names, a packed root whose sha256 differs; walleye's proven-4-lease steps_rootfs_sha256 moves from tests/host/proven-images.toml into device.toml
 
 Rank
-: 6
+: 7
 
 About
 : osfact-boot-and-pack
@@ -15252,9 +15243,6 @@ Note
 Opened
 : 2026-12-13
 
-Needs
-: build
-
 Device
 : google-walleye
 
@@ -15262,7 +15250,7 @@ Proof
 : two land-checks started together both pass; ~/.cache/rust-script stays under its declared bound after a prune
 
 Rank
-: 3
+: 4
 
 About
 : lpoco-host
@@ -15384,3 +15372,31 @@ Rank
 
 About
 : osfact-boot-and-pack
+
+
+<a id="host-quiet-window"></a>
+### lpoco host quiet now --until TIME: holds the host's user timers for a quiet window, restarts them by itself at its end, says which it held and each timer's next run
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Asked by lab-machine's owner on the Top's word 2026-12-14 (grenudi/lab-machine #284, item host-quiet-window): on 2026-12-13 the seven timers were held by hand (docs #1357, session log 2026-12-13-quiet-window-for-the-author-s-game-test). Five are lpoco's units, two lab-machine's: the verb holds what it is told is the host's, by name from the units, not a hard list. Until it exists, a window goes through lab-machine's owner. The author's game re-run wants one soon.
+
+Opened
+: 2026-12-14
+
+Device
+: google-walleye
+
+Proof
+: lab-tools' own test: a quiet window over stand-in user timers stops them, prints those held, and after --until they are active with a next run shown; a dry run lists them and changes nothing
+
+Rank
+: 3
+
+About
+: lab-host-health
