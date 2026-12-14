@@ -8,9 +8,48 @@
 -- --ask       string        how to ask it: a library module, a command with structured output (its flag), a query
 -- --owner     string        the role that keeps it: builder, orchestration, a lane's coordinator
 -- --about     string?       what the tool is, in a line, and where it lives
-SELECT CASE WHEN regexp_matches($models, '^\s*$') THEN error('models names what the tool models (the things and the relations between them): give --models') END;
-SELECT CASE WHEN regexp_matches($ask, '^\s*$') THEN error('ask names how to ask the tool (a library module, a command with structured output, a query): give --ask') END;
-SELECT CASE WHEN regexp_matches($owner, '^\s*$') THEN error('owner names the role that keeps the tool: give --owner') END;
-DELETE FROM tools WHERE project = CASE WHEN $project LIKE '%/%' THEN $project ELSE 'linux-phone-oco/' || $project END AND id = $id;
-INSERT INTO tools (project, id, models, ask, owner, about)
-VALUES (CASE WHEN $project LIKE '%/%' THEN $project ELSE 'linux-phone-oco/' || $project END, $id, $models, $ask, $owner, $about);
+SELECT
+  CASE
+    WHEN regexp_matches($models, '^\s*$') THEN error(
+      'models names what the tool models (the things and the relations between them): give --models'
+    )
+  END;
+
+SELECT
+  CASE
+    WHEN regexp_matches($ask, '^\s*$') THEN error(
+      'ask names how to ask the tool (a library module, a command with structured output, a query): give --ask'
+    )
+  END;
+
+SELECT
+  CASE
+    WHEN regexp_matches($owner, '^\s*$') THEN error(
+      'owner names the role that keeps the tool: give --owner'
+    )
+  END;
+
+DELETE FROM tools
+WHERE
+  project = CASE
+    WHEN $project LIKE '%/%' THEN $project
+    ELSE 'linux-phone-oco/'
+    || $project
+  END
+  AND id = $id;
+
+INSERT INTO
+  tools (project, id, models, ask, owner, about)
+VALUES
+  (
+    CASE
+      WHEN $project LIKE '%/%' THEN $project
+      ELSE 'linux-phone-oco/'
+      || $project
+    END,
+    $id,
+    $models,
+    $ask,
+    $owner,
+    $about
+  );

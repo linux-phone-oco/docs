@@ -5,5 +5,11 @@
 -- --ord    integer  its place among the stages: the order of the chapters (a tie goes by id)
 -- --title  string   the chapter's name
 -- --what   string   what the stage is for, in a line or two
-DELETE FROM bringup_stages WHERE id = $id;
-INSERT INTO bringup_stages (id, ord, title, what) VALUES ($id, $ord, $title, $what);
+DELETE FROM bringup_stages
+WHERE
+  id = $id;
+
+INSERT INTO
+  bringup_stages (id, ord, title, what)
+VALUES
+  ($id, $ord, $title, $what);

@@ -2,4 +2,8 @@
 -- null takes the name away, and the phone's status is derived here again.
 -- --device  string   the device
 -- --base    string?  owner/name of its lab repository
-UPDATE devices SET base = $base WHERE id = $device;
+UPDATE devices
+SET
+  base = $base
+WHERE
+  id = $device;
