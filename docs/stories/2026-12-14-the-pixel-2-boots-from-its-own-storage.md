@@ -1,7 +1,3 @@
----
-title: "The Pixel 2 boots our Linux from its own storage"
-description: "A story of the linux-phone-oco run of 12-14 December 2026: mainline Linux read, booted and safely fell back on a 2017 Pixel 2's own UFS storage."
----
 
 # The Pixel 2 boots our Linux from its own storage
 
@@ -35,7 +31,7 @@ timeline
 3. **A failed start falls back by itself (run 39, 14 December).** The last bound needed proof too: if our system fails to start, does the phone really go back to Android on its own? We started slot a and then deliberately sent nothing. The bootloader counts the tries of a slot nobody has confirmed as good. When the try ran out, it marked slot a unbootable and started Android on slot b, 205 seconds later, with nobody touching the phone ([run 39](https://github.com/linux-phone-oco/google-walleye-lab/pull/1960), [its record](https://github.com/linux-phone-oco/google-walleye-lab/blob/main/docs/research.md#slot-fallback-run-39)).
 
 ```mermaid
-flowchart LR
+flowchart TD
     BL["Bootloader<br/>(never touched)"]
     B["Slot b: Android<br/>current, marked good"]
     A["Slot a: our Linux<br/>written, read back,<br/>never marked good"]

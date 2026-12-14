@@ -1,7 +1,3 @@
----
-title: Stories of the runs
----
-
 # Stories of the runs
 
 What linux-phone-oco achieved in each run, told for people who know phones but not kernels: plain words first, every claim linked to its record. One file per run, named by the day the run ended; the newest first. Their diagrams are Mermaid, drawn on GitHub's view of each file.
