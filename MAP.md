@@ -67,3 +67,4 @@ when it lands through `land`. `main` is the only lasting branch.
 | phone try | a keeper runs a procedure from the lab repository, under a go; the result is a test-run row and research |
 | record | every record through `ikb`, landed with `land`; the author's words in marshall-oco/conversation |
 | upstream | an upstream-item row; the series in `docs/upstream/LIST/ITEM/`, drafted from `topic/ITEM` by `rhizoid send-back` as an unsigned `vN-draft/`; only the author signs and sends, then `vN/` is his signed version |
+| story | at a run's end, the story of what it achieved for a wide audience: `docs/stories/DATE-TITLE.md` (served by the site, listed in `docs/stories/index.md`), written by a lane coordinator from the run's records, every claim linked; diagrams as Mermaid blocks (decision 2026-12-14-a-run-s-story-lives-in-docs-stories) |
