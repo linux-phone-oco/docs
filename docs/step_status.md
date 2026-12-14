@@ -608,19 +608,22 @@ Step id
 : rootfs-boots
 
 Status
-: unknown
+: partial
 
 Proof
-: procedures/rootfs-boots-on-the-pixel-2.rs
+: ufs-sustained-read
 
 Run
-: walleye-rootfs-boots-run-6-passed-bootloader-not-reached
+: research step-2-run-38-root-boots
+
+Proven on
+: proven-4-lease boot.img 9cc8c10a, rootfs.img 8b06d486
 
 Notes
-: Earlier proof was on a one-off image; not run on the composed base (decision 2026-12-01-bringup-on-the-composed-base), so not known yet. Its proof ran on a one-off root image with UFS on; the base has UFS off until walleye-ufs-on-the-base-stage-go.
+: Run 38: on the composed base (int/walleye/proven/v7.3/4) the root on system_a, read-only under a tmpfs overlay, reached OpenRC, sshd and the suite's report from the phone's own UFS. Partial: the step's own procedure (procedures/rootfs-boots-on-the-pixel-2.rs) was not run, and the root is entered from the lab's ramdisk by osfact, not by the image itself.
 
 Updated
-: 2026-12-01
+: 2026-12-13
 
 
 ### Row 26
@@ -4532,7 +4535,7 @@ Notes
 : Not known yet: linux-phone-oco/surya-lab does not claim this step.
 
 Updated
-: 2026-12-13
+: 2026-12-14
 
 
 ### Row 231
@@ -4550,7 +4553,7 @@ Notes
 : Not known yet: linux-phone-oco/surya-lab does not claim this step.
 
 Updated
-: 2026-12-13
+: 2026-12-14
 
 
 ### Row 232
@@ -4568,4 +4571,4 @@ Notes
 : Not known yet: linux-phone-oco/surya-lab does not claim this step.
 
 Updated
-: 2026-12-13
+: 2026-12-14
