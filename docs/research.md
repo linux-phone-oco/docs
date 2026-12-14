@@ -3886,3 +3886,25 @@ Found
 
 About
 : agent-folder
+
+
+<a id="lore-2026-12-14-daily"></a>
+### lore-2026-12-14-daily
+
+Brief
+: lore 12-09..12-14: wcd937x reset-GPIO cansleep fix (SM7150 WCD9375); IPA v2.x v3 (not 3.1); pd-mapper SM7125 v4; nothing on our items
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-14
+
+Question
+: What new on lore.kernel.org since 2026-12-09 touches our watch subjects?
+
+Found
+: Read through firecrawl (plain curl is 403). New: (1) Parsa Jafarihi 2026-12-13 [PATCH] ASoC: codecs: wcd937x: use gpiod_set_value_cansleep for the reset GPIO, reproduced on SM7150 WCD9375 (Redmi Note 10 Pro): the codec driver of our surya-wcd9375-wireup; a Tested-by from surya may be worth it. (2) Nickolay IPA v2.x (MSM8953/8996/SDM630) v3 2026-12-13: not IPA v3.1, msm8998 still has nobody. (3) Erikas pd-mapper SM7125 v4 2026-12-11: sibling of SM7150, bears on pd-mapper-order-finding. (4) DSI controller runtime reparenting v13 (Yong Zhang, 2026-12-14) touches drm/msm dsi: watch for walleye display. Fuel gauge v1 and PMI8998 haptics v9 unchanged since the 12-09 record. No reply on any series of ours (none sent). No try proposed. Seen only, nothing tested.
+
+About
+: audio-mic
