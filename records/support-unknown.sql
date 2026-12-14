@@ -5,6 +5,26 @@
 -- --component  string       the part (a component)
 -- --notes      string       the reports, with their source and date, and what would settle it
 -- --updated    date = today when
-DELETE FROM support_status WHERE device_id = $device AND component_id = $component;
-INSERT INTO support_status (device_id, component_id, status, notes, updated, judged)
-VALUES ($device, $component, 'unknown', $notes, $updated, 'unknown');
+DELETE FROM support_status
+WHERE
+  device_id = $device
+  AND component_id = $component;
+
+INSERT INTO
+  support_status (
+    device_id,
+    component_id,
+    status,
+    notes,
+    updated,
+    judged
+  )
+VALUES
+  (
+    $device,
+    $component,
+    'unknown',
+    $notes,
+    $updated,
+    'unknown'
+  );

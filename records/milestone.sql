@@ -10,6 +10,34 @@
 -- --readiness  integer how ready now, 1 to 9 (milestone-readiness moves it later)
 -- --criteria   string  the terms
 -- --why        string  why it is a milestone
-DELETE FROM milestones WHERE project = 'linux-phone-oco/' || $project AND id = $id;
-INSERT INTO milestones (project, id, subject, ord, title, horizon, readiness, criteria, why)
-VALUES ('linux-phone-oco/' || $project, $id, $subject, $ord, $title, $horizon, $readiness, $criteria, $why);
+DELETE FROM milestones
+WHERE
+  project = 'linux-phone-oco/'
+  || $project
+  AND id = $id;
+
+INSERT INTO
+  milestones (
+    project,
+    id,
+    subject,
+    ord,
+    title,
+    horizon,
+    readiness,
+    criteria,
+    why
+  )
+VALUES
+  (
+    'linux-phone-oco/'
+    || $project,
+    $id,
+    $subject,
+    $ord,
+    $title,
+    $horizon,
+    $readiness,
+    $criteria,
+    $why
+  );

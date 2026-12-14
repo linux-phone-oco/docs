@@ -3,6 +3,11 @@
 -- --component  string  the part it is about (a components id)
 -- --proves     string  present (the part is there) or works (it does its work)
 -- --says       string  what a pass says, in a sentence
-DELETE FROM tests WHERE id = $id;
-INSERT INTO tests (id, component_id, proves, says)
-VALUES ($id, $component, $proves, $says);
+DELETE FROM tests
+WHERE
+  id = $id;
+
+INSERT INTO
+  tests (id, component_id, proves, says)
+VALUES
+  ($id, $component, $proves, $says);

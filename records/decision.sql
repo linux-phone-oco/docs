@@ -8,7 +8,41 @@
 -- --about     string?       what it is about: a component, feature, milestone, device or backlog item (tad q about lists them)
 -- --research  string?       the research it rests on (its id)
 -- --date      date = today  when
-DELETE FROM decisions WHERE project = 'linux-phone-oco/' || $project AND id = $id;
-INSERT INTO decisions (id, project, date, brief, decision, why, rejected, about, research)
-SELECT $id, 'linux-phone-oco/' || $project, $date, $brief, $decision, $why, $rejected, $about, $research
-WHERE CASE WHEN length($brief) > 200 THEN error('the brief is ' || length($brief) || ' characters; at most 200') ELSE true END;
+DELETE FROM decisions
+WHERE
+  project = 'linux-phone-oco/'
+  || $project
+  AND id = $id;
+
+INSERT INTO
+  decisions (
+    id,
+    project,
+    date,
+    brief,
+    decision,
+    why,
+    rejected,
+    about,
+    research
+  )
+SELECT
+  $id,
+  'linux-phone-oco/'
+  || $project,
+  $date,
+  $brief,
+  $decision,
+  $why,
+  $rejected,
+  $about,
+  $research
+WHERE
+  CASE
+    WHEN length($brief) > 200 THEN error(
+      'the brief is '
+      || length($brief)
+      || ' characters; at most 200'
+    )
+    ELSE true
+  END;

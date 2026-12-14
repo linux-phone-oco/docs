@@ -8,6 +8,19 @@
 -- --for-us    string        what it is for us: what we take, what we leave, what it changes of our work
 -- --link      string        https://...
 -- --checked   date = today  when it was last looked at
-DELETE FROM landscape WHERE id = $id;
-INSERT INTO landscape (id, name, project, what, for_us, link, checked)
-VALUES ($id, $name, $effort, $what, $for_us, $link, $checked);
+DELETE FROM landscape
+WHERE
+  id = $id;
+
+INSERT INTO
+  landscape (id, name, project, what, for_us, link, checked)
+VALUES
+  (
+    $id,
+    $name,
+    $effort,
+    $what,
+    $for_us,
+    $link,
+    $checked
+  );

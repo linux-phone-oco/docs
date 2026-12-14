@@ -3,5 +3,11 @@
 -- --id        string  a-short-name: gnss, gpu, battery, camera-front ...
 -- --name      string  what it is called
 -- --category  string  audio, display, input, connectivity, camera, power or other
-DELETE FROM components WHERE id = $id;
-INSERT INTO components (id, name, category) VALUES ($id, $name, $category);
+DELETE FROM components
+WHERE
+  id = $id;
+
+INSERT INTO
+  components (id, name, category)
+VALUES
+  ($id, $name, $category);

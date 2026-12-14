@@ -20,14 +20,145 @@
 -- --datasheet     string?       its datasheet or product page: a source of this base
 -- --sources       string?       ids of the sources it rests on, comma-separated
 -- --checked-on    date = today  when its facts were last checked
-SELECT CASE WHEN $homes NOT LIKE '%https://%' THEN error('homes links up: give at least one https:// link to where its knowledge lives (mainline, the list, a fork, a status page)') END;
-SELECT CASE WHEN $driver_stage IN ('mainline', 'in-review') AND $compatible IS NULL
-    THEN error('a driver in mainline or on the list has a compatible: give --compatible') END;
-SELECT CASE WHEN $datasheet IS NOT NULL AND $datasheet NOT IN (SELECT id FROM sources) THEN error('datasheet names no source of this base: ' || $datasheet || ' (tad r source records one)') END;
-SELECT CASE WHEN $sources IS NOT NULL AND EXISTS (SELECT 1 FROM unnest(string_split($sources, ',')) AS t(x) WHERE trim(t.x) NOT IN (SELECT id FROM sources))
-    THEN error('sources names no source of this base: ' || (SELECT string_agg(trim(t.x), ', ') FROM unnest(string_split($sources, ',')) AS t(x) WHERE trim(t.x) NOT IN (SELECT id FROM sources)) || ' (tad r source records one)') END;
-SELECT CASE WHEN $steps IS NOT NULL AND EXISTS (SELECT 1 FROM unnest(string_split($steps, ',')) AS t(x) WHERE trim(t.x) NOT IN (SELECT id FROM bringup_steps))
-    THEN error('steps names no bring-up step: ' || (SELECT string_agg(trim(t.x), ', ') FROM unnest(string_split($steps, ',')) AS t(x) WHERE trim(t.x) NOT IN (SELECT id FROM bringup_steps)) || ' (tad q bringup-chain lists them)') END;
-DELETE FROM chips WHERE id = $id;
-INSERT INTO chips (id, part, maker, kind, compatible, identify, driver_stage, homes, firmware, quirks, boards, steps, proof, tools, datasheet, sources, checked_on)
-VALUES ($id, $part, $maker, $kind, $compatible, $identify, $driver_stage, $homes, $firmware, $quirks, $boards, $steps, $proof, $tools, $datasheet, $sources, $checked_on);
+SELECT
+  CASE
+    WHEN $homes NOT LIKE '%https://%' THEN error(
+      'homes links up: give at least one https:// link to where its knowledge lives (mainline, the list, a fork, a status page)'
+    )
+  END;
+
+SELECT
+  CASE
+    WHEN $driver_stage IN ('mainline', 'in-review')
+    AND $compatible IS NULL THEN error(
+      'a driver in mainline or on the list has a compatible: give --compatible'
+    )
+  END;
+
+SELECT
+  CASE
+    WHEN $datasheet IS NOT NULL
+    AND $datasheet NOT IN (
+      SELECT
+        id
+      FROM
+        sources
+    ) THEN error(
+      'datasheet names no source of this base: '
+      || $datasheet
+      || ' (tad r source records one)'
+    )
+  END;
+
+SELECT
+  CASE
+    WHEN $sources IS NOT NULL
+    AND EXISTS (
+      SELECT
+        1
+      FROM
+        unnest(string_split($sources, ',')) AS t (x)
+      WHERE
+        trim(t.x) NOT IN (
+          SELECT
+            id
+          FROM
+            sources
+        )
+    ) THEN error(
+      'sources names no source of this base: '
+      || (
+        SELECT
+          string_agg(trim(t.x), ', ')
+        FROM
+          unnest(string_split($sources, ',')) AS t (x)
+        WHERE
+          trim(t.x) NOT IN (
+            SELECT
+              id
+            FROM
+              sources
+          )
+      )
+      || ' (tad r source records one)'
+    )
+  END;
+
+SELECT
+  CASE
+    WHEN $steps IS NOT NULL
+    AND EXISTS (
+      SELECT
+        1
+      FROM
+        unnest(string_split($steps, ',')) AS t (x)
+      WHERE
+        trim(t.x) NOT IN (
+          SELECT
+            id
+          FROM
+            bringup_steps
+        )
+    ) THEN error(
+      'steps names no bring-up step: '
+      || (
+        SELECT
+          string_agg(trim(t.x), ', ')
+        FROM
+          unnest(string_split($steps, ',')) AS t (x)
+        WHERE
+          trim(t.x) NOT IN (
+            SELECT
+              id
+            FROM
+              bringup_steps
+          )
+      )
+      || ' (tad q bringup-chain lists them)'
+    )
+  END;
+
+DELETE FROM chips
+WHERE
+  id = $id;
+
+INSERT INTO
+  chips (
+    id,
+    part,
+    maker,
+    kind,
+    compatible,
+    identify,
+    driver_stage,
+    homes,
+    firmware,
+    quirks,
+    boards,
+    steps,
+    proof,
+    tools,
+    datasheet,
+    sources,
+    checked_on
+  )
+VALUES
+  (
+    $id,
+    $part,
+    $maker,
+    $kind,
+    $compatible,
+    $identify,
+    $driver_stage,
+    $homes,
+    $firmware,
+    $quirks,
+    $boards,
+    $steps,
+    $proof,
+    $tools,
+    $datasheet,
+    $sources,
+    $checked_on
+  );
