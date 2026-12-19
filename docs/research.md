@@ -3908,3 +3908,47 @@ Found
 
 About
 : audio-mic
+
+
+<a id="lore-2026-12-17-daily"></a>
+### lore-2026-12-17-daily
+
+Brief
+: lore 12-14..12-17: msm8998 interconnect v2 (6 patches); Gen3 fuel gauge 10 patches with pmi8998 node; wcd937x fixes; nothing on our sent items
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-17
+
+Question
+: What new on lore.kernel.org touches our watched subjects since 2026-12-14?
+
+Found
+: New: (1) MSM8998 interconnect v2 (NoC binding, provider, dts nodes, consumer paths; walleye: UFS/MDSS bandwidth), Sashiko bot review 2026-12-17 flags missing interconnects on BLSP QUP DMA, Venus bw tables, CPU-DDR voter: a try candidate for walleye, lane walleye. (2) Qualcomm Gen3 fuel gauge, 10 patches incl. pmi8998 fuel gauge dts node (successor of the RFC our walleye-fuel-gauge-rfc carries), Konrad Dybcio replied 12-15, David Heidelberg 12-16: lane walleye to look. (3) PMI8998 haptics v9 10 patches (Heidelberg, 12-16): pmi8998 haptics, not drv2624. (4) wcd937x: reset-GPIO cansleep fix applied by Mark Brown 12-15 and in ASoC v7.5 pull 12-16; per-channel SoundWire port switch fix v2 (Timo Koenneke, 12-16, Sashiko flagged a Medium); surya's WCD9375 lane to look. No reply on any item of ours; none of our series is sent. Read through the firecrawl scraper (plain curl gets 403). GitHub outside own orgs: nothing updated since 12-14 (kmscon#650 last 12-03).
+
+About
+: audio-mic
+
+
+<a id="lore-2026-12-19-daily"></a>
+### lore-2026-12-19-daily
+
+Brief
+: lore 12-17..12-19: msm8998 icc v2 carries our Tested-by (4 of 6 patches); CPR3/CPRh v16 70 patches; nothing on our sent items
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-19
+
+Question
+: What new on lore.kernel.org touches our watched subjects since 2026-12-17, and is our Tested-by carried?
+
+Found
+: Read through firecrawl (plain curl gets 403). (1) Our own tag: MSM8998 interconnect v2 (Baryshkov, 2026-12-17, 6 patches) carries the author's Tested-by (Pixel 2 walleye) on 1/6 binding, 4/6 provider, 5/6 dts nodes, 6/6 dts paths (read in the replies' quotes; 2/6 and 3/6 not seen). Krzysztof Kozlowski replied on 1/6: drop the tag, not applicable to a binding. Konrad Dybcio replied on 4/6 (LLM grumpiness on regmap_config.max_register) and 6/6; Sashiko bot reviewed 1,4,5,6. Good news, no action; walleye lane to look (try, as proposed 12-17). (2) New: Baryshkov Qualcomm CPR3/CPR4/CPRh v16, 70 patches (MSM8996, MSM8998, SDM630/660), 2026-12-18, incl. msm8998 CPRh, SAWs, cpufreq_hw, GFX CPR dts; Sashiko review flags High issues on patches 3, 5, 14: walleye lane to look (CPU/GPU voltage scaling; large, not a try yet). (3) SM7250 dispcc v3 (Ishu Brar), sibling of sm7150-dispcc; Sashiko flags 6 issues. (4) pd-mapper: Nord CDSP domains, Camano, Seca are other SoCs, but the instance-id debate bears on pd-mapper-order-finding. (5) wcd937x per-channel SoundWire port fix v2 (Timo Koenneke): unchanged since 12-17. (6) drm/msm/mdss reset all block resets v8 (Qianhui Xu, 12-18): bears on walleye-mdss-reset, walleye lane to look. (7) Gen3 fuel gauge and PMI8998 haptics v9: only Heidelberg replies 12-16. No reply on any item of ours; none sent. No try proposed. GitHub: gh with the env GH_TOKEN fails 401, the keyring login works; nothing updated outside his orgs since 12-14 (kmscon#650 last 12-03; osctrl and lem are arch-packaging-watch's). Seen only, nothing tested.
+
+About
+: audio-mic

@@ -10,8 +10,8 @@ Rows are components, columns devices. ✅ works · 🟡 partial · ❌ broken ·
 |---|---|---|---|
 | [Speaker](components.md#audio-speaker) | [❔](support_status.md#audio-speaker--google-taimen) | [❔](support_status.md#audio-speaker--google-walleye) | [❔](support_status.md#audio-speaker--xiaomi-surya) |
 | [Headphone output (3.5mm)](components.md#audio-headphone) | [❔](support_status.md#audio-headphone--google-taimen) | [❔](support_status.md#audio-headphone--google-walleye) | [❔](support_status.md#audio-headphone--xiaomi-surya) |
-| [Microphone](components.md#audio-mic) | [❔](support_status.md#audio-mic--google-taimen) | [❔](support_status.md#audio-mic--google-walleye) | [✅](support_status.md#audio-mic--xiaomi-surya) |
-| [Earpiece (call speaker)](components.md#audio-earpiece) | [❔](support_status.md#audio-earpiece--google-taimen) | [❔](support_status.md#audio-earpiece--google-walleye) | [✅](support_status.md#audio-earpiece--xiaomi-surya) |
+| [Microphone](components.md#audio-mic) | [❔](support_status.md#audio-mic--google-taimen) | [❔](support_status.md#audio-mic--google-walleye) | [❔](support_status.md#audio-mic--xiaomi-surya) |
+| [Earpiece (call speaker)](components.md#audio-earpiece) | [❔](support_status.md#audio-earpiece--google-taimen) | [❔](support_status.md#audio-earpiece--google-walleye) | [❔](support_status.md#audio-earpiece--xiaomi-surya) |
 
 ### Camera
 
@@ -40,9 +40,9 @@ Rows are components, columns devices. ✅ works · 🟡 partial · ❌ broken ·
 
 | Components | [Google Pixel 2 XL](devices.md#google-taimen) | [Google Pixel 2](devices.md#google-walleye) | [Xiaomi POCO X3 NFC](devices.md#xiaomi-surya) |
 |---|---|---|---|
-| [Mobile data](components.md#modem-data) | [❔](support_status.md#modem-data--google-taimen) | [❔](support_status.md#modem-data--google-walleye) | [✅](support_status.md#modem-data--xiaomi-surya) |
-| [Phone calls](components.md#modem-calls) | [❔](support_status.md#modem-calls--google-taimen) | [❔](support_status.md#modem-calls--google-walleye) | [✅](support_status.md#modem-calls--xiaomi-surya) |
-| [SMS](components.md#modem-sms) | [❔](support_status.md#modem-sms--google-taimen) | [❔](support_status.md#modem-sms--google-walleye) | [✅](support_status.md#modem-sms--xiaomi-surya) |
+| [Mobile data](components.md#modem-data) | [❔](support_status.md#modem-data--google-taimen) | [❔](support_status.md#modem-data--google-walleye) | [❔](support_status.md#modem-data--xiaomi-surya) |
+| [Phone calls](components.md#modem-calls) | [❔](support_status.md#modem-calls--google-taimen) | [❔](support_status.md#modem-calls--google-walleye) | [❔](support_status.md#modem-calls--xiaomi-surya) |
+| [SMS](components.md#modem-sms) | [❔](support_status.md#modem-sms--google-taimen) | [❔](support_status.md#modem-sms--google-walleye) | [❔](support_status.md#modem-sms--xiaomi-surya) |
 | [Wi-Fi](features.md#wifi) | [❔](support_status.md#wifi--google-taimen) | [❔](support_status.md#wifi--google-walleye) | [❔](support_status.md#wifi--xiaomi-surya) |
 | [Bluetooth](features.md#bluetooth) | [❔](support_status.md#bluetooth--google-taimen) | [❔](support_status.md#bluetooth--google-walleye) | [❔](support_status.md#bluetooth--xiaomi-surya) |
 | [NFC](features.md#nfc) | [❔](support_status.md#nfc--google-taimen) | [❔](support_status.md#nfc--google-walleye) | [❔](support_status.md#nfc--xiaomi-surya) |
@@ -61,7 +61,7 @@ Rows are components, columns devices. ✅ works · 🟡 partial · ❌ broken ·
 |---|---|---|---|
 | [USB OTG](components.md#usb-otg) | [❔](support_status.md#usb-otg--google-taimen) | [❔](support_status.md#usb-otg--google-walleye) | [❔](support_status.md#usb-otg--xiaomi-surya) |
 | [Fastboot / bootloader](components.md#fastboot) | [❔](support_status.md#fastboot--google-taimen) | [❔](support_status.md#fastboot--google-walleye) | [❔](support_status.md#fastboot--xiaomi-surya) |
-| [Deep sleep that wakes for calls and messages](features.md#deep-sleep) | [❔](support_status.md#deep-sleep--google-taimen) | [❔](support_status.md#deep-sleep--google-walleye) | [❌](support_status.md#deep-sleep--xiaomi-surya) |
+| [Deep sleep that wakes for calls and messages](features.md#deep-sleep) | [❔](support_status.md#deep-sleep--google-taimen) | [❔](support_status.md#deep-sleep--google-walleye) | [❔](support_status.md#deep-sleep--xiaomi-surya) |
 | [Battery and charging](components.md#battery) | ❔ | [❔](support_status.md#battery--google-walleye) | [❔](support_status.md#battery--xiaomi-surya) |
 
 ### Details
@@ -152,27 +152,27 @@ Wi-Fi × Google Pixel 2 XL
 
 <a id="audio-speaker--google-walleye"></a>
 Speaker × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="audio-headphone--google-walleye"></a>
 Headphone output (3.5mm) × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="audio-mic--google-walleye"></a>
 Microphone × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="audio-earpiece--google-walleye"></a>
 Earpiece (call speaker) × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="camera-front--google-walleye"></a>
 Front camera × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="camera-rear--google-walleye"></a>
 Rear camera(s) × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="display-panel--google-walleye"></a>
 Display panel × Google Pixel 2
@@ -188,27 +188,27 @@ Haptics (vibration motor) × Google Pixel 2
 
 <a id="modem-data--google-walleye"></a>
 Mobile data × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="modem-calls--google-walleye"></a>
 Phone calls × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="modem-sms--google-walleye"></a>
 SMS × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="wifi--google-walleye"></a>
 Wi-Fi × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="bluetooth--google-walleye"></a>
 Bluetooth × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="nfc--google-walleye"></a>
 NFC × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="fingerprint--google-walleye"></a>
 Fingerprint or face unlock × Google Pixel 2
@@ -216,15 +216,15 @@ Fingerprint or face unlock × Google Pixel 2
 
 <a id="sensors--google-walleye"></a>
 Accelerometer / gyroscope / other sensors × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="usb-otg--google-walleye"></a>
 USB OTG × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="fastboot--google-walleye"></a>
 Fastboot / bootloader × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="kernel--google-walleye"></a>
 Kernel (boots without unexpected warnings) × Google Pixel 2
@@ -232,120 +232,120 @@ Kernel (boots without unexpected warnings) × Google Pixel 2
 
 <a id="deep-sleep--google-walleye"></a>
 Deep sleep that wakes for calls and messages × Google Pixel 2
-: unknown — notes: No source found reporting this on this phone (surveyed 2026-11-17: the Nura wiki, pmaports, the mainline tree, kcxt/linux-wahoo). Nobody here has measured it. Settles with: the phone's own test on a booted Linux kernel. — updated: 2026-11-17 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="gnss--google-walleye"></a>
 Location (GNSS) × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-18 — judged: unknown
 
 <a id="gpu--google-walleye"></a>
 Graphics (GPU) × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-18 — judged: unknown
 
 <a id="battery--google-walleye"></a>
 Battery and charging × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-18 — judged: unknown
 
 <a id="buttons--google-walleye"></a>
 Buttons (power, volume) × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-18 — judged: unknown
 
 <a id="audio-speaker--xiaomi-surya"></a>
 Speaker × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-11, more than 30 days ago. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-11, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="audio-headphone--xiaomi-surya"></a>
 Headphone output (3.5mm) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-11, more than 30 days ago. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-11, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="audio-mic--xiaomi-surya"></a>
 Microphone × Xiaomi POCO X3 NFC
-: works — notes: Both microphones work on mainline (2026-11-17): the bottom one on WCD9375 ADC1, the top one on ADC2 at INP3, through the TX SoundWire bus and the DSP's TX_CODEC_DMA_TX_3, with the UCM profile's Mic and TopMic. The phone proves it after every boot: a soft 1 kHz beep through its speaker (-6 dBFS at 20%, which the author heard and approved) is found by each microphone through the sound server, 40-60 dB above the noise. Runs on the kept kernel linux-phone-oco/linux test/surya-mic (four WCD9375 fixes, PRs 3-6, queued for sm7150-mainline). The headset microphone is not yet tried. — updated: 2026-11-17 — judged: works — measured: mic-hears-speaker pass (works) 20261117-185149, mic-records pass (present) 20261117-185149, mic-top-hears-speaker pass (works) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="audio-earpiece--xiaomi-surya"></a>
 Earpiece (call speaker) × Xiaomi POCO X3 NFC
-: works — notes: The earpiece is the top speaker: the TAS2564 at 0x4d (left of the stereo pair), not the WCD9375's EAR amplifier, which is silent (the author listened, 2026-11-17). The UCM profile's Earpiece device plays through it alone at -18 dB, both channels mixed. The phone proves it after every boot: earpiece-heard - a soft tone through the Earpiece found by the top microphone, 50 dB above the noise. — updated: 2026-11-17 — judged: works — measured: earpiece-heard pass (works) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="camera-front--xiaomi-surya"></a>
 Front camera × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="camera-rear--xiaomi-surya"></a>
 Rear camera(s) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="display-panel--xiaomi-surya"></a>
 Display panel × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="touchscreen--xiaomi-surya"></a>
 Touchscreen × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="haptics--xiaomi-surya"></a>
 Haptics (vibration motor) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="modem-data--xiaomi-surya"></a>
 Mobile data × Xiaomi POCO X3 NFC
-: works — notes: Mobile data works on mainline with a SIM (2026-11-17, Vodafone.de, LTE): tqftpserv >= 1.2 (from Alpine edge until v3.24 carries it) lets the modem finish starting, and a NetworkManager gsm connection with no APN uses the network's default. The phone proves it after every boot: mobile-data - three pings and a 100 kB download over the modem's interface. surya-lab provisions both (packages tqftpserv@edge, lab/mobile.nmconnection). — updated: 2026-11-17 — judged: works — measured: mobile-data pass (works) 20261117-124832, modem-registered pass (works) 20261117-124915, modem-running pass (present) 20261117-185149, modem-seen pass (present) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="modem-calls--xiaomi-surya"></a>
 Phone calls × Xiaomi POCO X3 NFC
-: works — notes: Calls work both ways on mainline (2026-11-17, Vodafone.de network, 1&1 SIM): q6voice (from pulpoff/linux-surya, sdm845-mainline's drivers) in the kept kernel, a Voice Call UCM verb with earpiece and speaker, q6voiced and an uplink capture service. The phone proves it once a day: call-echo calls an echo line, plays a tone and hears it come back. The author heard the echo line's announcement on the earpiece. — updated: 2026-11-17 — judged: works — measured: call-audio-path pass (present) 20261117-185149, call-echo pass (works) 20261117-094741 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="modem-sms--xiaomi-surya"></a>
 SMS × Xiaomi POCO X3 NFC
-: works — notes: SMS works both ways on mainline (2026-11-17, Vodafone.de network): the phone texts its own number and receives it in seconds; the author saw it arrive. Proven once a day by sms-loopback (surya-lab tests/health/base). — updated: 2026-11-17 — judged: works — measured: sms-loopback pass (works) 20261117-094741 — measured run: 20261117-094741
+: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="wifi--xiaomi-surya"></a>
 Wi-Fi × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-11, more than 30 days ago. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-11, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="bluetooth--xiaomi-surya"></a>
 Bluetooth × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said partial on 2026-11-11, more than 30 days ago. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: the base last said partial on 2026-11-11, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="nfc--xiaomi-surya"></a>
 NFC × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-11, more than 30 days ago. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-11, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="fingerprint--xiaomi-surya"></a>
 Fingerprint or face unlock × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="sensors--xiaomi-surya"></a>
 Accelerometer / gyroscope / other sensors × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="usb-otg--xiaomi-surya"></a>
 USB OTG × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="fastboot--xiaomi-surya"></a>
 Fastboot / bootloader × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="deep-sleep--xiaomi-surya"></a>
 Deep sleep that wakes for calls and messages × Xiaomi POCO X3 NFC
-: broken — notes: Not measured yet: on USB the lab keeps the phone awake, and it has not suspended in a measured boot. Read 2026-11-17 without a suspend: the SoC's sleep counters work (CX collapse 0, AOSS sleep 0), the audio DSP never slept, and the device tree asks for SC7180's cluster parameters, not surya's. The path: decision 2026-11-17-deep-sleep-measured-s2idle; the steps are the sleep-* backlog items. — updated: 2026-11-17 — judged: unknown — measured: soc-sleeps fail (works) 20261117-185149 — measured run: 20261117-185149
+: unknown — notes: Not known yet: the base last said broken on 2026-11-17, more than 30 days ago. — updated: 2026-12-18 — judged: unknown
 
 <a id="kernel--xiaomi-surya"></a>
 Kernel (boots without unexpected warnings) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-18 — judged: unknown
 
 <a id="gnss--xiaomi-surya"></a>
 Location (GNSS) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-18 — judged: unknown
 
 <a id="gpu--xiaomi-surya"></a>
 Graphics (GPU) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-18 — judged: unknown
 
 <a id="battery--xiaomi-surya"></a>
 Battery and charging × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-18 — judged: unknown
 
 <a id="buttons--xiaomi-surya"></a>
 Buttons (power, volume) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-14 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-18 — judged: unknown
