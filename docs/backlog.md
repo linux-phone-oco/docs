@@ -15437,7 +15437,7 @@ Status
 : in-progress
 
 Note
-: 2026-12-20, builder--our-tools--refactor-to-the-canon (lasting refactor owner, started by the Top): remark map of lab-tools being written as research rows (refactor-remarks-lab-tools-*); each refactor goes on lab-tools' queue through orchestration, one small branch each, behaviour unchanged, tests pinned first. Then tad (creation-guidelines/tad-engine) and argenv (argenv-opencommons/argenv) remarks in their own bases.
+: 2026-12-20, builder--our-tools--refactor-to-the-canon: lab-tools' remark map written - 67 remarks, each a research row remark-lab-tools-ID, ranked in remark-lab-tools-map (that row alone owns the order). Next: the refactor items go on lab-tools' queue through orchestration (osfact is claimed by its builder now); tad's map in tad-engine's base and argenv's in argenv's base; then refactors one small branch each, behaviour unchanged, tests pinned first.
 
 Opened
 : 2026-12-20
