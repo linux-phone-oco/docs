@@ -15145,10 +15145,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Gap raised by walleye's builder 2026-12-13 (google-walleye-lab #1938, research step-2-plan-packed): the manifest has no key for a root's sum, so the step 2 root 8b06d486 stands in the lab's tests/host/proven-images.toml (steps_rootfs_sha256), tied to the lab's own word and the built file only; the boot image's sum is declared. Filed by the walleye coordinator; walleye holds no piece on it (the lab's check holds the sum meanwhile).
+: Done 2026-12-20: lab-tools #834 (038b60a3), released as osfact-v0.46.0 and lpoco-manifest-v0.66.0 with lpoco-* 0.61.6 (#835). [images.NAME] root_sha256 = the sha256 of OUT/rootfs.img (raw ext4, what a [[install.step]] write = rootfs puts on its partition); the manifest's schema and osfact's declaration read it with one type; osfact pack now --image NAME says it before building and refuses a packed root whose sum differs (root removed, no plan). Proofs seen failing first: manifest/tests/image_root_sum.rs, osfact/tests/pack_root_sum.rs. Left, walleye's lane (its coordinator records it): move proven-4-lease's steps_rootfs_sha256 from tests/host/proven-images.toml into device.toml as root_sha256, and have tools/walleye-proven-image and procedures/steps/src/slot_fallback.rs read the declaration; that needs its pins on these releases.
 
 Opened
 : 2026-12-12

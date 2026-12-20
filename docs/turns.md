@@ -275,3 +275,19 @@ Text
 
 About
 : our-tools-refactor-to-the-canon
+
+
+<a id="2026-12-20-190409"></a>
+### 2026-12-20-190409
+
+At
+: 2026-12-20T19:04:09+01:00
+
+By
+: author
+
+Text
+: let all lanes gently come to natural finishes of what they are doing, and then pause each one, so that they finish all the ongoing progress they are at, and then pause, before taking in next/new task
+
+About
+: agent-folder

@@ -5700,3 +5700,28 @@ Rejected
 
 About
 : osfact-boot-and-pack
+
+
+<a id="2026-12-20-an-image-declares-its-root-s-sum-images-name"></a>
+### 2026-12-20-an-image-declares-its-root-s-sum-images-name
+
+Brief
+: An image declares its root's sum: [images.NAME] root_sha256 is the sha256 of the rootfs.img osfact packs, and pack refuses a root that differs
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-20
+
+Decision
+: [images.NAME] root_sha256 is the sha256 of OUT/rootfs.img, the raw ext4 image a [[install.step]] write = "rootfs" puts on its partition (not compressed, not Android's sparse format; not root.tar.gz, not the boot image). lpoco-manifest reads it with osfact's one type (Sha256Word, 64 lowercase hex, checked when read); osfact's declaration reads that one key of [images] and leaves the rest to the manifest. osfact pack now --image NAME says the declared sum before it builds and, once the root is built, refuses one whose sum differs: the error names the image and both sums, the root is removed, no plan is written. Not declared, pack says the root's sum is not declared and goes on as before.
+
+Why
+: Gap raised by walleye's builder (google-walleye-lab #1938, research step-2-plan-packed): the manifest had no key for a root's sum, so walleye's step 2 root 8b06d486 stood in a lab file (tests/host/proven-images.toml steps_rootfs_sha256), tied to the lab's own word. lpoco-manifest depends on osfact, not the reverse, so the type lives in osfact and the manifest uses it: one declaration, one error text. Walleye's device.toml of 2026-12-20 reads with this build (osfact check --device: ok). Proofs seen failing first: manifest/tests/image_root_sum.rs, osfact/tests/pack_root_sum.rs, every expected sum computed by the test.
+
+Rejected
+: A second type for the key in the manifest: two that can drift. osfact reading the whole [images] table strictly: it is the lab's, and the manifest already refuses its unknown keys. Holding the sum of root.tar.gz: the RAM push's file, not what a slot step writes. Keeping a root of another sum in OUT with a warning: an OUT that looks like the image's pack.
+
+About
+: osfact-boot-and-pack

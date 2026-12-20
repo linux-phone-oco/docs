@@ -11070,3 +11070,27 @@ Rejected
 
 About
 : our-tools-refactor-to-the-canon
+
+---
+
+
+<a id="2026-12-20-lab-tools-owner-the-started-slot-proven-an-image"></a>
+### lab-tools owner: the started slot proven, an image's root sum declared
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-20
+
+Done
+: Built two osfact items test first through programmer subagents, read each source diff, landed and released both: osfact-image-proves-its-started-slot as lab-tools #832 (osfact-v0.45.0, #833) and manifest-names-an-image-s-root-sum as #834 (osfact-v0.46.0, lpoco-manifest-v0.66.0, #835). The second was built stacked on the first's commit and rebased onto main once the first had landed. Walleye's device.toml was read with the root-sum build before landing (osfact check: ok).
+
+Considered
+: Building the two side by side from main: both change osfact's declaration, pack and the generated schemas, so the second was stacked.
+
+Rejected
+: A second programmer review of each: the programmer wrote them under the canon and the owner read the source diffs; one slip is named - a use line in osfact/src/pack.rs was changed with sed -i by the subagent, its content right.
+
+About
+: osfact-boot-and-pack
