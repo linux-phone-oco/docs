@@ -15469,3 +15469,22 @@ Rank
 
 About
 : our-tools-refactor-to-the-canon
+
+
+<a id="refactor-host-lib-is-a-catch-all"></a>
+### lpoco-host's lib.rs becomes its surface only, thirteen purpose modules (refactor, behaviour unchanged)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: 2026-12-20, builder--our-tools--refactor-to-the-canon: ready to land - branch builder/refactor-host-lib-is-a-catch-all (lab-tools 4de813dc), STACKED on builder/refactor-host-timer-units-three-copies (23b5f0f9): land that first, then rebase this. host/ plus a 3-line path fix in lpoco/tests/release_family.rs (it reads FAMILY from host source text, now host/src/family.rs). lib.rs 1919 -> 55 lines; plan/check/prepare output over three fixture labs byte-identical; 251 lpoco-host tests before and after; lpoco-lab builds; programmer-reviewed, its must-fix in. Answers remark-lab-tools-host-lib-is-a-catch-all. Rank 6.
+
+Opened
+: 2026-12-20
+
+About
+: our-tools-refactor-to-the-canon
