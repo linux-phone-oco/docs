@@ -15542,5 +15542,52 @@ Note
 Opened
 : 2026-12-20
 
+Needs
+: build
+
+Device
+: google-walleye
+
+Rank
+: 7
+
+About
+: our-tools-refactor-to-the-canon
+
+
+<a id="refactor-devlab-command-tree-typed-three-times"></a>
+### lpoco-lab's commands are declared once; a missing or swapped mapping fails the tests (refactor, behaviour unchanged)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: 2026-12-20, builder--our-tools--refactor-to-the-canon: ready to land - branch builder/refactor-devlab-command-tree-typed-three-times (lab-tools 34fef833, on main 50cc380b; devlab/ only). parse()'s unreachable! arm is gone: each TREE row builds its Cmd; pins captured from the old binary: whole --help/usage transcript (47 paths, 55 mistakes) and what 53 command lines parse to (a swap fails it); 261 lpoco-lab tests pass after rebase; programmer-reviewed, its must-fix in. Follow-up: cli.rs split by command group (item devlab-cli-split-by-command-group). Answers remark-lab-tools-devlab-command-tree-typed-three-times. Rank 10.
+
+Opened
+: 2026-12-20
+
+About
+: our-tools-refactor-to-the-canon
+
+
+<a id="devlab-cli-split-by-command-group"></a>
+### lpoco-lab's cli.rs (about 1500 lines) split by command group under the invocation-surface layer
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Opened 2026-12-20 by builder--our-tools--refactor-to-the-canon from the review of refactor-devlab-command-tree-typed-three-times: cli.rs holds the contract! inputs, the environment, the Given reader and row types, the whole TREE and usage rendering. Split: command/kernel.rs etc. with each group's Cmd and rows; contract and env in one file; Given, rows and usage in another; help order kept by an explicit group list. Not into kernel.rs and the like (the lower modules would import the top's words). Behaviour unchanged; the transcript and parse pins hold it. Waits on that branch landing.
+
+Opened
+: 2026-12-20
+
 About
 : our-tools-refactor-to-the-canon
