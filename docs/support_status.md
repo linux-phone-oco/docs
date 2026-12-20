@@ -24,15 +24,15 @@ Rows are components, columns devices. ✅ works · 🟡 partial · ❌ broken ·
 
 | Components | [Google Pixel 2 XL](devices.md#google-taimen) | [Google Pixel 2](devices.md#google-walleye) | [Xiaomi POCO X3 NFC](devices.md#xiaomi-surya) |
 |---|---|---|---|
-| [Display panel](components.md#display-panel) | [❔](support_status.md#display-panel--google-taimen) | [🟡](support_status.md#display-panel--google-walleye) | [❔](support_status.md#display-panel--xiaomi-surya) |
+| [Display panel](components.md#display-panel) | [❔](support_status.md#display-panel--google-taimen) | [❔](support_status.md#display-panel--google-walleye) | [❔](support_status.md#display-panel--xiaomi-surya) |
 | [Graphics (GPU)](components.md#gpu) | ❔ | [❔](support_status.md#gpu--google-walleye) | [❔](support_status.md#gpu--xiaomi-surya) |
 
 ### Input
 
 | Components | [Google Pixel 2 XL](devices.md#google-taimen) | [Google Pixel 2](devices.md#google-walleye) | [Xiaomi POCO X3 NFC](devices.md#xiaomi-surya) |
 |---|---|---|---|
-| [Touchscreen](components.md#touchscreen) | [❔](support_status.md#touchscreen--google-taimen) | [✅](support_status.md#touchscreen--google-walleye) | [❔](support_status.md#touchscreen--xiaomi-surya) |
-| [Haptics (vibration motor)](components.md#haptics) | [❔](support_status.md#haptics--google-taimen) | [🟡](support_status.md#haptics--google-walleye) | [❔](support_status.md#haptics--xiaomi-surya) |
+| [Touchscreen](components.md#touchscreen) | [❔](support_status.md#touchscreen--google-taimen) | [❔](support_status.md#touchscreen--google-walleye) | [❔](support_status.md#touchscreen--xiaomi-surya) |
+| [Haptics (vibration motor)](components.md#haptics) | [❔](support_status.md#haptics--google-taimen) | [❔](support_status.md#haptics--google-walleye) | [❔](support_status.md#haptics--xiaomi-surya) |
 | [Fingerprint or face unlock](features.md#fingerprint) | [❔](support_status.md#fingerprint--google-taimen) | [❔](support_status.md#fingerprint--google-walleye) | [❔](support_status.md#fingerprint--xiaomi-surya) |
 | [Buttons (power, volume)](components.md#buttons) | ❔ | [❔](support_status.md#buttons--google-walleye) | [❔](support_status.md#buttons--xiaomi-surya) |
 
@@ -53,7 +53,7 @@ Rows are components, columns devices. ✅ works · 🟡 partial · ❌ broken ·
 | Components | [Google Pixel 2 XL](devices.md#google-taimen) | [Google Pixel 2](devices.md#google-walleye) | [Xiaomi POCO X3 NFC](devices.md#xiaomi-surya) |
 |---|---|---|---|
 | [Accelerometer / gyroscope / other sensors](components.md#sensors) | [❔](support_status.md#sensors--google-taimen) | [❔](support_status.md#sensors--google-walleye) | [❔](support_status.md#sensors--xiaomi-surya) |
-| [Kernel (boots without unexpected warnings)](components.md#kernel) | [❔](support_status.md#kernel--google-taimen) | [🟡](support_status.md#kernel--google-walleye) | [❔](support_status.md#kernel--xiaomi-surya) |
+| [Kernel (boots without unexpected warnings)](components.md#kernel) | [❔](support_status.md#kernel--google-taimen) | [❔](support_status.md#kernel--google-walleye) | [❔](support_status.md#kernel--xiaomi-surya) |
 
 ### Power
 
@@ -152,200 +152,200 @@ Wi-Fi × Google Pixel 2 XL
 
 <a id="audio-speaker--google-walleye"></a>
 Speaker × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="audio-headphone--google-walleye"></a>
 Headphone output (3.5mm) × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="audio-mic--google-walleye"></a>
 Microphone × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="audio-earpiece--google-walleye"></a>
 Earpiece (call speaker) × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="camera-front--google-walleye"></a>
 Front camera × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="camera-rear--google-walleye"></a>
 Rear camera(s) × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="display-panel--google-walleye"></a>
 Display panel × Google Pixel 2
-: partial — notes: Lit on mainline with L7 (the late-probe kernel, modules loaded by the procedure in a hand-picked order): the author saw the kernel log and four held stripes on the glass, 2026-11-19. Not yet from the board dts in any load order: B2 fails (pixel clock rcg warning, DSI -110, SMMU faults); research walleye-display-b2-dsi-clock-warning. — updated: 2026-11-19 — judged: partial
+: unknown — notes: Not known yet: the base last said partial on 2026-11-19, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="touchscreen--google-walleye"></a>
 Touchscreen × Google Pixel 2
-: works — notes: Works as an input device on z21 (RAM-booted): 3593 EV_ABS events from the Synaptics S3708AR while the author swiped, 2026-11-19. No UI uses it yet. — updated: 2026-11-19 — judged: works
+: unknown — notes: Not known yet: the base last said works on 2026-11-19, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="haptics--google-walleye"></a>
 Haptics (vibration motor) × Google Pixel 2
-: partial — notes: DRV2624 bound at 0-005a with its input device (2026-11-19); no effect played yet; the rail that powers it is unread. — updated: 2026-11-19 — judged: partial
+: unknown — notes: Not known yet: the base last said partial on 2026-11-19, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="modem-data--google-walleye"></a>
 Mobile data × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="modem-calls--google-walleye"></a>
 Phone calls × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="modem-sms--google-walleye"></a>
 SMS × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="wifi--google-walleye"></a>
 Wi-Fi × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="bluetooth--google-walleye"></a>
 Bluetooth × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="nfc--google-walleye"></a>
 NFC × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="fingerprint--google-walleye"></a>
 Fingerprint or face unlock × Google Pixel 2
-: unknown — notes: Identified from the vendor dtb 2026-11-19: FPC (compatible fpc,fpc1020), irq GPIO86, reset GPIO128, vdd_io PM8998 S4, SPI bus not named (TrustZone side). Exact chip and bus settle with an SPI HWID read; no driver on mainline or libfprint. — updated: 2026-11-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-19, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="sensors--google-walleye"></a>
 Accelerometer / gyroscope / other sensors × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="usb-otg--google-walleye"></a>
 USB OTG × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="fastboot--google-walleye"></a>
 Fastboot / bootloader × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="kernel--google-walleye"></a>
 Kernel (boots without unexpected warnings) × Google Pixel 2
-: partial — notes: Mainline v7.3 with our board dts boots RAM-booted from fastboot to a shell over USB (gadget 18 s); display, touch, fuel gauge, haptics and the UFS card read on it. Not installed: nothing is written to the phone (decision: no flash without a recorded decision, item walleye-install-stage-decision). — updated: 2026-11-19 — judged: partial
+: unknown — notes: Not known yet: the base last said partial on 2026-11-19, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="deep-sleep--google-walleye"></a>
 Deep sleep that wakes for calls and messages × Google Pixel 2
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="gnss--google-walleye"></a>
 Location (GNSS) × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-20 — judged: unknown
 
 <a id="gpu--google-walleye"></a>
 Graphics (GPU) × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-20 — judged: unknown
 
 <a id="battery--google-walleye"></a>
 Battery and charging × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-20 — judged: unknown
 
 <a id="buttons--google-walleye"></a>
 Buttons (power, volume) × Google Pixel 2
-: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/google-walleye-lab does not claim this part. — updated: 2026-12-20 — judged: unknown
 
 <a id="audio-speaker--xiaomi-surya"></a>
 Speaker × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-11, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-11, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="audio-headphone--xiaomi-surya"></a>
 Headphone output (3.5mm) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-11, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-11, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="audio-mic--xiaomi-surya"></a>
 Microphone × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="audio-earpiece--xiaomi-surya"></a>
 Earpiece (call speaker) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="camera-front--xiaomi-surya"></a>
 Front camera × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="camera-rear--xiaomi-surya"></a>
 Rear camera(s) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="display-panel--xiaomi-surya"></a>
 Display panel × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="touchscreen--xiaomi-surya"></a>
 Touchscreen × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="haptics--xiaomi-surya"></a>
 Haptics (vibration motor) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="modem-data--xiaomi-surya"></a>
 Mobile data × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="modem-calls--xiaomi-surya"></a>
 Phone calls × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="modem-sms--xiaomi-surya"></a>
 SMS × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="wifi--xiaomi-surya"></a>
 Wi-Fi × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-11, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-11, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="bluetooth--xiaomi-surya"></a>
 Bluetooth × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said partial on 2026-11-11, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said partial on 2026-11-11, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="nfc--xiaomi-surya"></a>
 NFC × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-11, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-11, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="fingerprint--xiaomi-surya"></a>
 Fingerprint or face unlock × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="sensors--xiaomi-surya"></a>
 Accelerometer / gyroscope / other sensors × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="usb-otg--xiaomi-surya"></a>
 USB OTG × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="fastboot--xiaomi-surya"></a>
 Fastboot / bootloader × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="deep-sleep--xiaomi-surya"></a>
 Deep sleep that wakes for calls and messages × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said broken on 2026-11-17, more than 30 days ago. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: the base last said broken on 2026-11-17, more than 30 days ago. — updated: 2026-12-20 — judged: unknown
 
 <a id="kernel--xiaomi-surya"></a>
 Kernel (boots without unexpected warnings) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-20 — judged: unknown
 
 <a id="gnss--xiaomi-surya"></a>
 Location (GNSS) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-20 — judged: unknown
 
 <a id="gpu--xiaomi-surya"></a>
 Graphics (GPU) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-20 — judged: unknown
 
 <a id="battery--xiaomi-surya"></a>
 Battery and charging × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-20 — judged: unknown
 
 <a id="buttons--xiaomi-surya"></a>
 Buttons (power, volume) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-19 — judged: unknown
+: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-20 — judged: unknown

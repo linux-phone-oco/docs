@@ -15441,3 +15441,22 @@ Note
 
 Opened
 : 2026-12-20
+
+
+<a id="refactor-host-timer-units-three-copies"></a>
+### lpoco-host's three timer/service unit copies become one timer module (refactor, behaviour unchanged)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: 2026-12-20, builder--our-tools--refactor-to-the-canon: ready to land - branch builder/refactor-host-timer-units-three-copies (lab-tools 23b5f0f9, from main fb5adb1a; host/ only, 7 files, +340 -225), programmer-reviewed (no must-fix), pins host/tests/timer_units.rs (full unit texts, run against the old copies first), 251 lpoco-host tests pass. The owner lands it with land (no pull request opened yet). Answers remark-lab-tools-host-timer-units-three-copies. Rank 5 in orchestration's queue. Not marked --needs build: the record refuses build without a device, and this has none.
+
+Opened
+: 2026-12-20
+
+About
+: our-tools-refactor-to-the-canon
