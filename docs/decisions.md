@@ -5625,3 +5625,28 @@ Rejected
 
 About
 : self-explaining-structure
+
+
+<a id="2026-12-20-osfact-a-device-s-second-install-its-start-left"></a>
+### 2026-12-20-osfact-a-device-s-second-install-its-start-left
+
+Brief
+: osfact: a device's second install - its start left to itself - is said on the start step (also_left_to_itself = true), and pack writes both plans
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-20
+
+Decision
+: A start step that hands over may say also_left_to_itself = true. osfact pack then writes install-steps-left-to-itself.toml beside install-steps.toml: the same writes, activation and start, the start with hand_over = false, no lease, root connection, partition root or way to the bootloader, after stay. The key is a start's, reaches no plan and is refused beside hand_over = false; hand_over = false beside [install.partition_root] stays refused. --image does not reach the second plan.
+
+Why
+: google-walleye-lab research fallback-on-the-pin (#1973): one device.toml could pack only one start, so the slot fall-back's plan needed a second declaration or a program stripping tables. The second install differs from the first in nothing the device must say again - every difference follows from the start handing nothing over - so it is derived, and said where it varies: on the step, in the order of the steps (decision 2026-12-12-a-start-is-a-declared-step-and-the-way-back-reaches-the-bootloader-first). The item's proof asks a device.toml that declares both.
+
+Rejected
+: A pack option (--start left-to-itself): what a device can be made to do would then live in each caller's command line, not in device.toml, and a lab's check of its packed plans could not tell from the declaration that the plan is meant. Named installs ([install.NAME] each with its own step list): a second copy of the writes and the activation that can drift; no device needs steps that differ. A table [install.left_to_itself]: it has no key of its own and does not say where in the order it applies.
+
+About
+: osfact-boot-and-pack
