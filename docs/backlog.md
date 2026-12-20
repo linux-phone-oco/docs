@@ -15609,3 +15609,41 @@ Rank
 
 About
 : our-tools-refactor-to-the-canon
+
+
+<a id="refactor-attended-lib-is-the-whole-runner"></a>
+### lpoco-attended's lib.rs becomes its surface only, twelve purpose modules (refactor, behaviour unchanged)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: 2026-12-20, builder--our-tools--refactor-to-the-canon: ready to land - branch builder/refactor-attended-lib-is-the-whole-runner (lab-tools 148adb10, on main 45587fac; attended/ only). lib.rs 1544 -> 81 lines; 27 golden runs (stdout, stderr, exit 0/1/2/3/130/143, log lines) captured from the old code pass; 211 tests pass after rebase; device repos' names unchanged; programmer-reviewed, its must-fix in. Follow-up: attended-state-owned-by-its-modules. Answers remark-lab-tools-attended-lib-is-the-whole-runner. Rank 11.
+
+Opened
+: 2026-12-20
+
+About
+: our-tools-refactor-to-the-canon
+
+
+<a id="attended-state-owned-by-its-modules"></a>
+### lpoco-attended's run state is owned by the modules that use it, and the bounds-config-way_back cycle is broken
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Opened 2026-12-20 from the review of refactor-attended-lib-is-the-whole-runner: STATE holds fields whose owners are bounds (deadline), group (groups), window (window) and run (n, seen, from_reached, skipped, step), reached by about 20 repeated lock calls; bounds -> config -> way_back -> bounds is a cycle (way_back needs only config().name, bounds only CONFIG's export - move name and export into state, set once in procedure); group pokes way_back::PENDING directly (way_back::owe and close_group as its surface); lib.rs's pub(crate) use shims go once steps.rs imports from the owners; run_step (~180 lines) splits. Behaviour unchanged; the 27 golden runs hold it. Waits on that branch landing.
+
+Opened
+: 2026-12-20
+
+About
+: our-tools-refactor-to-the-canon
