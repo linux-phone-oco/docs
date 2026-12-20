@@ -15235,10 +15235,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Seen 2026-12-13: a land-check failed linking lpoco-attended's tests/export.rs in ~/.cache/rust-script ('ld terminated with signal 7 [Bus error]'); the same check passed alone. Two runs built one entry at once. The cache is 118 GB, unbounded. The tool that writes a cache declares its lifetime (ideal-agent decision 2026-12-09-land-is-the-rust-one-and-owns-its-cache); lab-machine adds a host-wide rule only if lab-tools asks (b-lm-o, 2026-12-13).
+: Done 2026-12-20: lab-tools #815 (fb5adb1a). The checks' rust-script builds in the target folder's own cache (target/tmp/cache, XDG_CACHE_HOME), started empty by make land-check; nothing of a check is written to ~/.cache/rust-script any more. Two pairs of make land-check started together (load 15 and 21 of 12 threads): all four passed, 0.8 GB of cache each. The pairs showed four more shared things, each now the run's or the test's own: bringup/tests/ensure.rs control image (per process and call) and recipe ramdisk (per process), with forget failing where Nix keeps a path; attended/src/call.rs sleeps matched by pgrep/pkill -f carry the process id; attended/tests/groups.rs builds the example before a bounded run's clock starts. Not done, by orchestration's word (leave ~/.cache/rust-script alone): the shared cache the labs' procedures still build in has no declared bound and no prune; its 122 GB stay.
 
 Opened
 : 2026-12-13
@@ -15393,7 +15393,7 @@ Proof
 : lab-tools' own test: a quiet window over stand-in user timers stops them, prints those held, and after --until they are active with a next run shown; a dry run lists them and changes nothing
 
 Rank
-: 5
+: 8
 
 About
 : lab-host-health
@@ -15406,10 +15406,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Gap raised by walleye's builder 2026-12-20 (google-walleye-lab research fallback-on-the-pin, #1973): on osfact 0.42.0 a real pack of walleye's device.toml with hand_over = false on its start step exits 2 - '[install.partition_root] is declared and the [[install.step]] that starts the device says hand_over = false' - because the same [[install.step]] list is step 2's, which hands over; check and pack --dry-run accept it. hand_over = false written into the packed plan's start step is accepted. So the walleye slot fall-back (item walleye-slot-fallback-takes-the-hand-over-false-plan) cannot take a plan packed from the lab's one device.toml without a second declaration or a program stripping device.toml. Ways named by the research: pack takes the choice (an option naming the start left to itself), or the declaration names its installs. Lab-tools chooses; the walleye item waits on this.
+: Done 2026-12-20: lab-tools #817, released as osfact 0.43.0 (#818, tag osfact-v0.43.0; lpoco-manifest 0.65.8 carries the schema). A start step that hands over may say also_left_to_itself = true; osfact pack then writes install-steps-left-to-itself.toml beside install-steps.toml: the same writes, activation and start, the start with hand_over = false, no [install.lease], [install.root_connection], [install.partition_root] or [install.way_back.to_bootloader], after stay (the way back keeps only back_on, which a plan needs). Decision 2026-12-20-osfact-a-device-s-second-install-its-start-left. Proof: osfact/tests/pack_start_left_to_itself.rs (5 tests, seen failing first), from a device.toml on the stand-in: both plans made and written, the second lists 'start from {other} with no hand-over' and runs with nothing sent. Not shown: a real pack on the lab's device.toml (walleye's lane, on its pin). Left, from the programmer review, all low: a plan file of an earlier pack stays in OUT when the declaration no longer makes it (install-steps.toml too); the pack entry itself is tested only through write_steps_plans; --image does not reach the second plan (said in the docs). For walleye: add also_left_to_itself = true to device.toml's start step and take OUT/install-steps-left-to-itself.toml.
 
 Opened
 : 2026-12-20
@@ -15457,6 +15457,15 @@ Note
 
 Opened
 : 2026-12-20
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Rank
+: 5
 
 About
 : our-tools-refactor-to-the-canon

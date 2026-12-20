@@ -10926,3 +10926,51 @@ Considered
 
 Rejected
 : Filing it again as a sign: a sign is filed once, and it stands open with its owner.
+
+---
+
+
+<a id="2026-12-20-two-checks-together-share-nothing"></a>
+### Two checks run together share nothing: rust-script-cache-owned landed
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-20
+
+Done
+: lab-tools #815. The 2026-12-14 commit (the checks' own rust-script cache under the target folder; ensure.rs control per process) rebased on main and proven by pairs of make land-check started together. First pair: one run failed attended's call tests - the other run's pkill -f 'sleep 7773' ended its daemon. Second pair: one run failed bringup/tests/ensure.rs - the recipe's ramdisk was one fixed store path both runs shared, and forget swallowed Nix's refusal; made strict, forget then showed a third: one test's forget took another test's control (same process) from under its build. Each made the run's or the test's own; the groups tests build their example before the clock (the 2026-12-14 18 s failure). Then two full pairs, load 15 and 21: four passes. The class: a test that names a thing host-wide (a cache folder, a content-addressed store path, a process by pattern) shares it with every other run. Where else: lab-tools' other tests were searched for pgrep/pkill and found clean; the device labs' and ideal-agent's tests not looked at - not known yet. The root: nothing cheaper than the fix seen; a pair of land-checks is the instrument that shows the class.
+
+Considered
+: Raising the 18 s bound; a lock around the shared cache; a second programmer review of the three test fixes.
+
+Rejected
+: A larger bound: it would still hold the cold build, whose length is the machine's load. A lock: runs would wait on each other and the cache would stay unbounded. The second review: the 2026-12-14 commit was reviewed, the delta is tests only and proven by the pairs; orchestration asked for the landing in the same turn.
+
+About
+: rust-script-cache-owned
+
+---
+
+
+<a id="2026-12-20-osfact-packs-a-start-left-to-itself"></a>
+### osfact packs a start left to itself beside the hand-over, from one declaration
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-20
+
+Done
+: lab-tools #817, osfact 0.43.0 (#818). The key on the start step, InstallTables::left_to_itself deriving the second install, pack::left_to_itself_plan_text and write_steps_plans writing both files; both schemas regenerated; osfact/docs/README.md. Test first, failing; make land-check; a programmer subagent's review before landing found nothing serious (five low points, three named on the item).
+
+Considered
+: A pack option; named installs; a table of its own; removing a stale plan file from OUT.
+
+Rejected
+: The first three: decision 2026-12-20-osfact-a-device-s-second-install-its-start-left. Removing stale files: install-steps.toml has the same gap, so it is one change for both, not part of this item.
+
+About
+: osfact-packs-a-start-left-to-itself
