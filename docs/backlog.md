@@ -15427,22 +15427,6 @@ About
 : osfact-boot-and-pack
 
 
-<a id="our-tools-refactor-to-the-canon"></a>
-### Our tools refactored to the software canon, every-layer-is-a-top first: lab-tools, then tad, then argenv; a remark map per tool before code
-
-Project
-: linux-phone-oco/lab-tools
-
-Status
-: in-progress
-
-Note
-: 2026-12-20, builder--our-tools--refactor-to-the-canon: lab-tools' remark map written - 67 remarks, each a research row remark-lab-tools-ID, ranked in remark-lab-tools-map (that row alone owns the order). Next: the refactor items go on lab-tools' queue through orchestration (osfact is claimed by its builder now); tad's map in tad-engine's base and argenv's in argenv's base; then refactors one small branch each, behaviour unchanged, tests pinned first.
-
-Opened
-: 2026-12-20
-
-
 <a id="refactor-host-timer-units-three-copies"></a>
 ### lpoco-host's three timer/service unit copies become one timer module (refactor, behaviour unchanged)
 
@@ -15647,3 +15631,19 @@ Opened
 
 About
 : our-tools-refactor-to-the-canon
+
+
+<a id="our-tools-refactor-to-the-canon"></a>
+### Our tools refactored to the software canon, every-layer-is-a-top first: lab-tools, then tad, then argenv; a remark map per tool before code
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: in-progress
+
+Note
+: Paused 2026-12-20 at the author's word (all lanes finish what is in hand, then pause); nothing building. Hand-over, builder--our-tools--refactor-to-the-canon: remark maps landed - lab-tools remark-lab-tools-map (docs #1374), tad remark-tad-map (tad-engine #170), argenv remark-argenv-map (argenv #82). Landed: tad #171-#174, #176, #177; argenv #83, #84, #85, #86, #87; lab-tools #819, #822 (by its owner). Filed, waiting for the lab-tools owner to land: refactor-host-main-is-an-amalgam (7), refactor-devlab-command-tree-typed-three-times (10), refactor-attended-lib-is-the-whole-runner (11) - their worktrees stay until then. Next, in order: refactor-bringup-five-jobs-one-crate (12; ask orchestration first - kernel-gate-in-lab-tools may claim bringup), tad remark-tad-field-types-are-strings, argenv remark-argenv-check-rules-typed-three-times and its gap-* items, then the follow-ups devlab-cli-split-by-command-group, attended-state-owned-by-its-modules, tad check-reports-an-unreadable-table, tad statements-path-wrappers-removed (after ikb-statements-through-base). Ways that held: one programmer subagent builds at a time with a separate reviewer; pins captured from the old code before every move; a behaviour change is its own commit with a decision; lab-tools refactors are pushed branches its owner lands.
+
+Opened
+: 2026-12-20

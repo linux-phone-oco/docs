@@ -11046,3 +11046,27 @@ Rejected
 
 About
 : our-tools-refactor-to-the-canon
+
+---
+
+
+<a id="2026-12-20-our-tools-refactor-first-round"></a>
+### Our tools refactor, first round: three remark maps, seventeen refactors landed or filed
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-20
+
+Done
+: Wrote remark maps for lab-tools (67), tad (14) and argenv (13) as research rows in each tool's base. Refactored, each pinned first and programmer-reviewed: tad lib.rs, the installer layer, main.rs, the base layout, rows (with a data-loss fix, #176); argenv's conformance check off Python, the records check in CI, the CLI declared with argenv and its stricter exits apart; lab-tools host timers, lib.rs and main.rs, devlab's command tree, attended's lib.rs. Paused at the author's word with nothing building.
+
+Considered
+: Landing lab-tools refactors myself (rejected by orchestration: decision 2026-12-09-one-lasting-owner-per-project); several builders at once (the Top asked for one at a time after the usage limit).
+
+Rejected
+: Behaviour changes inside a refactor (split into their own commits: argenv #87, tad #176); pins that rewrite themselves (golden and transcript pins now write .new and fail).
+
+About
+: our-tools-refactor-to-the-canon
