@@ -243,3 +243,35 @@ Text
 
 About
 : agent-folder
+
+
+<a id="2026-12-20-090000"></a>
+### 2026-12-20-090000
+
+At
+: 2026-12-20T09:00:00+01:00
+
+By
+: author
+
+Text
+: let the orchestration lane work in parallel where they dont collide
+
+About
+: agent-folder
+
+
+<a id="2026-12-20-095000"></a>
+### 2026-12-20-095000
+
+At
+: 2026-12-20T09:50:00+01:00
+
+By
+: author
+
+Text
+: can we also spawn refactoring programmer agent ? that will first of all refactor linux mainlining tools of ours, then, tad, and argenv. to make them be in alignment to practices, especially every-layer-is-a-top, and also writes remarks of where the codebase conceptully does something out of alignment, where concerns are mixed where it makes no proper sense, where it became amalgamma-mixture of all sorts, and so on(think what actually so on is best to take into consideration and how). how that agents work can be best interconnected with other agents, so that they dont collide ? and so that that refactor agent always works on something
+
+About
+: our-tools-refactor-to-the-canon
