@@ -15525,3 +15525,22 @@ Rank
 
 About
 : lpoco-host
+
+
+<a id="refactor-host-main-is-an-amalgam"></a>
+### lpoco-host's main.rs becomes the dispatcher, one module per verb (refactor, behaviour unchanged)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: 2026-12-20, builder--our-tools--refactor-to-the-canon: ready to land - branch builder/refactor-host-main-is-an-amalgam (lab-tools bb2cce8d, from main 3e778b88; host/ only, 33 files, +3185 -2867). main.rs 2904 -> 71 lines; 149 captured runs (plan, check, prepare, revoke, clones, releases, follow in its many cases) byte-identical; every lpoco-host suite the same count; release_family passes; lpoco-lab builds; programmer-reviewed (pure move, its should-fix in). Owner, please also point .github/workflows/assets.yml:7's comment at host/src/release_install.rs (outside host/, left). Next refactors it names: follow's run still decides and does inline; plan and check mix printing with measuring. Answers remark-lab-tools-host-main-is-an-amalgam. Rank 7.
+
+Opened
+: 2026-12-20
+
+About
+: our-tools-refactor-to-the-canon
