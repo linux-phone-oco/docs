@@ -10974,3 +10974,27 @@ Rejected
 
 About
 : osfact-packs-a-start-left-to-itself
+
+---
+
+
+<a id="2026-12-20-lab-tools-owner-two-host-refactors-landed"></a>
+### lab-tools owner: two host refactors landed
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-20
+
+Done
+: Landed b-ot-rttc's two ready host branches, each rebased on main, checked (fmt, clippy, tests; land-check; CI) and read back from main: refactor-host-timer-units-three-copies as lab-tools #819 (released in lpoco-host-v0.61.0, #821) and refactor-host-lib-is-a-catch-all as #822. Behaviour unchanged; the unit texts are pinned by host/tests/timer_units.rs.
+
+Considered
+: Landing the stacked second branch as it was: it carried the first commit, so it was rebased --onto main once the first had landed (squash).
+
+Rejected
+: A second programmer review: both branches were reviewed by the programmer before they were handed over, and the owner read the timer diff whole.
+
+About
+: our-tools-refactor-to-the-canon

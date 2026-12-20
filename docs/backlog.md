@@ -15450,10 +15450,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: 2026-12-20, builder--our-tools--refactor-to-the-canon: ready to land - branch builder/refactor-host-timer-units-three-copies (lab-tools 23b5f0f9, from main fb5adb1a; host/ only, 7 files, +340 -225), programmer-reviewed (no must-fix), pins host/tests/timer_units.rs (full unit texts, run against the old copies first), 251 lpoco-host tests pass. The owner lands it with land (no pull request opened yet). Answers remark-lab-tools-host-timer-units-three-copies. Rank 5 in orchestration's queue. Not marked --needs build: the record refuses build without a device, and this has none.
+: Done 2026-12-20: landed as lab-tools #819 (5a37935f), released in lpoco-host-v0.61.0 (#821). The owner rebased b-ot-rttc's branch on main, ran fmt, clippy and the lpoco-host tests; land's land-check and CI passed; host/src/timer.rs and host/tests/timer_units.rs read back from main. Answers remark-lab-tools-host-timer-units-three-copies.
 
 Opened
 : 2026-12-20
@@ -15478,13 +15478,50 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: 2026-12-20, builder--our-tools--refactor-to-the-canon: ready to land - branch builder/refactor-host-lib-is-a-catch-all (lab-tools 4de813dc), STACKED on builder/refactor-host-timer-units-three-copies (23b5f0f9): land that first, then rebase this. host/ plus a 3-line path fix in lpoco/tests/release_family.rs (it reads FAMILY from host source text, now host/src/family.rs). lib.rs 1919 -> 55 lines; plan/check/prepare output over three fixture labs byte-identical; 251 lpoco-host tests before and after; lpoco-lab builds; programmer-reviewed, its must-fix in. Answers remark-lab-tools-host-lib-is-a-catch-all. Rank 6.
+: Done 2026-12-20: landed as lab-tools #822 (3e778b88). The owner rebased b-ot-rttc's branch onto main after the timer refactor (#819) landed; land's land-check and CI passed; host/src/lib.rs read back from main at 48 lines. Its release follows by the releases timer. Answers remark-lab-tools-host-lib-is-a-catch-all.
 
 Opened
 : 2026-12-20
 
+Needs
+: build
+
+Device
+: google-walleye
+
+Rank
+: 6
+
 About
 : our-tools-refactor-to-the-canon
+
+
+<a id="rust-script-cache-bounded-for-procedures"></a>
+### The labs' procedures run rust-script with a bounded cache of lab-tools' own: a prune bound on ~/.cache/rust-script (122 GB, unbounded), as land owns ~/.cache/land
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Follow-up of rust-script-cache-owned (lab-tools #815, docs #1377): the tests now keep their cache under the target folder, but the labs' procedures still fill ~/.cache/rust-script with no bound. Clearing the existing 122 GB is the lab machine's (its owner's), not this item's.
+
+Opened
+: 2026-12-20
+
+Device
+: google-walleye
+
+Proof
+: lab-tools' own test: a procedure run with a stand-in cache past its bound leaves it under the bound, keeping the entry in use
+
+Rank
+: 9
+
+About
+: lpoco-host
