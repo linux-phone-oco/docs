@@ -15250,7 +15250,7 @@ Proof
 : two land-checks started together both pass; ~/.cache/rust-script stays under its declared bound after a prune
 
 Rank
-: 4
+: 2
 
 About
 : lpoco-host
@@ -15333,9 +15333,6 @@ Opened
 Waits
 : grenudi/rust-ide-one's item kernel-checks-in-the-table landing rust-ide-check
 
-Needs
-: build
-
 Device
 : google-walleye
 
@@ -15343,7 +15340,7 @@ Proof
 : a lab-tools test that the verb exits non-zero on a fixture series with a new warning and zero on a clean one, and prints which tools ran
 
 Rank
-: 14
+: 4
 
 
 <a id="osfact-says-the-slot-s-retry-count"></a>
@@ -15396,7 +15393,51 @@ Proof
 : lab-tools' own test: a quiet window over stand-in user timers stops them, prints those held, and after --until they are active with a next run shown; a dry run lists them and changes nothing
 
 Rank
-: 3
+: 5
 
 About
 : lab-host-health
+
+
+<a id="osfact-packs-a-start-left-to-itself"></a>
+### osfact packs a start with hand_over = false from a device.toml whose install step 2 hands over: one declaration, two installs of one device
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Gap raised by walleye's builder 2026-12-20 (google-walleye-lab research fallback-on-the-pin, #1973): on osfact 0.42.0 a real pack of walleye's device.toml with hand_over = false on its start step exits 2 - '[install.partition_root] is declared and the [[install.step]] that starts the device says hand_over = false' - because the same [[install.step]] list is step 2's, which hands over; check and pack --dry-run accept it. hand_over = false written into the packed plan's start step is accepted. So the walleye slot fall-back (item walleye-slot-fallback-takes-the-hand-over-false-plan) cannot take a plan packed from the lab's one device.toml without a second declaration or a program stripping device.toml. Ways named by the research: pack takes the choice (an option naming the start left to itself), or the declaration names its installs. Lab-tools chooses; the walleye item waits on this.
+
+Opened
+: 2026-12-20
+
+Device
+: google-walleye
+
+Proof
+: an osfact test: pack of a device.toml declaring a handing-over install and a start left to itself makes both plans; the latter's start step says hand_over = false and carries no partition_root or way_back tables
+
+Rank
+: 3
+
+About
+: osfact-boot-and-pack
+
+
+<a id="our-tools-refactor-to-the-canon"></a>
+### Our tools refactored to the software canon, every-layer-is-a-top first: lab-tools, then tad, then argenv; a remark map per tool before code
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: in-progress
+
+Note
+: 2026-12-20, builder--our-tools--refactor-to-the-canon (lasting refactor owner, started by the Top): remark map of lab-tools being written as research rows (refactor-remarks-lab-tools-*); each refactor goes on lab-tools' queue through orchestration, one small branch each, behaviour unchanged, tests pinned first. Then tad (creation-guidelines/tad-engine) and argenv (argenv-opencommons/argenv) remarks in their own bases.
+
+Opened
+: 2026-12-20
