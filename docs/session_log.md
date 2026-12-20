@@ -10998,3 +10998,27 @@ Rejected
 
 About
 : our-tools-refactor-to-the-canon
+
+---
+
+
+<a id="2026-12-20-lab-tools-owner-osfact-way-back-from-the-image-s"></a>
+### lab-tools owner: osfact way back from the image's shell, and a second e2fsprogs source
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-20
+
+Done
+: Built osfact-way-back-from-the-image-shell test first through the programmer subagent, read its source diff, landed as lab-tools #824, released osfact-v0.44.0 with the lpoco family 0.61.2 (#826), read back from main. CI stopped three times on mirrors.edge.kernel.org not answering for e2fsprogs; landed lab-tools #825: the source is its own Makefile rule taking the first of two sources (cdn.kernel.org, then mirrors.edge.kernel.org) that gives the pinned sha256, proof lpoco/tests/e2fsprogs_sources.rs seen failing first. The first land of #824 also stopped on manifest/device.schema.json, which projects osfact's types and was regenerated.
+
+Considered
+: Caching the e2fsprogs build in CI: the fetch was the failure, and a cache miss would still meet one source.
+
+Rejected
+: Re-running the red jobs a third time: the mirror had failed three runs in a row.
+
+About
+: osfact-boot-and-pack
