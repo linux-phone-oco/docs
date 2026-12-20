@@ -10905,3 +10905,24 @@ Rejected
 
 About
 : osfact-says-the-slot-s-retry-count
+
+---
+
+
+<a id="2026-12-20-drift-round"></a>
+### Daily drift round 2026-12-20
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-20
+
+Done
+: Daily drift round (ideal-agent 0.3.124, decision 2026-12-02-drift-round-is-a-patrol-round), the 24 hours to 2026-12-20, read-only from worktrees at origin/main. Rows - place: landings / new .sh with logic / new .py / landings not signed by the owner role (who-lands) / instruction lines flagged. docs: 2 / 0 of 0 / 0 / 1 (upstreams, #1367 the lore watch research row; the other is the scheduled feeds' data commit) / not run, no instruction changed (data and rendered pages only). lab-tools: 0 / 0 / 0 / 0 / not run. device-template: 0 / 0 / 0 / 0 / not run. surya-lab: 0 / 0 / 0 / 0 / not run. google-walleye-lab: 0 / 0 / 0 / 0 / not run. ideal-agent: 1 / 0 of 0 / 0 / 1 (a video-text builder, #235, one backlog row local-only-repo-landing; owner ideal-agent-builder) / not run, no card, skill or brief changed. Read by the round itself, one session: both landings by another role are single rows through the named records (a research row, a backlog item filed on the owner's base for a gap met, practice 26), each through a PR; no code, test or tool landed, so nothing to read against the tools' models or the eleven questions. No drift; nothing sent, nothing filed.
+
+Considered
+: Whether the ideal-agent row's note (a local-only repository committed and fast-forwarded with SHARED_CLONE_OK=1 because branch, the guard and land all need a remote) is a drift to send: it is the gap itself, recorded by the session that met it on its owner's backlog as local-only-repo-landing.
+
+Rejected
+: Filing it again as a sign: a sign is filed once, and it stands open with its owner.
