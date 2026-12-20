@@ -15117,10 +15117,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Seen in osfact-starts-from-the-slot-it-wrote's landing (#799): the plan reads the slot from the bootloader before start, but nothing from the image itself says which slot booted (e.g. androidboot.slot_suffix in /proc/cmdline).
+: Done 2026-12-20: lab-tools #832 (0b330e7c), released as osfact-v0.45.0 (#833). [install.connection] started_slot: one shell line the started image runs, printing the slot it started from (_a/_b); another slot than {other}, no slot or a failing line ends the run before the root's entry, and the way back is taken; without the key nothing is asked. Proof on the stand-in phone, from the device.toml fixture through pack: an_image_that_started_the_slot_it_was_on_before_is_not_entered_and_the_way_back_is_taken (osfact/tests/install_slot_start.rs), seen failing first; 493 osfact tests passed. Not known yet, a keeper's run says it: what the command line of an image the bootloader started from a slot says (the fixture is a RAM boot's captured /proc/cmdline). For walleye: its device.toml declares no started_slot yet; its osfact pin moves on its coordinator's word.
 
 Opened
 : 2026-12-12

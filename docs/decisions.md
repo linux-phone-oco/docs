@@ -5675,3 +5675,28 @@ Rejected
 
 About
 : osfact-boot-and-pack
+
+
+<a id="2026-12-20-osfact-the-started-image-says-the-slot-it"></a>
+### 2026-12-20-osfact-the-started-image-says-the-slot-it
+
+Brief
+: osfact: the started image says the slot it started from by a declared line ([install.connection] started_slot), checked before the root is entered
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-20
+
+Decision
+: [install.connection] started_slot is one shell line the started image's own shell runs once it answers; it prints the slot the image started from as a suffix (_a or _b), read by the reader Android's suffix has. Another slot than the one written and activated, an answer that names none, or a line that fails ends the run before anything of the root's entry is sent, and the way back is taken. Not declared, nothing is asked and the dry run says the image's slot is not known. The key belongs to a start that hands the device over: refused in a plan without a start, with hand_over = false, and in a RAM plan (pack leaves it out of those).
+
+Why
+: Item osfact-image-proves-its-started-slot (seen in lab-tools #799): the bootloader's slot is read before the start, but nothing from the image said which slot booted, so a bootloader that fell back would have the root on the partition written entered under the old slot's image. How an image says its slot is a device's fact, so it is a declared line, not a name in osfact's source. Proof on the stand-in phone only, from walleye's device.toml fixture through pack: osfact/tests/install_slot_start.rs an_image_that_started_the_slot_it_was_on_before_is_not_entered_and_the_way_back_is_taken, seen failing first.
+
+Rejected
+: Reading /proc/cmdline for androidboot.slot_suffix inside osfact: a device's name for its fact in the shared tool's source. A key of [install.partition_root]: a plan without a root starts a slot too, and the connection is the image's own shell. Accepting a bare a or b: one reader for one form, Android's. Typing the image's answer in the test: the fixture is the captured /proc/cmdline of google-walleye-lab procedures/steps/fixtures/rootfs-boots-run3-read.txt, a RAM boot whose slot the procedure set itself - what a slot-started image's command line says is not known yet.
+
+About
+: osfact-boot-and-pack
