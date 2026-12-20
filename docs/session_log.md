@@ -11022,3 +11022,27 @@ Rejected
 
 About
 : osfact-boot-and-pack
+
+---
+
+
+<a id="2026-12-20-lab-tools-owner-host-main-and-devlab-command"></a>
+### lab-tools owner: host main and devlab command tree refactors landed
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-20
+
+Done
+: Landed b-ot-rttc's two ready branches, each rebased on main and read back: refactor-host-main-is-an-amalgam as lab-tools #827 (with the assets.yml comment it asked for) and refactor-devlab-command-tree-typed-three-times as #830. Behaviour unchanged by their own pins.
+
+Considered
+: The first land of #827 stopped in land-check on a network SSL error fetching a git dependency inside an attended test; run again unchanged, it passed.
+
+Rejected
+: Changing the test for one network failure: seen once.
+
+About
+: our-tools-refactor-to-the-canon
