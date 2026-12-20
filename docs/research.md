@@ -3866,28 +3866,6 @@ About
 : osfact-a-failing-switch-root-says-nothing
 
 
-<a id="orchestration-how-it-stands"></a>
-### orchestration-how-it-stands
-
-Brief
-: Lanes paused 2026-12-14 on a stable state, by the author's word: UFS stage done (runs 35, 38, 39), osfact 0.42.0 pinned in walleye, the run's story in docs/stories. Nothing runs.
-
-Project
-: linux-phone-oco/docs
-
-Date
-: 2026-12-14
-
-Question
-: Where does orchestration's work stand, for a renewed o-lpoco-o--orchestrator--linux-phone-oco--owner to take it up without the old session's context?
-
-Found
-: Role: linux-phone-oco's one lasting owner (o-lpoco-o--orchestrator--linux-phone-oco--owner); reports to c-t-o--coordinator--top--owner (local_12b18c70). Owns docs' base and briefs, rhizoid.graph.toml, lab-tools' queue ranks. Session local_83bfb8b1 ran 2026-12-12..14. Sessions: lc-w-o--lane-coordinator--walleye--owner = local_c69f96be; b-lm-o--builder--lab-machine--owner = local_de72f782 (needed workspace trust to receive messages; reachable again 2026-12-14). PAUSED 2026-12-14 by the author's turn (docs #1359: wrap to a pause on a working stable state, and a story of the run). Stop point reached: lab-tools #811 = osfact 0.42.0 (#812; docs #1360: after set_active osfact says slot-retry-count/unbootable/successful; a start step with hand_over = false starts a slot and sends nothing); walleye's pins by rhizoid: osfact 0.42.0 (gwl #1962), lpoco-bringup 0.60.8 (#1963), lpoco-lab 0.60.8 (#1964). The story: docs #1361, docs/stories/2026-12-14-the-pixel-2-boots-from-its-own-storage.md (decision 2026-12-14-a-run-s-story-lives-in-docs-stories). Walleye: UFS stage go DONE (runs 35, 38, 39; run 39: a failed boot of slot a fell back to Android by the retry count in 205 s, no hand; gwl #1960, #1961); phone on Android slot b; queued for after the pause: walleye-slot-fallback-sets-its-serial, walleye-slot-fallback-takes-the-hand-over-false-plan (gwl #1965). surya: not connected, lane paused (author's turn 2026-12-13). On resume, lab-tools queue: 3 host-quiet-window (lpoco host quiet now --until TIME, from lab-machine #284; until it exists a quiet window goes through b-lm-o: send it start and end times), 4 rust-script-cache-owned (unlanded commit f5fb78dc on lab-tools branch builder/rust-script-cache-owned, worktree ~/.local/share/agent-worktrees/lab-tools/builder/rust-script-cache-owned; one paired land-check failed attended/tests/groups.rs:457, an 18 s bound with the cold build, at load 21 - not yet shown passing; ~/.cache/rust-script 122 GB untouched), 5 osfact-way-back-from-the-image-shell, 6 osfact-image-proves-its-started-slot, 7 manifest-names-an-image-s-root-sum, then 11 host-timers-replace-cron (lab-tools #795 open since 2026-12-09; docs worktree builder/host-timers-pause dirty - ask its owner), 12 suite-put-installs-packages-only / health-device-package, 14 kernel-gate-in-lab-tools / rust-ide-compdb-in-kernel-builds, 19-21 host-system-files-as-a-package, host-user-units-read, host-leftovers. Ways: lab-tools builds by run_scheduled_task lab-tools-builder then message the Launcher its item; a builder waiting on a background land shows idle - check its land process before nudging (problems ready-shows-a-held-row, builder-turn-ends-before-land). Slot rule: lanes alternate, one agent at a time. Pins: rhizoid bump now --only FOLLOWER from a docs worktree, land each rhizoid/bump/* branch from its own worktree (rebase first). Quiet window of 2026-12-13 recorded (docs #1357). Monday 2026-12-14 06:07: update-pins moves bases to tad 0.19.x - docs' and device-template's CI may need fixing then; walleye's tad pin (0.8.0) is tad-update-pins', not rhizoid's.
-
-About
-: agent-folder
-
-
 <a id="lore-2026-12-14-daily"></a>
 ### lore-2026-12-14-daily
 
@@ -5470,3 +5448,47 @@ Found
 
 About
 : our-tools-refactor-to-the-canon
+
+
+<a id="orchestration-how-it-stands"></a>
+### orchestration-how-it-stands
+
+Brief
+: Lanes paused again 2026-12-20 on the author's word, each after a natural finish. lab-tools at rest: osfact 0.46.0, four host/devlab refactors in; walleye on osfact 0.44.0, run 41 done.
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-20
+
+Question
+: Where does orchestration's work stand, for a renewed o-lpoco-o--orchestrator--linux-phone-oco--owner to take it up without the old session's context?
+
+Found
+: Role: linux-phone-oco's one lasting owner (o-lpoco-o--orchestrator--linux-phone-oco--owner); reports to c-t-o--coordinator--top--owner (local_12b18c70). Owns docs' base and briefs, rhizoid.graph.toml, lab-tools' queue ranks. Session local_83bfb8b1. PAUSED 2026-12-20 by the author's turn (finish what is in hand, then pause; earlier the same day: work in parallel where lanes don't collide). Sessions: lab-tools owner b-lt-o--builder--lab-tools--owner = local_a1d01640 (at rest; lab-tools' AGENTS.md: only its owner lands there); refactor owner b-ot-rttc--builder--our-tools--refactor-to-the-canon = local_83a854e7 (the Top's, refactors lab-tools then tad then argenv to the canon; prepares one reviewed branch per refactor, pushed unlanded, filed as a docs row --project lab-tools, landed by b-lt-o; asks orchestration which crates are claimed before each branch); walleye coordinator lc-w-o--lane-coordinator--walleye--owner = local_8317062f (paused, phone on Android slot b, run 41 gwl #2003); lab-machine owner b-lm-o = local_de72f782 (holds quiet windows until host-quiet-window exists; rhizoid-bump.timer held 15:07 UTC for walleye's run, restart asked on walleye's end line). Landed 2026-12-20, lab-tools: rust-script-cache-owned #815; osfact-packs-a-start-left-to-itself #817 (osfact 0.43.0); osfact-way-back-from-the-image-shell #824 (0.44.0); osfact-image-proves-its-started-slot #832 (0.45.0); manifest-names-an-image-s-root-sum #834 (0.46.0, lpoco-manifest 0.66.0, lpoco-* 0.61.6); e2fsprogs second source #825; refactors host timers #819, host lib #822, host main #827, devlab #830. Walleye pins by rhizoid: osfact 0.43.0 #1983, 0.44.0 #1998; lpoco-bringup/lab 0.60.10, 0.61.2 (#1985, #1986, #2000, #2002); the timer did #1987-#1989. Walleye's pin moves only on its coordinator's word (reviewed dry-run texts of the fall-back and step 2 are checked on each bump). On resume: walleye's osfact 0.44.0 -> 0.46.0 on its word; its follow-ups (declare started_slot and root_sha256 in device.toml, move steps_rootfs_sha256 out of tests/host/proven-images.toml). lab-tools queue: 4 kernel-gate-in-lab-tools (waits on rust-ide-one's kernel-checks-in-the-table, open; rust-ide-one builder card task_6952cdc6 proposed, not started - kernel-checks-in-the-table first, then kernel-b4-config-verb, kernel-check-tool, kernel-cocci-named-check), 5 awake-not-a-workaround, 8 host-quiet-window, 9 rust-script-cache-bounded-for-procedures (122 GB ~/.cache/rust-script unbounded), 11 refactor-attended-lib-is-the-whole-runner (branch at 148adb10, ready to land), 12 refactor-bringup-five-jobs-one-crate (not cut, paused), 13 devlab-cli-split-by-command-group, 14 attended-state-owned-by-its-modules. Open in lab-tools, not taken: #836 rhizoid bump lpoco-manifest 0.65.10 (behind 0.66.0), #795 host-timers-pause (open since 2026-12-09). Ways: name each builder by ikb name at its start, set medium effort; the app refuses session starts on a turn another session's message began - propose a card or ask the Top. Pins: rhizoid bump now --fetch --only FOLLOWER from a docs worktree, land each rhizoid/bump/* from its own worktree (rebase first). Signs: ikb backlog --needs build refuses an item with no device, so lab-tools refactor rows borrow --device google-walleye. Not known yet: a phone run of osfact's way back, started_slot and root_sha256.
+
+About
+: agent-folder
+
+
+<a id="lab-tools-how-it-stands"></a>
+### lab-tools-how-it-stands
+
+Brief
+: lab-tools paused 2026-12-20 at rest: main 9dfc753d, osfact 0.46.0, lpoco 0.61.6; nothing of the owner's open; next items named
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-20
+
+Question
+: Where does lab-tools stand at the pause of 2026-12-20, and what does its owner take first on resume?
+
+Found
+: At rest by the author's word (2026-12-20). Landed and released this day, each recorded done with its proof: refactor-host-timer-units-three-copies (#819), refactor-host-lib-is-a-catch-all (#822), refactor-host-main-is-an-amalgam (#827), refactor-devlab-command-tree-typed-three-times (#830) - b-ot-rttc's branches, landed by the owner; osfact-way-back-from-the-image-shell (#824, osfact 0.44.0), osfact-image-proves-its-started-slot (#832, osfact 0.45.0), manifest-names-an-image-s-root-sum (#834, osfact 0.46.0, lpoco-manifest 0.66.0); and a second source for e2fsprogs in the checks (#825). Decisions: 2026-12-20-osfact-the-tool-that-reaches-the-bootloader-may, 2026-12-20-osfact-the-started-image-says-the-slot-it, 2026-12-20-an-image-declares-its-root-s-sum-images-name. No worktree, process or pull request of the owner is left. On resume, in the order orchestration ranks (tad q ready --for builder --show ready): first b-ot-rttc's unlanded branch builder/refactor-attended-lib-is-the-whole-runner (item refactor-attended-lib-is-the-whole-runner; rebase on main, land) and whatever else it filed meanwhile; then host-timers-replace-cron (its old PR #795 builder/host-timers-pause is open since 2026-12-09 and far behind main: read it before building again), health-device-package, osfact-deb-root-with-services-built-and-verified-on-ci. Open and not the owner's: lab-tools PR #836 (rhizoid bump of lpoco-manifest to 0.65.10, behind 0.66.0 - rhizoid's to renew or close). Walleye's lane, on its coordinator's word: declare [install.way_back.to_bootloader] port/receive, [install.connection] started_slot and [images.NAME] root_sha256 in its device.toml and move its osfact pin (0.43.0) to 0.46.0. Not known yet: any phone run of the three osfact paths; what a slot-started image's command line says; whether the ramdisk's busybox nc takes the tool. Seen once, not acted on: osfact/tests/install_live.rs failed two tests under heavy machine load and passed on the rerun; a land-check stopped once on a network SSL error in an attended test.
+
+About
+: osfact-boot-and-pack
