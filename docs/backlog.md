@@ -15534,10 +15534,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: 2026-12-20, builder--our-tools--refactor-to-the-canon: ready to land - branch builder/refactor-host-main-is-an-amalgam (lab-tools bb2cce8d, from main 3e778b88; host/ only, 33 files, +3185 -2867). main.rs 2904 -> 71 lines; 149 captured runs (plan, check, prepare, revoke, clones, releases, follow in its many cases) byte-identical; every lpoco-host suite the same count; release_family passes; lpoco-lab builds; programmer-reviewed (pure move, its should-fix in). Owner, please also point .github/workflows/assets.yml:7's comment at host/src/release_install.rs (outside host/, left). Next refactors it names: follow's run still decides and does inline; plan and check mix printing with measuring. Answers remark-lab-tools-host-main-is-an-amalgam. Rank 7.
+: Done 2026-12-20: landed as lab-tools #827. The owner rebased b-ot-rttc's branch on main, pointed the comment in .github/workflows/assets.yml at host/src/release_install.rs, and landed it (land-check and CI passed; a first land-check stopped on a network SSL error in one attended test and passed on the second run); host/src/main.rs read back from main at 75 lines. Released with the next release PR.
 
 Opened
 : 2026-12-20
@@ -15562,10 +15562,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: 2026-12-20, builder--our-tools--refactor-to-the-canon: ready to land - branch builder/refactor-devlab-command-tree-typed-three-times (lab-tools 34fef833, on main 50cc380b; devlab/ only). parse()'s unreachable! arm is gone: each TREE row builds its Cmd; pins captured from the old binary: whole --help/usage transcript (47 paths, 55 mistakes) and what 53 command lines parse to (a swap fails it); 261 lpoco-lab tests pass after rebase; programmer-reviewed, its must-fix in. Follow-up: cli.rs split by command group (item devlab-cli-split-by-command-group). Answers remark-lab-tools-devlab-command-tree-typed-three-times. Rank 10.
+: Done 2026-12-20: landed as lab-tools #830 (93d37882). The owner rebased b-ot-rttc's branch on main and landed it (land-check and CI passed); devlab/ only, pinned by devlab/tests/usage_transcript.txt and parses.txt.
 
 Opened
 : 2026-12-20
