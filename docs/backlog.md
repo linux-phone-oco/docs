@@ -15089,10 +15089,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Left by osfact-starts-from-the-slot-it-wrote (lab-tools #799, docs #1333): the way back sends [install.way_back.to_bootloader]'s tool over the root's ssh, so a partition not named, a failed mount or an sshd that never answers end in the hand step (nothing restarted). Wanted: the same tool reached through the image's own connection before switch-root. Rank after walleye's first step-2 run shows whether that path is hit.
+: Done 2026-12-20: lab-tools #824 (91718975), released as osfact-v0.44.0 (#826; breaking only as a Rust API: ToBootloader gained two public fields, the plan and device.toml read as before). [install.way_back.to_bootloader] may declare port and receive; the tool then goes through the started image's own shell where the root has not taken over, and second after the root's ssh once it has. Proof on the stand-in phone, from the device.toml fixture through pack: a_mount_the_image_refuses_ends_in_the_bootloader_by_the_tool_sent_through_the_images_shell (osfact/tests/install_slot_start.rs), seen failing first; 484 osfact tests pass. Not known yet, a keeper's run says it: that the ramdisk's busybox nc takes the tool as declared, and a phone's run of this path. For walleye: its device.toml declares no receiver yet (port, receive on the table) and its osfact pin moves on its coordinator's word.
 
 Opened
 : 2026-12-12
@@ -15570,6 +15570,15 @@ Note
 Opened
 : 2026-12-20
 
+Needs
+: build
+
+Device
+: google-walleye
+
+Rank
+: 10
+
 About
 : our-tools-refactor-to-the-canon
 
@@ -15588,6 +15597,15 @@ Note
 
 Opened
 : 2026-12-20
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Rank
+: 13
 
 About
 : our-tools-refactor-to-the-canon

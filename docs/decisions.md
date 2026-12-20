@@ -5650,3 +5650,28 @@ Rejected
 
 About
 : osfact-boot-and-pack
+
+
+<a id="2026-12-20-osfact-the-tool-that-reaches-the-bootloader-may"></a>
+### 2026-12-20-osfact-the-tool-that-reaches-the-bootloader-may
+
+Brief
+: osfact: the tool that reaches the bootloader may declare a receiver (port, receive) and then goes through the started image's own shell, as a push does
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-20
+
+Decision
+: [install.way_back.to_bootloader] gains port and receive, both or neither, in the form an [install.root] push declares them. Where the root has not taken over the tool is sent through the image's own shell: receiver started, file sent to its port, sha256 read back and held to the declared one, chmod, the command run, the bootloader waited for, the slot set back. After a handover the root's ssh is tried first and the image's shell second, only where the first ended before the command ran; an error then names both. With a receiver the table needs no [install.partition_root]. Without one the behaviour is as before: the hand step.
+
+Why
+: Decision 2026-12-12-a-start-is-a-declared-step-and-the-way-back-reaches-the-bootloader-first left this as a gap needing a declared receiver and port; orchestration ranked the item (osfact-way-back-from-the-image-shell, rank 5). A partition not named or a mount that fails ended in the hand step with a phone on the slot just written. The push's receiver steps already existed (install.rs push) and are lifted into one install::Receiver both use. Proof on the stand-in phone only, from walleye's device.toml fixture through pack: osfact/tests/install_slot_start.rs a_mount_the_image_refuses_ends_in_the_bootloader_by_the_tool_sent_through_the_images_shell, seen failing first.
+
+Rejected
+: The tool sent as text over the telnet shell (printf or base64 lines): a second way to put a file on a device beside the push's, slow, and one command at a time with an end mark. A table of its own for the receiver ([install.way_back.receiver]): port and receive are part of the one fact of the tool, as file, sha256, to and command are. A wait key for the send: the tool is small, the fixed 60 s of the ssh way is kept. Sending the tool again after its command ran and the bootloader did not answer: the device may be on its way down.
+
+About
+: osfact-boot-and-pack
