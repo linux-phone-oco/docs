@@ -436,3 +436,98 @@ By
 
 Kind
 : unclear
+
+
+<a id="e2fsprogs-source-rule-is-shell-logic"></a>
+### e2fsprogs-source-rule-is-shell-logic
+
+Project
+: linux-phone-oco/lab-tools
+
+What
+: Drift round 2026-12-21: lab-tools #825 put the e2fsprogs fetch as a shell loop in a recipe (Makefile:161-166: for each source, curl, sha256sum -c, its own error path), and its proof lpoco/tests/e2fsprogs_sources.rs:104-121 reads E2FSPROGS_URLS out of the Makefile text by strip_prefix and split. Practice 21: a kept check with a loop over data is not one-off glue, and no tool models the Makefile. Research row remark-lab-tools-make-runs-a-toolchain names the class. Proposed: the sources declared in Rust or TOML and fetched by lpoco host's archive route; the test asks that.
+
+Seen
+: 2026-12-21
+
+By
+: patrol
+
+Kind
+: lacking
+
+
+<a id="osfact-sha256-word-stated-twice"></a>
+### osfact-sha256-word-stated-twice
+
+Project
+: linux-phone-oco/lab-tools
+
+What
+: Drift round 2026-12-21: lab-tools #834 added the type Sha256Word (osfact/src/declaration.rs:330-345, 64 lowercase hex digits) while slot::sha256_word (osfact/src/slot.rs:451-458) states the same rule and is still called (slot_start.rs:223, slot.rs:402); manifest/src/images.rs keeps sha256 as Option<String> beside the typed root_sha256. One fact held in two places, against the PR's own 'one type'. Proposed: sha256_word becomes Sha256Word::new and the other sums take the type.
+
+Seen
+: 2026-12-21
+
+By
+: patrol
+
+Kind
+: overlapping
+
+
+<a id="osfact-pack-leaves-a-stale-plan-file"></a>
+### osfact-pack-leaves-a-stale-plan-file
+
+Project
+: linux-phone-oco/lab-tools
+
+What
+: Drift round 2026-12-21: lab-tools #817 makes pack write install-steps-left-to-itself.toml (osfact/src/pack.rs:362-381) and nothing ends it: a later pack into the same OUT that no longer declares also_left_to_itself leaves the old plan (know-the-thing: an end). The owner's log 2026-12-20-osfact-packs-a-start-left-to-itself rejects the removal as one change for both plan files, and no backlog item for that change was found. Proposed: an item - pack removes the plans it does not make.
+
+Seen
+: 2026-12-21
+
+By
+: patrol
+
+Kind
+: lacking
+
+
+<a id="lab-tools-landings-not-signed-as-the-owner"></a>
+### lab-tools-landings-not-signed-as-the-owner
+
+Project
+: linux-phone-oco/lab-tools
+
+What
+: Drift round 2026-12-21: who-lands over the day counts 0 of 23 landings for the owner AGENTS.md:3 names (b-lt-o--builder--lab-tools--owner): 10 are signed lab-tools-builder.ed825c (the owner's own work by the docs logs 'lab-tools owner: ...'), 7 lpoco-host-releases (the release job, host/src/releases.rs:19), 3 carry Landed-by: unknown (rhizoid's deps bumps #820 #828 #837), and 3 are b-lt-rsco--builder--lab-tools--rust-script-cache-owned: #815 its own purpose, but also #817 (another item) and release #818, where AGENTS.md:3 says another session does not land here itself. So the count cannot tell the owner from another role (practice 31). Proposed: the owner signs as its title, AGENTS.md names the release job and rhizoid's bumps, and says whether a stacked builder lands.
+
+Seen
+: 2026-12-21
+
+By
+: patrol
+
+Kind
+: unclear
+
+
+<a id="device-less-builds-ride-walleyes-lane"></a>
+### device-less-builds-ride-walleyes-lane
+
+Project
+: linux-phone-oco/docs
+
+What
+: Drift round 2026-12-21: the owner's rank landings docs #1376 #1380 #1383 #1385 #1389 gave device-less lab-tools refactors (host, devlab, attended; data/backlog.json rows refactor-*) device google-walleye with needs build, after the filing builder wrote at #1375 'Not marked --needs build: the record refuses build without a device, and this has none'; tables.toml:72-74 reads device as the lane whose launcher takes the item. In #1372 kernel-gate-in-lab-tools lost needs build in a landing whose message names only its rank. Builder notes also carry typed ranks ('Rank 5 in orchestration's queue' ... 'Rank 11', #1375 #1378 #1382 #1384 #1387; still in refactor-attended-lib-is-the-whole-runner) and our-tools-refactor-to-the-canon's note (#1393) says host-main and the devlab tree wait on the owner after #1388 marked both done. Practices 26 and 28. Proposed: a build queue that needs no device lane, or a decision that lab-tools builds ride walleye's; notes name no rank and are written from tad q next.
+
+Seen
+: 2026-12-21
+
+By
+: patrol
+
+Kind
+: unclear

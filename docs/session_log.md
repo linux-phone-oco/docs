@@ -11094,3 +11094,24 @@ Rejected
 
 About
 : osfact-boot-and-pack
+
+---
+
+
+<a id="2026-12-21-drift-round"></a>
+### Daily drift round 2026-12-21
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-21
+
+Done
+: Daily drift round (ideal-agent 0.3.124, decision 2026-12-02-drift-round-is-a-patrol-round), the 24 hours to 2026-12-21, read-only from worktrees at origin/main. Rows - place: landings / new .sh with logic / new .py / landings not signed as the owner AGENTS.md names (who-lands) / instruction lines flagged. docs: 29 / 0 of 0 / 0 / 17 (8 builder--our-tools, 6 lab-tools-builder, 1 walleye's coordinator, 1 b-lt-rsco, 1 this patrol) / not run, no brief, AGENTS.md or skill changed (data and rendered pages only). lab-tools: 23 / 0 of 0 / 0 / 20 signed plus 3 unknown (10 lab-tools-builder, 7 lpoco-host-releases, 3 b-lt-rsco, 3 rhizoid bumps unsigned; 0 as the owner's title) / not run. device-template: 0 / 0 / 0 / 0 / not run. surya-lab: 0 / 0 / 0 / 0 / not run. google-walleye-lab: 43 / 0 of 0 / 0 / 32 signed plus 11 unknown (12 the coordinator under its new title, 9 builder, 6 orchestrator, 3 research, 2 keeper; the owner line names the old title) / not run. ideal-agent: 0 / 0 / 0 / 0 / not run. Read by three read-only researcher subagents, one per place that landed, strongest lines spot-checked by the round. Drift found and filed once each: in docs' base, problems e2fsprogs-source-rule-is-shell-logic, osfact-sha256-word-stated-twice, osfact-pack-leaves-a-stale-plan-file, lab-tools-landings-not-signed-as-the-owner (lab-tools) and device-less-builds-ride-walleyes-lane (docs); on walleye's backlog, walleye-slot-fallback-asks-osfact-not-its-text, walleye-charger-defconfig-upstream-item-waits-stale, walleye-version-words-in-the-tools-list, walleye-modem-daemons-listed-once, walleye-pack-twice-and-compare-is-a-tool, walleye-agents-owner-line-names-the-old-title. Sent with counts and lines to the top coordinator; no ideal-agent builder session was live, so the top relays what is ideal-agent's: who-lands cannot tell an owner from another role while sessions sign with launcher names or older titles and rhizoid's bumps sign nothing, and the count of new .sh misses a script kept as .txt. Not read, not known yet: lab-tools' host and devlab refactor bodies (#819 #822 #827 #830, moved code), walleye's walleye-modem-logs-whole sources and the rest of walleye-version-words, the 68 remark research rows, the rendered pages against the data.
+
+Considered
+: Filing each smaller line (tests under the host-wide temp dir with a process id, lab-tools #815 #832 #834; release_family.rs reading FAMILY from source text, older than the day; two turns with round moments 09:00:00 and 09:50:00; a sed -i slip a log names itself; walleye's tqftpserv check that skips on the new image, already item walleye-modem-tqftpserv-clean-reads-the-new-words). Overlay-check and route-check over the briefs.
+
+Rejected
+: Filing the smaller lines: each is either recorded by its owner already, older than the day, or not measured enough to call a sign; they go in the report only. The two checks: no instruction changed in the day, and the card runs them on what the day changed.
