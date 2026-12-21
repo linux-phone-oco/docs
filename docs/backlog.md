@@ -15677,7 +15677,7 @@ Status
 : in-progress
 
 Note
-: Research osctrl-upstream-packaging-2026-12-21. The author's reply to javuto is drafted (notes folder, osctrl-1294-reply-2-draft.md); he posts it. Next: javuto's release ping, then the archive of grenudi/osctrl-arch with the move steps.
+: Reply draft 3 (osctrl-1294-reply-3-draft.md, notes folder) says every verdict as our own view, on the author's turn of 2026-12-21 13:58; he posts it. Next: javuto's release ping, then the archive of grenudi/osctrl-arch with the move steps.
 
 Opened
 : 2026-12-21

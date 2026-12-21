@@ -307,3 +307,105 @@ Text
 
 About
 : osctrl-upstream-packaging
+
+
+<a id="2026-12-21-135844"></a>
+### 2026-12-21-135844
+
+At
+: 2026-12-21T13:58:44+01:00
+
+By
+: author
+
+Text
+: on the draft . "pre_remove: your reading is right" - " looks right to me" . we never claim anything global, like "thats how it is in the world. thats what the world is" and so on, we only have our small perspective and we are always open and prominent that this is only a perspective
+
+About
+: osctrl-upstream-packaging
+
+After
+: 2026-12-21-132353
+
+
+<a id="2026-12-21-140201"></a>
+### 2026-12-21-140201
+
+At
+: 2026-12-21T14:02:01+01:00
+
+By
+: author
+
+Text
+: also a collapsable note on how it was done, would be appropriate as we did before, enchanced that, im not an expert in any of these fields and dont claim to be
+
+About
+: osctrl-upstream-packaging
+
+After
+: 2026-12-21-135844
+
+
+<a id="2026-12-21-140325"></a>
+### 2026-12-21-140325
+
+At
+: 2026-12-21T14:03:25+01:00
+
+By
+: author
+
+Text
+: the parts where we refference some knowledge can be made into actual references to where did we got that picture, instead of just wordings "looks right to me. As far as I know, pacman "
+
+About
+: osctrl-upstream-packaging
+
+After
+: 2026-12-21-140201
+
+
+<a id="2026-12-21-141652"></a>
+### 2026-12-21-141652
+
+At
+: 2026-12-21T14:16:52+01:00
+
+By
+: author
+
+Text
+: "What worked for me was copying the old key and certificate ..." does that part makes sense regardless of our arch package ? i mean, no one is using our arch package instead of us, if this talks only about scenario of moving from our package to his this can be dropped, if its universal and talks about any previous installment of osctrl and how it can move to a proper packaged installment than it fits. which is it, do i get it right, what am i missing ?
+
+About
+: osctrl-upstream-packaging
+
+After
+: 2026-12-21-140325
+
+
+<a id="2026-12-22-002720"></a>
+### 2026-12-22-002720
+
+At
+: 2026-12-22T00:27:20+01:00
+
+By
+: author
+
+Text
+: "* `osctrl-initdb.service`: compared with osctrl-arch's [unit](...), [yours](...) is the same step with two extra conditions, so it looks tighter than mine. In my test it made the cluster with C.UTF-8, UTF8 and data checksums.
+* `post_install`/`post_upgrade`" can we make mentions of files like these into links onto real code exerpts of his own pr on github or something ?
+
+"* a `tmpfiles.d` file with `d /opt/osctrl/config 0750 root osctrl`, and a `z` `… 0640 root osctrl` line per config;
+* a `sysusers.d` file for the user."
+
+and parts like this being real collapseble code exerpts, if these files arent too big we can depict them in full in collapsed element.
+and think of the rest of the message in that way. how also we can make it visually more readable, less dense without losing detail
+
+About
+: osctrl-upstream-packaging
+
+After
+: 2026-12-21-141652
