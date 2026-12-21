@@ -409,3 +409,27 @@ About
 
 After
 : 2026-12-21-141652
+
+
+<a id="2026-12-22-003528"></a>
+### 2026-12-22-003528
+
+At
+: 2026-12-22T00:35:28+01:00
+
+By
+: author
+
+Text
+: [quoting the note's bullets: what was tested (run 50747090712 at 79dde56 against 724caf1), how (four container runs), the public script and logs, "the sources are linked where each point uses them"]
+
+this doesnt belong in how it was done. this "how it was done" is aimed to be more general, and these are too project specific .
+", building on what I learned packaging osctrl for Arch in grenudi/osctrl-arch." in that sense this part can also be replaced with something like: . for each subject, programming language, software, package, concept, i make a small-to extended research before acting with llms, then design/tests based on the research, then action based on the research->design/tests. i say that so its perfectly clear that im not an expert, that level of detail that comes from my works comes from such approach and not from me knowing a lot of things, and the approach isnt perfect, it still not better that hands on experience. Giving all that, thank you for communicating with me.
+
+what do you think ?
+
+About
+: osctrl-upstream-packaging
+
+After
+: 2026-12-22-002720
