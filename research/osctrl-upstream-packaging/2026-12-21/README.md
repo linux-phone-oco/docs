@@ -130,3 +130,14 @@ Two container quirks, neither of them his:
 > 5. `sudo systemctl enable --now osctrl.target`. Your admin user is kept in the database; log in to the web UI again.
 >
 > Step 4 matters: without it osctrl makes a new certificate, and enrollment for your other nodes breaks.
+
+## Added 2026-12-21: the certificate catch is not only ours
+
+Asked by the author: does the certificate catch matter for anyone but osctrl-arch users? osctrl's own sources say yes.
+- `deploy/provision.sh` keeps the key and certificate in `/etc/nginx/certs` and stores `/etc/nginx/certs/osctrl.crt` in the environment ([provision.sh#L705-L722](https://github.com/jmpsec/osctrl/blob/724caf1b3aaa911e3db76ff5edc4e3542cda5367/deploy/provision.sh#L705-L722)).
+- The dev Docker setup mounts its own certificate from `deploy/docker/conf/tls`.
+- The `osctrl` package, which holds `make-keys`, `osctrl-env` and `osctrl.target`, is built for deb and archlinux only ([.goreleaser.yml#L441-L448](https://github.com/jmpsec/osctrl/blob/724caf1b3aaa911e3db76ff5edc4e3542cda5367/.goreleaser.yml#L441-L448)).
+
+So anyone who turns on that package's `osctrl.target` over a database whose environment was made another way, without its key at `/opt/osctrl/config/osctrl.key`, gets a served certificate that differs from the stored one. A DEB upgrade isn't affected, since its key is already there.
+
+Tested without our package ([`test-in-container-provision-like.sh`](test-in-container-provision-like.sh), [log](test-provision-like-environment.log)): his packages; the database made by the initdb, db and migrate units only; environment `local` added with its own certificate in `/etc/nginx/certs`, as `provision.sh` does it; then `osctrl.target`. `osctrl-env` was skipped, and the stored and served certificates differed.
