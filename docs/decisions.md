@@ -5725,3 +5725,59 @@ Rejected
 
 About
 : osfact-boot-and-pack
+
+
+<a id="2026-12-21-answer-javuto-with-a-reply-and-an-offer"></a>
+### 2026-12-21-answer-javuto-with-a-reply-and-an-offer
+
+Brief
+: Answer javuto with one point-by-point reply, the .sig answer and the certificate catch, offering PRs (sysusers/tmpfiles on Arch, local-only hardening) rather than sending them
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-21
+
+Decision
+: The author's reply on #1294 answers each question, explains the .sig as pacman's design, reports the tested move with its certificate catch and fix, and offers two small PRs: sysusers.d and tmpfiles.d for Arch, and the local-only hardening in the osctrl package's drop-in. No PR is sent unless javuto asks. The draft is osctrl-1294-reply-2-draft.md in the notes folder; the author posts it.
+
+Why
+: Research osctrl-upstream-packaging-2026-12-21: #1319 works and is javuto's own design choice (nfpm over a PKGBUILD); the certificate catch should reach him before his first release; an unasked PR would land in the middle of his packaging work.
+
+Rejected
+: Reply plus PRs now: his review time for changes he didn't ask for, across three formats' CI. Nothing until his release ping: the certificate catch would reach users first.
+
+About
+: osctrl-upstream-packaging
+
+Research
+: osctrl-upstream-packaging-2026-12-21
+
+
+<a id="2026-12-21-osctrl-arch-is-archived-after-the-next-release-with-move-steps"></a>
+### 2026-12-21-osctrl-arch-is-archived-after-the-next-release-with-move-steps
+
+Brief
+: grenudi/osctrl-arch is archived when javuto's next release reaches packages.osctrl.net/arch, its README pointing there with tested move steps that keep the certificate
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-21
+
+Decision
+: grenudi/osctrl-arch stays as it is until javuto's ping that a release is in packages.osctrl.net/arch. Then its README says archived, points to his repository and gives the five tested move steps (off, remove ours and its repository section, add his and install osctrl osquery, copy /etc/osctrl/tls/osctrl.key and osctrl.crt into /opt/osctrl/config, turn on), and the repository is archived. Its signed repository at grenudi.github.io/osctrl-arch stays served, read-only, so existing installs still resolve until they move.
+
+Why
+: Research osctrl-upstream-packaging-2026-12-21: his packages pass a fresh install and the move; his repository has no database before the next release; without copying the certificate, other nodes' enrollment breaks.
+
+Rejected
+: Archiving now: nowhere to point users. Keeping osctrl-arch maintained beside his: two Arch packages of one program, and ours newer by pkgrel would shadow his for anyone with both repositories.
+
+About
+: osctrl-upstream-packaging
+
+Research
+: osctrl-upstream-packaging-2026-12-21
