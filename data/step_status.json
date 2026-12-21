@@ -47,7 +47,7 @@
 {"device_id":"google-walleye","step_id":"earpiece-plays","status":"open","proof":null,"run":null,"topic":null,"proven_on":null,"notes":null,"updated":"2026-11-18"}
 {"device_id":"google-walleye","step_id":"headset-jack","status":"open","proof":null,"run":null,"topic":null,"proven_on":null,"notes":null,"updated":"2026-11-18"}
 {"device_id":"google-walleye","step_id":"modem-file-services","status":"open","proof":null,"run":null,"topic":null,"proven_on":null,"notes":null,"updated":"2026-11-18"}
-{"device_id":"google-walleye","step_id":"modem-seen","status":"open","proof":null,"run":null,"topic":null,"proven_on":null,"notes":null,"updated":"2026-11-18"}
+{"device_id":"google-walleye","step_id":"modem-seen","status":"failing","proof":"modem-qrtr-services","run":"modem-whole-logs-run","topic":null,"proven_on":"modem image cf372406 (kernel int/walleye/ufs-off-modem-part/v7.3/1)","notes":"run modem-boot-20261220-160641: DOG_HB 16 s after each up (40.3 s, 57.7 s) with tqftpserv eb4b9a0 and diag-router; the mcfg.tmp write loop is gone; service 2, NAS, WDS, voice absent; mmcli lists no modem","updated":"2026-12-20"}
 {"device_id":"google-walleye","step_id":"sim-ready","status":"open","proof":null,"run":null,"topic":null,"proven_on":null,"notes":null,"updated":"2026-11-18"}
 {"device_id":"google-walleye","step_id":"modem-registered","status":"open","proof":null,"run":null,"topic":null,"proven_on":null,"notes":null,"updated":"2026-11-18"}
 {"device_id":"google-walleye","step_id":"sms-both-ways","status":"open","proof":null,"run":null,"topic":null,"proven_on":null,"notes":null,"updated":"2026-11-18"}
@@ -227,6 +227,6 @@
 {"device_id":"xiaomi-surya","step_id":"days-without-reboot","status":"unknown","proof":null,"run":null,"topic":null,"proven_on":null,"notes":"no suite result for its proof in this base's runs; nobody checked","updated":"2026-11-18"}
 {"device_id":"xiaomi-surya","step_id":"photo-taken","status":"unknown","proof":null,"run":null,"topic":null,"proven_on":null,"notes":"no suite result for its proof in this base's runs; nobody checked","updated":"2026-11-18"}
 {"device_id":"xiaomi-surya","step_id":"standby-current","status":"unknown","proof":null,"run":null,"topic":null,"proven_on":null,"notes":"no suite result for its proof in this base's runs; nobody checked","updated":"2026-11-18"}
-{"device_id":"xiaomi-surya","step_id":"test-layer-boots","status":"unknown","proof":null,"run":null,"topic":null,"proven_on":null,"notes":"Not known yet: linux-phone-oco/surya-lab does not claim this step.","updated":"2026-12-20"}
-{"device_id":"xiaomi-surya","step_id":"display-any-order","status":"unknown","proof":null,"run":null,"topic":null,"proven_on":null,"notes":"Not known yet: linux-phone-oco/surya-lab does not claim this step.","updated":"2026-12-20"}
-{"device_id":"xiaomi-surya","step_id":"storage-full-speed","status":"unknown","proof":null,"run":null,"topic":null,"proven_on":null,"notes":"Not known yet: linux-phone-oco/surya-lab does not claim this step.","updated":"2026-12-20"}
+{"device_id":"xiaomi-surya","step_id":"test-layer-boots","status":"unknown","proof":null,"run":null,"topic":null,"proven_on":null,"notes":"Not known yet: linux-phone-oco/surya-lab does not claim this step.","updated":"2026-12-21"}
+{"device_id":"xiaomi-surya","step_id":"display-any-order","status":"unknown","proof":null,"run":null,"topic":null,"proven_on":null,"notes":"Not known yet: linux-phone-oco/surya-lab does not claim this step.","updated":"2026-12-21"}
+{"device_id":"xiaomi-surya","step_id":"storage-full-speed","status":"unknown","proof":null,"run":null,"topic":null,"proven_on":null,"notes":"Not known yet: linux-phone-oco/surya-lab does not claim this step.","updated":"2026-12-21"}
