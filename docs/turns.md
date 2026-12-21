@@ -291,3 +291,19 @@ Text
 
 About
 : agent-folder
+
+
+<a id="2026-12-21-132353"></a>
+### 2026-12-21-132353
+
+At
+: 2026-12-21T13:23:53+01:00
+
+By
+: author
+
+Text
+: yes. lets ask lighthouse or other agent with this context to analyze each point , and compose a research where each point is analyzed like the author of osctrl asks, and the research researches (reuses previous research for arch if it was written somewhere) the best proper way for each distro family that are concern here , and compares how it was properly done for arch package without sideffect-scripts that touch/init system outside packaging/distro ways, and if there something similar going on with the osctrl or its already done the best way possible, the proper distro way. and the research goes to possible courses of actions, where we might propose some pr's if needed, or just form some replies and test if his arch package can be already used like from [grenudi] repo meaning we can archive it. and so on. what i may have forgot ? do you get the direction ?
+
+About
+: osctrl-upstream-packaging

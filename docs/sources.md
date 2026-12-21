@@ -10407,3 +10407,117 @@ Year
 
 Takes
 : read 2026-12-12: 5.23.1-2, x86_64 only, flagged out of date since 2026-10-21, last updated 2026-11-10; Debian's archive has no osquery source package (sources.debian.org 404) and Arch Linux ARM has none for aarch64
+
+
+<a id="osctrl-pr-1319"></a>
+### jmpsec/osctrl PR 1319: Build and publish Arch Linux packages with each release
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/jmpsec/osctrl/pull/1319
+
+Author
+: javuto
+
+Year
+: 2026
+
+Takes
+: read 2026-12-21 at merge 724caf1: nfpm archlinux packages from the DEB/RPM binaries and units under /opt/osctrl, useradd in pre_install, chgrp in post_install/post_upgrade, osctrl-initdb.service from osctrl-arch, a signed repository at packages.osctrl.net/arch with detached .sig per package
+
+
+<a id="osctrl-1294-javuto-2026-12-20"></a>
+### javuto on jmpsec/osctrl#1294, 2026-12-20 10:24 UTC: Arch packaging in #1319, questions
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/jmpsec/osctrl/issues/1294#issuecomment-7884960892
+
+Author
+: javuto
+
+Year
+: 2026
+
+Takes
+: read 2026-12-21: asks an Arch user's look at #1319, second eyes on initdb, chgrp, pre_remove, dependencies; asks why pacman fetches each .sig; will ping after the next release so osctrl-arch can be archived
+
+
+<a id="pacman-news"></a>
+### pacman NEWS
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://gitlab.archlinux.org/pacman/pacman/-/blob/master/NEWS
+
+Author
+: pacman developers
+
+Year
+: 2026
+
+Takes
+: read 2026-12-21: 6.0.0 package signatures are always retrieved even if embedded in the repo database (FS#33992); 6.0.1 fixed signature downloads after redirects (FS#71148, FS#71274); 6.1.0 repo-add no longer includes package signatures, --include-sigs restores it; 7.1.0 default SigLevel Required
+
+
+<a id="arch-package-guidelines"></a>
+### ArchWiki: Arch package guidelines
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://wiki.archlinux.org/title/Arch_package_guidelines
+
+Author
+: ArchWiki
+
+Year
+: 2026
+
+Takes
+: read 2026-12-21: configuration files in /etc (/etc/pkg); /opt/pkg for large self-contained packages; .install files for important messages; optdepends printed by pacman
+
+
+<a id="fedora-packaging-guidelines"></a>
+### Fedora Packaging Guidelines: /opt, users and groups, default services
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://docs.fedoraproject.org/en-US/packaging-guidelines/
+
+Author
+: Fedora Project
+
+Year
+: 2026
+
+Takes
+: read 2026-12-21: /opt, /etc/opt and /var/opt are reserved for vendors (FHS); a package needing a system user shall install a sysusers.d/<package>.conf; only services needing no configuration may be enabled by default (DefaultServices)
+
+
+<a id="debian-policy-opersys"></a>
+### Debian Policy, chapter 9: the operating system (UID and GID classes)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://www.debian.org/doc/debian-policy/ch-opersys.html
+
+Author
+: Debian Policy editors
+
+Year
+: 2026
+
+Takes
+: read 2026-12-21: packages needing a dynamically allocated system user or group should use adduser --system (maintainer scripts)

@@ -11115,3 +11115,27 @@ Considered
 
 Rejected
 : Filing the smaller lines: each is either recorded by its owner already, older than the day, or not measured enough to call a sign; they go in the report only. The two checks: no instruction changed in the day, and the card runs them on what the day changed.
+
+---
+
+
+<a id="2026-12-21-osctrl-upstream-packaging"></a>
+### osctrl's own Arch packages checked; reply drafted
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-21
+
+Done
+: Research lead (Lighthouse), on the author's turn of 2026-12-21 13:23 (from the brief's file time). Read #1319 at 724caf1 and javuto's comment of 2026-12-20; inspected his built packages (.PKGINFO, .INSTALL); tested a fresh install, the move from osctrl-arch, and the move keeping the certificate in archlinux systemd containers; read Arch, Debian and Fedora policy and pacman's NEWS. Recorded research osctrl-upstream-packaging-2026-12-21 with its page and test material, 6 sources, two decisions, item osctrl-upstream-packaging; drafted the reply in the notes folder. Nothing posted, no PR opened.
+
+Considered
+: A reply plus PRs now; nothing until the release ping; archiving now.
+
+Rejected
+: In the decisions.
+
+About
+: osctrl-upstream-packaging

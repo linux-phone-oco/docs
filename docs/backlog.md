@@ -15665,3 +15665,22 @@ Note
 
 Opened
 : 2026-12-20
+
+
+<a id="osctrl-upstream-packaging"></a>
+### osctrl's own Arch packages (jmpsec/osctrl#1319) checked against the distribution's way; osctrl-arch archived once a release reaches packages.osctrl.net/arch
+
+Project
+: linux-phone-oco/docs
+
+Status
+: in-progress
+
+Note
+: Research osctrl-upstream-packaging-2026-12-21. The author's reply to javuto is drafted (notes folder, osctrl-1294-reply-2-draft.md); he posts it. Next: javuto's release ping, then the archive of grenudi/osctrl-arch with the move steps.
+
+Opened
+: 2026-12-21
+
+About
+: packages-set-up-the-distribution-way
