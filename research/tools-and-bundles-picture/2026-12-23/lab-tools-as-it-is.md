@@ -26,9 +26,9 @@ the rest) are not drawn yet. Read from `cargo metadata`, a text search of the so
 | lpoco-manifest | `device.toml` declared once: its types and schema | **osfact** | - |
 | lpoco-layer | a device layer packed as distribution packages | manifest, **osfact** | tar |
 | lpoco-bringup | boot images made, read and checked against the manifest | manifest, **osfact** | git, id, nix-store |
-| lpoco-lab | reach a phone, try a kernel, test | manifest, host, tone, **osfact**, **ideal-agent** (git, pinned) | adb, fastboot, git, gh, land, tad, systemctl and others |
+| lpoco-lab | reach a phone, try a kernel, test | manifest, host, tone, **osfact**, **ideal-agent** (git, pinned) | **lpoco-bringup** (from its MCP server), adb, fastboot, git, gh, land, tad, systemctl and others |
 | lpoco-host | the lab machine prepared from declarations | manifest | git, gh, land, systemctl, sh |
-| lpoco-attended | an attended procedure as named steps | manifest | sh, curl, ps, pgrep, pkill, kill |
+| lpoco-attended | an attended procedure as named steps | manifest | **devlab**, **lpoco-bringup**, sh, curl, ps, pgrep, pkill, kill |
 | lpoco-health | the suite the phone runs on itself | tone | systemctl, dmesg, logger, hciconfig, sh |
 | lpoco-tone | a test tone made and found | none | - |
 | lpoco-ffs-acm | helpers that run on the phone | none | - |
@@ -70,7 +70,10 @@ The rule to test: a bundle may depend on a tool, a tool never on a bundle, and t
 3. **lab depends on ideal-agent,** for its shell reading in `devlab/src/guard.rs`. If ideal-agent is a bundle, this is a tool that
    depends on one.
 4. **One version for eight tools** makes a release of one a release of all: the bundle's bond laid on the tools.
-5. **Already as the rule wants:** tone, ffs-acm, osfact and the front door need no crate of ours. osfact depends on no lpoco crate;
+5. **Two tools start other tools by name:** attended runs devlab and lpoco-bringup (`attended/src/lib.rs`), and lab's MCP server runs
+   lpoco-bringup (`devlab/src/mcp.rs`). No code is shared, but neither works alone. Added after the first version, which
+   searched only for names written at the call.
+6. **Already as the rule wants:** tone, ffs-acm, osfact and the front door need no crate of ours. osfact depends on no lpoco crate;
    its other side, what it does to devices, is its own redesign's question.
 
 ## Not known yet
