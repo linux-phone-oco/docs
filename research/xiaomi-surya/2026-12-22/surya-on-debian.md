@@ -15,6 +15,8 @@ In short:
   newer versions are in Debian's testing release and ask for nothing stable lacks.
 - **No new boot format is needed.** The phone already starts an Android boot image of the kind osfact packs for walleye.
   So the two unproven things the plan had to keep apart become one unproven thing and one small check.
+- **Half the steps can be done now:** the way back, the kernel topics, the packages and files, the sound checks. The rest waits
+  for osfact's new shape, on purpose.
 
 ## The sort: the kernel
 
@@ -146,33 +148,61 @@ The estimate said osfact needs a new disk-image format. It does not:
 So surya can take walleye's road: a small image is started from memory, answers on USB, receives the root and enters
 it. The disk-image format stays filed as the fallback, for the case that our phone refuses Linux this way.
 
-What osfact lacks instead is small: it writes only to "the other slot", and surya has no slots. That is needed for
-the installation, not for the first boot.
+Writing the finished images to the phone is a concern of its own, not of the tool that makes them. Today osfact does both, and
+writes only to "the other slot", which surya does not have. That matters for the installation, not for the first boot.
 
 ## The steps
 
-"Who" is whose repository the work lands in. Nothing starts while surya's lane is paused.
+osfact is being redesigned into separate tools that work together (docs item `our-tools-refactor-to-the-canon`), and
+the author wants surya to be a clean first use of the result. So each step says whether it is **free** of osfact, and can
+be done now, or **waits** for the new shape. "Who" is whose repository the work lands in.
 
-| # | Step | Who | Size | After | Phone |
-|---|---|---|---|---|---|
-| 1 | A second, checked copy of the way back: the kept image and both U-Boot images, with the flashing steps written down | surya | small | - | no |
-| 2 | The kernel split into topics, reproducing `29d92793b`, and packed as an Android boot image | surya | medium | - | no |
-| 3 | `device.toml` in walleye's shape: Debian, `[boot]`, starting from memory; the Sxmo files out | surya | small | - | no |
-| 4 | A Debian root with our services starts in a virtual machine, makes its keys, lets us in and reports its health | lab-tools | medium | - | no |
-| 5 | Surya's parts: core, USB access and health; then firmware, sound, modem, calls, sensors | surya | large | 3 | no |
-| 6 | The sound checks run without a graphical session | lab-tools | medium | - | no |
-| 7 | Boot image and bare root packed twice, equal; the root starts in the virtual machine | surya | medium | 2, 4, 5 | no |
-| 8 | Everything only the phone holds is read off it, below | surya | small | - | **yes**, reading only |
-| 9 | First boot, attended, from memory: first the small image alone, then the Debian root | surya | medium | 1, 7, 8 | **yes**, a person |
-| 10 | Parts added one at a time, still from memory, until run 20261119-174310 is met | surya | large | 6, 9 | **yes** |
-| 11 | osfact writes to a phone without slots | lab-tools | small | - | no |
-| 12 | **The wipe:** Debian written to the phone as its only system, the old one gone | surya | small | 10, 11 | **yes**, a person, the author's go |
-| 13 | SIM back in: calls, SMS, data measured | surya | small | 12 | **yes**, a person |
-| 14 | The kernel on a supported line; the PMIC watchdog with it | surya | large | 2, 12 | **yes** |
+| # | Step | osfact | Who | Size | After | Phone |
+|---|---|---|---|---|---|---|
+| 1 | A second, checked copy of the way back: the kept image and both U-Boot images, with the flashing steps written down | **free** | surya | small | - | no |
+| 2 | The kernel split into topics, reproducing `29d92793b`, and built with the same configuration | **free** | surya | medium | - | no |
+| 3 | `device.toml` cleaned: the old system's files, overlay and masks out; the kept images named with their hashes | **free** | surya | small | - | no |
+| 4 | A Debian root with our services starts in a virtual machine, makes its keys, lets us in and reports its health | waits | lab-tools | medium | - | no |
+| 5 | What surya's parts will carry, as Debian packages and plain files: firmware, sensor daemon, sound profile, services | **free** | surya | large | - | no |
+| 6 | The sound checks run without a graphical session | **free** | lab-tools | medium | - | no |
+| 7 | Surya declared in osfact's new shape; boot image and bare root made twice, equal; the root starts in the virtual machine | waits | surya | medium | 2, 3, 4, 5 | no |
+| 8 | Everything only the phone holds is read off it, below; and one start from memory of the U-Boot image it already uses | **free** | surya | small | 1 | **yes**, a person |
+| 9 | First boot, attended, from memory: first the small image alone, then the Debian root | waits | surya | medium | 7, 8 | **yes**, a person |
+| 10 | Parts added one at a time, still from memory, until run 20261119-174310 is met | waits | surya | large | 6, 9 | **yes** |
+| 11 | A tool that writes a finished image to a named place on a device, here a phone without slots | waits | not decided | small | - | no |
+| 12 | **The wipe:** Debian written to the phone as its only system, the old one gone | waits | surya | small | 10, 11 | **yes**, a person, the author's go |
+| 13 | SIM back in: calls, SMS, data measured | waits | surya | small | 12 | **yes**, a person |
+| 14 | The kernel on a supported line, with the PMIC watchdog: bringing the topics over is **free**; its proof on the phone waits | both | surya | large | 2, 12 | **yes** |
+
+**Making images never needs the writing side.** Steps 1 to 8 use none of it. osfact 0.46.0 already packs a declaration that
+has no `[install]` table: it makes the images and a plan that only starts them from memory. Steps 9 and 10 need something that starts an
+image from memory and enters a root, step 12 something that writes it. Where those two live is the redesign's to say; the steps
+hold either way.
+
+The second half of step 8 is new. The phone starts, from memory, the very image it holds in its boot partition, once
+their hashes are seen to be equal. That adds nothing unknown and writes nothing, and it answers early whether
+our phone takes `fastboot boot` at all.
 
 **This is not a system beside the old one.** Nothing is set up to choose between two systems. Until step 12 the old
 system is only what is still on the storage while the new one runs from memory. If the phone refuses to start from
 memory, steps 11 and 12 come before 9, and the way back is the reflash alone.
+
+### What surya asks of osfact
+
+The real case for the new design to be tested against. "Seen" was read from a file or an archive; nothing here ran on the phone.
+
+| Asked | Particulars | Evidence |
+|---|---|---|
+| A boot image | Android, header version 0, base 0, kernel `0x8000`, ramdisk `0x1000000`, tags `0x100`, pages of 4096; gzip kernel with the device tree appended. No AVB footer known to be needed | seen: the header of the U-Boot image the phone starts; `deviceinfo` before March 2025 |
+| Two panels, one phone | the same image differs only in its device tree, Huaxing or Tianma; ours is Huaxing | seen: `device.toml`, both U-Boot images |
+| A bare Debian root as an image | ext4, trixie, arm64, systemd; it goes to one partition (`userdata`), with no partition table around it | our plan |
+| The disk image (fallback only) | a GPT with **4096-byte sectors**: an EFI partition of 480 MiB and an ext4 root; the EFI partition holds systemd-boot, a kernel, a ramdisk and both device trees; the whole goes to `userdata`. Needed only if the bootloader refuses Linux from a boot image | seen: the kept Nura image; pulpoff's U-Boot notes |
+| Packages from three sources in one root | trixie; three named ones from testing (`tqftpserv` 1.3-1, `iio-sensor-proxy` 3.9-1, `libssc2` 0.4.4-2.1); and local ones (kernel, firmware, sensor daemon, lpoco-health), one of which must never be published | seen: the archive's indexes |
+| Packages that bring what we do not want | `qcom-phone-utils` is wanted for three services; its boot-image hook and `qbootctl` must stay off | seen: its file list |
+| Files and settings of a part | a unit's own setting (`q6voiced` on sound device 6), a systemd sleep hook, a udev rule, kernel settings, a module order | the sort above |
+| Parts shared with walleye | modem userland, USB access, health, console: one text for Alpine with OpenRC and Debian with systemd | walleye's declaration |
+| No slots | one `boot`, one `userdata`; the way back is a checked file on the lab machine, not another slot | public device trees; to be read on ours |
+| Any step usable alone | the root without a boot image (the virtual machine), the boot image without a root (step 9's first half) | steps 4 and 9 |
 
 ### Keeping the unproven things apart
 
@@ -223,7 +253,7 @@ with the recorded run. After step 12: sm7150-mainline's newest branch if it is o
 
 ## Not known yet
 
-- whether our phone takes `fastboot boot`, and Linux straight from its bootloader
+- whether our phone takes `fastboot boot` (step 8 answers it), and Linux straight from its bootloader
 - whether the testing packages work on trixie on the phone (their stated dependencies are met)
 - whether `ipa_fws` in the root is harmless: `droid-juicer` leaves it out for surya, saying it crashes the boot; the Nura image has it
 - whether the USB gadget modules have to go into the small image's ramdisk
