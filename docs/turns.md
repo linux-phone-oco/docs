@@ -291,3 +291,19 @@ Text
 
 About
 : agent-folder
+
+
+<a id="2026-12-22-232500"></a>
+### 2026-12-22-232500
+
+At
+: 2026-12-22T23:25:00+01:00
+
+By
+: author
+
+Text
+: nice, lets resume walleye lane then, and look how far away walleye is from a state in which surya in, and what exactly surya needs to be done with latest walleye organizings of osfact, labtools and so on(really so on, not just my word, need to actually look around what we have, how things are organized at the moment, write some .md for it, we already have such in roots of repos but need to make them up to date, and so on), so that surya is not a mess, of pmos and different shells, so that we have surya in the same state of basic, bare linux with packag menagment distro from os fact and so on, and no shitty shell, and systems covered in health check, fill the table we have in ikb/tad on bringup, and see what can be done next, like, surya is already much further than walleye, and we could focus on real ground breaks like cameras, gps, and so on, and i think this first estimate might be better to be done with another agent, like stuard that we had or something, what do you think ?
+
+About
+: surya-beside-walleye

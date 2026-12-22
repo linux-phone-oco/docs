@@ -10407,3 +10407,74 @@ Year
 
 Takes
 : read 2026-12-12: 5.23.1-2, x86_64 only, flagged out of date since 2026-10-21, last updated 2026-11-10; Debian's archive has no osquery source package (sources.debian.org 404) and Arch Linux ARM has none for aarch64
+
+
+<a id="woodyst-surya-pmos"></a>
+### woodyst/surya-pmos: POCO X3 NFC on mainline, cameras, GPS, sensors
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/woodyst/surya-pmos
+
+By
+: woodyst
+
+Takes
+: Reported: main and front cameras with autofocus; GPS by unlocking the modem's engine. Read 2026-12-22, not measured by us
+
+
+<a id="redlicorice-linux-surya"></a>
+### RedLicorice/linux-surya: depth camera, fingerprint, audio after a DSP restart
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/RedLicorice/linux-surya
+
+By
+: RedLicorice
+
+Takes
+: Reported work on pulpoff's base. Read 2026-12-22, not measured by us
+
+
+<a id="sm7150-mainline-pr71"></a>
+### sm7150-mainline/linux PR 71: the CSIPHY clock the cameras need
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/sm7150-mainline/linux/pull/71
+
+Takes
+: The clock every CSIPHY needs before a sensor streams; open on 2026-12-22
+
+
+<a id="sm7150-mainline-pr66"></a>
+### sm7150-mainline/linux PR 66: a hang at shutdown, aggre2_noc
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/sm7150-mainline/linux/pull/66
+
+Takes
+: A possible cause of surya's frozen reboot, to be tested; open on 2026-12-22
+
+
+<a id="sm7150-mainline-issue54"></a>
+### sm7150-mainline/linux issue 54: camera discovery
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/sm7150-mainline/linux/issues/54
+
+Takes
+: The camera work on sm7150 as its people discuss it
