@@ -11136,3 +11136,27 @@ Considered
 
 Rejected
 : Leaving the day out: the rows go in the round's entry so the trend reads day by day, zeros included.
+
+---
+
+
+<a id="2026-12-22-surya-beside-walleye"></a>
+### Surya beside walleye: the estimate
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-22
+
+Done
+: Read both labs' rows, runs, pages and device.toml, tried osfact check and compose on surya's declaration on the lab machine, read the public surya trees, wrote the estimate (research surya-beside-walleye). No phone touched. The turn's time is its note's file time, not a clock reading.
+
+Considered
+: Re-dating surya's November claims so they read as current
+
+Rejected
+: Re-dating: nobody measured them since, and the 30-day rule exists for that
+
+About
+: xiaomi-surya

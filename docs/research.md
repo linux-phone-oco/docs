@@ -5514,3 +5514,57 @@ Found
 
 About
 : audio-mic
+
+
+<a id="lore-2026-12-22-daily"></a>
+### lore-2026-12-22-daily
+
+Brief
+: lore 12-21..12-22: quiet; msm8998 icc v2 no new reply, no v3; CPR v16 unchanged; nothing on our sent items
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-22
+
+Question
+: What new on lore.kernel.org touches our watched subjects since 2026-12-21, and is our Tested-by carried?
+
+Found
+: Read through firecrawl (plain curl gets 403). Searches msm8998, our devices, icc/clocks/cpr/ufs, pm8916_wdt/pmi8998/tas2557/tas2562/wcd937x: nothing newer than 12-18 on our subjects. msm8998 interconnect v2 (12-17, carries our Tested-by on 4/6): replies of 12-17 only (Konrad, Krzysztof, sashiko-bot), no v3. Only msm8998 hits since 12-21 are not ours: Camano v4 (OnePlus Nord CE 4), Eliza HDMI v3, Venus MSM8937 resources, Netrani TLMM, AUTOSEL stable mails. No reply on any item of ours; none sent. No try proposed. GitHub: gh works (no 401); outside his orgs only kmscon#650 (last 12-03, unchanged); osctrl and lem are arch-packaging-watch's. Seen only, nothing tested.
+
+About
+: audio-mic
+
+
+<a id="surya-beside-walleye"></a>
+### surya-beside-walleye
+
+Brief
+: Surya has more working parts, walleye the better-kept system; 11 steps take surya there, 6 without the phone; others report cameras and GPS working on surya
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-22
+
+Question
+: How far apart are surya and walleye, what must surya do to be organized as walleye is, and what can come next?
+
+Found
+: Parts: surya's last suite (20261119-174310, 33 days old, under Sxmo) passes speakers, microphones, earpiece, Wi-Fi, sensors, touch, display; calls, SMS and data passed with a SIM on 2026-11-17. Walleye's composed base (proven/4, v7.3) has display, touch, storage reads and a root booted from its slot (runs 33, 35, 38); its modem crashes about 16 s after up (run 41), so no radio, and no sound yet.
+Organization: walleye is plain Alpine from osfact with parts, a proven composition, kernel topics and named images; surya is a Nura Sxmo image changed in place, nine commits in a line on v7.2 (end of life), no parts, no composition, one copy of its stock image.
+Gap: eleven ordered steps, in the material with size, dependency and phone need. The first six need no phone. The one missing tool piece is an EFI disk-image boot format in osfact: compose accepts surya's device.toml for Alpine and Debian, check stops at a missing arch, pack at a missing [boot], and the only adapter is Android's.
+Distribution: decision 2026-11-19-base-distro waits on the author; pick Alpine first, Debian second; it bears on the parts step (systemd units against OpenRC), not on the four before it.
+Next: others report all five cameras (pulpoff) and GPS (pulpoff, woodyst) working on surya; not measured by us. Both suit surya better: walleye has no driver for its camera block and its GPS waits on its modem. GPS first (no kernel work, one try under open sky), then the main and front cameras; authorship and license are read file by file before any kernel change is carried.
+
+Sources
+: pulpoff-linux-surya,woodyst-surya-pmos,redlicorice-linux-surya,sm7150-mainline-pr71,sm7150-mainline-pr66,sm7150-mainline-issue54
+
+About
+: xiaomi-surya
+
+Material
+: research/xiaomi-surya/2026-12-22/

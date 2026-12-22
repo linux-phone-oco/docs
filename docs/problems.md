@@ -531,3 +531,22 @@ By
 
 Kind
 : unclear
+
+
+<a id="briefs-say-tad-render-verify-needs-make-render"></a>
+### briefs-say-tad-render-verify-needs-make-render
+
+Project
+: linux-phone-oco/docs
+
+What
+: docs' briefs patrol.md (line 99) and orchestration.md (line 42) say 'tad canon && tad render' before landing; CI's make verify compares what bin/render-pages.sh makes (make render), face/graph included. Seen 2026-12-22: the drift round's entry rendered by the brief's line failed verify on #1411 (face/graph/bringup.json not fresh) until make render was run. Owner: docs' briefs (orchestration). Proposed: both lines say 'make canon render' (land-regen's own words).
+
+Seen
+: 2026-12-22
+
+By
+: patrol
+
+Kind
+: stale
