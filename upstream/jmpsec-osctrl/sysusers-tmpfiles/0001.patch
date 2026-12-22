@@ -1,4 +1,4 @@
-From e72ab870bab0ca7543ff5e63544908e97c357e7b Mon Sep 17 00:00:00 2001
+From 785fb0e4f952b20cd94726a0bc0401ef3030a71d Mon Sep 17 00:00:00 2001
 From: "agent.8c2529" <idunerg+agent.8c2529@gmail.com>
 Date: Tue, 22 Dec 2026 01:37:04 +0100
 Subject: [PATCH] Declare the osctrl account and config folder with sysusers.d
@@ -29,6 +29,25 @@ and each family applies them its own way:
 pacman lets only one package own a path, so each package's files have its
 own name; the same `d` line in several tmpfiles.d files is fine. An
 existing account is kept: systemd-sysusers creates only what is missing.
+
+Tested on goreleaser snapshots of this branch and of main (v0.7.2):
+- deploy/cicd/package/test/install-test.sh passes on archlinux:latest
+  (fresh, over main's packages), debian:stable (fresh; over main's
+  packages with osctrl.target running, then upgraded, restarted, data
+  kept; over the v0.7.1 release), debian:12, fedora:latest (fresh, over
+  v0.7.1) and almalinux:9.
+- Upgrading from the v0.7.1 release packages with osctrl-tls and
+  osctrl-api running, on Debian 13, Fedora 45 and AlmaLinux 9, kept the
+  account and group (same uid and gid), /opt/osctrl/config (root:osctrl
+  0750), the configs (root:osctrl 0640) and the running services (same
+  MainPIDs); both restarted on the new binaries, and removal left no units
+  and kept the account.
+- On a fresh DEB install the configs unpack before the account exists
+  (dpkg then uses the archive's numeric group); postinst's
+  systemd-tmpfiles call gives them group osctrl, which install-test.sh
+  checks.
+- The RPM packages differ from main's only by the two files; the DEB
+  ones by the postinst, the missing preinst and the dependency.
 
 https://man.archlinux.org/man/alpm-hooks.5
 https://salsa.debian.org/debian/debhelper/-/blob/96da787f56fc851de580e219ee43cbe809574401/autoscripts/postinst-sysusers

@@ -1,4 +1,4 @@
-From 2b00b79fe39e0f45c4c9606a3d536be5a8fb8e89 Mon Sep 17 00:00:00 2001
+From 8965dbde120bc6fa9bdf7d6ad829aed07f55dc82 Mon Sep 17 00:00:00 2001
 From: "agent.8c2529" <idunerg+agent.8c2529@gmail.com>
 Date: Tue, 22 Dec 2026 00:52:11 +0100
 Subject: [PATCH] Document the osctrl package on one machine and moving onto it
@@ -13,6 +13,15 @@ certificate when /opt/osctrl/config/osctrl.key is missing. Over a database
 from deploy/provision.sh, for one, the served certificate then differs from
 the stored one, which enroll scripts for other nodes carry. Copying the old
 key and certificate first keeps them the same.
+
+Tested by running the README's commands as written, in archlinux:latest
+containers with systemd, on goreleaser snapshot packages of main (the
+repository is not live yet): on one machine, the UI answered at
+https://127.0.0.1:8444, the admin user logged in and the machine's own
+osqueryd enrolled; for a move over an environment made as
+deploy/provision.sh makes it, osctrl-env skipped the existing environment
+and, with the two `install` lines run first, the certificate served on
+:8443 was the one stored in the environment. Without them the two differ.
 
 <FINGERPRINT> is a placeholder: the Arch Linux key is not published yet, and
 its fingerprint (the APT key's) has to be filled in from it.

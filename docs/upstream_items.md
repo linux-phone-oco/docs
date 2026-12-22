@@ -1615,7 +1615,7 @@ About
 : osctrl-upstream-packaging
 
 Local ref
-: branch arch-sysusers-tmpfiles at f4c27ce3 in ~/build/osctrl-upstream, on main dbd3c6b
+: branch arch-sysusers-tmpfiles at bf6bec1d in ~/build/osctrl-upstream, on main dbd3c6b (message amended 2026-12-22 with its tests; tree unchanged)
 
 File
 : upstream/jmpsec-osctrl/arch-sysusers-tmpfiles/
@@ -1649,7 +1649,7 @@ About
 : osctrl-upstream-packaging
 
 Local ref
-: branch arch-config-dir-mode at 8ce4627f in ~/build/osctrl-upstream, on main dbd3c6b
+: branch arch-config-dir-mode at e4539c62 in ~/build/osctrl-upstream, on main dbd3c6b (message amended 2026-12-22 with its tests; tree unchanged)
 
 File
 : upstream/jmpsec-osctrl/arch-config-dir-mode/
@@ -1683,7 +1683,7 @@ About
 : osctrl-upstream-packaging
 
 Local ref
-: branch readme-single-machine at 2b00b79f in ~/build/osctrl-upstream, on main dbd3c6b
+: branch readme-single-machine at 8965dbde in ~/build/osctrl-upstream, on main dbd3c6b (message amended 2026-12-22 with its tests; tree unchanged)
 
 File
 : upstream/jmpsec-osctrl/readme-single-machine/
@@ -1717,7 +1717,7 @@ About
 : osctrl-upstream-packaging
 
 Local ref
-: branch sysusers-tmpfiles at e72ab870 in ~/build/osctrl-upstream, on main dbd3c6b
+: branch sysusers-tmpfiles at 785fb0e4 in ~/build/osctrl-upstream, on main dbd3c6b (message amended 2026-12-22 with its tests; tree unchanged)
 
 File
 : upstream/jmpsec-osctrl/sysusers-tmpfiles/
@@ -1767,6 +1767,37 @@ Waits
 
 Note
 : Posted by the Top on the author's word; he chose this minimum reply over draft 6. Next: at javuto's release ping, archive osctrl-arch with the move steps (decision 2026-12-21-osctrl-arch-is-archived-after-the-next-release-with-move-steps). v0.7.2 published no packages.
+
+Last update
+: 2026-12-22
+
+
+<a id="reply-1294-follow-up"></a>
+### A follow-up comment on #1294: the four branches, one line each with its compare link, and the v0.7.2 note
+
+Upstream
+: jmpsec-osctrl
+
+Form
+: information
+
+State
+: draft
+
+From work
+: osctrl-branches-2026-12-22
+
+About
+: osctrl-upstream-packaging
+
+Bug
+: https://github.com/jmpsec/osctrl/issues/1294
+
+Waits
+: the fork grenudi/osctrl with the four branches pushed, then the author's word to post
+
+Note
+: Draft 7 in the Top's notes folder (osctrl-1294-reply-7-draft.md), 237 words; its compare links resolve once the branches are pushed.
 
 Last update
 : 2026-12-22

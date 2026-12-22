@@ -1,13 +1,22 @@
-From 8ce4627f2f4062f8154ff74c8de7024ff40022ee Mon Sep 17 00:00:00 2001
+From e4539c62d721eab1edb793d383fcc58f7e758c5f Mon Sep 17 00:00:00 2001
 From: "agent.8c2529" <idunerg+agent.8c2529@gmail.com>
 Date: Tue, 22 Dec 2026 00:50:41 +0100
 Subject: [PATCH] Ship /opt/osctrl/config as 0750 in the Arch Linux packages
 
-pre-install.sh makes /opt/osctrl/config 0750, while the Arch Linux packages
-listed it as 0755, so pacman warned "directory permissions differ on
-/opt/osctrl/config/" once per package on every install and upgrade.
+pre-install.sh makes /opt/osctrl/config 0750, while the Arch Linux
+packages listed it as 0755, so pacman warned "directory permissions differ
+on /opt/osctrl/config/" once per package that ships the folder (osctrl-tls,
+osctrl-api, osctrl-frontend and osctrl) on every install and upgrade.
 pacman compares only a folder's mode; its ownership check is disabled
-(lib/libalpm/add.c). DEB and RPM are unchanged.
+(lib/libalpm/add.c). Each of the four now lists the folder as 0750 itself.
+DEB and RPM are unchanged.
+
+Tested on goreleaser snapshots of this branch and of main (v0.7.2):
+deploy/cicd/package/test/install-test.sh passes on archlinux:latest, fresh
+and over main's packages. main's packages print the warning 4 times per
+transaction; these print it on no install, reinstall or upgrade from main,
+alone or merged with arch-sysusers-tmpfiles. The DEB and RPM packages are
+the same as main's (scripts, control and file list).
 
 https://gitlab.archlinux.org/pacman/pacman/-/blob/v7.1.0/lib/libalpm/add.c#L258-L284
 ---

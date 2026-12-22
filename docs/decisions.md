@@ -5865,3 +5865,31 @@ About
 
 Research
 : osctrl-branches-2026-12-22
+
+
+<a id="2026-12-22-osctrl-detail-lives-in-commits-and-prs"></a>
+### 2026-12-22-osctrl-detail-lives-in-commits-and-prs
+
+Brief
+: After the short reply, the contribution detail lives where it fits: commit messages, ready PR descriptions; the follow-up comment only links the branches and notes v0.7.2
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-22
+
+Decision
+: Each branch's commit message carries its explanation and test results (amended, trees unchanged); a ready PR description per branch is in the Top's notes folder (osctrl-pr-<branch>.md); draft 7 is a short follow-up comment to issuecomment-7933679636: one line per branch with its compare link (main...grenudi:osctrl:<branch>), the v0.7.2 note, the general How-this-was-done note. Draft 6 stays as it was. Forking and pushing is the Top's to do on the author's word.
+
+Why
+: The author, 2026-12-22 02:58: 'now what we have in the draft is basically the same contribution work, and we make it where it fits, and rework the draft accordingly'; and 02:59: 'Fork and push'.
+
+Rejected
+: Re-posting draft 6's detail as a second comment: it would repeat the posted reply; the detail reads better beside the code it explains.
+
+About
+: osctrl-upstream-packaging
+
+Research
+: osctrl-branches-2026-12-22

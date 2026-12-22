@@ -478,3 +478,79 @@ About
 
 After
 : 2026-12-22-004412
+
+
+<a id="2026-12-22-025407"></a>
+### 2026-12-22-025407
+
+At
+: 2026-12-22T02:54:07+01:00
+
+By
+: author
+
+Text
+: what is the absolute minimum that is asked of me by the author ?
+
+About
+: 2026-12-22-osctrl-1294-answered-with-the-short-reply
+
+After
+: 2026-12-22-004853
+
+
+<a id="2026-12-22-025609"></a>
+### 2026-12-22-025609
+
+At
+: 2026-12-22T02:56:09+01:00
+
+By
+: author
+
+Text
+: post this short reply for now
+
+About
+: 2026-12-22-osctrl-1294-answered-with-the-short-reply
+
+After
+: 2026-12-22-025407
+
+
+<a id="2026-12-22-025840"></a>
+### 2026-12-22-025840
+
+At
+: 2026-12-22T02:58:40+01:00
+
+By
+: author
+
+Text
+: "in case it's handy: sysusers-tmpfiles, or Arch alone: arch-sysusers-tmpfiles." is this supposed to be a link to the actual branches and code ? dont we have fork and branches as a new repo under grenudi so we can have actual links, or how do we have it ? also lets rework the draft given that we already made a short comment, now what we have in the draft is basically the same contribution work, and we make it where it fits, and rework the draft accordingly
+
+About
+: 2026-12-22-osctrl-1294-answered-with-the-short-reply
+
+After
+: 2026-12-22-025609
+
+
+<a id="2026-12-22-025941"></a>
+### 2026-12-22-025941
+
+At
+: 2026-12-22T02:59:41+01:00
+
+By
+: author
+
+Text
+: Fork and push
+
+About
+: 2026-12-22-osctrl-1294-answered-with-the-short-reply
+
+After
+: 2026-12-22-025840
