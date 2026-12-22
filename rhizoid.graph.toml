@@ -97,13 +97,11 @@ followers = ["linux-phone-oco/google-walleye-lab"]
 
 # the kernel fork assembles its phones' test kernels from topics; it releases with torvalds/linux (decision
 # 2026-11-23-structure-git-flows-run-on-rhizoid, MAP.md's kernel branches)
-[[tool]]
-name = "osfact"
-source = "linux-phone-oco/lab-tools"
-tag_prefix = "osfact-v"
-pin = "bin/install-osfact.sh"
-line = 'version="${OSFACT_VERSION:-{version}}"'
-followers = ["linux-phone-oco/google-walleye-lab"]
+# osfact's edge to google-walleye-lab is held while osfact is redesigned into interworkable tools (the Top's word
+# 2026-12-22): walleye stays on its pinned osfact 0.46.0 until the Top says the bump may come. The edge comes back as
+# it was: [[tool]] name = "osfact", source = "linux-phone-oco/lab-tools", tag_prefix = "osfact-v",
+# pin = "bin/install-osfact.sh", line = 'version="${OSFACT_VERSION:-{version}}"',
+# followers = ["linux-phone-oco/google-walleye-lab"]. See unpinned.osfact below.
 
 [[integration]]
 repo = "grenudi/linux"
@@ -169,7 +167,7 @@ follower = "grenudi/lab-machine"
 file = "lab.toml"
 table = "tools"
 git_only = false
-unpinned = { nfpm = "its asset name holds the version, so tag and asset move together - one edge cannot move both yet", tad = "pinned by hand for now; an edge comes with lab-machine item host-tad-follows", shellcheck = "its asset name holds the version, as nfpm's does - one edge cannot move tag and asset yet", oco-work = "not known yet: no living repository to pin it to" }
+unpinned = { osfact = "held 2026-12-22 by the Top while osfact is redesigned into interworkable tools: walleye stays on 0.46.0; its edge is in the comment above the kernel integration, to restore on the Top's word", nfpm = "its asset name holds the version, so tag and asset move together - one edge cannot move both yet", tad = "pinned by hand for now; an edge comes with lab-machine item host-tad-follows", shellcheck = "its asset name holds the version, as nfpm's does - one edge cannot move tag and asset yet", oco-work = "not known yet: no living repository to pin it to" }
 
 [[pins]]
 follower = "linux-phone-oco/google-walleye-lab"
