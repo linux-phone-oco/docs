@@ -5568,3 +5568,37 @@ About
 
 Material
 : research/xiaomi-surya/2026-12-22/
+
+
+<a id="surya-on-debian"></a>
+### surya-on-debian
+
+Brief
+: Surya on Debian: kernel is sound and calls only; modem, sensors, firmware and way back also carry; no new boot format needed; nothing found against Debian
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-22
+
+Question
+: What of surya moves to a bare Debian made by osfact, what is replaced or dropped, in which order, and does anything real stand against Debian first?
+
+Found
+: Page: surya-on-debian.md in the material; it takes the place of the steps in surya-beside-walleye.md, the rest of which stands.
+KERNEL: 29d92793b is nine commits by us and pulpoff on the tip of sm7150-mainline's branch named v7.2 (its Makefile says 7.1.0; 'on v7.2' in the estimate was wrong). Eight are sound, the ninth is call audio. Beneath them the chip's whole support is sm7150-mainline's tree, not mainline's.
+SYSTEM, carried: firmware (came silently with Nura; surya's own and its Wi-Fi board file are not in Debian; a local package, never published), the sound profile, the pd-mapper order, the audio heal, the uplink capture, a mobile data connection, the patched hexagonrpcd (no release can write the registry version file), a sleep hook, two way-back settings. Replaced: q6voiced, bootmac and the SIM set-up by Debian's qcom-phone-utils 0.4.2 (base-distro-device-layer counted the first two as ours: wrong). Dropped: ui/, Sxmo, Phosh, Plasma, Nura's packages, an old module overlay.
+DEBIAN: trixie. Too old there: tqftpserv 1.1 (the modem stays off before 1.2; Alpine 3.24's 1.1.1 has the same fault), iio-sensor-proxy 3.7, no libssc2. Testing has all three (1.3-1, 3.9-1, 0.4.4-2.1) and trixie meets their stated dependencies; not installed by us. Nothing found stands against Debian first.
+BOOT: the U-Boot image surya starts today has header version 0, base 0, kernel 0x8000, ramdisk 0x1000000, tags 0x100, page 4096: walleye's values, which osfact packs. postmarketOS started Linux that way on surya until March 2025; others report fastboot boot from memory on this model. Neither is measured on ours. So osfact-efi-disk-image is a fallback only; osfact lacks writing to a phone without slots.
+HEALTH: four of surya's checks (speaker-stereo, earpiece, microphone-hears, call-echo) are skipped without a graphical session, so a bare root could not show that sound works.
+ORDER: Debian's root is first started in a virtual machine, surya's direct boot first shown by the small image alone; the first boot is from memory and writes nothing; the wipe comes after the baseline is met.
+
+Sources
+: debian-archive-indexes-2026-12-22,debian-qcom-phone-utils,debian-droid-juicer,mobian-staging-sm7150-2026-12-22,pmaports-surya-direct-boot,ios-surya-memory-start,hexagonrpc-19,hexagonrpc-27,tqftpserv-releases,kernel-org-releases-2026-12-22,pulpoff-linux-surya,woodyst-surya-pmos
+
+About
+: xiaomi-surya
+
+Material
+: research/xiaomi-surya/2026-12-22/

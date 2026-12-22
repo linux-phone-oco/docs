@@ -1214,28 +1214,6 @@ Takes
 : The commons' template for a knowledge base kept as data; last changed 2026-11-04 and still describing the vendored Python engine on a DuckDB schema (bin/adopt-engine.sh, .tad/), which every base left for tad on 2026-11-11.
 
 
-<a id="hexagonrpc-19"></a>
-### hexagonrpc #19: sensor registry writes refused (Milos; SC8280XP, SM8650 and SG6275P reports)
-
-Project
-: linux-phone-oco/docs
-
-Url
-: https://github.com/linux-msm/hexagonrpc/issues/19
-
-Author
-: Luca Weiss and others
-
-Year
-: 2026
-
-By
-: linux-msm
-
-Takes
-: The DSP writes the registry when sns_reg_version is missing; fwrite/fremove stop the crash; a writable state dir (-S) gave streaming sensors that survived a 15 s suspend on SG6275P (2026-11-06).
-
-
 <a id="hexagonrpc-27"></a>
 ### hexagonrpc PR #27: write support for the sensor registry (closed unmerged)
 
@@ -10478,3 +10456,120 @@ Url
 
 Takes
 : The camera work on sm7150 as its people discuss it
+
+
+<a id="debian-archive-indexes-2026-12-22"></a>
+### Debian archive: package indexes of trixie, trixie-backports and testing, arm64, read 2026-12-22
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://deb.debian.org/debian/dists/
+
+Takes
+: package versions and dependencies for surya's userland; the generic firmware files
+
+
+<a id="debian-qcom-phone-utils"></a>
+### qcom-phone-utils 0.4.2 (trixie) and 0.4.5 (testing), their files
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://packages.debian.org/trixie/qcom-phone-utils
+
+Takes
+: q6voiced, bootmac and qcom-modem-setup are packaged with systemd units; the voice device defaults to hw:0,4
+
+
+<a id="debian-droid-juicer"></a>
+### droid-juicer 0.4.3 (testing) and its surya profile
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://packages.debian.org/testing/droid-juicer
+
+Takes
+: reads surya's firmware from the phone's own partitions; leaves out ipa_fws, saying it crashes the boot
+
+
+<a id="pmaports-surya-direct-boot"></a>
+### sm7150-mainline/pmaports, device-xiaomi-surya/deviceinfo before the U-Boot move of March 2025
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/sm7150-mainline/pmaports/tree/generic/device/community/device-xiaomi-surya
+
+Takes
+: Linux was started straight from an Android boot image, version 0 header values and an appended device tree
+
+
+<a id="ios-surya-memory-start"></a>
+### android-a5y7lte/ios-surya: starting images on surya with fastboot boot
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/android-a5y7lte/ios-surya
+
+Takes
+: reported: this phone model starts an image from memory, writing nothing; which partitions to back up first
+
+
+<a id="hexagonrpc-19"></a>
+### linux-msm/hexagonrpc issue 19, opening files for writing (open); pull request 27 closed unmerged
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/linux-msm/hexagonrpc/issues/19
+
+Takes
+: no released hexagonrpcd can write the registry version file surya's sensors need
+
+
+<a id="tqftpserv-releases"></a>
+### linux-msm/tqftpserv releases: 1.2 of 2026-05-18, 1.3 of 2026-10-19
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://github.com/linux-msm/tqftpserv/releases
+
+Takes
+: 1.2 acknowledges short writes: the fault that kept surya's modem off with 1.1.1
+
+
+<a id="kernel-org-releases-2026-12-22"></a>
+### kernel.org release list, read 2026-12-22
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://www.kernel.org/releases.json
+
+Takes
+: supported lines: 7.4, 7.3.10, 6.18.70 long-term; 7.1 and 7.2 are gone
+
+
+<a id="mobian-staging-sm7150-2026-12-22"></a>
+### Mobian staging index, 2026-12-22: linux-image-6.18-sm7150 6.18.51, sm7150-support 0.3.5
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://repo.mobian.org/dists/staging/main/binary-arm64/
+
+Takes
+: a long-term kernel for this chip is packaged for Debian; its surya sound profile is speaker only

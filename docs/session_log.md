@@ -11178,3 +11178,27 @@ Done
 
 About
 : xiaomi-surya
+
+---
+
+
+<a id="2026-12-22-surya-on-debian"></a>
+### Steward: surya sorted for a bare Debian, the plan made again
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-22
+
+Done
+: Went through surya's nine kernel commits, lab/, ucm/, patches/, adsp/, sleep/, ui/, provision/, its 14 health checks, device.toml and what the Nura image gives silently; checked each against the Debian archive's indexes and package contents of the day. Wrote surya-on-debian.md, corrected surya-beside-walleye.md (the kernel says 7.1.0; no EFI format is needed), reshaped surya-lab's queue (its PR 502) and filed four lab-tools items. The author's turn is timed by when the Top's message reached this session; when he said it is not known. No phone was touched, nothing was built.
+
+Considered
+: Alpine first as the estimate picked; Debian testing as the base; 6.18 at once; the EFI disk-image format
+
+Rejected
+: Each with its reason in decision 2026-12-22-surya-debian-first-a-clean-replacement
+
+About
+: xiaomi-surya
