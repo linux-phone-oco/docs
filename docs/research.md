@@ -5542,3 +5542,31 @@ About
 
 Material
 : research/osctrl-upstream-packaging/2026-12-21/
+
+
+<a id="osctrl-branches-2026-12-22"></a>
+### osctrl-branches-2026-12-22
+
+Brief
+: Three of the reply's suggestions made into tested branches of osctrl's main; the hardening one dropped (outbound by design), the preremove one not worth three scripts
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-22
+
+Question
+: Can the suggestions of the #1294 reply be prepared as small branches of jmpsec/osctrl's latest main, each tested for real: Arch sysusers/tmpfiles, the config folder 0750, an Arch-only preremove, local-only hardening, the README?
+
+Found
+: On main dbd3c6b (v0.7.2): arch-sysusers-tmpfiles (+54 -16), arch-config-dir-mode (+22), readme-single-machine (+22 -2). goreleaser snapshots of each and of main; osctrl's install-test.sh passed on Arch fresh and over main for 1 and 2, on Debian 12 for 1, and for 1 and 2 merged; DEB and RPM of 1 and 2 are the same as main's (scripts, control, files); pacman's 'directory permissions differ' (4 per transaction on main) ends with branch 2, alone or with 1; branch 5's commands work as written, and the README move keeps the stored and served certificate the same. Not made: an Arch-only preremove (three duplicate scripts for a theoretical risk); local-only hardening (alerts, OIDC/SAML, log sinks and the version check reach outside even on one machine; the template already hardens with ProtectSystem=full on purpose). Also seen: the v0.7.2 release run published nothing (its upgrade test downloaded v0.7.2 itself, still without assets); one of three move runs had one 'invalid enrolling secret' before enrolling, cause not known yet.
+
+About
+: osctrl-upstream-packaging
+
+Material
+: research/osctrl-upstream-packaging/2026-12-22/
+
+Supersedes
+: osctrl-upstream-packaging-2026-12-21

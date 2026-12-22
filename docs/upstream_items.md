@@ -1594,3 +1594,105 @@ Note
 
 Last update
 : 2026-12-12
+
+
+<a id="arch-sysusers-tmpfiles"></a>
+### Declare the osctrl account and config group on Arch Linux (sysusers.d, tmpfiles.d instead of install scripts)
+
+Upstream
+: jmpsec-osctrl
+
+Form
+: patch
+
+State
+: draft
+
+From work
+: osctrl-branches-2026-12-22
+
+About
+: osctrl-upstream-packaging
+
+Local ref
+: branch arch-sysusers-tmpfiles at f4c27ce3 in ~/build/osctrl-upstream, on main dbd3c6b
+
+File
+: upstream/jmpsec-osctrl/arch-sysusers-tmpfiles/
+
+Waits
+: the author's word to fork jmpsec/osctrl and push
+
+Note
+: Tested (research osctrl-branches-2026-12-22); linked from draft 6 of the #1294 reply as a placeholder until pushed.
+
+Last update
+: 2026-12-22
+
+
+<a id="arch-config-dir-mode"></a>
+### Ship /opt/osctrl/config as 0750 in the Arch Linux packages (ends pacman's directory permissions warning)
+
+Upstream
+: jmpsec-osctrl
+
+Form
+: patch
+
+State
+: draft
+
+From work
+: osctrl-branches-2026-12-22
+
+About
+: osctrl-upstream-packaging
+
+Local ref
+: branch arch-config-dir-mode at 8ce4627f in ~/build/osctrl-upstream, on main dbd3c6b
+
+File
+: upstream/jmpsec-osctrl/arch-config-dir-mode/
+
+Waits
+: the author's word to fork jmpsec/osctrl and push
+
+Note
+: Tested (research osctrl-branches-2026-12-22); linked from draft 6 of the #1294 reply as a placeholder until pushed.
+
+Last update
+: 2026-12-22
+
+
+<a id="readme-single-machine"></a>
+### README: the osctrl package on one machine, moving an existing install onto it, the Arch key's fingerprint
+
+Upstream
+: jmpsec-osctrl
+
+Form
+: patch
+
+State
+: draft
+
+From work
+: osctrl-branches-2026-12-22
+
+About
+: osctrl-upstream-packaging
+
+Local ref
+: branch readme-single-machine at 2b00b79f in ~/build/osctrl-upstream, on main dbd3c6b
+
+File
+: upstream/jmpsec-osctrl/readme-single-machine/
+
+Waits
+: the author's word to fork jmpsec/osctrl and push
+
+Note
+: Tested (research osctrl-branches-2026-12-22); linked from draft 6 of the #1294 reply as a placeholder until pushed.
+
+Last update
+: 2026-12-22
