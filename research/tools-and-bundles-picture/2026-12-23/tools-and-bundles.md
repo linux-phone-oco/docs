@@ -58,7 +58,7 @@ together](../../osfact/2026-12-23/interworkable-tools.md).
 | a list of data names a tool: osfact's distribution files name the package `lpoco-health` | allowed: it is what an image holds, not what the tool needs |
 
 One case is against the rule today: **lpoco-lab is built with ideal-agent's shell reader** (`devlab/src/guard.rs`). The reader
-could be a library both stand on. Its owner is asked; nothing is changed.
+could be a library both stand on, and its owner has filed that (ideal-agent, item shell-reader-own-crate).
 
 ## How others say it
 

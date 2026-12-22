@@ -13812,6 +13812,9 @@ Note
 Opened
 : 2026-12-03
 
+Blocked by
+: osfact-keeps-a-root-s-pinned-apks
+
 Needs
 : build
 
@@ -16021,3 +16024,39 @@ Blocked by
 
 About
 : our-tools-refactor-to-the-canon
+
+
+<a id="osfact-keeps-a-root-s-pinned-apks"></a>
+### A pack keeps its package files, and a later pack installs from them, for apk and deb alike
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Gap raised by walleye's builder 2026-12-22 (google-walleye-lab #2020, research charger-online-root; decision 2026-12-23-walleye-charger-root-waits-for-its-pins). One answer for apk and deb: research osfact-as-tools-that-work-together, its page's landing 1a, straight after osfact-maker-knows-no-device. A pack keeps the package files it installed with their SHA256SUMS; a later pack installs from them (--kept DIR), behind the package-format port. It only adds, so walleye can take it by an ordinary bump before osfact's commands move.
+MEASURED 2026-12-23, by headers only: of the 72 packages step 2's root (8b06d486) pins, 71 are still served though gone from Alpine's index: 67 by dl-cdn.alpinelinux.org (busybox r32, apk-tools 3.0.12, libapk 3.0.12 and mdev-conf 4.10-r1 among them), our own four at 0.60.5 by our repository. ssl_client 1.37.0-r32 answers 404 there and on three mirrors. The files may go any day: fetching them now (about 14 MB) is urgent and waits on a go.
+Not known yet: where a copy of ssl_client r32 is; without it this one root cannot be made byte-equal.
+
+Opened
+: 2026-12-22
+
+Blocked by
+: osfact-maker-knows-no-device
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: an osfact test: a root whose pinned revision the mirror no longer serves packs byte-equal from the kept copies; walleye's step-2 root plus one health part packs with its pins
+
+Rank
+: 1
+
+About
+: osfact-boot-and-pack
