@@ -307,3 +307,22 @@ Text
 
 About
 : surya-beside-walleye
+
+
+<a id="2026-12-22-234219"></a>
+### 2026-12-22-234219
+
+At
+: 2026-12-22T23:42:19+01:00
+
+By
+: author
+
+Text
+: "boot it beside the old system" no beside the old system, we only convey our work on the sound the proper topic way and so on, and we ditch the rest, as i understand there isnt much beside that, we move what fits into proper system and ditch the rest like sxmo, pmos and so on. with carefull consideration by an agent and comparison. i think its a natural opportunity to advance debian direction with surya, in proper ways that we have discovered working with walleye, what do you think ?
+
+About
+: 2026-12-22-surya-debian-first-a-clean-replacement
+
+After
+: 2026-12-22-232500

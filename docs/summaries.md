@@ -215,21 +215,6 @@ Condenses
 ### Row 15
 
 About
-: base-distro
-
-Date
-: 2026-12-02
-
-Says
-: Which distribution our phones build on. Any general aarch64 distribution will do: a phone needs a device layer, not an OS (2026-11-19-base-distro-any-arm-base, research base-distro-device-layer). surya stays on Nura (paused). walleye's installed root is plain Alpine with OpenRC (2026-11-20-walleye-distro-alpine-minimal, 2026-11-24-plain-alpine-not-nura), packed by osfact from parts. From 2026-12-02 Debian trixie (systemd, glibc) is walleye's second supported base, packed by osfact from the same parts and local .deb parts, with no apt repository needed for the lab; it becomes the first when its root reports on walleye no worse than Alpine's (2026-12-02-walleye-debian-beside-alpine-first-on-a-measure, research debian-as-walleye-base-measured). Left: lpoco-health, console-scale and neard as .deb (lpoco-health-and-ours-as-deb), osfact check seeing a distribution's gaps, walleye's usb-access part made base-neutral and its kernel and layer as .deb, then the keeper's walleye-debian-root-boots-and-reports. Failing test: google-walleye-lab tests/host/osfact-debian-profile.sh. Re-check triggers stay in base-distro-triggers.
-
-Condenses
-: 2026-11-19-base-distro, 2026-11-19-base-distro-any-arm-base, 2026-11-19-research-base-distro, 2026-11-24-plain-alpine-not-nura, 2026-12-02-author-asks-debian-as-a-supported-base, 2026-12-02-research-lead-debian-as-walleye-base, 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure, base-distro-candidates, base-distro-device-layer, base-distro-how-it-stands, debian-as-walleye-base-measured, plain-alpine-carries-a-phone-layer
-
-
-### Row 16
-
-About
 : typed-system-relations
 
 Date
@@ -240,3 +225,18 @@ Says
 
 Condenses
 : 2026-12-02-author-asks-typed-system-relations, 2026-12-02-system-relations-are-osfact-s-typed-model, 2026-12-02-typed-system-relations-researched, typed-system-relations-osfact-is-the-model
+
+
+### Row 16
+
+About
+: base-distro
+
+Date
+: 2026-12-22
+
+Says
+: We maintain no distribution: each phone has a device layer on a plain general one (2026-11-19-base-distro-any-arm-base). Two are supported, both packed by osfact from the same base-neutral parts: Alpine with OpenRC and Debian trixie with systemd. walleye: Alpine first (2026-11-24-plain-alpine-not-nura), Debian beside it, first once its root reports no worse on the phone (2026-12-02-walleye-debian-beside-alpine-first-on-a-measure, item walleye-debian-root-boots-and-reports). surya: Debian first and only, a clean replacement of its Nura and Sxmo system, on the author's word (2026-12-22-surya-debian-first-a-clean-replacement, research surya-on-debian, item surya-moves-to-debian; the lane is paused). Nura, Mobian and other phone distributions are out as bases. No Debian root of ours has started anywhere yet: next is osfact-debian-root-starts-in-a-virtual-machine, good for both phones. Known gaps: tqftpserv is too old for our modems in trixie and in Alpine 3.24 (modem-userland-tqftpserv-writes-short-files); a proven Debian root cannot yet be packed again from its versions (osfact-deb-pack-installs-pinned-versions). A reason to reopen Alpine: its AI policy (base-distro-triggers).
+
+Condenses
+: 2026-11-19-base-distro, 2026-11-19-base-distro-any-arm-base, 2026-11-19-research-base-distro, 2026-11-24-plain-alpine-not-nura, 2026-12-02-author-asks-debian-as-a-supported-base, 2026-12-02-research-lead-debian-as-walleye-base, 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure, 2026-12-22-surya-debian-first-a-clean-replacement, base-distro-candidates, base-distro-device-layer, base-distro-how-it-stands, debian-as-walleye-base-measured, plain-alpine-carries-a-phone-layer

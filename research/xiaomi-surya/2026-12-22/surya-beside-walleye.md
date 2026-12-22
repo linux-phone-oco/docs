@@ -57,45 +57,24 @@ suite has 40 checks: 19 pass, 11 skip, 10 fail; none of the failures is a part a
 | Shell | none | Sxmo; Phosh and Plasma images beside it |
 | Its parts | `parts/` in the lab, joined with lab-tools' shared `parts/` | none declared; packages and files listed for provisioning |
 | Which parts are proven together | `[[composition]]` in `device.toml`, each with its run | none |
-| Kernel | `kernel/topics.toml`, one topic branch per change, `int/walleye/proven/v7.3/N` tags | nine commits in a line on v7.2, no list (`29d92793b`) |
-| Kernel line | v7.3 | 7.2, end of life; sm7150-mainline has no 7.3 branch yet |
+| Kernel | `kernel/topics.toml`, one topic branch per change, `int/walleye/proven/v7.3/N` tags | nine commits in a line, no list (`29d92793b`) |
+| Kernel line | v7.3 | 7.1.0, cut from sm7150-mainline's branch named v7.2; ended. No 7.3 branch exists there yet |
 | Images | `[images.NAME]` with hashes | the only copy of the stock image is one folder on the lab machine |
-| Boot | Android boot image; osfact writes it | U-Boot, then an EFI partition inside a disk image; osfact cannot write it |
+| Boot | Android boot image; osfact writes it | U-Boot (itself such an image, with the same header values), then an EFI partition inside a disk image |
 | Health suite | the shared suite as a part, run in the root | the same suite plus 14 checks of its own, run under Sxmo |
 
 What was tried on the lab machine, changing nothing: `osfact compose` accepts surya's `device.toml` as it is with
 the shared parts health/suite, health/awake and qcom/modem-userland, for Alpine and for Debian. `osfact check`
 stops at a missing `arch`. With that added, `osfact pack --dry-run` stops at a missing `[boot]` table, and the
 one boot format osfact has is Android's (`osfact/src/boot.rs`, 0.43.0; the walleye pin is 0.46.0, not tried).
-So the declaration is close, and **the one missing tool piece is an EFI disk-image format in osfact**.
+So the declaration is close. This page first called an EFI disk-image format the missing tool piece; surya can start from
+an Android boot image instead, so it is only a fallback ([surya-on-debian.md](surya-on-debian.md)).
 
-## Surya's steps, in order
+## Surya's steps
 
-Size: *small* is one change in one repository; *medium* is several changes, or one that needs a trial;
-*large* is a series of its own with tries on the phone.
-
-| # | Step | Size | Depends on | Phone in hand |
-|---|---|---|---|---|
-| 1 | A second, checked copy of the stock image, and the way back written down | small | - | no |
-| 2 | `device.toml` in walleye's shape: `arch`, `[images]`, schema pin; the Sxmo files out of it | small | - | no (its fastboot serial: yes) |
-| 3 | The running kernel split into topics, with `kernel/topics.toml`, reproducing `29d92793b` | medium | - | no |
-| 4 | osfact: the EFI disk-image boot format and its install (lab-tools) | medium | 2 | no |
-| 5 | Surya's parts: core, usb access, health, then firmware, Wi-Fi and Bluetooth, sound, modem, calls, sensors | large | 2 | no |
-| 6 | A bare root packed and proven on the lab machine, no shell in it | medium | 3, 4, 5 | no |
-| 7 | First attended boot beside the old system; the suite against run 20261119-174310 | medium | 1, 6 | **yes** |
-| 8 | Parts added one at a time until the baseline is met; the composition recorded | large | 7 | **yes** |
-| 9 | SIM back in: calls, SMS and data measured again | small | 8 | **yes**, and a person |
-| 10 | The bare system becomes the default; Sxmo, Phosh, Plasma and Nura pieces retired | small | 8, 9 | **yes** |
-| 11 | The kernel moved to a supported line | large | 3, 8 | **yes** |
-
-Steps 1 to 6 need no phone, so they can go on while the phone is unplugged; 1, 2 and 3 do not wait on each
-other. Step 11 is late on purpose: a new system and a new kernel at once would leave two suspects for each fault.
-
-**Where the distribution matters.** Decision `2026-11-19-base-distro` waits on the author. Steps 1 to 4 are the
-same either way. Step 5 is not: surya's services are systemd units today, Alpine uses OpenRC.
-Pick: **Alpine first**, because walleye's proven parts are Alpine's and one system on both phones is what was
-asked for; Debian second, as for walleye (`2026-12-02-walleye-debian-beside-alpine-first-on-a-measure`).
-Against it: surya's units have to be written again for OpenRC, and pulpoff's working cameras and GPS run on Debian.
+They are in [surya-on-debian.md](surya-on-debian.md), written later the same day: Debian first, and a clean
+replacement. The eleven steps that stood here put the new system beside the old one and picked Alpine; the author
+turned down the first, and the comparison turned the second. They are in this file's history.
 
 ## What can come next
 

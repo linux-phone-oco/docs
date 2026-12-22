@@ -5642,16 +5642,13 @@ Project
 : linux-phone-oco/docs
 
 Status
-: in-progress
+: done
 
 Note
-: Researched 2026-11-19 (base-distro-candidates, base-distro-how-it-stands): recommended staying on Nura with a thin device layer in our own apk repository; walleye starts on the same base. Next: the author's word; then the open items about base-distro.
+: Answered. walleye: decisions 2026-11-24-plain-alpine-not-nura and 2026-12-02-walleye-debian-beside-alpine-first-on-a-measure. surya: the author's turn 2026-12-22-234219 and decision 2026-12-22-surya-debian-first-a-clean-replacement. We maintain no distribution: a device layer on plain Debian or Alpine.
 
 Opened
 : 2026-11-19
-
-Waits
-: the author's word on decision 2026-11-19-base-distro
 
 
 <a id="walleye-rootfs-on-our-layer"></a>
@@ -5692,10 +5689,10 @@ Project
 : linux-phone-oco/docs
 
 Status
-: open
+: dropped
 
 Note
-: Settles the fallback's biggest unknown cheaply (decision 2026-11-19-base-distro): kernel 6.18.51 and sm7150-support are in staging only, no image is published, the branch idle since 2026-09-13. Next: a builder runs the recipe and records the result.
+: Dropped 2026-12-22: it measured the fallback for staying on Nura, and surya moves to plain Debian instead (decision 2026-12-22-surya-debian-first-a-clean-replacement, on the author's turn 2026-12-22-234219). What it would have told is read: the packages are in staging, kernel 6.18.51 for this chip among them (research surya-on-debian).
 
 Opened
 : 2026-11-19
@@ -5717,7 +5714,7 @@ About
 
 
 <a id="base-distro-triggers"></a>
-### Re-check the triggers that reopen the base question: Alpine's AI policy (council #697/#703), Nura's qcom-sm7150 category, Mobian's SM7150 suite and images
+### Re-check what reopens the base question: Alpine's AI policy (council #697/#703)
 
 Project
 : linux-phone-oco/docs
@@ -5726,7 +5723,7 @@ Status
 : open
 
 Note
-: Decision 2026-11-19-base-distro names them. Next: re-check at Nura's next release (end of 2026) or when #697 closes, whichever is first.
+: Since 2026-12-22 no phone of ours moves to or stays on Nura or Mobian, so their two triggers are gone; Alpine's matters for walleye's first base. Before: Decision 2026-11-19-base-distro names them. Next: re-check at Nura's next release (end of 2026) or when #697 closes, whichever is first.
 
 Opened
 : 2026-11-19
@@ -15680,13 +15677,13 @@ Status
 : open
 
 Note
-: The one tool piece missing for surya (research surya-beside-walleye). Its bootloader starts U-Boot from the boot partition, which starts systemd-boot from an EFI partition inside a disk image (EFI and root) written to userdata. osfact 0.43.0 (osfact/src/boot.rs) has one adapter, android-bootimg, and [boot] requires Android's fields (kernel_offset, ramdisk_offset, tags_offset, pagesize, cmdline); the layer packer already knows efi-kernel-install, so the two disagree. Not tried on 0.46.0. Next: [boot] fields per format; a packer for the disk image (built twice, equal); an install step beside the present system, with its way back. No phone is needed until the image is tried.
+: Not on surya's road any more (research surya-on-debian, 2026-12-22): the U-Boot image surya starts has the header values osfact already packs for walleye, and postmarketOS started Linux that way on surya until March 2025. Kept as the fallback if surya's bootloader refuses Linux itself; then: [boot] fields per format, a packer for the disk image (built twice, equal), and its install. First filed from surya-beside-walleye, which called it the one missing tool piece.
 
 Opened
 : 2026-12-22
 
 Waits
-: surya's lane is resumed by the author, or the owner takes it sooner
+: a phone that does not start Linux from an Android boot image; none is known
 
 Proof
 : osfact pack and verify on surya's device.toml
@@ -15724,13 +15721,108 @@ Status
 : open
 
 Note
-: Decision 2026-11-17-parts-staleness-and-unknown turns every claim older than 30 days to unknown. Surya's lane is paused, so on 2026-12-22 all its 25 parts read unknown in support_status although 13 were last said to work; the last value survives only inside the note. Pick: keep the rule and the word unknown, and let the pages show "last measured: works, 2026-11-19" beside it, as a field with its date. Rejected: re-dating the claims (nobody measured them), and exempting a paused phone (a stale claim would read as current).
+: Chosen 2026-12-22 (the Top's message): go with the pick, last result with its date. Next: the field and the pages, by the owner. Decision 2026-11-17-parts-staleness-and-unknown turns every claim older than 30 days to unknown. Surya's lane is paused, so on 2026-12-22 all its 25 parts read unknown in support_status although 13 were last said to work; the last value survives only inside the note. Pick: keep the rule and the word unknown, and let the pages show "last measured: works, 2026-11-19" beside it, as a field with its date. Rejected: re-dating the claims (nobody measured them), and exempting a paused phone (a stale claim would read as current).
+
+Opened
+: 2026-12-22
+
+About
+: xiaomi-surya
+
+
+<a id="surya-moves-to-debian"></a>
+### surya's bare Debian replaces its Nura and Sxmo system
+
+Project
+: linux-phone-oco/surya-lab
+
+Status
+: open
+
+Note
+: Carries decision 2026-12-22-surya-debian-first-a-clean-replacement. The fourteen steps and whose each is: research surya-on-debian. Surya's own are in surya-lab's queue (surya-stock-image-second-copy to surya-kernel-supported-line); lab-tools' are here: osfact-debian-root-starts-in-a-virtual-machine, health-sound-checks-without-a-graphical-session, osfact-writes-a-phone-without-slots. Done when surya-bare-root-default is done and the suite passes on it what run 20261119-174310 passed.
 
 Opened
 : 2026-12-22
 
 Waits
-: the author's choice
+: surya's lane is resumed by the author (paused, 2026-12-22)
 
 About
 : xiaomi-surya
+
+
+<a id="osfact-debian-root-starts-in-a-virtual-machine"></a>
+### A Debian root osfact packed starts in a virtual machine on CI: keys made, login over ssh, services up, health report written
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Step 4 of research surya-on-debian. No Debian root of osfact has started anywhere yet. Start one under qemu-system-aarch64 with Debian's own arm64 kernel (not a phone's), composed of health/suite and one service, and check: sshd-keygen makes the host keys on the first boot, ssh lets in, our units are active, lpoco-health writes its report. Then a second start, to see that nothing depended on being first. The lab machine has neither mmdebstrap nor qemu-system-aarch64; CI builds these roots already (job osfact-deb). Builds on osfact-deb-root-with-services-built-and-verified-on-ci, and serves walleye-debian-root-boots-and-reports as much as surya.
+
+Opened
+: 2026-12-22
+
+About
+: base-distro
+
+
+<a id="modem-userland-tqftpserv-writes-short-files"></a>
+### The shared part qcom/modem-userland gives a tqftpserv that writes short files (1.2 or later), on Debian and on Alpine
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Trixie has tqftpserv 1.1-4 and Alpine 3.24 has 1.1.1-r0 (read 2026-12-22); before 1.2 it never writes the modem's short files, and surya's modem stayed off for it (surya-lab research modem-online-tqftpserv). walleye's lane met the same on 2026-12-20 and pins its own build in the modem image. The part names plain tqftpserv, so a composed root gets the old one. Debian testing has 1.3-1, with dependencies trixie meets. Look first how osfact takes one package from another suite, by pin or through --built; surya's sensors need the same way for iio-sensor-proxy 3.9-1 and libssc2 0.4.4-2.1.
+
+Opened
+: 2026-12-22
+
+About
+: modem-calls
+
+
+<a id="health-sound-checks-without-a-graphical-session"></a>
+### The sound checks run on a phone without a graphical session
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Step 6 of research surya-on-debian. health/suite/lib.sh finds the sound server through a logged-in user's session (session_user); without one, surya's speaker-stereo, earpiece, microphone-hears and call-echo are skipped, so a bare root could not show that sound works. Choose: a sound server run as a service (PipeWire, one owner of the card, needed for calls and Bluetooth sound later) or the sound device directly with the UCM profile. A skipped check must stay visible as not measured. Also from surya, and not surya's own: pon-reason, power-radios-basics, buttons-rtc-sim.
+
+Opened
+: 2026-12-22
+
+About
+: audio-speaker
+
+
+<a id="osfact-writes-a-phone-without-slots"></a>
+### osfact installs on a phone without A/B slots: a named partition written, with its way back
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Step 11 of research surya-on-debian. osfact/src/slot.rs (0.46.0) writes only NAME_{other}, the slot the phone does not run from; surya has one boot partition and no slots, so its root (userdata) and boot image (boot) cannot be written. The slot rule protects the way back; without slots the way back is a checked copy on the lab machine, so the step must name it, with its hash, and refuse without it. Not needed for surya's first boot, which is from memory.
+
+Opened
+: 2026-12-22
+
+About
+: base-distro

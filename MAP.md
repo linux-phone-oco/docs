@@ -19,7 +19,7 @@ The same project drawn - its systems, flows and products, each marked working or
 |---|---|
 | `docs` | the project's memory: one database of every record (decisions, research, backlog, what each phone supports), the role briefs, the series headed upstream (`upstream/`) and this map |
 | `google-walleye-lab` | the Pixel 2 (walleye): its manifest `device.toml`, its own base (queue, tries, research), the procedures a keeper runs, its rootfs and image builds, its osfact `parts/` (the proven ones named in `device.toml` with their runs), its kernel list `kernel/topics.toml` (named lists of topic branches its test kernels are assembled from) |
-| `surya-lab` | the POCO X3 NFC (surya), paused, in the older shape: a Nura image with a shell, no osfact parts and no kernel list yet; what takes it to walleye's shape is research `surya-beside-walleye` |
+| `surya-lab` | the POCO X3 NFC (surya), paused, in the older shape: a Nura image with a shell, no osfact parts and no kernel list yet; a bare Debian replaces it: research `surya-on-debian` |
 | `device-template` | what a new phone's lab starts from |
 | `lab-tools` | the `lpoco` tools every lab uses (device lab, health checks, bring-up, attended runs); `osfact`, which makes a phone's image from a distribution, a `device.toml` and parts; and the `parts/` all phones share |
 | `linux` | the kernel (a cutting whose changes are topic branches: its `[[fork]]` and `[[integration]]` edges in docs' `rhizoid.graph.toml`): one branch per upstream series, one test kernel per phone, built from a list |

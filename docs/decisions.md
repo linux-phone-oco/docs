@@ -5725,3 +5725,47 @@ Rejected
 
 About
 : osfact-boot-and-pack
+
+
+<a id="2026-12-22-surya-debian-first-a-clean-replacement"></a>
+### 2026-12-22-surya-debian-first-a-clean-replacement
+
+Brief
+: surya moves to a bare Debian trixie made by osfact, as its only system: Debian first here, no system beside the old one, no shell, nothing of Nura
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-22
+
+Decision
+: surya (POCO X3 NFC) moves to a bare Debian trixie root (systemd), packed by osfact from surya's declaration and base-neutral parts, as its only system. Debian is surya's first base; walleye's order stands (Alpine first until its Debian root reports no worse). It is a clean replacement: no boot menu, no second entry, no system kept beside it. Sxmo, Phosh, Plasma, and every Nura and postmarketOS piece are out from the start; what they gave silently is named and replaced (research surya-on-debian, its tables).
+Carried: the kernel changes as topics, first on the same sources (29d92793b, reproduced), then moved to a supported line as a step of its own; the firmware as a local package that is never published; the sound profile, the call uplink, the patched sensor daemon, the way-back settings; Debian's own packages wherever they exist, three of them from testing by name (tqftpserv, iio-sensor-proxy, libssc2).
+Boot: an Android boot image as walleye's; U-Boot, systemd-boot and the EFI partition go. osfact's EFI disk-image format is a fallback only.
+Order: the way back copied and checked first; the Debian root started in a virtual machine; what only the phone holds read off; the first boot attended and from memory, the small image alone before the root; parts one at a time until run 20261119-174310 is met; then the wipe, on the author's go. While the new system runs from memory the old one is still on the storage only because nothing has been written yet; it is not kept to choose from. If the bootloader refuses a start from memory, the wipe comes first and the reflash is the way back.
+Ends 2026-11-19-base-distro (stay on Nura, Mobian the fallback) and, in 2026-11-24-plain-alpine-not-nura, the sentence that surya stays on its Nura image while paused. The lane stays paused until the author resumes it.
+
+Why
+: The author, 2026-12-22 (turn 2026-12-22-234219): "no beside the old system, we only convey our work on the sound the proper topic way and so on, and we ditch the rest" and "i think its a natural opportunity to advance debian direction with surya, in proper ways that we have discovered working with walleye, what do you think ?". The comparison he asked for (research surya-on-debian) found nothing real against it: surya's services are systemd units already; Debian packages q6voiced, bootmac and the SIM set-up, which Alpine without Nura does not; the three packages too old in trixie are in testing with dependencies trixie meets; pulpoff's camera and GPS work runs on Debian. The boot needs no new format, so Debian's first root and surya's direct boot can each be shown alone before they meet.
+
+Rejected
+: The new system beside the old one (the estimate's step 7): refused by the author; two systems on one phone also keep the old one's pieces alive. Alpine first on surya (the estimate's pick, for one system on both phones): its services would be rewritten for OpenRC and q6voiced, bootmac and the SIM set-up packaged by us, and Debian would stay unproven on both phones. Staying on Nura: the author's word, and its rules forbid giving our work back. Mobian or another phone distribution as the base: it brings shells and settings of its own; its packages in Debian's archive are used directly. Debian testing as the base: a moving base under a phone whose failures must be told apart; three pinned packages cost less. Extracting the firmware on the phone with droid-juicer from the first boot: one more unproven thing at that boot; it is the later source. A new kernel line together with the new system (6.18, 7.2.15): two suspects for every fault, and the recorded run was made with today's sources. Wiping before the baseline is met: gains nothing once the phone starts from memory, and each bad try would cost a reflash.
+
+About
+: base-distro
+
+Research
+: surya-on-debian
+
+Supersedes
+: 2026-11-19-base-distro
+
+Amends
+: 2026-11-19-base-distro-any-arm-base
+
+Scope
+: surya (surya-lab) and lab-tools' osfact, parts and health suite; walleye's order of distributions is not changed
+
+Tracked by
+: surya-moves-to-debian
