@@ -11220,3 +11220,21 @@ Done
 
 About
 : xiaomi-surya
+
+---
+
+
+<a id="2026-12-23-tools-and-bundles-begun"></a>
+### Steward: lab-tools drawn as it is; the rest of the picture handed over
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-22
+
+Done
+: Read the crates from cargo metadata and their sources; changed no tool. Handed over at 156k tokens of context, past the renewal mark: a fresh steward goes on from backlog tools-and-bundles-picture.
+
+About
+: tools-and-bundles-picture

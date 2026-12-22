@@ -15832,3 +15832,19 @@ Waits
 
 About
 : base-distro
+
+
+<a id="tools-and-bundles-picture"></a>
+### The picture of all our tools and bundles: each tool's job, users, needs and what ships it
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: The author's turn 2026-12-22 (tools and bundles). As it is: a steward; as it should be, for osfact and lab-tools: b-of-it (our-tools-refactor-to-the-canon). STANDS: research/tools-and-bundles-picture/2026-12-23/lab-tools-as-it-is.md draws lab-tools' eleven crates, read at add64961. NEXT: (1) lab-tools' users outside it and whether lab, bringup and osfact do one job; (2) the other tools the same way: land, rhizoid, conveyor, tad, ikb, argenv, rust-ide-one, ideal-agent and what else there is, keeping apart repository, crate, command, package, bundle and shared version; (3) test the rule and look at how others say it; (4) one page with one drawing, as it is and as it should be, with b-of-it. Change nothing in the tools.
+
+Opened
+: 2026-12-22
