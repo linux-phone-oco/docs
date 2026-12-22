@@ -252,39 +252,39 @@ Buttons (power, volume) × Google Pixel 2
 
 <a id="audio-speaker--xiaomi-surya"></a>
 Speaker × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-11, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="audio-headphone--xiaomi-surya"></a>
 Headphone output (3.5mm) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-11, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said unknown on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="audio-mic--xiaomi-surya"></a>
 Microphone × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="audio-earpiece--xiaomi-surya"></a>
 Earpiece (call speaker) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-17, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="camera-front--xiaomi-surya"></a>
 Front camera × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said broken on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="camera-rear--xiaomi-surya"></a>
 Rear camera(s) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said broken on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="display-panel--xiaomi-surya"></a>
 Display panel × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="touchscreen--xiaomi-surya"></a>
 Touchscreen × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="haptics--xiaomi-surya"></a>
 Haptics (vibration motor) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said partial on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="modem-data--xiaomi-surya"></a>
 Mobile data × Xiaomi POCO X3 NFC
@@ -300,52 +300,52 @@ SMS × Xiaomi POCO X3 NFC
 
 <a id="wifi--xiaomi-surya"></a>
 Wi-Fi × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-11, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="bluetooth--xiaomi-surya"></a>
 Bluetooth × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said partial on 2026-11-11, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said partial on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="nfc--xiaomi-surya"></a>
 NFC × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said unknown on 2026-11-11, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said partial on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="fingerprint--xiaomi-surya"></a>
 Fingerprint or face unlock × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said broken on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="sensors--xiaomi-surya"></a>
 Accelerometer / gyroscope / other sensors × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said broken on 2026-11-11, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="usb-otg--xiaomi-surya"></a>
 USB OTG × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said partial on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="fastboot--xiaomi-surya"></a>
 Fastboot / bootloader × Xiaomi POCO X3 NFC
 : unknown — notes: Not known yet: the base last said works on 2026-11-04, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
+<a id="kernel--xiaomi-surya"></a>
+Kernel (boots without unexpected warnings) × Xiaomi POCO X3 NFC
+: unknown — notes: Not known yet: the base last said works on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
+
 <a id="deep-sleep--xiaomi-surya"></a>
 Deep sleep that wakes for calls and messages × Xiaomi POCO X3 NFC
 : unknown — notes: Not known yet: the base last said broken on 2026-11-17, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
-<a id="kernel--xiaomi-surya"></a>
-Kernel (boots without unexpected warnings) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-22 — judged: unknown
-
 <a id="gnss--xiaomi-surya"></a>
 Location (GNSS) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: not known yet: no test exists here (gps-measurable). Others report a fix on this phone once the modem's position engine is unlocked by qmicli after each boot, with no kernel work (pulpoff/linux-surya, woodyst/surya-pmos; read 2026-12-22, not measured here). — updated: 2026-12-22 — judged: unknown
 
 <a id="gpu--xiaomi-surya"></a>
 Graphics (GPU) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: not known yet: no test of ours renders on the GPU (docs step gpu-renders). Phosh, which needs it, has run here (phosh-usb). — updated: 2026-12-22 — judged: unknown
 
 <a id="battery--xiaomi-surya"></a>
 Battery and charging × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said works on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
 
 <a id="buttons--xiaomi-surya"></a>
 Buttons (power, volume) × Xiaomi POCO X3 NFC
-: unknown — notes: Not known yet: linux-phone-oco/surya-lab does not claim this part. — updated: 2026-12-22 — judged: unknown
+: unknown — notes: Not known yet: the base last said partial on 2026-11-19, more than 30 days ago. — updated: 2026-12-22 — judged: unknown
