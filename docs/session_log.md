@@ -11115,3 +11115,24 @@ Considered
 
 Rejected
 : Filing the smaller lines: each is either recorded by its owner already, older than the day, or not measured enough to call a sign; they go in the report only. The two checks: no instruction changed in the day, and the card runs them on what the day changed.
+
+---
+
+
+<a id="2026-12-22-drift-round"></a>
+### Daily drift round 2026-12-22
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-22
+
+Done
+: Daily drift round (ideal-agent 0.3.124, decision 2026-12-02-drift-round-is-a-patrol-round), the 24 hours to 2026-12-22 12:42 CET, read-only from worktrees at origin/main. Rows - place: landings / new .sh with logic / new .py / landings not signed by the owner role (who-lands) / instruction lines flagged. docs: 2 / 0 of 0 / 0 / 0 (both the scheduled feeds' data commits, step_status and support_status only) / not run, no instruction changed. lab-tools: 0 / 0 / 0 / 0 / not run. device-template: 0 / 0 / 0 / 0 / not run. surya-lab: 0 / 0 / 0 / 0 / not run. google-walleye-lab: 0 / 0 / 0 / 0 / not run. ideal-agent: 0 / 0 / 0 / 0 / not run. No agent landed anything in the day (the lanes stand paused since 2026-12-20 evening); no code, test, tool or instruction to read against the tools' models, the decisions or the eleven questions. No drift; nothing sent, nothing filed.
+
+Considered
+: Whether a day with no agent landing needs an entry at all.
+
+Rejected
+: Leaving the day out: the rows go in the round's entry so the trend reads day by day, zeros included.

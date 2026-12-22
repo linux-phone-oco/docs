@@ -5492,3 +5492,25 @@ Found
 
 About
 : osfact-boot-and-pack
+
+
+<a id="lore-2026-12-21-daily"></a>
+### lore-2026-12-21-daily
+
+Brief
+: lore 12-19..12-21: quiet; CPR v16 sent twice (resend); q6afe clk-vote fix is in mainline and stable (CVE); msm8998 icc v2 no new reply, no v3; nothing on our sent items
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-21
+
+Question
+: What new on lore.kernel.org touches our watched subjects since 2026-12-19, and is our Tested-by carried?
+
+Found
+: Read through firecrawl (plain curl gets 403). (1) Our tag: MSM8998 interconnect v2 (12-17) has no reply and no v3 since 12-19; nothing to add to lore-2026-12-19-daily. (2) Baryshkov CPR3/CPR4/CPRh v16 70 patches was sent twice (his machine crashed while sending, Mark Brown asked, reply 12-21): the second send is the real one; walleye lane to look, unchanged. (3) q6afe: 'ASoC: qcom: qdsp6: q6afe: fix clk vote response type mismatch' (Val Packett, which our walleye-audio-adsp-q6 carries) is in mainline: CVE-2026-142824 announced 2026-12-03 and queued to every stable tree; the RESEND v2 of 12-16 was a duplicate. walleye lane: drop our carried q6afe patch on the next rebase onto 7.3.x. (4) tas2562: three volume fixes are upstream (Validate values for volume writes, CVE-2026-80526 of 2026-08-26; fix DVC coefficient write order; fix broken entries in the volume lookup table): our drafts tas2562-volume-patch and tas2562-slot-length-patch overlap; upstreams lane to re-read them against mainline before they are sent (not new on 12-21, seen now). (5) Watchdog: Roeck pull request 'watchdog updates for v7.5-rc1' 12-19; pm8916_wdt PM_OPS conversion (6/8 of the Hoang series) not seen merged; check when pmic-wdt-gen2-v1 is un-held. (6) drm/msm MDSS reset series v4 (sm8150 add MDSS reset, Baryshkov 12-19): bears on walleye-mdss-reset, walleye lane to look. (7) ufs-qcom: Camano UFS binding v3 (12-20), nothing on msm8998. (8) Not ours: MSM8974 GPU SMMU v2, SDM630 SLIMbus v2, wcd937x fixes unchanged. No reply on any item of ours; none sent. No try proposed. GitHub: gh works (no 401); outside his orgs only jmpsec/osctrl#1304 updated 12-20 (arch-packaging-watch's); kmscon#650 last 12-03. Seen only, nothing tested.
+
+About
+: audio-mic

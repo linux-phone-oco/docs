@@ -1058,10 +1058,22 @@ Step id
 : modem-seen
 
 Status
-: open
+: failing
+
+Proof
+: modem-qrtr-services
+
+Run
+: modem-whole-logs-run
+
+Proven on
+: modem image cf372406 (kernel int/walleye/ufs-off-modem-part/v7.3/1)
+
+Notes
+: run modem-boot-20261220-160641: DOG_HB 16 s after each up (40.3 s, 57.7 s) with tqftpserv eb4b9a0 and diag-router; the mcfg.tmp write loop is gone; service 2, NAS, WDS, voice absent; mmcli lists no modem
 
 Updated
-: 2026-11-18
+: 2026-12-20
 
 
 ### Row 51
@@ -4535,7 +4547,7 @@ Notes
 : Not known yet: linux-phone-oco/surya-lab does not claim this step.
 
 Updated
-: 2026-12-20
+: 2026-12-22
 
 
 ### Row 231
@@ -4553,7 +4565,7 @@ Notes
 : Not known yet: linux-phone-oco/surya-lab does not claim this step.
 
 Updated
-: 2026-12-20
+: 2026-12-22
 
 
 ### Row 232
@@ -4571,4 +4583,4 @@ Notes
 : Not known yet: linux-phone-oco/surya-lab does not claim this step.
 
 Updated
-: 2026-12-20
+: 2026-12-22
