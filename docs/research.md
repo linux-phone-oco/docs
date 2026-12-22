@@ -5593,6 +5593,7 @@ DEBIAN: trixie. Too old there: tqftpserv 1.1 (the modem stays off before 1.2; Al
 BOOT: the U-Boot image surya starts today has header version 0, base 0, kernel 0x8000, ramdisk 0x1000000, tags 0x100, page 4096: walleye's values, which osfact packs. postmarketOS started Linux that way on surya until March 2025; others report fastboot boot from memory on this model. Neither is measured on ours. So osfact-efi-disk-image is a fallback only; osfact lacks writing to a phone without slots.
 HEALTH: four of surya's checks (speaker-stereo, earpiece, microphone-hears, call-echo) are skipped without a graphical session, so a bare root could not show that sound works.
 ORDER: Debian's root is first started in a virtual machine, surya's direct boot first shown by the small image alone; the first boot is from memory and writes nothing; the wipe comes after the baseline is met.
+OSFACT: each step is marked free of osfact or waiting for its new shape; the page's 'What surya asks of osfact' is the case for that design. Making images needs nothing of the writing side.
 
 Sources
 : debian-archive-indexes-2026-12-22,debian-qcom-phone-utils,debian-droid-juicer,mobian-staging-sm7150-2026-12-22,pmaports-surya-direct-boot,ios-surya-memory-start,hexagonrpc-19,hexagonrpc-27,tqftpserv-releases,kernel-org-releases-2026-12-22,pulpoff-linux-surya,woodyst-surya-pmos

@@ -11202,3 +11202,21 @@ Rejected
 
 About
 : xiaomi-surya
+
+---
+
+
+<a id="2026-12-22-surya-steps-by-osfact"></a>
+### Steward: surya's steps marked free of osfact or waiting for its new shape
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-22
+
+Done
+: The author asked whether osfact had taken on writing to devices, then had it redesigned, with surya as a clean first use. Marked each of the fourteen steps, took the installing out of osfact-efi-disk-image, and wrote down what surya asks of osfact with its evidence. Read in osfact 0.46.0 (src/pack.rs): a declaration without [install] still packs, so no image needs the writing side. Both turns are timed by when the Top wrote them into its notes. Nothing was built.
+
+About
+: xiaomi-surya

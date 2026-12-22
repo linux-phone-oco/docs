@@ -15668,7 +15668,7 @@ Opened
 
 
 <a id="osfact-efi-disk-image"></a>
-### osfact: a boot format for phones that start from an EFI partition inside a disk image, and its install
+### osfact: a disk image with an EFI partition, for phones that start from one
 
 Project
 : linux-phone-oco/lab-tools
@@ -15677,7 +15677,7 @@ Status
 : open
 
 Note
-: Not on surya's road any more (research surya-on-debian, 2026-12-22): the U-Boot image surya starts has the header values osfact already packs for walleye, and postmarketOS started Linux that way on surya until March 2025. Kept as the fallback if surya's bootloader refuses Linux itself; then: [boot] fields per format, a packer for the disk image (built twice, equal), and its install. First filed from surya-beside-walleye, which called it the one missing tool piece.
+: Making the image only; getting it onto a phone is not osfact's (the author, turn 2026-12-22-234715), see osfact-writes-a-phone-without-slots. Built on osfact's new shape, not the old: an adapter and data, no change to the core. A GPT with 4096-byte sectors, an EFI partition (systemd-boot, kernel, ramdisk, device trees) and an ext4 root, built twice, equal. For surya it is the fallback: the U-Boot image it starts has the header values osfact already packs for walleye, and postmarketOS started Linux that way until March 2025 (research surya-on-debian, 'What surya asks of osfact').
 
 Opened
 : 2026-12-22
@@ -15740,13 +15740,13 @@ Status
 : open
 
 Note
-: Carries decision 2026-12-22-surya-debian-first-a-clean-replacement. The fourteen steps and whose each is: research surya-on-debian. Surya's own are in surya-lab's queue (surya-stock-image-second-copy to surya-kernel-supported-line); lab-tools' are here: osfact-debian-root-starts-in-a-virtual-machine, health-sound-checks-without-a-graphical-session, osfact-writes-a-phone-without-slots. Done when surya-bare-root-default is done and the suite passes on it what run 20261119-174310 passed.
+: Carries decision 2026-12-22-surya-debian-first-a-clean-replacement. The fourteen steps and whose each is: research surya-on-debian. Surya's own are in surya-lab's queue (surya-stock-image-second-copy to surya-kernel-supported-line); lab-tools' are here: osfact-debian-root-starts-in-a-virtual-machine, health-sound-checks-without-a-graphical-session, osfact-writes-a-phone-without-slots. Done when surya-bare-root-default is done and the suite passes on it what run 20261119-174310 passed. Each step is marked free of osfact or waiting for its new shape (the author, turn 2026-12-22-235417). Free now: surya-stock-image-second-copy, surya-kernel-split-into-topics, surya-device-toml-as-walleye, surya-debian-packages-and-files, health-sound-checks-without-a-graphical-session.
 
 Opened
 : 2026-12-22
 
 Waits
-: surya's lane is resumed by the author (paused, 2026-12-22)
+: osfact's new shape for the steps marked so; the author at hand for the phone
 
 About
 : xiaomi-surya
@@ -15762,10 +15762,13 @@ Status
 : open
 
 Note
-: Step 4 of research surya-on-debian. No Debian root of osfact has started anywhere yet. Start one under qemu-system-aarch64 with Debian's own arm64 kernel (not a phone's), composed of health/suite and one service, and check: sshd-keygen makes the host keys on the first boot, ssh lets in, our units are active, lpoco-health writes its report. Then a second start, to see that nothing depended on being first. The lab machine has neither mmdebstrap nor qemu-system-aarch64; CI builds these roots already (job osfact-deb). Builds on osfact-deb-root-with-services-built-and-verified-on-ci, and serves walleye-debian-root-boots-and-reports as much as surya.
+: Step 4 of research surya-on-debian. No Debian root of osfact has started anywhere yet. Start one under qemu-system-aarch64 with Debian's own arm64 kernel (not a phone's), composed of health/suite and one service, and check: sshd-keygen makes the host keys on the first boot, ssh lets in, our units are active, lpoco-health writes its report. Then a second start, to see that nothing depended on being first. The lab machine has neither mmdebstrap nor qemu-system-aarch64; CI builds these roots already (job osfact-deb). Builds on osfact-deb-root-with-services-built-and-verified-on-ci, and serves walleye-debian-root-boots-and-reports as much as surya. It uses the root alone, without a boot image or anything that writes: a check that osfact's pieces can be used alone.
 
 Opened
 : 2026-12-22
+
+Waits
+: osfact's new shape (our-tools-refactor-to-the-canon)
 
 About
 : base-distro
@@ -15810,7 +15813,7 @@ About
 
 
 <a id="osfact-writes-a-phone-without-slots"></a>
-### osfact installs on a phone without A/B slots: a named partition written, with its way back
+### A finished image gets onto a phone without A/B slots: a named partition written and read back
 
 Project
 : linux-phone-oco/lab-tools
@@ -15819,10 +15822,13 @@ Status
 : open
 
 Note
-: Step 11 of research surya-on-debian. osfact/src/slot.rs (0.46.0) writes only NAME_{other}, the slot the phone does not run from; surya has one boot partition and no slots, so its root (userdata) and boot image (boot) cannot be written. The slot rule protects the way back; without slots the way back is a checked copy on the lab machine, so the step must name it, with its hash, and refuse without it. Not needed for surya's first boot, which is from memory.
+: Step 11 of research surya-on-debian. Not a concern of making images (the author, turn 2026-12-22-234715); the id is older than that word. Today osfact/src/slot.rs (0.46.0) writes only NAME_{other}; surya has one boot partition and no slots, so its root (userdata) and boot image (boot) cannot be written. The slot rule protects the way back; without slots that is a checked file on the lab machine, so the step must name it, with its hash, and refuse without it. Needed for the wipe only, not for any image nor for the first boot from memory.
 
 Opened
 : 2026-12-22
+
+Waits
+: osfact's redesign says where writing to a device lives (our-tools-refactor-to-the-canon)
 
 About
 : base-distro

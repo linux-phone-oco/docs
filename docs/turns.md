@@ -326,3 +326,41 @@ About
 
 After
 : 2026-12-22-232500
+
+
+<a id="2026-12-22-234715"></a>
+### 2026-12-22-234715
+
+At
+: 2026-12-22T23:47:15+01:00
+
+By
+: author
+
+Text
+: "and surya's boot format is new to osfact too." as i see it this is improper separation of concernes in osfact that slipped in by agents, i mean look at what osfact was meant to be, and why now it concerns with how exactly image gets on a phone, and in what state a phone is. i mean, its nice to have but as a separate concern, first of all osfact concern is to make an image, and another aspect of it/a crate or something writes images on phones/devices(not really tied to soc devices). do i get it right, or have i missed something or i have warped picture of it ?
+
+About
+: our-tools-refactor-to-the-canon
+
+After
+: 2026-12-22-234219
+
+
+<a id="2026-12-22-235417"></a>
+### 2026-12-22-235417
+
+At
+: 2026-12-22T23:54:17+01:00
+
+By
+: author
+
+Text
+: we need not only that but the refactoring/redesign agent that we have, that will see the full picture and align it with practices/canons, like we had before, especially everylayer is a top, hexagonal architecture, plugs and adapters and so on. and walleye lane isnt concern about that while we have that work as its tools are version pinned. and i think it makes sense to do this before the work on surya starts, on in parallel where surya doesnt depend on osfact tools bundle, so that the surya will be fresh clean usage of the tool done properly in all regards not only splitted device writer , as this "They're also tangled in: the code that packs an image imports types from the install code." tangled in looks like a major concern that leads to a shitty mess of a code. so that basically the osfact is not a monolyth its just a bundle of interworkable tools, with proper separation of concerns, contracts at seams, formats, done in perfect alignment with practices and canons. do you see it ?
+
+About
+: our-tools-refactor-to-the-canon
+
+After
+: 2026-12-22-234715
