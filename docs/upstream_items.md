@@ -1606,7 +1606,7 @@ Form
 : patch
 
 State
-: draft
+: held
 
 From work
 : osctrl-branches-2026-12-22
@@ -1621,10 +1621,10 @@ File
 : upstream/jmpsec-osctrl/arch-sysusers-tmpfiles/
 
 Waits
-: the author's word to fork jmpsec/osctrl and push
+: a later need: the author's word to fork jmpsec/osctrl and push
 
 Note
-: Tested (research osctrl-branches-2026-12-22); linked from draft 6 of the #1294 reply as a placeholder until pushed.
+: Held: the author chose the short reply (reply-1294), which names only the folder-mode warning. The branch stays in ~/build/osctrl-upstream and as a patch here; no fork, no push.
 
 Last update
 : 2026-12-22
@@ -1640,7 +1640,7 @@ Form
 : patch
 
 State
-: draft
+: held
 
 From work
 : osctrl-branches-2026-12-22
@@ -1655,10 +1655,10 @@ File
 : upstream/jmpsec-osctrl/arch-config-dir-mode/
 
 Waits
-: the author's word to fork jmpsec/osctrl and push
+: a later need: the author's word to fork jmpsec/osctrl and push
 
 Note
-: Tested (research osctrl-branches-2026-12-22); linked from draft 6 of the #1294 reply as a placeholder until pushed.
+: Held: the author chose the short reply (reply-1294), which names only the folder-mode warning. The branch stays in ~/build/osctrl-upstream and as a patch here; no fork, no push.
 
 Last update
 : 2026-12-22
@@ -1674,7 +1674,7 @@ Form
 : patch
 
 State
-: draft
+: held
 
 From work
 : osctrl-branches-2026-12-22
@@ -1689,10 +1689,10 @@ File
 : upstream/jmpsec-osctrl/readme-single-machine/
 
 Waits
-: the author's word to fork jmpsec/osctrl and push
+: a later need: the author's word to fork jmpsec/osctrl and push
 
 Note
-: Tested (research osctrl-branches-2026-12-22); linked from draft 6 of the #1294 reply as a placeholder until pushed.
+: Held: the author chose the short reply (reply-1294), which names only the folder-mode warning. The branch stays in ~/build/osctrl-upstream and as a patch here; no fork, no push.
 
 Last update
 : 2026-12-22
@@ -1708,7 +1708,7 @@ Form
 : patch
 
 State
-: draft
+: held
 
 From work
 : osctrl-branches-2026-12-22
@@ -1723,10 +1723,50 @@ File
 : upstream/jmpsec-osctrl/sysusers-tmpfiles/
 
 Waits
-: the author's word to fork jmpsec/osctrl and push
+: a later need: the author's word to fork jmpsec/osctrl and push
 
 Note
-: An alternative to arch-sysusers-tmpfiles (they conflict). Tested on Arch, Debian 12 and 13, Fedora 45, AlmaLinux 9, and upgraded from v0.7.1 with services running (research osctrl-branches-2026-12-22).
+: Held: the author chose the short reply (reply-1294), which names only the folder-mode warning. The branch stays in ~/build/osctrl-upstream and as a patch here; no fork, no push.
+
+Last update
+: 2026-12-22
+
+
+<a id="reply-1294"></a>
+### The short reply to javuto on #1294: initdb, chgrp, pre_remove, dependencies and .sig files look right; the pacman folder-mode warning
+
+Upstream
+: jmpsec-osctrl
+
+Form
+: information
+
+State
+: sent
+
+From work
+: osctrl-branches-2026-12-22
+
+About
+: osctrl-upstream-packaging
+
+File
+: upstream/jmpsec-osctrl/reply-1294/
+
+Sent on
+: 2026-12-22
+
+Forwarded
+: https://github.com/jmpsec/osctrl/issues/1294#issuecomment-7933679636
+
+Bug
+: https://github.com/jmpsec/osctrl/issues/1294
+
+Waits
+: javuto's release ping, for archiving grenudi/osctrl-arch
+
+Note
+: Posted by the Top on the author's word; he chose this minimum reply over draft 6. Next: at javuto's release ping, archive osctrl-arch with the move steps (decision 2026-12-21-osctrl-arch-is-archived-after-the-next-release-with-move-steps). v0.7.2 published no packages.
 
 Last update
 : 2026-12-22
