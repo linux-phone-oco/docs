@@ -345,3 +345,22 @@ Contacts
 
 Notes
 : Commit subjects short and imperative (CLAUDE.md, Commit & Pull Request Guidelines); packaging changes run packages.yml's install tests; we have no fork yet (grenudi/osctrl does not exist).
+
+
+<a id="grenudi-osctrl"></a>
+### grenudi/osctrl
+
+Kind
+: code-project
+
+Address
+: https://github.com/grenudi/osctrl
+
+How
+: our fork of jmpsec/osctrl: branches pushed from ~/build/osctrl-upstream (remote fork); offered to jmpsec by compare links or PRs to develop
+
+Notes
+: Forked 2026-12-22 on the author's word ('Fork and push'). Only our branches are pushed; main and develop are GitHub's copy at fork time.
+
+Fork of
+: jmpsec-osctrl

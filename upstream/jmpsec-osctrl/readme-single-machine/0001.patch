@@ -1,4 +1,4 @@
-From 8965dbde120bc6fa9bdf7d6ad829aed07f55dc82 Mon Sep 17 00:00:00 2001
+From c3b78e137c6059f4c706312db07fc978fee9d3e2 Mon Sep 17 00:00:00 2001
 From: "agent.8c2529" <idunerg+agent.8c2529@gmail.com>
 Date: Tue, 22 Dec 2026 00:52:11 +0100
 Subject: [PATCH] Document the osctrl package on one machine and moving onto it
@@ -25,6 +25,8 @@ and, with the two `install` lines run first, the certificate served on
 
 <FINGERPRINT> is a placeholder: the Arch Linux key is not published yet, and
 its fingerprint (the APT key's) has to be filled in from it.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
  README.md | 24 ++++++++++++++++++++++--
  1 file changed, 22 insertions(+), 2 deletions(-)

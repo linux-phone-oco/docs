@@ -1606,7 +1606,7 @@ Form
 : patch
 
 State
-: held
+: ready
 
 From work
 : osctrl-branches-2026-12-22
@@ -1615,16 +1615,22 @@ About
 : osctrl-upstream-packaging
 
 Local ref
-: branch arch-sysusers-tmpfiles at bf6bec1d in ~/build/osctrl-upstream, on main dbd3c6b (message amended 2026-12-22 with its tests; tree unchanged)
+: branch arch-sysusers-tmpfiles at 2565ebad, pushed to grenudi/osctrl; clone ~/build/osctrl-upstream (remote fork)
 
 File
 : upstream/jmpsec-osctrl/arch-sysusers-tmpfiles/
 
+Forwarded
+: https://github.com/jmpsec/osctrl/compare/main...grenudi:osctrl:arch-sysusers-tmpfiles
+
+Carried in
+: grenudi-osctrl/arch-sysusers-tmpfiles
+
 Waits
-: a later need: the author's word to fork jmpsec/osctrl and push
+: the author posting draft 7 (reply-1294-follow-up), then javuto's choice
 
 Note
-: Held: the author chose the short reply (reply-1294), which names only the folder-mode warning. The branch stays in ~/build/osctrl-upstream and as a patch here; no fork, no push.
+: Pushed to the fork grenudi/osctrl on 2026-12-22 as 2565ebad (one commit on main dbd3c6b, 0 behind; compare checked). No PR opened; a ready description is in the Top's notes folder (osctrl-pr-arch-sysusers-tmpfiles.md).
 
 Last update
 : 2026-12-22
@@ -1640,7 +1646,7 @@ Form
 : patch
 
 State
-: held
+: ready
 
 From work
 : osctrl-branches-2026-12-22
@@ -1649,16 +1655,22 @@ About
 : osctrl-upstream-packaging
 
 Local ref
-: branch arch-config-dir-mode at e4539c62 in ~/build/osctrl-upstream, on main dbd3c6b (message amended 2026-12-22 with its tests; tree unchanged)
+: branch arch-config-dir-mode at 25aa7cfb, pushed to grenudi/osctrl; clone ~/build/osctrl-upstream (remote fork)
 
 File
 : upstream/jmpsec-osctrl/arch-config-dir-mode/
 
+Forwarded
+: https://github.com/jmpsec/osctrl/compare/main...grenudi:osctrl:arch-config-dir-mode
+
+Carried in
+: grenudi-osctrl/arch-config-dir-mode
+
 Waits
-: a later need: the author's word to fork jmpsec/osctrl and push
+: the author posting draft 7 (reply-1294-follow-up), then javuto's choice
 
 Note
-: Held: the author chose the short reply (reply-1294), which names only the folder-mode warning. The branch stays in ~/build/osctrl-upstream and as a patch here; no fork, no push.
+: Pushed to the fork grenudi/osctrl on 2026-12-22 as 25aa7cfb (one commit on main dbd3c6b, 0 behind; compare checked). No PR opened; a ready description is in the Top's notes folder (osctrl-pr-arch-config-dir-mode.md).
 
 Last update
 : 2026-12-22
@@ -1674,7 +1686,7 @@ Form
 : patch
 
 State
-: held
+: ready
 
 From work
 : osctrl-branches-2026-12-22
@@ -1683,16 +1695,22 @@ About
 : osctrl-upstream-packaging
 
 Local ref
-: branch readme-single-machine at 8965dbde in ~/build/osctrl-upstream, on main dbd3c6b (message amended 2026-12-22 with its tests; tree unchanged)
+: branch readme-single-machine at c3b78e13, pushed to grenudi/osctrl; clone ~/build/osctrl-upstream (remote fork)
 
 File
 : upstream/jmpsec-osctrl/readme-single-machine/
 
+Forwarded
+: https://github.com/jmpsec/osctrl/compare/main...grenudi:osctrl:readme-single-machine
+
+Carried in
+: grenudi-osctrl/readme-single-machine
+
 Waits
-: a later need: the author's word to fork jmpsec/osctrl and push
+: the author posting draft 7 (reply-1294-follow-up), then javuto's choice
 
 Note
-: Held: the author chose the short reply (reply-1294), which names only the folder-mode warning. The branch stays in ~/build/osctrl-upstream and as a patch here; no fork, no push.
+: Pushed to the fork grenudi/osctrl on 2026-12-22 as c3b78e13 (one commit on main dbd3c6b, 0 behind; compare checked). No PR opened; a ready description is in the Top's notes folder (osctrl-pr-readme-single-machine.md).
 
 Last update
 : 2026-12-22
@@ -1708,7 +1726,7 @@ Form
 : patch
 
 State
-: held
+: ready
 
 From work
 : osctrl-branches-2026-12-22
@@ -1717,16 +1735,22 @@ About
 : osctrl-upstream-packaging
 
 Local ref
-: branch sysusers-tmpfiles at 785fb0e4 in ~/build/osctrl-upstream, on main dbd3c6b (message amended 2026-12-22 with its tests; tree unchanged)
+: branch sysusers-tmpfiles at f6f59b07, pushed to grenudi/osctrl; clone ~/build/osctrl-upstream (remote fork)
 
 File
 : upstream/jmpsec-osctrl/sysusers-tmpfiles/
 
+Forwarded
+: https://github.com/jmpsec/osctrl/compare/main...grenudi:osctrl:sysusers-tmpfiles
+
+Carried in
+: grenudi-osctrl/sysusers-tmpfiles
+
 Waits
-: a later need: the author's word to fork jmpsec/osctrl and push
+: the author posting draft 7 (reply-1294-follow-up), then javuto's choice
 
 Note
-: Held: the author chose the short reply (reply-1294), which names only the folder-mode warning. The branch stays in ~/build/osctrl-upstream and as a patch here; no fork, no push.
+: Pushed to the fork grenudi/osctrl on 2026-12-22 as f6f59b07 (one commit on main dbd3c6b, 0 behind; compare checked). No PR opened; a ready description is in the Top's notes folder (osctrl-pr-sysusers-tmpfiles.md).
 
 Last update
 : 2026-12-22
@@ -1794,10 +1818,10 @@ Bug
 : https://github.com/jmpsec/osctrl/issues/1294
 
 Waits
-: the fork grenudi/osctrl with the four branches pushed, then the author's word to post
+: the author's word to post draft 7
 
 Note
-: Draft 7 in the Top's notes folder (osctrl-1294-reply-7-draft.md), 237 words; its compare links resolve once the branches are pushed.
+: Draft 7 (osctrl-1294-reply-7-draft.md, 237 words); its four compare links are live since the fork and push of 2026-12-22.
 
 Last update
 : 2026-12-22

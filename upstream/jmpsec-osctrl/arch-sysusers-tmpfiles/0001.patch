@@ -1,4 +1,4 @@
-From bf6bec1d503967d71ec780c2362b3b5b2989ea7a Mon Sep 17 00:00:00 2001
+From 2565ebadc938b1a9b27c8dee59db0e6313eb9699 Mon Sep 17 00:00:00 2001
 From: "agent.8c2529" <idunerg+agent.8c2529@gmail.com>
 Date: Tue, 22 Dec 2026 00:49:49 +0100
 Subject: [PATCH] Declare the osctrl account and config group on Arch Linux
@@ -34,6 +34,8 @@ ends that.
 https://man.archlinux.org/man/alpm-hooks.5
 https://www.freedesktop.org/software/systemd/man/latest/sysusers.d.html
 https://www.freedesktop.org/software/systemd/man/latest/tmpfiles.d.html
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
  .goreleaser.yml                               | 51 +++++++++++++------
  ARCHITECTURE.md                               |  2 +-

@@ -1,4 +1,4 @@
-From 785fb0e4f952b20cd94726a0bc0401ef3030a71d Mon Sep 17 00:00:00 2001
+From f6f59b07dd7c398c6d3a7be2f5e8c9fb3f3b6d3f Mon Sep 17 00:00:00 2001
 From: "agent.8c2529" <idunerg+agent.8c2529@gmail.com>
 Date: Tue, 22 Dec 2026 01:37:04 +0100
 Subject: [PATCH] Declare the osctrl account and config folder with sysusers.d
@@ -54,6 +54,8 @@ https://salsa.debian.org/debian/debhelper/-/blob/96da787f56fc851de580e219ee43cbe
 https://salsa.debian.org/debian/debhelper/-/blob/96da787f56fc851de580e219ee43cbe809574401/autoscripts/postinst-init-tmpfiles
 https://rpm.org/docs/4.20.x/manual/users_and_groups.html
 https://docs.fedoraproject.org/en-US/packaging-guidelines/UsersAndGroups/
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
  .goreleaser.yml                               | 58 ++++++++++++++-----
  ARCHITECTURE.md                               |  4 +-
