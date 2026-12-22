@@ -5628,3 +5628,37 @@ About
 
 Material
 : research/tools-and-bundles-picture/2026-12-23/
+
+
+<a id="osfact-as-tools-that-work-together"></a>
+### osfact-as-tools-that-work-together
+
+Brief
+: osfact makes images and also installs them; the cut that holds is maker, image-set.json, installer, and the installer keeps writing, starting and the way back together
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Question
+: How does osfact become small tools with contracts at the seams, and what goes where?
+
+Found
+: Read at lab-tools add64961. Of osfact's 13,863 lines 4,375 write, start and take back a device; declaration, pack, relations and schema import their types. Page: interworkable-tools.md in the material.
+OTHERS: nearly every writer takes a file, its digest and a logical target from the maker; none was found whose one format covers making, writing and trying.
+FIRST DRAFT, dropped after an independent review of the code: a writer and a starter as two tools. A failed write today restarts the phone and confirms it is back; a writer that knows nothing of starting would lose that, and rules between write, activation and root entry would become claims in a file. Surya has no Android to write from, so its writer stands on a system started from memory.
+WALLEYE on paper: its device.toml and its plan files need no change; its commands do, when it moves.
+SURYA on paper: images fit by adapters and data, but three things are missing: a part cannot say what stays off (a service, or a file a package brings), the deb adapter has no pin by name for a second suite, and a root cannot be made alone from the device's declaration.
+TRAP: the retired lease form is refused by osfact's own version number; in a new crate of version 0.1 it would be accepted again.
+Nothing here ran on a phone.
+
+Sources
+: rauc-reference,systemd-sysupdate-d,systemd-automatic-boot-assessment,bmaptool-readme,aosp-fastboot-readme,debian-metapackage,martin-package-principles
+
+About
+: our-tools-refactor-to-the-canon
+
+Material
+: research/osfact/2026-12-23/

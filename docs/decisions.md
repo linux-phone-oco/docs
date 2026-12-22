@@ -5794,3 +5794,79 @@ Rejected
 
 About
 : base-graph
+
+
+<a id="2026-12-23-osfact-makes-images-image-install-installs-them"></a>
+### 2026-12-23-osfact-makes-images-image-install-installs-them
+
+Brief
+: osfact only makes an image's files and lists them in image-set.json; a second tool, image-install, puts them on a device, starts it and owns the way back
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Decision
+: 1. osfact makes an image's files from a device, a distribution and parts. It knows no fastboot, adb, ssh, slot or lease, and writes no plan.
+2. image-install (the name is a proposal) puts an image on a device, starts it and brings it back. It is a crate and a command of its own in lab-tools. Whatever changes a phone's state owns bringing it back, so writing and starting stay one tool, with each concern a module behind a port.
+3. Between them is image-set.json, a versioned file with a schema: each file's name, filename, format, size and sha256, and what device it is for. Its types are a small crate with no behaviour. install.toml, install-steps.toml and [install] keep their form.
+4. osfact's stages stay modules of one crate, each usable alone by a command. A stage becomes a crate when a user outside osfact needs it alone: first the boot image, for lpoco-bringup.
+5. A test, and then the compiler, holds that the maker names nothing of the installer.
+6. walleye stays on osfact 0.46.0. lpoco goes on reading its present device.toml.
+The landings and their order are in the page of the research. Amends 2026-11-27-osfact-own-rust-in-lab-tools: its point 1, the one install command and install.toml written by osfact.
+
+Why
+: The author, turn 2026-12-22-234715: "first of all osfact concern is to make an image, and another aspect of it/a crate or something writes images on phones/devices". Turn 2026-12-22-235417: "osfact is not a monolyth its just a bundle of interworkable tools, with proper separation of concerns, contracts at seams, formats". Canon: separation-of-concerns, hexagonal, every-layer-is-a-top, ask-the-owner-in-a-declared-shape, enforce-boundaries. One owner of the phone's state: a failed write today restarts the phone and confirms it is back (install.rs slot_way_back), and a cut there would lose it.
+
+Rejected
+: A writer and a starter as two tools (the first draft, and the Top's first picture): the way back would have no owner, and rules between write, activation and root entry would become claims in a file that can be old or of another phone. A disk writer leaves as a tool when somebody writes a card.
+Only moving the device writer out while osfact still makes the plans: the maker would have to know every way a device can be started.
+Every stage of osfact its own crate now: seven releases for one user.
+Tools that call each other's libraries: then none can be replaced or used alone.
+RAUC, systemd-sysupdate or SWUpdate whole: each brings a writer shown on none of our phones; RAUC's words are taken.
+
+About
+: our-tools-refactor-to-the-canon
+
+Research
+: osfact-as-tools-that-work-together
+
+Amends
+: 2026-11-27-osfact-own-rust-in-lab-tools
+
+Tracked by
+: image-install-is-a-tool
+
+
+<a id="2026-12-23-a-tool-needs-no-bundle"></a>
+### 2026-12-23-a-tool-needs-no-bundle
+
+Brief
+: In lab-tools a tool does one job, reads and writes declared formats and needs no bundle; a bundle may depend on tools; two tools share a format, never code
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Decision
+: For osfact and lab-tools: a tool does one job, reads and writes declared formats, and needs no bundle. A bundle may depend on tools. Two tools share a format, never each other's code. The test is to take the bundle away: every tool in it still builds, runs and passes its tests. A bundle is what puts several tools into someone's hands together and adds no job of its own; a repository is neither.
+The page tools-and-bundles.md has the drawing and the cases where the rule bends (a format's own crate, a shared adapter, one file with several owners, a shared version, a front door, a tool that runs another by its command, data that names a tool). One case is against it today: lpoco-lab is built with ideal-agent's shell reader.
+Other projects' tools are not bound by this; where the general rule lives is the Top's to say once they are drawn.
+
+Why
+: The author, turn 2026-12-22-235739: "how each tool can stay small and independent of a bundle, bundle may depend on a tool but a tool isnt". The steward's picture (lab-tools-as-it-is.md) shows where the code meets it and where it does not. Nobody was found to say it in these words; Martin's package principles and Debian's metapackages are the nearest.
+
+Rejected
+: "Names no bundle" as the wording: a tool's name (lpoco-NAME) and a distribution's package list would break it without any need between them.
+No shared code at all between tools: two Rust programs would type one format twice (dry).
+The rule for every tool of ours now: land, tad, ikb, rhizoid and the rest have other owners and are not drawn yet.
+
+About
+: tools-and-bundles-picture
+
+Research
+: osfact-as-tools-that-work-together

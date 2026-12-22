@@ -15830,6 +15830,9 @@ Opened
 Waits
 : osfact's redesign says where writing to a device lives (our-tools-refactor-to-the-canon)
 
+Blocked by
+: image-install-is-a-tool
+
 About
 : base-distro
 
@@ -15848,3 +15851,173 @@ Note
 
 Opened
 : 2026-12-22
+
+
+<a id="osfact-maker-knows-no-device"></a>
+### osfact's image side names nothing that reaches a device
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 1. In work: branch builder/osfact-maker-knows-no-device in lab-tools.
+
+Opened
+: 2026-12-23
+
+About
+: our-tools-refactor-to-the-canon
+
+
+<a id="osfact-retired-lease-form-removed"></a>
+### osfact's retired form of the lease table is removed and stays refused
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 2. Before the crate move: the form is refused by osfact's own version number.
+
+Opened
+: 2026-12-23
+
+Blocked by
+: osfact-maker-knows-no-device
+
+About
+: our-tools-refactor-to-the-canon
+
+
+<a id="osfact-writes-its-image-set"></a>
+### osfact pack writes image-set.json; the boot image and the root can each be made alone
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 3. back_wait is no longer asked of a device to pack it.
+
+Opened
+: 2026-12-23
+
+Blocked by
+: osfact-maker-knows-no-device
+
+About
+: our-tools-refactor-to-the-canon
+
+
+<a id="image-install-is-a-tool"></a>
+### image-install, a crate and command of its own, takes over osfact's device side
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 4, then 5 (the circle inside it undone). Its release, binary and lpoco-lab manifest check come with it. The name waits on the Top.
+
+Opened
+: 2026-12-23
+
+Blocked by
+: osfact-retired-lease-form-removed,osfact-writes-its-image-set
+
+About
+: our-tools-refactor-to-the-canon
+
+
+<a id="osfact-a-part-says-what-stays-off"></a>
+### A part says what stays off, and the deb adapter takes only named packages from a second suite
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 6. Surya's: qbootctl and the boot-image hook of qcom-phone-utils; three packages from testing. Not tried: whether a file laid over the hook does.
+
+Opened
+: 2026-12-23
+
+About
+: our-tools-refactor-to-the-canon
+
+
+<a id="osfact-stages-in-folders"></a>
+### osfact's stages stand in folders that name them, each using only those above it
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 8. First distro's use of initsys, part's of ramdisk and composition's of pack are turned round.
+
+Opened
+: 2026-12-23
+
+Blocked by
+: image-install-is-a-tool
+
+About
+: our-tools-refactor-to-the-canon
+
+
+<a id="boot-image-is-a-crate"></a>
+### The boot image is a crate, and lpoco-bringup takes it from there
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 9.
+
+Opened
+: 2026-12-23
+
+Blocked by
+: image-install-is-a-tool
+
+About
+: our-tools-refactor-to-the-canon
+
+
+<a id="attended-partition-write-retired"></a>
+### lpoco-attended's adb_write_partition goes once walleye's two procedures take image-install
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: One job in two places. It stays while walleye is pinned to osfact 0.46.0.
+
+Opened
+: 2026-12-23
+
+Blocked by
+: image-install-is-a-tool
+
+About
+: our-tools-refactor-to-the-canon

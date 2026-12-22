@@ -4,14 +4,14 @@
 
 The memory of linux-phone-oco, whose goal is Linux phones as good as Android for everyday use, and better: which phone supports which hardware, how we know, why decisions were made, and what is next. Plain versioned data; see AGENTS.md. The plan, and where Linux phones stand against Android and iOS: [the grand picture](picture.md), and the main screen, [features against Android and iOS](feature_support.md).
 
-- [Backlog](backlog.md): 581
+- [Backlog](backlog.md): 589
 - [Bringup Stages](bringup_stages.md): 20
 - [Bringup Step Edges](bringup_step_edges.md): 254
 - [Bringup Steps](bringup_steps.md): 116
 - [Chips](chips.md): 2
 - [Components](components.md): 25
 - [Concepts](concepts.md): 26
-- [Decisions](decisions.md): 213
+- [Decisions](decisions.md): 215
 - [Devices](devices.md): 3
 - [Feature Support](feature_support.md): 101
 - [Features](features.md): 46
@@ -26,10 +26,10 @@ The memory of linux-phone-oco, whose goal is Linux phones as good as Android for
 - [Milestones](milestones.md): 24
 - [Platforms](platforms.md): 7
 - [Problems](problems.md): 28
-- [Research](research.md): 218
-- [Session Log](session_log.md): 493
+- [Research](research.md): 219
+- [Session Log](session_log.md): 494
 - [Shell Releases](shell_releases.md): 2
-- [Sources](sources.md): 619
+- [Sources](sources.md): 626
 - [Step Status](step_status.md): 232
 - [Summaries](summaries.md): 16
 - [Support Status](support_status.md): 71
