@@ -433,3 +433,29 @@ About
 
 After
 : 2026-12-22-002720
+
+
+<a id="2026-12-22-004412"></a>
+### 2026-12-22-004412
+
+At
+: 2026-12-22T00:44:12+01:00
+
+By
+: author
+
+Text
+: can we prepare a series of pr's based on his latest code so that we dont just hang suggestions like this in the air ?
+"On Arch I think it could be declared instead of scripted." and does it make sense or it perceives as awkward and rude ? i mean, we dont want to suggest like it matters for us that the author will take it in, it doesnt, im just weighing would it be a more convenient way to read the suggestion, it will be in the flash in the actual code base, and if he needs it he has a convenient way of taking it. what do you think ?
+
+another point about "[quoting draft 5's answers: initdb, chgrp, pre_remove, dependencies, /opt, hardening, .sig, the certificate move, small things, From here, the author-only notes]" if it all basically "looks good to me" no need for such exess detail, code exerpts and prases why its even better, just looks good to me, we havent noticed any friction, we have nothing to add of value
+
+## His turn, 2026-12-22 (why DEB and RPM untouched?)
+
+"with DEB and RPM untouched" why they are untouched, is it because it is already established codebase of the author ? i mean, if its easy for us giving that we already have some context, research, have links to the proper ways of those distros, and already have some pipelines for testing in containers, isnt it the same as arch, just a contribution where we can help and where it will help and will not be unasked stepping on his foot ?
+
+About
+: 2026-12-22-osctrl-suggestions-as-branches
+
+After
+: 2026-12-22-003528

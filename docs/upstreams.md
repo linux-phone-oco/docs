@@ -326,3 +326,22 @@ Notes
 
 Fork of
 : kmscon
+
+
+<a id="jmpsec-osctrl"></a>
+### jmpsec/osctrl
+
+Kind
+: code-project
+
+Address
+: https://github.com/jmpsec/osctrl
+
+How
+: a pull request to develop from a fork (main and develop were the same commit at v0.7.2)
+
+Contacts
+: javuto (maintainer)
+
+Notes
+: Commit subjects short and imperative (CLAUDE.md, Commit & Pull Request Guidelines); packaging changes run packages.yml's install tests; we have no fork yet (grenudi/osctrl does not exist).

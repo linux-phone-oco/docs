@@ -5781,3 +5781,31 @@ About
 
 Research
 : osctrl-upstream-packaging-2026-12-21
+
+
+<a id="2026-12-22-osctrl-suggestions-as-branches"></a>
+### 2026-12-22-osctrl-suggestions-as-branches
+
+Brief
+: The reply points at three tested branches of osctrl's main instead of describing suggestions; its 'looks right' answers shrink to a line; nothing is pushed until the author says
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-22
+
+Decision
+: Draft 6 of the reply: one line per 'looks right to me' answer, detail only for the pacman warning and the certificate move, and a link per suggestion to its branch (arch-sysusers-tmpfiles, arch-config-dir-mode, readme-single-machine), with no PR offer. The branches stay in ~/build/osctrl-upstream and as patches in upstream/jmpsec-osctrl/ until the author says to fork and push. This replaces the offer of 2026-12-21-answer-javuto-with-a-reply-and-an-offer.
+
+Why
+: The author, 2026-12-22: 'can we prepare a series of pr's based on his latest code so that we dont just hang suggestions like this in the air' ... 'if he needs it he has a convenient way of taking it'; and 'if it all basically looks good to me no need for such exess detail'.
+
+Rejected
+: An Arch-only preremove branch: three new scripts repeating the pre-remove bodies, for a risk (a version without a dot) osctrl's versions don't have. A local-only hardening branch: IPAddressDeny=any would break alert channels, OIDC/SAML, log sinks and the version check, which run even on one machine. A PR offer in the reply: the author wants no pressure; the branch link is enough.
+
+About
+: osctrl-upstream-packaging
+
+Research
+: osctrl-branches-2026-12-22
