@@ -3899,10 +3899,10 @@ Project
 : linux-phone-oco/surya-lab
 
 Status
-: open
+: done
 
 Note
-: By the keeper: suite put brings the package with the awake unit; disable devlab-usb-awake.service, remove /usr/local/bin/devlab-usb-awake and its unit; surya-lab drops the two [[flash.overlay]] entries, the enable entry and tests/health/base/autosleep-off.sh in the same change.
+: Done in surya-lab's own base, where the item of the same id carries the proof (read 2026-12-22).
 
 Opened
 : 2026-11-18
@@ -4702,10 +4702,10 @@ Project
 : linux-phone-oco/surya-lab
 
 Status
-: open
+: done
 
 Note
-: The claims are listed in research/bringup-steps/2026-11-18/README.md (Surya's path); PMIC and charger stay unknown until measured. The contract is in the base (docs 0.18.0, records/step.sql): add steps = 1 to devicebase.toml, claim with tad r step (a done claim needs --proof and --run; not-needed needs --notes), then docs' feed reads data/steps.json at the next daily run (make feeds). Check: sh research/bringup-steps/2026-11-18-phone-stages/daily-phone.sh xiaomi-surya in docs.
+: Done in surya-lab's own base, where the item of the same id carries the proof (read 2026-12-22).
 
 Opened
 : 2026-11-18
@@ -5539,10 +5539,10 @@ Project
 : linux-phone-oco/surya-lab
 
 Status
-: open
+: done
 
 Note
-: Research nura-relation-how-it-stands: surya was flashed from 20261030-1151-nura-v26.06-sxmo-de-sway-qcom-sm7150.img (2.8 GB) with u-boot-sm7150-xiaomi-surya-{huaxing,tianma}.img; the only copies sit in ~/Projects/surya-audio, a tree queued for cleanup (surya-lab's surya-audio-cleanup), and Nura's image server keeps recent builds only. Record name, sha256 and origin URL in surya-lab (README or device.toml comment), move the files to a kept place before that cleanup. No phone.
+: Done in surya-lab's own base, where the item of the same id carries the proof (read 2026-12-22).
 
 Opened
 : 2026-11-19
@@ -6252,7 +6252,10 @@ Project
 : linux-phone-oco/surya-lab
 
 Status
-: open
+: done
+
+Note
+: Done in surya-lab's own base, where the item of the same id carries the proof (read 2026-12-22).
 
 Opened
 : 2026-11-19
@@ -15665,3 +15668,69 @@ Note
 
 Opened
 : 2026-12-20
+
+
+<a id="osfact-efi-disk-image"></a>
+### osfact: a boot format for phones that start from an EFI partition inside a disk image, and its install
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: The one tool piece missing for surya (research surya-beside-walleye). Its bootloader starts U-Boot from the boot partition, which starts systemd-boot from an EFI partition inside a disk image (EFI and root) written to userdata. osfact 0.43.0 (osfact/src/boot.rs) has one adapter, android-bootimg, and [boot] requires Android's fields (kernel_offset, ramdisk_offset, tags_offset, pagesize, cmdline); the layer packer already knows efi-kernel-install, so the two disagree. Not tried on 0.46.0. Next: [boot] fields per format; a packer for the disk image (built twice, equal); an install step beside the present system, with its way back. No phone is needed until the image is tried.
+
+Opened
+: 2026-12-22
+
+Waits
+: surya's lane is resumed by the author, or the owner takes it sooner
+
+Proof
+: osfact pack and verify on surya's device.toml
+
+About
+: xiaomi-surya
+
+
+<a id="device-template-says-osfact"></a>
+### The template's README describes a lab as walleye's is now: osfact, parts, a kernel list
+
+Project
+: linux-phone-oco/device-template
+
+Status
+: open
+
+Note
+: For the template's owner; seen by the steward 2026-12-22, not changed there. README: "for a phone running postmarketOS" and "lpoco lab flash now IMAGE BOOTLOADER" describe the older way. A lab today declares parts/ and [[composition]] in device.toml, and osfact packs the image (google-walleye-lab is the example). "Surya is the first phone made this way" holds for the manifest only. The map has no parts/ line and lists procedures/, kernel/, tools/ and research/, which the template itself does not carry: say that a lab adds them. device.toml's comment "the postmarketOS codename" goes with it.
+
+Opened
+: 2026-12-22
+
+About
+: device-template
+
+
+<a id="paused-lane-claims-shown-with-age"></a>
+### A paused phone's parts: show the last measured value with its age, not only 'unknown'
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: Decision 2026-11-17-parts-staleness-and-unknown turns every claim older than 30 days to unknown. Surya's lane is paused, so on 2026-12-22 all its 25 parts read unknown in support_status although 13 were last said to work; the last value survives only inside the note. Pick: keep the rule and the word unknown, and let the pages show "last measured: works, 2026-11-19" beside it, as a field with its date. Rejected: re-dating the claims (nobody measured them), and exempting a paused phone (a stale claim would read as current).
+
+Opened
+: 2026-12-22
+
+Waits
+: the author's choice
+
+About
+: xiaomi-surya

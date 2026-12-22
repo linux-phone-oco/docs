@@ -2102,13 +2102,19 @@ Step id
 : bootloader-unlocked
 
 Status
-: unknown
+: done
+
+Proof
+: fastboot-unlocked
+
+Run
+: first-fastboot-probe
 
 Notes
-: no suite result for its proof in this base's runs; nobody checked
+: docs' log first-fastboot-probe: fastboot getvar all said unlocked: yes
 
 Updated
-: 2026-11-18
+: 2026-11-05
 
 
 ### Row 118
@@ -2192,13 +2198,13 @@ Step id
 : boot-image-packs
 
 Status
-: unknown
+: not-needed
 
 Notes
-: no suite result for its proof in this base's runs; nobody checked
+: surya's bootloader starts U-Boot, which starts the kernel from an EFI partition: we pack no Android boot image and swap no ramdisk in the stock one
 
 Updated
-: 2026-11-18
+: 2026-12-22
 
 
 ### Row 123
@@ -2246,13 +2252,13 @@ Step id
 : stock-kernel-runs-our-init
 
 Status
-: unknown
+: not-needed
 
 Notes
-: no suite result for its proof in this base's runs; nobody checked
+: surya's bootloader starts U-Boot, which starts the kernel from an EFI partition: we pack no Android boot image and swap no ramdisk in the stock one
 
 Updated
-: 2026-11-18
+: 2026-12-22
 
 
 ### Row 126
@@ -2921,13 +2927,22 @@ Step id
 : buttons-report
 
 Status
-: unknown
+: partial
+
+Proof
+: buttons-report
+
+Run
+: 20261119-174310
+
+Proven on
+: 7.1.0-sm7150-calls+
 
 Notes
-: no suite result for its proof in this base's runs; nobody checked
+: The key devices are present; no press was made, and the volume-down key is known to chatter
 
 Updated
-: 2026-11-18
+: 2026-11-19
 
 
 ### Row 154
@@ -3038,22 +3053,22 @@ Step id
 : speaker-amps-fed
 
 Status
-: partial
+: done
 
 Proof
 : amp-channels,amp-volume-0x4c,amp-volume-0x4d
 
 Run
-: 20261118-191339
+: 20261119-174310
 
 Proven on
 : 7.1.0-sm7150-calls+
 
 Notes
-: suite run 20261118-191339: amp-channels=fail amp-volume-0x4c=pass amp-volume-0x4d=pass
+: All three pass; amp-channels had failed in 20261118-191339
 
 Updated
-: 2026-11-18
+: 2026-11-19
 
 
 ### Row 159
@@ -3092,13 +3107,22 @@ Step id
 : speaker-heard
 
 Status
-: unknown
+: partial
+
+Proof
+: mic-hears-speaker,mic-top-hears-speaker
+
+Run
+: 20261119-174310
+
+Proven on
+: 7.1.0-sm7150-calls+
 
 Notes
-: no suite result for its proof in this base's runs; nobody checked
+: Both microphones hear the speaker, and a person heard left and right on 2026-11-09 (audio-speaker); the lab ear's heard-left and heard-right are not in a run here
 
 Updated
-: 2026-11-18
+: 2026-11-19
 
 
 ### Row 161
@@ -3290,22 +3314,19 @@ Step id
 : modem-registered
 
 Status
-: open
+: done
 
 Proof
 : modem-registered
 
 Run
-: 20261118-191339
-
-Proven on
-: 7.1.0-sm7150-calls+
+: 20261117-124915
 
 Notes
-: suite run 20261118-191339: modem-registered=skip
+: The SIM has been out since 2026-11-17, so later suites skip it
 
 Updated
-: 2026-11-18
+: 2026-11-17
 
 
 ### Row 169
@@ -3317,22 +3338,19 @@ Step id
 : sms-both-ways
 
 Status
-: open
+: done
 
 Proof
 : sms-loopback
 
 Run
-: 20261118-191339
-
-Proven on
-: 7.1.0-sm7150-calls+
+: 20261117-094741
 
 Notes
-: suite run 20261118-191339: sms-loopback=skip
+: The SIM has been out since 2026-11-17, so later suites skip it
 
 Updated
-: 2026-11-18
+: 2026-11-17
 
 
 ### Row 170
@@ -3344,22 +3362,19 @@ Step id
 : mobile-data
 
 Status
-: open
+: done
 
 Proof
 : mobile-data
 
 Run
-: 20261118-191339
-
-Proven on
-: 7.1.0-sm7150-calls+
+: 20261117-124832
 
 Notes
-: suite run 20261118-191339: mobile-data=skip
+: The SIM has been out since 2026-11-17, so later suites skip it
 
 Updated
-: 2026-11-18
+: 2026-11-17
 
 
 ### Row 171
@@ -3416,22 +3431,19 @@ Step id
 : voice-call-both-ways
 
 Status
-: open
+: done
 
 Proof
 : call-echo
 
 Run
-: 20261118-191339
-
-Proven on
-: 7.1.0-sm7150-calls+
+: 20261117-094741
 
 Notes
-: suite run 20261118-191339: call-echo=skip
+: The SIM has been out since 2026-11-17, so later suites skip it
 
 Updated
-: 2026-11-18
+: 2026-11-17
 
 
 ### Row 174
@@ -3731,13 +3743,16 @@ Step id
 : camera-bus-bound
 
 Status
-: unknown
+: partial
+
+Run
+: research/cameras.md
 
 Notes
-: no suite result for its proof in this base's runs; nobody checked
+: CAMSS and the three control buses were read as bound on 2026-11-11; the camera-bus check is not written
 
 Updated
-: 2026-11-18
+: 2026-11-11
 
 
 ### Row 188
@@ -4028,13 +4043,19 @@ Step id
 : shell-runs-with-hardware
 
 Status
-: unknown
+: partial
+
+Run
+: 20261119-174310
+
+Proven on
+: 7.1.0-sm7150-calls+
 
 Notes
-: no suite result for its proof in this base's runs; nobody checked
+: Sxmo was running during the suite, with touch and the sound card present; the shell-up check is not written. The shell is to be retired
 
 Updated
-: 2026-11-18
+: 2026-11-19
 
 
 ### Row 203
@@ -4154,10 +4175,13 @@ Step id
 : coprocessor-restart-recovers
 
 Status
-: unknown
+: failing
+
+Run
+: surya-adsp-audio-after-suspend-loop
 
 Notes
-: no suite result for its proof in this base's runs; nobody checked
+: The audio DSP crashed four times and the sound card did not come back by itself; a second restart through remoteproc0 cured it
 
 Updated
 : 2026-11-18
@@ -4253,13 +4277,22 @@ Step id
 : pon-reason-read
 
 Status
-: unknown
+: done
+
+Proof
+: pon-reason-read
+
+Run
+: 20261119-174310
+
+Proven on
+: 7.1.0-sm7150-calls+
 
 Notes
-: no suite result for its proof in this base's runs; nobody checked
+: PON_REASON1 0x03, POFF_REASON1 0x00, WARM_RESET_REASON1 0x00 read in the suite
 
 Updated
-: 2026-11-18
+: 2026-11-19
 
 
 ### Row 215

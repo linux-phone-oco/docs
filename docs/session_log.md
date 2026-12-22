@@ -11160,3 +11160,21 @@ Rejected
 
 About
 : xiaomi-surya
+
+---
+
+
+<a id="2026-12-22-surya-gaps-for-owners"></a>
+### Surya's gaps filed for their owners, its tables pulled
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-22
+
+Done
+: osfact's missing boot format filed for lab-tools, the template's older wording for device-template, the 30-day rule's effect on a paused phone for docs; four surya rows closed that its own base had proven; both labs' parts and steps pulled by the feed. Lab-tools' README was read and matches.
+
+About
+: xiaomi-surya
