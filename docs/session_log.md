@@ -11262,3 +11262,21 @@ Rejected
 
 About
 : our-tools-refactor-to-the-canon
+
+---
+
+
+<a id="2026-12-23-osfact-claim-passes-to-b-of-it"></a>
+### osfact's redesign claim passes to b-of-it
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-22
+
+Done
+: The claim of decision 2026-12-22-walleye-osfact-pin-held-for-the-redesign (osfact, and what its design moves in manifest, layer, bringup, attended) passes from b-ot-rttc, past renewal and cutting nothing, to b-of-it--builder--osfact--interworkable-tools (local_53ff01b8), started by the Top on the same brief. Its branches land through a fresh lab-tools owner briefed for that series only; walleye's osfact pin stays held.
+
+About
+: base-graph

@@ -188,6 +188,19 @@ The stages stay one crate, in folders that name them. Each is usable alone, by a
 Three modules go against this order today: `distro` uses the init adapters, `part` uses the ramdisk's types, and
 `composition` uses `pack`. The folders come only once these are turned round.
 
+### A proven root made again
+
+Walleye asked for this on 2026-12-23, and surya will. A root's pins name versions, and an archive drops a version when the next one
+comes. So a pack keeps the package files it installed, and a later pack can install from them:
+
+| Piece | What it is |
+|---|---|
+| kept packages | a folder beside the pack's other files: each package file as the archive served it, and their `SHA256SUMS` |
+| `osfact pack ... --kept DIR` | every pinned package is taken from the folder and held to its sha256; none is looked for elsewhere in silence |
+| the package-format port | one more question to a format: how a folder of its packages becomes a source to install from. apk and deb each answer it; nothing above the port knows which |
+
+A root proven before this has no such folder. Its files have to be fetched while the archives still serve them.
+
 ### Why no finer
 
 - **The installer leaves as a crate**, because the compiler is the one fence nobody can forget (`enforce-boundaries`).
@@ -239,7 +252,7 @@ of an image.
 | ext4 root for `userdata` | the ext4 adapter; the write to `userdata` is image-install's | no |
 | Debian root, systemd | the deb and systemd adapters that exist | no |
 | three packages from testing | the deb adapter: a repository already takes a suite and becomes a source line. **Missing**: the pin that takes only the named packages from it. Without one apt takes the newest of everything, so the whole root would drift to testing | adapter, and one key in its data |
-| the same root made again later | the deb adapter refuses pinned versions today (item osfact-deb-pack-installs-pinned-versions). It does not stop the first images | adapter only |
+| the same root made again later | landing 1a: the kept package files | adapter only |
 | a service a package brings that must stay off (`qbootctl`) | **missing**: a part switches a service on, never off, and the presets are applied `enable-only` | **yes**: a word in a part, and each init's way of doing it |
 | a file a package brings that must not act (its boot-image hook) | **missing, and another thing**: it is no service. A part's file cannot be a link, so it cannot be masked that way; whether a file laid over it does is not tried | **perhaps** |
 | disk image with an EFI partition, 4096-byte sectors | a new adapter beside ext4; one entry in the image set | no |
@@ -266,6 +279,7 @@ commit of its own.
 | # | Landing | Behaviour |
 |---|---|---|
 | 1 | The maker is freed inside the crate: `[install]` leaves its `Declaration`, plan making leaves `pack`. A test fails when a maker module names a device module. Every bad `[install]` is still refused | same |
+| 1a | A pack keeps its package files, and a later pack installs from them, for apk and deb alike | adds |
 | 2 | The retired form of the lease table is removed, with a test that it stays refused | same |
 | 3 | `osfact pack` also writes `image-set.json`; `boot` makes the boot image alone; `rootfs` makes a root from device, distribution and parts; `back_wait` is no longer asked | adds |
 | 4 | The crate `image-install` with the whole device side, moved as it is; osfact loses `install` and writes no plan. Its release, its binary and `lpoco-lab manifest check` come with it | commands move |
@@ -277,6 +291,9 @@ commit of its own.
 
 Landing 2 stands before 4 for a reason. The retired form is refused by comparing osfact's own version with 0.40. In a new
 crate of version 0.1 the form would be accepted again, and its tests would not notice.
+
+Landing 1a comes straight after 1 because walleye's proven roots wait for it now. It only adds, and so do 2 and 3, so walleye can take
+it by an ordinary bump, on the Top's word, before the commands move in 4.
 
 Surya needs 1, 3 and 6 for its images, 4 for its first boot from memory, and 7 only for the wipe. The EFI disk adapter is built
 only if its bootloader refuses Linux from a boot image.
