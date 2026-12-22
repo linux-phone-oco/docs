@@ -5809,3 +5809,31 @@ About
 
 Research
 : osctrl-branches-2026-12-22
+
+
+<a id="2026-12-22-osctrl-declared-account-for-every-family"></a>
+### 2026-12-22-osctrl-declared-account-for-every-family
+
+Brief
+: The declared osctrl account goes to DEB and RPM too, in one shared branch, each family's way; DEB's scripts shrink to two calls, RPM's stay as Fedora's compat recipe
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-22
+
+Decision
+: Branch sysusers-tmpfiles: sysusers.d and tmpfiles.d files in all three formats; Arch applies them by pacman hooks (no scripts), DEB by a postinst as dh_installsysusers and dh_installtmpfiles write it (no preinst, Depends systemd | systemd-standalone-sysusers | systemd-sysusers), RPM by the same pre-install.sh. One shared branch, as an alternative to arch-sysusers-tmpfiles, which stays for Arch alone. Draft 6 links both.
+
+Why
+: The author, 2026-12-22: 'why they are untouched ... isnt it the same as arch, just a contribution where we can help'. debhelper's autoscripts, rpm's Users and Groups manual and Fedora's Users and Groups guideline give each family's way; the runs (upgrade from v0.7.1 with services running on Debian 13, Fedora 45, AlmaLinux 9) show the account, owners and services unchanged.
+
+Rejected
+: One branch per family: they would add the same files and edit the same nfpm entries, so taking two would conflict. Dropping RPM's pre-install.sh: rpm creates users only from rpmbuild-generated user() provides, which nfpm does not make, and EL8/EL9's rpm predates it. A hand-written base64 user() provide in the nfpm config: opaque, and EL8/EL9 would still need the script.
+
+About
+: osctrl-upstream-packaging
+
+Research
+: osctrl-branches-2026-12-22

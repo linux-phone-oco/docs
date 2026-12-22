@@ -1696,3 +1696,37 @@ Note
 
 Last update
 : 2026-12-22
+
+
+<a id="sysusers-tmpfiles"></a>
+### Declare the osctrl account and config folder with sysusers.d and tmpfiles.d, applied each family's way (Arch hooks, DEB postinst, RPM's compat script)
+
+Upstream
+: jmpsec-osctrl
+
+Form
+: patch
+
+State
+: draft
+
+From work
+: osctrl-branches-2026-12-22
+
+About
+: osctrl-upstream-packaging
+
+Local ref
+: branch sysusers-tmpfiles at e72ab870 in ~/build/osctrl-upstream, on main dbd3c6b
+
+File
+: upstream/jmpsec-osctrl/sysusers-tmpfiles/
+
+Waits
+: the author's word to fork jmpsec/osctrl and push
+
+Note
+: An alternative to arch-sysusers-tmpfiles (they conflict). Tested on Arch, Debian 12 and 13, Fedora 45, AlmaLinux 9, and upgraded from v0.7.1 with services running (research osctrl-branches-2026-12-22).
+
+Last update
+: 2026-12-22

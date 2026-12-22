@@ -45,3 +45,28 @@ What the runs show:
 
 - **The v0.7.2 release published nothing.** Its run ([50916453702](https://github.com/jmpsec/osctrl/actions/runs/50916453702)) failed in the upgrade install tests at "Download the latest release's DEB packages": `gh release download` found v0.7.2 itself, already the latest release and without assets yet, so "no assets to download". The release, pacman, apt and rpm jobs were skipped; packages.osctrl.net/arch still answers 404, so osctrl-arch can't be archived yet.
 - `go mod tidy`, goreleaser's first hook, changes main's `go.mod` and `go.sum` (−1 and −189 lines here). The build's change was undone in the clone; the branches don't carry it.
+
+## Added 2026-12-22: DEB and RPM too
+
+The author asked why DEB and RPM were left untouched. Only because #1294 was about Arch: the same change fits every family, each applied its own way. So a fourth branch, `sysusers-tmpfiles` (`e72ab870` "Declare the osctrl account and config folder with sysusers.d and tmpfiles.d", 7 files, +80 −17), makes it for all three. It is an alternative to `arch-sysusers-tmpfiles`, not an addition: the two conflict, and either one merges cleanly with `arch-config-dir-mode` and `readme-single-machine`.
+
+**One shared branch instead of one per family.** The declared files are the same for every family; only the hooks differ. Separate DEB and RPM branches would each add the same files and edit the same nfpm entries, so taking two of them would conflict. The Arch-only branch stays for taking Arch alone.
+
+**Each family's own way, from its sources:**
+
+| Family | Its way | In the branch |
+|---|---|---|
+| Arch | pacman hooks of the systemd package apply sysusers.d and tmpfiles.d after the transaction ([alpm-hooks(5)](https://man.archlinux.org/man/alpm-hooks.5)) | no install scripts |
+| Debian | debhelper's `dh_installsysusers` (since debhelper 13.3; bookworm has 13.11.4) puts `systemd-sysusers FILE` in postinst ([postinst-sysusers](https://salsa.debian.org/debian/debhelper/-/blob/96da787f56fc851de580e219ee43cbe809574401/autoscripts/postinst-sysusers)) and adds `systemd \| systemd-standalone-sysusers \| systemd-sysusers` to Depends; `dh_installtmpfiles` puts `systemd-tmpfiles --create FILE` ([postinst-init-tmpfiles](https://salsa.debian.org/debian/debhelper/-/blob/96da787f56fc851de580e219ee43cbe809574401/autoscripts/postinst-init-tmpfiles)). No preinst. | `postinst-deb.sh`: the same two calls on the package's own files (`$DPKG_MAINTSCRIPT_PACKAGE.conf`), and `daemon-reload`; no preinst; the dependency |
+| RPM | rpm 4.19+ creates users itself, but from `user()`/`group()` provides that rpmbuild generates from the sysusers.d file, with the line base64-encoded in their version ([rpm: Users and Groups](https://rpm.org/docs/4.20.x/manual/users_and_groups.html)). nfpm runs no rpmbuild, and EL8 and EL9 have rpm 4.14 and 4.16. Fedora's own recipe for releases without it, `%sysusers_create_compat` in `%pre`, is a getent/groupadd/useradd script ([Fedora: Users and Groups](https://docs.fedoraproject.org/en-US/packaging-guidelines/UsersAndGroups/)) | the sysusers.d and tmpfiles.d files, as Fedora's guidelines ask ("shall install a sysusers.d file"); `pre-install.sh` and `post-install.sh` stay, since they already are that compat script |
+
+So on DEB the scripts shrink to two calls; on RPM they stay. Hand-writing rpm's `user()` provide (a base64 string in the nfpm config) was weighed and left out: opaque to read, and it would still need the script for EL8 and EL9.
+
+The DEB packages unpack their configs before the account exists on a fresh install (dpkg then uses the archive's numeric group, 0); postinst's `systemd-tmpfiles --create` gives them group osctrl. osctrl's install test checks exactly that (`root osctrl 640`) and passed.
+
+**Tests** ([scripts/test-families.sh](scripts/test-families.sh), [scripts/test-upgrades.sh](scripts/test-upgrades.sh)):
+- osctrl's `install-test.sh`: PASS on Debian 13 fresh, over main's packages (osctrl.target running, then upgraded, restarted, data kept) and over the v0.7.1 release; Debian 12; Fedora 45 fresh and over v0.7.1; AlmaLinux 9; Arch fresh and over main.
+- **An upgrade from osctrl's released v0.7.1 packages** (the latest with DEB and RPM; v0.7.2 published none, and packages.osctrl.net has none), with osctrl-tls and osctrl-api running ([scripts/in-container-upgrade.sh](scripts/in-container-upgrade.sh)), on Debian 13 (dpkg 1.22.22, systemd 257), Fedora 45 (rpm 6.1.0, systemd 262) and AlmaLinux 9 (rpm 4.16.1.3, systemd 252), for main and for the branch. In every run the account and group (same uid and gid), the folder (`root:osctrl 750`), the configs (`root:osctrl 640`) and both services (enabled, active, the same MainPID) were the same after the upgrade; both restarted on the new binaries; removal left no units and kept the shared account.
+- One check failed the same way on main and the branch: osctrl-api did not answer on 9002, because the config kept from v0.7.1 (`noreplace`) points at PostgreSQL as user postgres over TCP, which this setup did not give a password. The service stayed active and retrying. What it answers after an upgrade is not known from these runs.
+- The DEB and RPM packages against main's ([log](logs/debrpm-sysusers-tmpfiles.log)): RPM osctrl-tls and osctrl-api gain only the two files, with the same scripts; DEB osctrl-tls, osctrl-api and osctrl have the new postinst, no preinst, and the dependency; cli, mcp and frontend are the same.
+- pacman: as with `arch-sysusers-tmpfiles`, no warning on a fresh install and the folder warning on a reinstall, which `arch-config-dir-mode` ends.
