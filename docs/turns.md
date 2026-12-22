@@ -459,3 +459,22 @@ About
 
 After
 : 2026-12-22-003528
+
+
+<a id="2026-12-22-004853"></a>
+### 2026-12-22-004853
+
+At
+: 2026-12-22T00:48:53+01:00
+
+By
+: author
+
+Text
+: "with DEB and RPM untouched" why they are untouched, is it because it is already established codebase of the author ? i mean, if its easy for us giving that we already have some context, research, have links to the proper ways of those distros, and already have some pipelines for testing in containers, isnt it the same as arch, just a contribution where we can help and where it will help and will not be unasked stepping on his foot ?
+
+About
+: 2026-12-22-osctrl-declared-account-for-every-family
+
+After
+: 2026-12-22-004412
