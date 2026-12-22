@@ -11238,3 +11238,27 @@ Done
 
 About
 : tools-and-bundles-picture
+
+---
+
+
+<a id="2026-12-23-osfact-designed-as-tools"></a>
+### osfact designed as tools that work together
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-23
+
+Done
+: Read osfact, its users and both phones' declarations; designed the cut between making and installing, checked it on paper against walleye, surya on Debian and an SD card; had it reviewed independently and redrew it; wrote the rule on tools and bundles with the steward's picture. Landing 1 is being built.
+
+Considered
+: Three tools, with writing and starting apart; a shared crate for fastboot and adb; splitting [boot] now.
+
+Rejected
+: Writing and starting apart: a failed write would leave the phone with nobody to bring it back. The other two wait: no second user is ready, and [boot]'s line is not where it seemed.
+
+About
+: our-tools-refactor-to-the-canon

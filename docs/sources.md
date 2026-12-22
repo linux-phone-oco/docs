@@ -10573,3 +10573,115 @@ Url
 
 Takes
 : a long-term kernel for this chip is packaged for Debian; its surya sound profile is speaker only
+
+
+<a id="rauc-reference"></a>
+### RAUC reference: manifest and slots
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://rauc.readthedocs.io/en/latest/reference.html
+
+Author
+: Pengutronix
+
+Takes
+: compatible, filename, sha256 and size for each image; the slot choice behind an adapter of its own
+
+
+<a id="systemd-sysupdate-d"></a>
+### sysupdate.d
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://www.freedesktop.org/software/systemd/man/latest/sysupdate.d.html
+
+Author
+: systemd
+
+Takes
+: a writer that knows only SHA256SUMS and a transfer file naming the target
+
+
+<a id="systemd-automatic-boot-assessment"></a>
+### Automatic Boot Assessment
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://github.com/systemd/systemd/blob/main/docs/AUTOMATIC_BOOT_ASSESSMENT.md
+
+Author
+: systemd
+
+Takes
+: counting tries is its own job, apart from making and writing
+
+
+<a id="bmaptool-readme"></a>
+### bmaptool
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://github.com/yoctoproject/bmaptool
+
+Author
+: Yocto Project
+
+Takes
+: the map names blocks and checksums, never the target
+
+
+<a id="aosp-fastboot-readme"></a>
+### fastboot README
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://android.googlesource.com/platform/system/core/+/refs/heads/main/fastboot/README.md
+
+Author
+: AOSP
+
+Takes
+: a writer fed by small text files made elsewhere
+
+
+<a id="debian-metapackage"></a>
+### metapackage
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://wiki.debian.org/metapackage
+
+Author
+: Debian
+
+Takes
+: a bundle depends on tools and holds none
+
+
+<a id="martin-package-principles"></a>
+### Package principles (course slides on Robert C. Martin)
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://ecs.syr.edu/faculty/fawcett/Handouts/CSE687/Presentations/principles.pdf
+
+Author
+: Jim Fawcett
+
+Takes
+: no cycles; depend toward what is stable
