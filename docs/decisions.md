@@ -5837,3 +5837,31 @@ About
 
 Research
 : osctrl-branches-2026-12-22
+
+
+<a id="2026-12-22-osctrl-1294-answered-with-the-short-reply"></a>
+### 2026-12-22-osctrl-1294-answered-with-the-short-reply
+
+Brief
+: javuto's #1294 questions are answered with the author's short reply; draft 6 and the four tested branches are held for a later need, unpushed
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-22
+
+Decision
+: The reply posted is the short one (reply-1294): the five points look right, and the pacman folder-mode warning. Draft 6 and the branches arch-sysusers-tmpfiles, sysusers-tmpfiles, arch-config-dir-mode and readme-single-machine are held: no fork, no push, until a later need. osctrl-arch's archive still waits on javuto's release ping. This replaces the branch links of 2026-12-22-osctrl-suggestions-as-branches for this reply.
+
+Why
+: The author chose the minimum reply, relayed by the Top, which posted it on his word on 2026-12-22 (issuecomment-7933679636).
+
+Rejected
+: Draft 6 with the branch links: more than the questions needed now; it stays in the Top's notes folder, and the branches stay ready.
+
+About
+: osctrl-upstream-packaging
+
+Research
+: osctrl-branches-2026-12-22
