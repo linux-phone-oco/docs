@@ -5603,3 +5603,28 @@ About
 
 Material
 : research/xiaomi-surya/2026-12-22/
+
+
+<a id="lab-tools-as-it-is"></a>
+### lab-tools-as-it-is
+
+Brief
+: lab-tools has 11 crates and one shared version for 8; no bundle is declared; manifest, layer, bringup and lab link osfact's code, and lab links ideal-agent
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-23
+
+Question
+: What are osfact and lab-tools today: crates, commands, versions, and what ships them?
+
+Found
+: Read at add64961. manifest takes its declaration types from osfact, so host and attended build osfact too. A first part: the other tools and the users outside are not drawn. Whole: the material.
+
+About
+: tools-and-bundles-picture
+
+Material
+: research/tools-and-bundles-picture/2026-12-23/

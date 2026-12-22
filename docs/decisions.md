@@ -5769,3 +5769,28 @@ Scope
 
 Tracked by
 : surya-moves-to-debian
+
+
+<a id="2026-12-22-walleye-osfact-pin-held-for-the-redesign"></a>
+### 2026-12-22-walleye-osfact-pin-held-for-the-redesign
+
+Brief
+: Walleye's osfact pin is held off rhizoid while osfact is redesigned: the edge leaves the graph, kept as a comment, and osfact is listed unpinned until the Top's word
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-22
+
+Decision
+: rhizoid.graph.toml loses its osfact [[tool]] edge to google-walleye-lab (kept whole in a comment to restore) and lists osfact in unpinned with the reason; walleye stays on osfact 0.46.0 whatever osfact releases. While the redesign runs, osfact and the crates its design touches (manifest, layer, bringup, attended where the design moves a piece) are claimed for b-ot-rttc; nobody else takes them.
+
+Why
+: The Top's word 2026-12-22: walleye resumes on its present pins, and no bump of osfact reaches it from the redesign until the Top says so; the rhizoid-bump timer would move the pin by itself on each osfact release.
+
+Rejected
+: Holding osfact's releases instead (release PRs not landed): it holds every lab-tools crate's release with it, and one landed by mistake moves the pin. Pausing rhizoid-bump.timer: it holds every other pin of every lab too, and it is the lab machine's.
+
+About
+: base-graph
