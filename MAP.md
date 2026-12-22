@@ -18,11 +18,11 @@ The same project drawn - its systems, flows and products, each marked working or
 | repository | what it holds |
 |---|---|
 | `docs` | the project's memory: one database of every record (decisions, research, backlog, what each phone supports), the role briefs, the series headed upstream (`upstream/`) and this map |
-| `google-walleye-lab` | the Pixel 2 (walleye): its manifest `device.toml`, its own base (queue, tries, research), the procedures a keeper runs, its rootfs and image builds, its kernel list `kernel/topics.toml` (named lists of topic branches; its test kernels are assembled from them - until it lands, walleye's series are still .patch files in `kernel/`: item walleye-kernel-series-to-topics) |
-| `surya-lab` | the POCO X3 NFC (surya), the same shape |
+| `google-walleye-lab` | the Pixel 2 (walleye): its manifest `device.toml`, its own base (queue, tries, research), the procedures a keeper runs, its rootfs and image builds, its osfact `parts/` (the proven ones named in `device.toml` with their runs), its kernel list `kernel/topics.toml` (named lists of topic branches its test kernels are assembled from) |
+| `surya-lab` | the POCO X3 NFC (surya), paused, in the older shape: a Nura image with a shell, no osfact parts and no kernel list yet; what takes it to walleye's shape is research `surya-beside-walleye` |
 | `device-template` | what a new phone's lab starts from |
-| `lab-tools` | the `lpoco` tools every lab uses: device lab, health checks, bring-up, attended runs |
-| `linux` | the kernel (today `grenudi/linux`, a cutting whose changes are topic branches: its `[[fork]]` and `[[integration]]` edges in docs' `rhizoid.graph.toml`): one branch per upstream series, one test kernel per phone, built from a list |
+| `lab-tools` | the `lpoco` tools every lab uses (device lab, health checks, bring-up, attended runs); `osfact`, which makes a phone's image from a distribution, a `device.toml` and parts; and the `parts/` all phones share |
+| `linux` | the kernel (a cutting whose changes are topic branches: its `[[fork]]` and `[[integration]]` edges in docs' `rhizoid.graph.toml`): one branch per upstream series, one test kernel per phone, built from a list |
 | `sxmo-deviceprofiles`, `lens` | Sxmo device profiles before they go upstream; the project's view for the Open Commons Observatory |
 
 Each repository's README opens with its own map: one line per top-level folder.
@@ -36,7 +36,7 @@ Each repository's README opens with its own map: one line per top-level folder.
 | `wip/LANE/WHAT` | a try, on any base | until it works (then it becomes a topic) or is dropped |
 | tag `int/DEVICE/LIST/BASE/N` (no branch) | a phone's test kernel, made by `lpoco bringup kernel assemble LIST` (lab-tools' record checks, then `rhizoid assemble`) from a named list in the lab's `kernel/topics.toml`; its message records the base and every branch's commit; never edited by hand | for good: pushed by `lpoco bringup kernel publish TAG` once an image's `kernel_tag` names it; a tag no image names stays local and its worktree is ended (`rhizoid assemble --done TAG`) |
 
-"A kernel with working display and working storage" is two lines in `kernel/topics.toml` (rhizoid owns its format, the lab owns the file). A lab's first list proves itself with `--reproduces` against the commit its current image was built from. Until then that image's kernel is the commit its `device.toml` names, and moving its series onto topics is an open item of the lab, ranked by the lane (walleye: walleye-kernel-series-to-topics; surya: surya-kernel-split-into-topics, while surya is paused).
+"A kernel with working display and working storage" is two lines in `kernel/topics.toml` (rhizoid owns its format, the lab owns the file). A lab's first list proves itself with `--reproduces` against the commit its current image was built from. Until then that image's kernel is the commit its `device.toml` names, and moving its series onto topics is an open item of the lab, ranked by the lane (surya: surya-kernel-split-into-topics, while surya is paused; walleye has its lists).
 
 ## Pins, forks and slices
 
@@ -65,6 +65,6 @@ when it lands through `land`. `main` is the only lasting branch.
 | decision | a decision row (`ikb decision`), naming the research it rests on and what was rejected |
 | build | a builder's branch in the lab or tool repository; kernel changes on `topic/` or `wip/` branches, never as .patch files; a test kernel only as an `int/` tag |
 | phone try | a keeper runs a procedure from the lab repository, under a go; the result is a test-run row and research |
-| record | every record through `ikb`, landed with `land`; the author's words in marshall-oco/conversation |
+| record | every record through `ikb`, landed with `land`; the author's words with `ikb turn` in the base that owns the question |
 | upstream | an upstream-item row; the series in `docs/upstream/LIST/ITEM/`, drafted from `topic/ITEM` by `rhizoid send-back` as an unsigned `vN-draft/`; only the author signs and sends, then `vN/` is his signed version |
 | story | at a run's end, the story of what it achieved for a wide audience: `docs/stories/DATE-TITLE.md` (served by the site, listed in `docs/stories/index.md`), written by a lane coordinator from the run's records, every claim linked; diagrams as Mermaid blocks (decision 2026-12-14-a-run-s-story-lives-in-docs-stories) |
