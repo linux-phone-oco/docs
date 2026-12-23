@@ -11634,3 +11634,27 @@ Considered
 
 About
 : base-graph
+
+---
+
+
+<a id="2026-12-23-attended-reply-path-on-a-real-ntfy"></a>
+### ask_author's reply path proved on a real ntfy server
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-23
+
+Done
+: Ran lpoco-attended's example procedure (main ebbd51c9) against ntfy-sh 2.26.0 from the nixpkgs pin, served on 127.0.0.1 in a transient unit that ended with the run; scripted a reply for another id and the prompt's own; kept the server's stored messages and the run log as research material; item done. No change to lab-tools: the run showed no fault.
+
+Considered
+: Making the test's stand-in answer with the captured lines, or a kept test that starts a real ntfy: the stand-in's lines already have the real shape (event, message, time), and CI has no ntfy.
+
+Rejected
+: A send to ntfy.sh on a test topic: a post to an outside service that a local server of the same program makes needless. Reading the author's notify file for its server: it holds his token.
+
+About
+: attended-ask-author-direct

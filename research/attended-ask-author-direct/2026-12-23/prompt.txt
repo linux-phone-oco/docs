@@ -1,0 +1,7 @@
+step: ask the author: hold volume down and plug the cable in
+do: hold volume down and plug the cable in
+check: the screen shows the fastboot logo
+answer: write ok, or what you saw instead, to /tmp/claude-1000/s/367634423430/scratchpad/run/prompts/xiaomi-surya/answer
+id: 1497010-0
+waits-until: 1798062649
+state: waiting

@@ -1,0 +1,16 @@
+1798062529 start : boot the pmicwdt kernel on xiaomi-surya
+1798062529 begin the phone answers: step
+1798062529 ok the phone answers: 
+1798062529 begin ask the author: hold volume down and plug the cable in: ask
+1798062541 asked ask the author: hold volume down and plug the cable in: check: the screen shows the fastboot logo; answer: ok; by: ntfy
+1798062541 ok ask the author: hold volume down and plug the cable in: 
+1798062541 begin put the kernel on it: step
+1798062541 out put the kernel on it: flashing boot.img
+1798062541 ok put the kernel on it: 
+1798062541 begin the kernel is the one we flashed: check
+1798062541 out the kernel is the one we flashed: 6.1.0-pmicwdt
+1798062541 ok the kernel is the one we flashed: 
+1798062541 begin pmicwdt is bound: check
+1798062541 out pmicwdt is bound: pmicwdt 16384 0
+1798062541 ok pmicwdt is bound: 
+1798062541 end : all steps passed
