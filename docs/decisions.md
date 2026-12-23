@@ -6292,3 +6292,78 @@ Rejected
 
 About
 : osfact-systemd-part-names-a-timer
+
+
+<a id="2026-12-23-the-default-is-the-newest-proven-composition"></a>
+### 2026-12-23-the-default-is-the-newest-proven-composition
+
+Brief
+: Every phone's default is its newest proven composition: a candidate runs from memory, is judged by health against the last one, and only then is written; shared parts are named, never copied
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-23
+
+Decision
+: Direction by the author (his turn of 2026-12-23), continuing 2026-12-01-bringup-on-the-composed-base and 2026-11-29-walleye-kernel-work-in-topics-one-proven-list, now for every phone and up to the phone's own storage:
+1. One flow for every phone. The proven composition N is the phone's default: written to its storage, started by itself. A candidate is N plus one change (a topic, a part, a module, a newer package). It is started from memory first; the default stays untouched while it is tried.
+2. What makes it N+1 is its health, not that it started: every check of every part in it passes on the phone, held against the baseline of N (lpoco-health with the watch), over a stated time and more than one start. Then it is written as the new default by image-install, read back, started from storage once, and its health read again. A candidate that fails changes nothing: the refusal names the change and the check.
+3. The default is the newest PROVEN one, never the last tried.
+4. What is shared is declared once and named, not copied: shared parts live in lab-tools (parts/), the phone's own facts in its lab. A lab that leaves a shared part out says why.
+5. N-1 stays kept, so that a default can be taken back; how, is each phone's own: walleye has a second slot, surya has one boot partition (its recovery partition is a candidate for the second start, not looked into yet).
+6. What belongs to the person or the phone (settings, keys, a SIM's state, calibration) is not in the composed root and lives through a new default.
+The first write on each phone, and marking walleye's slot as successful (GPT attribute bits), are asked of the author once each, when all before them is proven. The design with the open points is the item one-flow-to-the-default.
+
+Why
+: Looked at on main on 2026-12-23. The flow is decided for walleye since 2026-12-01 and stands at proven-4, but it ends in RAM: slot-a-stays-unmarked put the default off until our root is meant to be it, which the author now says. Surya has none of it: its kernel list is [lists.running], every topic 'trying', the kernel one old state of it; no proven list, no part names a run; it takes health/awake from the shared parts but leaves console/readable out (device.toml: 'no line asks for a console font'), and has its own core, usb-access and health parts beside walleye's of the same names. Today showed that both phones can try without a hand: surya's Debian root and walleye's glass read, both from memory.
+
+Rejected
+: The last tried image as the default: a phone that starts by itself into something unproven comes back only by the fall-back, and the reference to compare the next try with is gone. Trying by writing: one bad candidate costs the default; from memory it costs a restart. One image for both phones: kernels, firmware and partitions differ; what is common are the parts and the flow. A copy of walleye's parts in surya's lab: two places to keep equal, which is how the font scale got lost.
+
+About
+: bringup
+
+Amends
+: 2026-12-01-bringup-on-the-composed-base
+
+Scope
+: every phone's lab, lab-tools
+
+Tracked by
+: one-flow-to-the-default
+
+
+<a id="2026-12-23-a-composition-depends-on-no-outer-state"></a>
+### 2026-12-23-a-composition-depends-on-no-outer-state
+
+Brief
+: A composition depends on no state outside itself: nothing is carried from one default to the next, every start begins from what was built and proven
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-23
+
+Decision
+: Takes out point 6 of 2026-12-23-the-default-is-the-newest-proven-composition, which was the coordinator's addition and not the author's. Every start begins from the composition as it was built; what a run writes is gone at the restart, or is no part of what the next start rests on. No user files, settings, state partition or migration are designed for. The phone's own calibration and radio partitions are never written. A run's logs and health reports go to the lab machine. A case where the composition cannot work without a kept state is named as a finding, with its reason, and not designed around.
+
+Why
+: The author, 2026-12-23: 'we want the composition to work perfectly, not dependent of some outer states in the system, users files and configs arent no where near to be our concern'. It is also what makes proven mean something: what passed is what starts. Walleye's root on its storage already works so: read-only, under a tmpfs overlay.
+
+Rejected
+: Carrying settings, keys and a SIM's state through a new default, as image-based systems for people do: it solves a problem we do not have and makes a start depend on what earlier runs left behind.
+
+About
+: bringup
+
+Amends
+: 2026-12-23-the-default-is-the-newest-proven-composition
+
+Scope
+: every phone's lab, lab-tools
+
+Tracked by
+: one-flow-to-the-default

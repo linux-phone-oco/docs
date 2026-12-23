@@ -4,14 +4,14 @@
 
 The memory of linux-phone-oco, whose goal is Linux phones as good as Android for everyday use, and better: which phone supports which hardware, how we know, why decisions were made, and what is next. Plain versioned data; see AGENTS.md. The plan, and where Linux phones stand against Android and iOS: [the grand picture](picture.md), and the main screen, [features against Android and iOS](feature_support.md).
 
-- [Backlog](backlog.md): 629
+- [Backlog](backlog.md): 633
 - [Bringup Stages](bringup_stages.md): 20
 - [Bringup Step Edges](bringup_step_edges.md): 254
 - [Bringup Steps](bringup_steps.md): 116
 - [Chips](chips.md): 2
 - [Components](components.md): 25
 - [Concepts](concepts.md): 26
-- [Decisions](decisions.md): 230
+- [Decisions](decisions.md): 232
 - [Devices](devices.md): 3
 - [Feature Support](feature_support.md): 101
 - [Features](features.md): 46
@@ -27,7 +27,7 @@ The memory of linux-phone-oco, whose goal is Linux phones as good as Android for
 - [Platforms](platforms.md): 7
 - [Problems](problems.md): 30
 - [Research](research.md): 225
-- [Session Log](session_log.md): 505
+- [Session Log](session_log.md): 508
 - [Shell Releases](shell_releases.md): 2
 - [Sources](sources.md): 633
 - [Step Status](step_status.md): 232
@@ -41,7 +41,7 @@ The memory of linux-phone-oco, whose goal is Linux phones as good as Android for
 - [Things](things.md): 0
 - [Tools](tools.md): 3
 - [Translations](translations.md): 204
-- [Turns](turns.md): 26
+- [Turns](turns.md): 28
 - [Upstream Items](upstream_items.md): 50
 - [Upstreams](upstreams.md): 21
 - [Wiki Claims](wiki_claims.md): 18

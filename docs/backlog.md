@@ -16919,10 +16919,11 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
 : Three gaps raised by walleye's builder 2026-12-23 (google-walleye-lab #2099, research deb-parts-packed), none bent around; lpoco layer pack 0.62.9 wrote linux-google-walleye_0.1.0_arm64.deb and google-walleye-boot_0.1.0_all.deb, two packs equal. (1) No google-walleye-config package is written: walleye's [layer] declares no file, so the device layer's .deb is the boot package alone - say how a device's config package is declared, or write it from the layer. (2) The kernel package has no modules: proven-4's build kept none though its config has 1503 =m - the package should carry the build's modules (or say they are absent and why). (3) The generated google-walleye-bootimg joins vmlinuz and the dtb as they are and reads neither [boot] kernel_compression = gzip, avb_footer nor partition_size: with walleye's 42 MB vmlinuz its image would not fit the 32 MiB boot partition. Nothing walleye makes today is affected (its images come from osfact pack); walleye's Debian root needs all three. Not known yet: the install in an arm64 trixie (the lab host has no emulator; lab-tools' CI job osfact-deb-arm64 can). Orchestration 2026-12-23, after b-of-it-2's read of lab-tools main: the AVB footer and the partition size are osfact's already (osfact::android_bootimg::pack, osfact/src/android_bootimg.rs, footer in avb.rs; with avb_footer = true pack refuses an image past partition_size, without it android_bootimg::check does) - take them, build neither twice. Build only gzip: one function beside pack, kernel bytes and [boot] kernel_compression in, compressed bytes out before the dtb is appended, fixed settings so equal inputs give equal bytes, an already compressed kernel left alone (or walleye's osfact images change). The on-phone side (osfact/src/nfpm.rs bootimg_script, shell around mkbootimg) cannot call pack: a small arm64 program around pack in the boot package (landing 9's crate takes it over), not avbtool; until then bootimg_script refuses a [boot] with avb_footer or kernel_compression instead of ignoring them. Touches osfact (redesign claim): agree each file with b-of-it-2 first; its landing 8 will touch nfpm.rs.
+Done on the tools' side 2026-12-23: lab-tools #902 (main eddecb95), released by #903 (main 4d5078cf) as lpoco-layer 0.65.2 and osfact 0.61.1, read back from the tags. (3) built: lpoco layer pack --format deb --kernel-build B --ramdisk R packs NAME-bootimg (arm64, needs linux-NAME) holding /boot/NAME.img, made at pack time by osfact's boot format - the Image gzipped as [boot] says (new osfact::android_bootimg::compress_kernel: flate2 level 9, no name, no time; an already gzipped kernel left alone; another word refused; not called by osfact pack, so walleye's osfact images are byte-equal), the dtb appended, pack, the AVB footer, and check against [boot] (partition_size among it). Such a [boot] gets no on-phone script or trigger, and osfact's bootimg_script refuses avb_footer and kernel_compression instead of ignoring them. [boot.hooks] inputs is refused there, since the pack does not run it. (1) and (2) needed no new declaration: [[layer.file]] and needs already make NAME-config, and the build's modules/ is already packed - the run now says why no config package is written and when linux-NAME holds no modules. Proof: layer/tests/boot_image.rs (14 tests), osfact/tests/boot_format.rs, and CI's arm64 job, which installed walleye-shaped device .debs in an arm64 trixie on #902 and #903. What the row's proof asks of walleye's real build is walleye's: a build folder with Image, kernel.release, dtbs/ and modules/ (proven-4 kept no modules), an xz ramdisk, [[layer.file]] entries if it wants google-walleye-config, and it writes /boot/google-walleye.img itself. Not known yet: an image from walleye's real kernel and ramdisk, and its start. Left, row bootimg-made-on-the-phone-by-a-program.
 
 Opened
 : 2026-12-23
@@ -17399,3 +17400,116 @@ Rank
 
 About
 : typed-system-relations
+
+
+<a id="walleye-step-display-any-order"></a>
+### walleye claims a bring-up step docs does not know (display-boots-any-order): docs gets the step, or walleye names one docs has
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: Seen 2026-12-23 when walleye's step feed was re-run: feed-device-steps said dropped: linux-phone-oco/google-walleye-lab claims display-boots-any-order, steps docs does not know. Next: read walleye's claim and its run; if it is a generic step, add it to bringup_steps with its edges; otherwise tell walleye's coordinator which step it is.
+
+Opened
+: 2026-12-23
+
+Proof
+: feed-device-steps for google-walleye drops no claim
+
+Rank
+: 61
+
+About
+: bringup-steps
+
+
+<a id="kernel-tags-named-by-nothing"></a>
+### The rhizoid graph says which assembled kernel tags (int/DEVICE/LIST/BASE/N) a lab's device.toml names, so a tag named by nothing shows and is kept or retired on purpose
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: From walleye's lab cleanup (the Top, 2026-12-23): two kernel tags named by nothing in walleye's device.toml - int/walleye/ufs-off-touch/v7.3/2, and int/walleye/ufs-off-panel-series/v7.3/4, which is named again since the restore (both tags are on linux-phone-oco/linux, read 2026-12-23). Next: look at whether rhizoid's graph or lists can say who names an assembled tag, before any pruning; nothing is removed by hand. Not tonight.
+
+Opened
+: 2026-12-23
+
+Proof
+: not written: a rhizoid check over docs' graph that lists the assembled tags of each device and the device.toml line naming each, failing on none named without a reason
+
+Rank
+: 60
+
+About
+: base-graph
+
+
+<a id="one-flow-to-the-default"></a>
+### One flow for every phone: compose, try from memory, prove by health, write as the new default, go on
+
+Project
+: linux-phone-oco/docs
+
+Status
+: in-progress
+
+Note
+: Design on paper first, together with the layout of a phone's lab (they are the same question: what is the phone's fact, what is shared). To answer:
+(a) A table of both labs: each part and step of the flow, shared / its own / missing, with why. Known: console/readable missing on surya; core, usb-access and health twice; no [lists.proven] on surya; walleye's proven checks as shell copies per tag (walleye-proven-image-checks-one-tool).
+(b) Surya's proven/1: which topics and parts it starts with, one part at a time from today's root.
+(c) Promotion as one tool or one procedure for every phone: what 'stable' means in numbers (starts, hours, no check worse than N), who counts it (lpoco-health and the watch), what it writes (tag N+1, the composition's runs, the kept packages) and what it refuses.
+(d) Where the default lives and how it falls back, per phone: walleye by slots and tries (runs 38, 39); surya with one boot partition: fall back to the bootloader, or a second start in recovery.
+(e) Struck (decision 2026-12-23-a-composition-depends-on-no-outer-state): nothing is carried from one default to the next.
+(f) How others do it, for (c) and (d): A/B with tries, boot counting, falling back. Take what fits; build nothing that exists.
+Then the pieces as items, each with its proof, in the order that brings surya and walleye to the same flow soonest.
+
+Opened
+: 2026-12-23
+
+Needs
+: research
+
+Proof
+: not written: on each phone the default started from storage names proven N, and one candidate has gone from memory to N+1 with no hand, and one was refused naming its check
+
+Rank
+: 3
+
+About
+: bringup
+
+
+<a id="bootimg-made-on-the-phone-by-a-program"></a>
+### A small arm64 program makes the boot image on the phone after a kernel install, by osfact's boot format, where the script cannot
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Left by lpoco-layer-pack-device-debs-whole (lab-tools #902): a [boot] that declares avb_footer or kernel_compression gets no on-phone script (mkbootimg makes neither) and no trigger, so a new kernel on such a phone arrives with a new NAME-bootimg made on the lab machine, not by a rewrite on the phone. The program would be static arm64, read [boot] as data and call osfact's compress_kernel, pack and check from the same triggers the script has; the osfact redesign's landing 9 crate is its home (agree with the osfact builder). Beside it, one line for osfact/src/nfpm.rs's owner: kernel_package still describes a package with no modules as holding modules.
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a boot package for a [boot] with avb_footer and kernel_compression holds the program and its trigger; run in an arm64 trixie after a kernel package install it writes the image osfact's check passes, equal to the one lpoco layer pack makes from the same parts
+
+About
+: packages-set-up-the-distribution-way
