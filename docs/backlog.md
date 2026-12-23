@@ -16508,13 +16508,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Settled with surya's lane: decision 2026-12-23-a-package-file-of-the-lab-is-said-in-device-toml. Not built. Surya's first root (core, USB access, health) does not need it; the root with sound, sensors and calls does.
-ORDER: best before image-install reads image-set.json (item image-install-is-a-tool): "may not be passed on" is a new key, a reader refuses a key it does not know, so it is version 2 of the format, and nothing outside osfact reads version 1 yet.
-WHERE IT TOUCHES: device.toml is read by osfact (declaration.rs) and by lpoco-manifest with its schema; the deb adapter's list and kept folder (deb.rs, kept.rs) take files by name and sum already; the root's sources come from Feed.server (deb.rs), which such a package must not have; composition.rs and verify.rs for the root's own word. Who publishes an image today, and so must refuse: look first, the conveyor and the labs' release steps.
-FIRST TEST, failing: a part names a package given as a file; the packed root holds it, its sources.list names no 127.0.0.1 and no file: path, and image-set.json says the image may not be passed on.
+: Built on lab-tools branch builder/osfact-takes-a-package-the-lab-keeps-to-itself (459b1f0f), sent to lab-tools' owner to land and release 2026-12-23 (decision 2026-12-23-a-package-file-of-the-lab-is-said-in-device-toml). Keys, deb only: [package_files] dir (relative to device.toml's folder); [package_files.DISTRIBUTION.PACKAGE] file, sha256, may_be_passed_on (left out: may not). The root's packages file says 'file NAME SHA256 may-be-passed-on' or 'may-not-be-passed-on'; image-set.json is version 2 with may_not_be_passed_on (breaking). A file whose package no part names is not taken, and a build that would install that package from a repository stops. Proven offline from empty folders against a local Debian archive: no source of the root names the file's source, a second pack from the kept folder alone gives the same root sum, and a pack without the part gives rootfs, root.tar.gz and boot.img byte for byte as main does. Not proven: a phone; no lab's device.toml says a file yet. Who publishes an image today: the conveyor publishes only packages and binaries and no lab publishes images, so nothing has to refuse yet. NEXT: lab-tools lands and releases; then surya's lane writes [package_files] for its root with sound, sensors and calls, and this item is done.
 
 Opened
 : 2026-12-23
@@ -16581,7 +16578,7 @@ Status
 : open
 
 Note
-: Three gaps raised by walleye's builder 2026-12-23 (google-walleye-lab #2099, research deb-parts-packed), none bent around; lpoco layer pack 0.62.9 wrote linux-google-walleye_0.1.0_arm64.deb and google-walleye-boot_0.1.0_all.deb, two packs equal. (1) No google-walleye-config package is written: walleye's [layer] declares no file, so the device layer's .deb is the boot package alone - say how a device's config package is declared, or write it from the layer. (2) The kernel package has no modules: proven-4's build kept none though its config has 1503 =m - the package should carry the build's modules (or say they are absent and why). (3) The generated google-walleye-bootimg joins vmlinuz and the dtb as they are and reads neither [boot] kernel_compression = gzip, avb_footer nor partition_size: with walleye's 42 MB vmlinuz its image would not fit the 32 MiB boot partition. Nothing walleye makes today is affected (its images come from osfact pack); walleye's Debian root needs all three. Not known yet: the install in an arm64 trixie (the lab host has no emulator; lab-tools' CI job osfact-deb-arm64 can).
+: Three gaps raised by walleye's builder 2026-12-23 (google-walleye-lab #2099, research deb-parts-packed), none bent around; lpoco layer pack 0.62.9 wrote linux-google-walleye_0.1.0_arm64.deb and google-walleye-boot_0.1.0_all.deb, two packs equal. (1) No google-walleye-config package is written: walleye's [layer] declares no file, so the device layer's .deb is the boot package alone - say how a device's config package is declared, or write it from the layer. (2) The kernel package has no modules: proven-4's build kept none though its config has 1503 =m - the package should carry the build's modules (or say they are absent and why). (3) The generated google-walleye-bootimg joins vmlinuz and the dtb as they are and reads neither [boot] kernel_compression = gzip, avb_footer nor partition_size: with walleye's 42 MB vmlinuz its image would not fit the 32 MiB boot partition. Nothing walleye makes today is affected (its images come from osfact pack); walleye's Debian root needs all three. Not known yet: the install in an arm64 trixie (the lab host has no emulator; lab-tools' CI job osfact-deb-arm64 can). Orchestration 2026-12-23, after b-of-it-2's read of lab-tools main: the AVB footer and the partition size are osfact's already (osfact::android_bootimg::pack, osfact/src/android_bootimg.rs, footer in avb.rs; with avb_footer = true pack refuses an image past partition_size, without it android_bootimg::check does) - take them, build neither twice. Build only gzip: one function beside pack, kernel bytes and [boot] kernel_compression in, compressed bytes out before the dtb is appended, fixed settings so equal inputs give equal bytes, an already compressed kernel left alone (or walleye's osfact images change). The on-phone side (osfact/src/nfpm.rs bootimg_script, shell around mkbootimg) cannot call pack: a small arm64 program around pack in the boot package (landing 9's crate takes it over), not avbtool; until then bootimg_script refuses a [boot] with avb_footer or kernel_compression instead of ignoring them. Touches osfact (redesign claim): agree each file with b-of-it-2 first; its landing 8 will touch nfpm.rs.
 
 Opened
 : 2026-12-23
@@ -16594,6 +16591,9 @@ Device
 
 Proof
 : lpoco layer pack of walleye writes linux-google-walleye with its modules, google-walleye-config with the layer's files, and a bootimg package whose image honours [boot] (gzip, AVB footer, partition size) and fits 32 MiB; each installs in arm64 trixie in CI
+
+Rank
+: 4
 
 About
 : osfact-boot-and-pack
