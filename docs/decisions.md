@@ -6158,3 +6158,37 @@ About
 
 Research
 : debian-root-first-start-in-a-virtual-machine
+
+
+<a id="2026-12-23-a-package-file-of-the-lab-is-said-in-device-toml"></a>
+### 2026-12-23-a-package-file-of-the-lab-is-said-in-device-toml
+
+Brief
+: A package that is only a file in the lab: device.toml gives file and sha256, no source of the root names it, and an image holding one that may not be shared says so
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Decision
+: A package that is only a file on the lab machine goes into a root like this:
+- A part names the package, as any other. The device's device.toml says which file it is: a folder of the lab (dir, a link kept out of git, as [images] has it), the file's name and its sha256. No path of the machine's home stands in it. Not given on the command line: the pack then says itself what it was made of.
+- osfact installs it with the others, keeps it in OUT/kept with them, and names it in no source of the root. No source list of a packed root names 127.0.0.1 or a file: path; a test holds that.
+- Whether it may be passed on is said per package. Nothing said means not said, and counts as may not. An image takes "may not" over from any package that has it, in image-set.json and in the root itself, and whatever publishes an image refuses it on that word.
+- Where the file is not there, as on CI, the pack is refused naming the package; never a root silently without it. A root for CI is a composition without the part that names it.
+- The root says the package's name and version in its packages file like all others, and the sum of a package given as a file.
+The names of the keys are the builder's to choose. deb first.
+
+Why
+: Surya needs two such packages: firmware-xiaomi-surya, which no licence lets anyone pass on, and hexagonrpcd-sns, free software whose publishing is undecided. The virtual start of 2026-12-23 got them in through a throwaway repository, and the packed root then named an address no phone can reach (research surya-whole-debian-root-starts-in-a-virtual-machine). Settled with surya's lane coordinator the same day: the place in device.toml, the word per package, and the refusal are its conditions.
+
+Rejected
+: The files on the command line: the same device.toml would then give two roots. A private repository served in the lab: a server and a key to look after, and its address in every root. The word for a whole lab or image, said by hand: forgotten once, it lets the firmware out. A root made without the package where the file is missing: it looks whole and is not.
+
+About
+: osfact-takes-a-package-the-lab-keeps-to-itself
+
+Research
+: surya-whole-debian-root-starts-in-a-virtual-machine

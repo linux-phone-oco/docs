@@ -16511,9 +16511,10 @@ Status
 : open
 
 Note
-: Surya's firmware-xiaomi-surya may never be published, and hexagonrpcd-sns is not decided; both are files on the lab machine. osfact takes packages only from a signed https repository ([[repository]]), and writes that repository into the root's own sources.list. For the virtual start of 2026-12-23 a throwaway repository on 127.0.0.1 did it, and the packed root names an address no phone can reach, so every apt update there would complain.
-Needed: a package given as a file with its sha256, installed with the others, kept in OUT/kept like them, and named in no source of the root. An image that holds such a package must say so, since it may not be passed on either (image-set.json has no word for that yet; a new key is a new version of the format).
-Next: a design with surya's lane, small: where it is said (a part names the package; the file and its sum are the lab's, given on the command line or in device.toml), for deb first.
+: Settled with surya's lane: decision 2026-12-23-a-package-file-of-the-lab-is-said-in-device-toml. Not built. Surya's first root (core, USB access, health) does not need it; the root with sound, sensors and calls does.
+ORDER: best before image-install reads image-set.json (item image-install-is-a-tool): "may not be passed on" is a new key, a reader refuses a key it does not know, so it is version 2 of the format, and nothing outside osfact reads version 1 yet.
+WHERE IT TOUCHES: device.toml is read by osfact (declaration.rs) and by lpoco-manifest with its schema; the deb adapter's list and kept folder (deb.rs, kept.rs) take files by name and sum already; the root's sources come from Feed.server (deb.rs), which such a package must not have; composition.rs and verify.rs for the root's own word. Who publishes an image today, and so must refuse: look first, the conveyor and the labs' release steps.
+FIRST TEST, failing: a part names a package given as a file; the packed root holds it, its sources.list names no 127.0.0.1 and no file: path, and image-set.json says the image may not be passed on.
 
 Opened
 : 2026-12-23
