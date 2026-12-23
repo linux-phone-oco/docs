@@ -11,7 +11,7 @@ In short:
 - **In the kernel there is indeed little beside the sound:** eight of our nine commits are sound, the ninth is call audio.
 - **In the system around it there is more:** the modem, calls, sensors, firmware and the way back each need something.
   Most of it is small, and Debian ships more of it than any record of ours said.
-- **Nothing found stands against Debian first.** Three packages in the stable release are too old for this phone; their
+- **Nothing found stands against Debian first.** Three packages in the stable release are too old for this phone, a fourth is not the version it was measured with; their
   newer versions are in Debian's testing release and ask for nothing stable lacks.
 - **No new boot format is needed.** The phone already starts an Android boot image of the kind osfact packs for walleye.
   So the two unproven things the plan had to keep apart become one unproven thing and one small check.
@@ -70,7 +70,7 @@ otherwise. "Ours" is a file or package we keep.
 | `q6voiced` from Nura, and `q6voiced.conf` | Debian's `qcom-phone-utils` 0.4.2, which ships it with a systemd unit. Its default is sound device 4, surya's is 6: one line of ours |
 | `bootmac` (Wi-Fi and Bluetooth addresses), `msm-modem-uim-selection` (the SIM slot) from Nura | the same package: `bootmac`, `qcom-modem-setup` |
 | `soc-qcom`'s sound settings from Nura | the same package; ours only if a check fails without them |
-| `devlab-edge.list` (a newer Alpine's packages) | the three packages pinned from Debian's testing |
+| `devlab-edge.list` (a newer Alpine's packages) | the four packages pinned from Debian's testing |
 | `msm-firmware-loader`, `pd-mapper` from Nura | the firmware part; the kernel's own pd-mapper, which already runs |
 | `patches/pinctrl-…-swr-mux` | commit `35f292752`, the same change |
 | `patches/qcom-wdt-keep-armed-in-suspend` | the PMIC watchdog series, once proven |
@@ -122,7 +122,7 @@ Without the fourth row the sound that works today could not be shown to work aft
 
 No. What was looked for, and found:
 
-- **Old packages in stable:** `tqftpserv`, `iio-sensor-proxy` and the missing `libssc2`. All three are in testing, and every
+- **Old packages in stable:** `tqftpserv`, `iio-sensor-proxy`, the missing `libssc2`, and `rmtfs`, whose 1.1 neither phone has run. All four are in testing (`forky`), and every
   dependency they name is met by trixie. Installed beside it on 2026-12-23 in an arm64 root, not run on the phone (surya-lab `surya-debian-pieces-fit`). Alpine 3.24 has the same fault in its `tqftpserv` (1.1.1).
 - **Ours on any distribution:** the patched sensor daemon, the firmware package, the sound profile.
 - **osfact on Debian is younger than on Alpine:** it cannot yet pack a proven root again from its recorded versions
