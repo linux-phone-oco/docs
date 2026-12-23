@@ -6217,3 +6217,28 @@ Rejected
 
 About
 : base-graph
+
+
+<a id="2026-12-23-image-install-run-reads-each-image-first"></a>
+### 2026-12-23-image-install-run-reads-each-image-first
+
+Brief
+: image-install run reads each image of a plan and refuses one that is not the file the plan names, before it touches the device
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Decision
+: image-install run now, after the dry run's return and before the device is opened, holds every image file of the plan to the sha256 the plan names, as image-install check --plan does.
+
+Why
+: osfact's pack wrote the images and their plans in one run, so a plan could not fall behind them by a re-pack. Planning is now a second command, so a re-pack without it leaves a plan naming earlier files; a push and a slot write read their sums back and refuse, but the boot from RAM reads nothing back and would start an image the plan does not name. Found by a fresh review of the landing.
+
+Rejected
+: Behaviour exactly as before and a warning in the README: leaves the RAM boot open to a stale plan. osfact removing earlier plans when it packs: the maker would have to know the installer's files, the dependency the cut removes. A set sum recorded in each plan: a new plan format, against 'the plan files are unchanged'.
+
+About
+: image-install-is-a-tool

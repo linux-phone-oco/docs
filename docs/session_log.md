@@ -11436,3 +11436,21 @@ Rejected
 
 About
 : osfact-takes-a-package-the-lab-keeps-to-itself
+
+---
+
+
+<a id="image-install-cut"></a>
+### image-install takes over osfact's device side
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-23
+
+Done
+: Built landing 4 of decision 2026-12-23-osfact-makes-images-image-install-installs-them: crates image-set and image-install, osfact without install and plans, release wiring, a migration note in image-install/README.md, a test of the sides marked sides-are-said-first (grenudi/one-overview) with whole crates as sides. Proved by a first pack from empty folders with old and new code, offline from walleye's kept packages: everything byte-equal. A fresh review found two real gaps, both closed: check without --image passed a declaration with a lease that no plan could be made of, and a plan older than its images could boot them.
+
+About
+: image-install-is-a-tool
