@@ -55,6 +55,14 @@ Large outputs - kernel builds, boot images, package trees - go to `$AGENT_BUILD`
 `TMPDIR` under it); the /tmp scratchpad is a RAM tmpfs all sessions share, small files only (decision
 ideal-agent 2026-11-19-large-outputs-on-disk).
 
+**Before a boot, the other phone's lease too.** Both phones share the lab machine's USB. Before any boot or
+fastboot step, read the other phone's lease: `lpoco lab keeper status --device
+/home/mll/Projects/linux-phone-oco/google-walleye-lab/device.toml` (surya's keepers) or `--device
+/home/mll/Projects/linux-phone-oco/surya-lab/device.toml` (walleye's), and boot only when it says "free". The lease
+is the truth; the coordinators' "run starts" and "run ended" are a courtesy, and they crossed twice on 2026-12-23/24.
+A keeper may hold its lease a minute or two after a run for a small reading: "kept" is a reason to ask again in a
+minute, not to give up.
+
 
 ## The steps
 
