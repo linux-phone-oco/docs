@@ -151,7 +151,14 @@ followers = ["linux-phone-oco/surya-lab"]
 # surya-lab's osfact pin (device.toml [procedures.surya-pack-root]: osfact, osfact_sha256, distribution_sha256) has
 # no edge on purpose, as walleye's is held (surya's coordinator, 2026-12-23): it moves once, to the release with
 # [[boot.start]] and [package_files], and never past osfact's landing 4 unread - on surya's word, made by orchestration
-# with rhizoid, never by hand.
+# with rhizoid, never by hand. It stays out of the graph while rhizoid does not move osfact_sha256 and
+# distribution_sha256 beside it (rhizoid 0.5.0's copies move #:schema lines only). The edge each on-purpose bump runs
+# with, in orchestration's worktree only (dry-run current at 0.57.0 on rhizoid 0.5.0, 2026-12-23):
+#   [[tool]] name = "osfact", source = "linux-phone-oco/lab-tools", tag_prefix = "osfact-v", pin = "device.toml",
+#   key = "procedures.surya-pack-root.osfact", value = "{version}",
+#   copies = [{ file = "parts/**/*.toml", line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/osfact-v{version}/osfact/schema/part.schema.json' }],
+#   followers = ["linux-phone-oco/surya-lab"]
+# The glob takes every part surya adds; the two sums are set by surya's builder on the bump's branch.
 
 [[tool]]
 name = "lpoco-attended"
