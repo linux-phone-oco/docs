@@ -509,3 +509,22 @@ and "the same as N" counted it as passed. So (c) gains a rule, beside "no check 
 - what is not there yet is declared as a known gap in the lab's manifest, naming its item;
 - a known gap whose check starts to pass is reported, so that it is taken off the list.
 devlab's judge refuses N itself when N has an undeclared failure. Test: N with one undeclared failure is refused as N.
+
+## 15. The gate to the first write is quality (decision 2026-12-23-the-gate-to-the-first-write-is-quality)
+
+The author is no longer asked before the first default on either phone (surya: boot and userdata, the old system goes;
+walleye: our slot and its mark as successful). Section 10's "only these go to the author" falls for the first writes and
+the slot mark. Android's slot on walleye and surya's recovery stay untouched: they are the fall-backs, so nothing in the
+flow writes them. In place of the ask stands the gate; any point not met stops the write:
+1. proven by the flow's rule: healthy with 0 fail, three starts from memory, the hour, health at its end (section 14);
+2. the write shown whole on a virtual machine's disks laid out as the phone's: partitions by label, wrong names and sizes
+   refused, read back;
+3. the start from storage and its fall-back shown there too: a good root, a failing one, a hanging one;
+4. the way back there and checked on the day: its files on two devices with equal sums, its dry run listing exactly its
+   writes;
+5. the plan writes nothing but the named partitions: never the boot chain, the partition table's layout, calibration or
+   radio;
+6. the lane's coordinator and the Top Coordinator have each read the evidence, not the report.
+promote-procedure checks 1, 4 and 5 itself on every run and refuses by name; it names the evidence of 2 and 3 (their runs)
+and refuses when either is missing or older than the plan; 6 stays with the two readers. What is lost for good is said to
+the author beforehand, so that he can speak; no answer is waited for.
