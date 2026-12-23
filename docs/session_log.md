@@ -11298,3 +11298,27 @@ Done
 
 About
 : tools-and-bundles-picture
+
+---
+
+
+<a id="2026-12-23-osfact-maker-knows-no-device-landed"></a>
+### osfact redesign landing 1 landed and released
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-23
+
+Done
+: b-lt-o--builder--lab-tools--owner (renewed 2026-12-23, brief from orchestration: land the osfact redesign's branches as b-of-it sends them, nothing else) read the diff of builder/osfact-maker-knows-no-device (one commit, already on main's tip), landed it as lab-tools #839, read release PR #840 (versions and changelogs only: osfact 0.47.0, lpoco-manifest 0.67.0, lpoco family 0.62.0) and landed it; tags osfact-v0.47.0, lpoco-manifest-v0.67.0, lpoco-v0.62.0 read back from origin. Before the release, main's osfact check --device and lpoco-lab manifest check were run on google-walleye-lab's present device.toml: both read it.
+
+Considered
+: land refused the branch first: 26 lines main added lately to osfact/src/declaration.rs are taken out. Compared: every code line of them stands in the branch's install_tables.rs, plan.rs, pack.rs or declaration.rs; only three reflowed lines of the module comment differ. Landed with LAND_REVERT_OK=1, the move being meant.
+
+Rejected
+: Starting host-timers-replace-cron (the picking query's first lab-tools row, lab-tools #795 open since 2026-12-09): lab-tools stays paused but for these landings, on orchestration's brief. Moving lpoco-attended's or walleye's pins to the new release: pins are rhizoid's, and walleye's osfact pin is held (docs #1417).
+
+About
+: osfact-maker-knows-no-device
