@@ -38,3 +38,22 @@ Owner
 
 About
 : os-factory: a device's installable image and its install command, from a device declaration, a distro profile and the parts; a Rust crate and command in lab-tools/osfact
+
+
+<a id="lpoco-bringup"></a>
+### lpoco-bringup
+
+Project
+: linux-phone-oco/lab-tools
+
+Models
+: The host side of a bring-up: the device's [boot] table (boot::Boot, osfact's) and the bring-up init made from its [boot.gadget], [[boot.start]] programs and hand_over. With hand_over = true the image's shell has switch_root ROOT COMMAND, the line image-install's switch-root handover sends: status 0 taken, 2 the init stays (why on stderr and the kernel log), 1 nothing was handed over
+
+Ask
+: lpoco-bringup --help; 'lpoco bringup initramfs init --device device.toml' writes the init; the switch_root contract is in bringup/README.md, 'Handing over to a root'; library lpoco_bringup (boot::read, init::make, image)
+
+Owner
+: builder
+
+About
+: lpoco-bringup, linux-phone-oco/lab-tools bringup/: boot images and the ramdisk's init, made, read and checked against the device's manifest

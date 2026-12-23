@@ -17173,10 +17173,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: in-progress
+: done
 
 Note
-: Asked by surya's coordinator 2026-12-23, the one tool piece blocking surya's Debian root from memory: today PID 1 ends in a sleep loop and image-install sends switch_root from the telnet shell, which is not PID 1, so busybox refuses it. walleye solved it in its own lab (walleye-switch-root, walleye-handover, a loop in its hand-written init); surya is the second phone, so it goes in the shared init beside init-starts-a-program (#872). Design: surya-lab research surya-way-into-root (#566), 'What the shared tools lack'. Walleye moves to it by its own item once its edges are released. In progress since 2026-12-23 16:10 by the Top's builder subagent, on lab-tools branch builder/init-hands-over-to-a-root (its last VM runs); b-lt-o lands it when sent, and starts no copy of its own.
+: Asked by surya's coordinator (design: surya-lab research surya-way-into-root, #566); built by the Top's builder. Done 2026-12-23: lab-tools #895 (cb9e1fe9), release is the owner's. [boot] hand_over = true: switch_root in the ramdisk asks PID 1, which checks the root, ends udhcpd, telnetd and terminal shells, moves /proc /sys /dev and switches; 0 taken, 2 stays and says why, 1 never taken (lab-tools bringup/README.md). Taken from walleye: the shell only asks, PID 1 polls and switches, the same services ended and mounts moved. Not taken: the asker's own checks (PID 1 checks and answers), stay() for good on a failure (here it stays askable), one-link-deep checks (also machine, interpreter, loader, libraries, noexec), shells ended by written pids (by standard input). Proof: QEMU tests in lab-tools, and surya's kernel, ramdisk, packed root and image-install in a VM (research init-hands-over-to-a-root). Not run on a phone. surya adopts: hand_over = true, --root /mm on the petter, the released lpoco-bringup and an osfact pin that knows the field, small image repacked. walleye moves by its own item. The item's proof asks GUARDED before and after: the root reads the petter's line from the kernel log, asserted in bringup/tests/handover_qemu.rs.
 
 Opened
 : 2026-12-23
@@ -17232,7 +17232,7 @@ Status
 : open
 
 Note
-: Gap from surya's coordinator 2026-12-23 (surya-lab #573): surya's harness is shell scripts copied from research to research (surya-lab research/surya-bare-root-packed/2026-12-23-ram); walleye's root would use it too. init-hands-over-to-a-root needs the same for its proof (bringup/tests/start_qemu.rs), so it may grow from there. Not urgent.
+: Gap from surya's coordinator 2026-12-23 (surya-lab #573): surya's harness is shell scripts copied from research to research (surya-lab research/surya-bare-root-packed/2026-12-23-ram); walleye's root would use it too. init-hands-over-to-a-root needs the same for its proof (bringup/tests/start_qemu.rs), so it may grow from there. Not urgent. 2026-12-23: that proof is written to grow from - research init-hands-over-to-a-root, 'For the tool that may grow from this': its two scripts take every input as an argument, and bringup/tests/common/ boots a ramdisk and reads the console.
 
 Opened
 : 2026-12-23
@@ -17257,10 +17257,11 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
 : Seen 2026-12-23 twice (the earlier owner's hand-over, and the renewed owner's landing of the lpoco-manifest 0.69.1 bump, whose make land-check stopped on it; the next run passed). devlab/src/notify.rs:196: the test writes a curl shim and runs it at once; another test thread that forks meanwhile holds the file open for writing, so exec gives ETXTBSY (os error 26). Ways: write the shim through a file closed before any fork can inherit it (O_CLOEXEC is already Rust's default, so the window is fork-to-exec of another thread: retry publish while the error is Text file busy), or let the shim be /bin/sh with the script as its argument so nothing just written is executed.
+Done 2026-12-23: lab-tools #896 (main b39abd4e), in the family's release 0.65.0 (#897, main c48b8201), read back from main. The test's publish through its shim is tried again while the error is ETXTBSY, up to 5 s; any other error fails as before. Proof: devlab notify::tests::a_shim_still_open_for_writing_is_waited_for_not_failed_on makes the cause on purpose - with the shim held open for writing the plain publish is refused with Text file busy, and the one that waits goes through once it is closed. The proof first named (200 runs in a row) could not show anything: the race did not appear in 550 runs of the unit tests (150 alone, 400 sixteen at once), before or after the change.
 
 Opened
 : 2026-12-23
@@ -17391,6 +17392,9 @@ Device
 
 Proof
 : osfact test from parts/health/suite.toml and the lpoco-health .deb's units: a Debian composition enables lpoco-health.timer, osfact verify --root passes on a root built from it, and compose (or pack, before the build) refuses a service whose unit has no [Install] naming it
+
+Rank
+: 4
 
 About
 : typed-system-relations
