@@ -474,28 +474,6 @@ About
 : kb-summaries
 
 
-<a id="coordinator-how-it-stands"></a>
-### coordinator-how-it-stands
-
-Brief
-: Coordinator hand-over, 2026-11-17 13:00 UTC: deep sleep first; the keeper is on what wakes the phone; ideal-agent, idealkb and orchestration hold the general and conveyor work.
-
-Project
-: linux-phone-oco/docs
-
-Date
-: 2026-11-17
-
-Question
-: Where does the coordinator's work stand, for a fresh coordinator to take it up without the old session's 840k tokens?
-
-Found
-: ROLE: the author's one session for linux-phone-oco - relays his words to the working sessions, keeps docs' records true through tad, routes work by the weakest link; does not build. SESSIONS (list_sessions linked): orchestration local_325ef65d (devlab, the queue, the face, the agent folder, the patrol and the waker); the phone keeper, started by the waker (surya dispatcher) - the one holder of the phone; ideal-agent-ikb local_05818060 (general agent know-how: practices, skills, hooks, housekeeping); idealkb build local_b8ca2fb5 (ideal-knowledge-base; docs and ideal-agent follow it, 0.5.0); phone lover local_f93a213b (bring-up, retired to the upstream queue). IN FLIGHT: deep sleep - after a timed s2idle test surya showed the initramfs gadget (18d1:d001); the author force-rebooted it and the keeper was to check health and record it; the wake IRQ 157 is the Bluetooth UART. Next on the queue: the sensor hub (sensors-and-the-mask, sensors-without-crash), off-state charging; gps-measurable waits on a research session; telegram-at-provisioning waits on Alpine v3.24; upstream-alpine-tqftpserv is a request in the author's name. Ask: tad q phone-queue, tad q next. WAITING ON THE AUTHOR: hands for any phone reboot or physical test; his word before anything goes upstream in his name; whether to start a GPS or sensors research session. STANDING WORDS: nothing depends on ocoeco; everything through tad in docs, idealkb the layer on top; deep sleep first, hard features researched first; a small look around before any change, with sources; summaries kept current; Gmail and Claude Docs off by default; quiet test sounds; fewer, longer-lived roles renewed by hand-over; sign as grenudi upstream; patches by git send-email. DON'T: widen ocoeco for another project; send HTML mail to lists.sr.ht; let a session re-read history to start; devlab kernel remove on entries sharing a release; treat idealkb as tad. Read from the old coordinator's transcript (7007ce97, 12.9 MB, 1,222 turns) by a subagent that returned 2.5 KB; corrected against main: docs follows idealkb 0.4.0 and the bring-up brief is folded into the keeper's.
-
-About
-: agent-folder
-
-
 <a id="2026-11-17-lpoco-health-landscape"></a>
 ### 2026-11-17-lpoco-health-landscape
 
@@ -5764,11 +5742,131 @@ Material
 : research/osfact-debian-root-starts-in-a-virtual-machine/2026-12-23/
 
 
+<a id="lab-layout-proposed"></a>
+### lab-layout-proposed
+
+Brief
+: Proposed: a phone's lab holds declarations and tries only; what the next phone would copy is lab-tools'; build/, tools/, dt/, patches/ and provision/ go
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-23
+
+Question
+: Which folders has a phone's lab, what belongs in each, and what belongs in lab-tools instead?
+
+Found
+: # One layout for a phone's lab: a proposal
+
+**A proposal, not agreed yet.** Made 2026-12-23 by surya's lane for walleye's, on the author's word that both labs are cleaned. Once agreed it
+becomes a decision here and goes into `device-template`; a lab then points to it and says only where it differs, and why.
+
+## The rule
+
+A lab says what is true of **one phone**, and what a person or keeper **runs on it**. How a kernel is built, a root packed, an image made or a
+start guarded is the same for every phone and lives in lab-tools. One question decides a file: **would the next phone copy it?** Then it is
+lab-tools', or a shared part. Would nobody ever need it again? Then git's history has it.
+
+Three things follow. A lab holds declarations, not builders. It has programs only for its tries, in Rust, in one crate. What a build puts out is
+outside git, and the lab names it by sha256.
+
+## The folders
+
+| Folder | What belongs in it | What does not |
+|---|---|---|
+| `device.toml` | the phone as facts, and the values its procedures use: one place for each | prose about old systems; a value a tool can read off the phone |
+| `parts/` | what one piece of the root needs, as osfact reads it: `parts/PART.toml`, the lab's own in `parts/lab/`; `[[composition]]` names the proven ones | a part another phone would name the same: lab-tools' `parts/` |
+| `rootfs/PART/` | the files a part lays into the root, each at the path it has there; ends when a part can take a file by name (docs `osfact-small-gaps-from-surya`) | a whole root, packages lists, runlevels |
+| `packages/NAME/` | what a distribution lacks and only this phone needs: control file, patch, pinned source | the script that packs or checks them: lab-tools (`arm64-debian-root-check-tool`, `lpoco layer`) |
+| `kernel/` | `topics.toml` and the phone's config | patches and device trees: topic branches of the kernel fork |
+| `procedures/` | one whole try per file, `NAME.rs`, run as one command; its steps in the one crate `procedures/steps`; the text a person follows, `NAME.md` | shell with logic; a program that is not a try |
+| `tests/` | by where they run: `ci/`, `host/` (the lab's declarations agree with each other), `health/` (this phone's own checks), `results/` (written by `lpoco lab`) | a check every phone needs: the shared suite |
+| `research/ABOUT/DATE/` | the material behind a research row | run logs nobody cites |
+| the base: `data/`, `queries/`, `records/`, `docs/`, `tables.toml`, `idealkb.toml`, `devicebase.toml`, `bin/` | as idealkb and docs lay them; `bin/` only for its install scripts | anything of the phone's |
+
+**Not in a lab at all:** `build/`, `tools/`, `dt/`, `patches/`, `provision/`, and trial folders named by a subject (`sleep/`, `adsp/`, `ui/`).
+
+## Where each of those goes
+
+| Today | Goes to |
+|---|---|
+| a script that builds a kernel, an initramfs or an image | the shared tool: `lpoco bringup kernel` and `initramfs`, `osfact`; a lab's init is generated, with its programs in `[[boot.start]]`. Where the tool cannot do it yet, an item at lab-tools and the script stays, naming that item |
+| a program of the lab's own under `tools/` | a step in `procedures/steps`, if only a try uses it; lab-tools under a neutral name, if the next phone would (as the petter and the restart tool did today) |
+| a device tree or a kernel patch | a topic branch, named in `kernel/topics.toml` |
+| what a fresh phone is given | a part |
+| a trial of November | research, if a row cites it; else history |
+
+## Outside git, on the lab machine
+
+| Place | What |
+|---|---|
+| `~/.local/share/devlab/CODENAME/` | what must last: `way-back/`, `kernel/RELEASE/`, `packages/`, `root/VERSION/`, images, `tools/`, private read-offs; each folder with its `SHA256SUMS`. A lab reaches it by a link `build/NAME`, kept out of git |
+| `~/.config/devlab/CODENAME/`, `~/lab-material/` | secrets and keys, mode 600 |
+| `$AGENT_BUILD` | everything else a run puts out: gone after it |
+
+`~/Projects/walleye-build` and `~/Projects/surya-audio` came before this; what an image or a way back needs moves over when it is next made.
+
+## Both labs beside it
+
+| | surya | walleye |
+|---|---|---|
+| fits already | `parts/`, `rootfs/PART/`, `kernel/`, `procedures/` with one crate, the base | `parts/`, `kernel/`, `procedures/` with one crate, the base |
+| goes | `adsp/`, `sleep/`, `ui/`, `dt/`, `patches/`, `provision/`; `debian/` becomes `packages/` and lab-tools' tool | `build/` (147 files, many inits), `tools/` (19 programs), `dt/`, `provision/`, the old Alpine `rootfs/`; walleye's lane says what each becomes |
+| its own, on purpose | no second slot: the way back is a kept image; an old system on the storage until the wipe | two slots with stock Android on one: `boot-chain.toml`, which partitions no flash may touch, and the tries from Android |
+
+## Open, for walleye's lane
+
+1. `packages/` as the folder's name: both labs now make .debs, and walleye packs .apk as well.
+2. `boot-chain.toml`: a file of its own, or a table of `device.toml`? Every phone has partitions no flash may touch.
+3. `tests/host` is 189 shell files at walleye. Is a check that two declarations agree a test in `procedures/steps`, as surya does it, or shell?
+4. The place outside git: is `~/.local/share/devlab/CODENAME/` right for images of tens of gigabytes?
+5. What in `build/` and `tools/` has no shared tool yet: that list is lab-tools' work, and the most useful thing both cleanings can give it.
+
+About
+: device-template
+
+Material
+: research/device-template/2026-12-23-lab-layout/
+
+
+<a id="coordinator-how-it-stands"></a>
+### coordinator-how-it-stands
+
+Brief
+: Top Coordinator, 2026-12-23: walleye's modem online, surya's own Debian starts in a VM, osfact split from its installer; both phone labs being cleaned; four things wait on the author
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-23
+
+Question
+: How do the lanes stand, and what must the next Top Coordinator know?
+
+Found
+: Hand-over of the Top Coordinator (c-t-o--coordinator--top--owner). Renewed at stable points; between them its working notes are beside its brief. Check each line against main and the queues.
+
+HOW THIS ROLE WORKS: ideal-agent's coordinator card (0.3.125): reads the work before it relays it, looks for what is stuck, goes after what rested on a fallen premise. What waits on the author is one of four things: his hands, money, a post in his name, a word on direction (ideal-agent decision 2026-12-23-four-things-wait-on-the-author). His go before anything is written to surya stands.
+
+WALLEYE: the modem is online under our Linux (run 46); the first run with a SIM is built and waits only on the card. The charger check passes on the proven root (run 47). osfact 0.54.0; its osfact, lpoco-bringup and lpoco-lab edges are held until the Top's word, since the installer becomes a tool of its own (image-install) and walleye moves there by a migration. Its repository is being cleaned by the inventory of #2110, one group per landing.
+SURYA: Debian is decided, a clean replacement. Its trial root starts in a virtual machine; its small image is landed and a keeper starts it from memory, no person beside the phone. Then the Debian root from memory. The wipe waits on the author's go and on a second copy of the stock image off the lab machine's one disk.
+LAB-TOOLS: osfact is split: it makes images, image-install puts them on a device (built, landing). Next: the health check for both Debian roots (arm64 packages, skip for hardware a machine has not), then the device packages.
+ONE-OVERVIEW: public, with layouts to choose and the canon's judgements; its next three questions are in its hand-over.
+
+LEARNED ON 2026-12-23: freed is not started: an item without a rank is taken by nobody. A visit or hold that is called off leaves traces in pins, timers, pages and queues; look for them the same hour. A role subagent's compaction overwrote its parent session's role (reported to ideal-agent with evidence).
+
+About
+: agent-folder
+
+
 <a id="lab-tools-how-it-stands"></a>
 ### lab-tools-how-it-stands
 
 Brief
-: lab-tools 2026-12-23: main a5a247af, osfact 0.55.0, lpoco 0.62.11; two PRs wait (#873 release, #874 udev); renewed owner's queue and the holds named
+: lab-tools 2026-12-23 evening: main 2d0b0ed2, osfact 0.59.1, image-install 0.1.0, lpoco 0.64.2; the owner's order is landed; queue and holds named
 
 Project
 : linux-phone-oco/lab-tools
@@ -5777,16 +5875,15 @@ Date
 : 2026-12-23
 
 Question
-: Where does lab-tools stand when its owner renews on 2026-12-23, and what does the renewed owner take first?
+: Where does lab-tools stand after the renewed owner's day, and what comes next?
 
 Found
-: Hand-over of b-lt-o--builder--lab-tools--owner (session of 2026-12-23, renewed by orchestration's word; it reports to o-lpoco-o--orchestrator--linux-phone-oco--owner). Read back from lab-tools origin/main a5a247af: osfact 0.55.0, lpoco-manifest 0.68.0, lpoco family 0.62.11, lpoco-lease-petter 0.1.0.
-LANDED this day by the owner, each diff read first: osfact's redesign series from b-of-it and b-of-it-2 - maker-knows-no-device #839 (0.47.0), keeps-a-root-s-pinned-apks #843 (0.48.0; a first try #841 held on CI, fixed), deb root pinned by date #847 (0.49.0), retired lease form #849 (0.50.0), image-set #852 (0.51.0), services_off #855 (0.52.0), a part's address #858 (0.53.0), verify's run bit #860 (0.53.1), first-boot files #862 (0.54.0), package files #870 (0.55.0). The owner's own, each built by a subagent and reviewed by a second: lpoco-lease-petter #865 (tag lpoco-lease-petter-v0.1.0, asset sha256 9f8bacebc59466122eec47c5459dded4ee4d4c0b8bf07d70dd538a67c4fab894), restart2's static release #867 (on lpoco-ffs-acm-v0.62.10, sha256 7ef0d1055fe31da1f32ddc80cf4f9d6b79c455719107aec570d9a03db7951fdd), init-starts-a-program #872 ([[boot.start]]: after, run, on_exit; the petter's restart order; the initramfs build refuses a program not in the ramdisk). Surya ran both released binaries in emulated machines and they held (surya-lab #536); no phone has.
-OPEN, the renewed owner's first acts: (1) release PR #873 is init-starts-a-program's release (expected osfact about 0.56.0, family 0.63.0, lpoco-manifest 0.69.0 - read them back, not known yet); the host timer takes it. Then record init-starts-a-program done with its proof (not recorded yet) and tell orchestration and surya's coordinator (local_eafa87d1-e684-4666-8453-2cfb84ae92c3) the versions. (2) #874 builder/osfact-debian-root-has-udev (48e3d84a, b-of-it-2's, reviewed): this owner pushed it and opened the PR, then stopped its land on orchestration's word; CI may have finished - land it from b-of-it-2's worktree, its amd64 real build (tests/rootfs_deb.rs) runs there for the first time; tell b-of-it-2 (local_f4e036d8-f6fd-4595-b21e-8276c2dd29a3) and surya's coordinator the version. (3) Landing 4, builder/image-install-is-a-tool (1127e3cc), from builder--osfact--interworkable-tools (the Top's subagent): commands move; walleye's edges are held, so it lands and releases as usual. It must sit on [[boot.start]] (#872): rebase, then regenerate both device schemas (cargo run -q -p osfact --locked -- schema --kind declaration > osfact/schema/declaration.schema.json; cargo run -q -p lpoco-manifest --locked -- schema > manifest/device.schema.json).
-QUEUE to build, by rank: lpoco-health-release-carries-arm64-debs (4; widened to lpoco-console-scale and neard where CI's same job builds and installs them; say whose build neard is before attaching it), lpoco-health-says-skip-for-hardware-a-machine-has-not (4; walleye's report must not change unasked), lpoco-layer-pack-device-debs-whole (5; agree each osfact file with the osfact builder first, its landing 8 touches nfpm.rs). Small follow-ups not filed as rows yet: the petter says a refused lease twice without --root (surya's finding); devlab notify::tests::the_token_is_on_curls_standard_input_never_in_its_arguments failed once with 'curl: Text file busy' (a script written and run at once; passed on the rerun); CI skips bringup's QEMU proofs (no busybox on the runner; BRINGUP_INIT_QEMU=required would fail the skip); a [[boot.start]] program that is present but cannot run (wrong machine kind, missing interpreter) still passes the build's check. Filed by others: install-slot-start-test-timed-under-load, osfact-composition-refuses-a-mode-it-cannot-read.
-BEFORE A LAB ADDS [[boot.start]], in order: #873's release; rhizoid's bump of lpoco-attended's lpoco-manifest pin (a branch rhizoid/bump/lpoco-manifest-0.68.0 exists; #868 at 0.67.8 is behind) and lpoco-attended's release; the lab's lpoco-attended tag in procedures/steps/Cargo.toml and the new binaries on the lab host; then the table. Surya's says after = qcom-wdt.
-HOLDS: walleye's osfact, lpoco-bringup and lpoco-lab edges are held (decision 2026-12-23-walleye-lpoco-edges-held-before-landing-4): walleye stays on osfact 0.48.0; move no pin by hand. lab-tools #795 (host timers, 2026-12-09) stays open, its item paused.
-WAYS learned this day: the lab host's timer lpoco-host-releases lands every waiting release PR within about five minutes (its commits say Landed-by: lpoco-host-releases), so a release cannot be held by leaving its PR alone. land refuses a change that takes out lines main added in its last 20 commits; for a meant move, read which lines, then LAND_REVERT_OK=1. A stacked branch lands after git rebase --onto origin/main LANDED-COMMIT. land needs the branch's worktree to stay until it ends: one removed under it failed a test with No such file. Cargo.lock of a branch cut before a release must be rebased before land. Messages to a session need its whole id. Leftovers: none of this session's - no worktree, no process, its build folder empty; worktrees of others' open branches (image-install-is-a-tool, osfact-debian-root-has-udev, refactor-attended-lib-is-the-whole-runner, a rhizoid bump) are theirs.
+: Owner: b-lt-o--builder--lab-tools--owner, the session the scheduled lab-tools-builder task started on 2026-12-23 and orchestration renewed into (it reports to o-lpoco-o--orchestrator--linux-phone-oco--owner). Read back from lab-tools origin/main 2d0b0ed2: osfact 0.59.1, image-install 0.1.0, image-set 0.1.0, lpoco family 0.64.2, lpoco-manifest 0.70.1, lpoco-attended 0.47.48, lpoco-lease-petter 0.2.0.
+LANDED this stretch, each diff read first: #874 udev and kmod (osfact 0.57.0); rhizoid's bumps #877 (lpoco-manifest 0.69.0) and #883 (0.69.1) with lpoco-attended 0.47.46 and 0.47.47; b-of-it-2's #879 kept-file mark (osfact 0.58.0) and #881 other-distribution line (0.58.1); landing 4, #885 image-install takes over osfact's device side (osfact 0.59.0, release #887); #888 no-declaration in lpoco-health (0.64.1); #890 arm64 .debs on the lpoco-health release (first on 0.64.2). init-starts-a-program recorded done. #891 (lpoco-manifest 0.70.0 for lpoco-attended) was landed by another.
+OPEN: lab-tools #795 (host timers) stays open, its item paused. No worktree, branch or process of this owner is left; the earlier read worktree read-1798024930 is removed at the end.
+QUEUE, by orchestration's rank: lpoco-layer-pack-device-debs-whole (5; agree each osfact file with the osfact builder first). Filed this day: devlab-notify-test-text-file-busy (a flaky test that stopped a landing's local check twice this day), neard-deb-needs-its-source-beside-it (waits on the author), release-plz-bumps-lease-petter-for-others-changes. Rows with what was read: init-says-ready-without-usb0 (still so), osfact-file-names-its-reader (no second case).
+HOLDS: walleye's osfact, lpoco-bringup and lpoco-lab edges are held; surya's osfact and image-install pins are held on docs' main; move no pin by hand.
+WAYS learned this day: a background land prints nothing while its local make land-check runs (about 10 minutes) - an empty output is not a dead land, and a second land on the same branch races the first in its worktree (three runs lost). A Release run can fail on GitHub's side (createCommitOnBranch): one re-run of the failed job passed. A CI job can stall in apt-get on the runner far past its usual time with its log not ended, so land keeps waiting: cancel and re-run that job - but land then merged at once, counting the cancelled check as no longer pending; read main's CI on the merge commit afterwards. The lpoco-manifest pin of lpoco-attended conflicts on rebase after every lpoco-attended release (its own version line): keep main's version, the branch's tag, and let cargo metadata settle the lock. assets.yml's which-release block is copied six times (a refactor nobody filed).
 
 About
 : osfact-boot-and-pack
