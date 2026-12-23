@@ -15206,10 +15206,10 @@ Project
 : linux-phone-oco/surya-lab
 
 Status
-: open
+: done
 
 Note
-: Seen 2026-12-13 by lab-machine's owner: the 19:01 rhizoid-bump refused surya-lab's lpoco-attended pin because the tag is copied by hand in procedures/attended-session.rs:20. One source for the tag: that line reads the pinned version, not a copy. Queued: surya's lane stays paused (the author's turn 2026-12-13, surya not connected); first in surya's build queue when he brings surya back. Walleye and lab-tools hold the conveyor.
+: Done 2026-12-23 (surya-lab #509): attended-session.rs takes the runner through surya-steps' re-export, so only procedures/steps/Cargo.toml names lpoco-attended's tag; the dry run walks the same 21 steps before and after. rhizoid bump's plan lists the pin as behind (0.44.3, latest 0.47.43); the bump itself is orchestration's. Found on the way: at 0.44.3 the dry run stops on today's device.toml (unknown field arch), and at 0.47.43 the entry file needs stage/unknown_stage and check_from; those edits come with step 8 (surya-read-off-before-the-wipe).
 
 Opened
 : 2026-12-13
@@ -15805,7 +15805,7 @@ Status
 : open
 
 Note
-: Step 6 of research surya-on-debian. health/suite/lib.sh finds the sound server through a logged-in user's session (session_user); without one, surya's speaker-stereo, earpiece, microphone-hears and call-echo are skipped, so a bare root could not show that sound works. Choose: a sound server run as a service (PipeWire, one owner of the card, needed for calls and Bluetooth sound later) or the sound device directly with the UCM profile. A skipped check must stay visible as not measured. Also from surya, and not surya's own: pon-reason, power-radios-basics, buttons-rtc-sim.
+: Step 6 of research surya-on-debian. health/suite/lib.sh finds the sound server through a logged-in user's session (session_user); without one, surya's speaker-stereo, earpiece, microphone-hears and call-echo are skipped, so a bare root could not show that sound works. Choose: a sound server run as a service (PipeWire, one owner of the card, needed for calls and Bluetooth sound later) or the sound device directly with the UCM profile. A skipped check must stay visible as not measured. Also from surya, and not surya's own: pon-reason, power-radios-basics, buttons-rtc-sim. Way taken 2026-12-23 (surya's coordinator and orchestration): the ALSA device directly with the card's UCM verb; a PipeWire-level check is a later item. Names: read surya-lab main's rootfs/sound/usr/share/alsa/ucm2/Xiaomi/surya/ (HiFi.conf, VoiceCall.conf), not a message: speaker and earpiece share one PCM, the two mics another, one of each at a time; call-echo also rests on surya-call-uplink. Measured on the old image only; on a bare root nothing is measured yet.
 
 Opened
 : 2026-12-22
