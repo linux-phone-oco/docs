@@ -15856,7 +15856,7 @@ Status
 : done
 
 Note
-: Done: lab-tools #839, read back from main 2026-12-23. The fence, osfact/tests/maker_knows_no_device.rs, names file, line and module: a line using crate::lease in relations.rs failed it as relations.rs:10: lease.
+: Done: lab-tools #839, read back from main 2026-12-23. The fence, osfact/tests/maker_knows_no_device.rs, names file, line and module: a line using crate::lease in relations.rs failed it as relations.rs:10: lease. Released by #840 (main d1e0f245): osfact 0.47.0 (breaking, library paths only), lpoco-manifest 0.67.0, lpoco family 0.62.0; before it, main's osfact check --device and lpoco-lab manifest check read google-walleye-lab's present device.toml as before. Walleye's osfact pin stays at 0.46.0 (docs #1417).
 
 Opened
 : 2026-12-23
