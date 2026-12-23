@@ -1,0 +1,244 @@
+[    0.718001] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+surya-small: up, kernel 7.1.0-sm7150-calls+
+[    2.130670] surya-small: up, kernel 7.1.0-sm7150-calls+
+surya-small: starting /bin/lpoco-lease-petter
+[    2.263835] surya-small: starting /bin/lpoco-lease-petter
+[    2.420783] VM: /dev/watchdog0 is ttyS0 (4:64), a stand-in
+[    2.496909] lpoco-lease-petter: found the watchdog /dev/watchdog0: watchdog0, driver qcom_wdt, device stand-in, identity not known - opening it
+[    2.503259] lpoco-lease-petter: holding the watchdog /dev/watchdog0
+[    2.504248] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+[   12.339097] platform gpio-keys: deferred probe pending: gpio-keys: failed to get gpio
+[   62.563007] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+surya-small: NO UDC after 60 s: the USB controller did not probe
+[   64.032854] surya-small: NO UDC after 60 s: the USB controller did not probe
+surya-small: usb0 is 172.16.44.1
+[   64.124100] surya-small: usb0 is 172.16.44.1
+surya-small: telnetd on 172.16.44.1:23
+[   64.156996] surya-small: telnetd on 172.16.44.1:23
+surya-small: ready
+[   64.173950] surya-small: ready
+[   66.569524] lpoco-lease-petter: lease taken at 66 s: held until 155 s
+[   76.587401] lpoco-lease-petter: entered the root: the lease's place is there now, and in the ramdisk while it is there
+surya-small: switch_root /mm /sbin/init: handing over - udhcpd, telnetd and the shells are ended, /proc, /sys and /dev moved
+[  108.555864] surya-small: switch_root /mm /sbin/init: handing over - udhcpd, telnetd and the shells are ended, /proc, /sys and /dev moved
+[!p]104[?7h
+Welcome to Debian GNU/Linux 13 (trixie)!
+
+[  OK  ] Created slice system-getty.slice - Slice /system/getty.
+[  OK  ] Created slice system-modprobe.slice - Slice /system/modprobe.
+[  OK  ] Created slice system-serial\x2dget…slice - Slice /system/serial-getty.
+[  OK  ] Created slice user.slice - User and Session Slice.
+[  OK  ] Started systemd-ask-password-conso…equests to Console Directory Watch.
+[  OK  ] Started systemd-ask-password-wall.…d Requests to Wall Directory Watch.
+[  OK  ] Set up automount proc-sys-fs-binfm…ormats File System Automount Point.
+         Expecting device dev-ttyAMA0.device - /dev/ttyAMA0...
+[  OK  ] Reached target paths.target - Path Units.
+[  OK  ] Reached target remote-fs.target - Remote File Systems.
+[  OK  ] Reached target slices.target - Slice Units.
+[  OK  ] Reached target swap.target - Swaps.
+[  OK  ] Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[  OK  ] Listening on systemd-initctl.socke…- initctl Compatibility Named Pipe.
+[  OK  ] Listening on systemd-journald-dev-…socket - Journal Socket (/dev/log).
+[  OK  ] Listening on systemd-journald.socket - Journal Sockets.
+[  OK  ] Listening on systemd-networkd.socket - Network Service Netlink Socket.
+[  OK  ] Listening on systemd-udevd-control.socket - udev Control Socket.
+[  OK  ] Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+         Mounting dev-hugepages.mount - Huge Pages File System...
+         Mounting dev-mqueue.mount - POSIX Message Queue File System...
+         Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+         Mounting sys-kernel-debug.mount - Kernel Debug File System...
+         Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+         Mounting tmp.mount - Temporary Directory /tmp...
+         Starting kmod-static-nodes.service…eate List of Static Device Nodes...
+         Starting modprobe@configfs.service - Load Kernel Module configfs...
+         Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting modprobe@efi_pstore.servi… - Load Kernel Module efi_pstore...
+         Starting modprobe@fuse.service - Load Kernel Module fuse...
+         Starting systemd-journald.service - Journal Service...
+         Starting systemd-modules-load.service - Load Kernel Modules...
+         Starting systemd-network-generator…k Units from Kernel Command Line...
+         Starting systemd-remount-fs.servic…unt Root and Kernel File Systems...
+         Starting systemd-udev-load-credent…Load udev Rules from Credentials...
+         Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[  OK  ] Mounted dev-hugepages.mount - Huge Pages File System.
+[  OK  ] Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[  OK  ] Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[  OK  ] Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[  OK  ] Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[  OK  ] Mounted tmp.mount - Temporary Directory /tmp.
+[  OK  ] Finished kmod-static-nodes.service…Create List of Static Device Nodes.
+[  OK  ] Finished modprobe@configfs.service - Load Kernel Module configfs.
+[  OK  ] Finished modprobe@drm.service - Load Kernel Module drm.
+[  OK  ] Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[  OK  ] Finished modprobe@fuse.service - Load Kernel Module fuse.
+[  OK  ] Finished systemd-modules-load.service - Load Kernel Modules.
+[  OK  ] Finished systemd-network-generator…ork Units from Kernel Command Line.
+[  OK  ] Finished systemd-remount-fs.servic…mount Root and Kernel File Systems.
+[  OK  ] Finished systemd-udev-load-credent…- Load udev Rules from Credentials.
+[  OK  ] Reached target network-pre.target - Preparation for Network.
+         Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+         Starting systemd-random-seed.service - Load/Save OS Random Seed...
+         Starting systemd-sysctl.service - Apply Kernel Variables...
+         Starting systemd-tmpfiles-setup-de… Device Nodes in /dev gracefully...
+[  OK  ] Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[  OK  ] Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[  OK  ] Started systemd-journald.service - Journal Service.
+[  OK  ] Finished systemd-sysctl.service - Apply Kernel Variables.
+[  OK  ] Finished systemd-tmpfiles-setup-de…ic Device Nodes in /dev gracefully.
+         Starting systemd-journal-flush.ser…sh Journal to Persistent Storage...
+         Starting systemd-sysusers.service - Create System Users...
+[  OK  ] Finished systemd-sysusers.service - Create System Users.
+[  OK  ] Finished systemd-journal-flush.ser…lush Journal to Persistent Storage.
+         Starting systemd-tmpfiles-setup-de…eate Static Device Nodes in /dev...
+[  OK  ] Finished systemd-tmpfiles-setup-de…Create Static Device Nodes in /dev.
+[  OK  ] Reached target local-fs-pre.target…Preparation for Local File Systems.
+[  OK  ] Reached target local-fs.target - Local File Systems.
+[  OK  ] Listening on systemd-sysext.socket… System Extension Image Management.
+         Starting systemd-tmpfiles-setup.se…ate System Files and Directories...
+         Starting systemd-udevd.service - R…ager for Device Events and Files...
+[  OK  ] Finished systemd-tmpfiles-setup.se…reate System Files and Directories.
+         Starting ldconfig.service - Rebuild Dynamic Linker Cache...
+         Starting systemd-journal-catalog-u…ervice - Rebuild Journal Catalog...
+[  OK  ] Started systemd-udevd.service - Ru…anager for Device Events and Files.
+         Starting systemd-networkd.service - Network Configuration...
+[  OK  ] Finished ldconfig.service - Rebuild Dynamic Linker Cache.
+[  OK  ] Finished systemd-journal-catalog-u….service - Rebuild Journal Catalog.
+         Starting systemd-update-done.service - Update is Completed...
+[  122.623556] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+[  OK  ] Listening on systemd-rfkill.socket…ll Switch Status /dev/rfkill Watch.
+[  122.813944] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[  OK  ] Finished systemd-update-done.service - Update is Completed.
+[  OK  ] Started systemd-networkd.service - Network Configuration.
+[  OK  ] Reached target network.target - Network.
+[  OK  ] Reached target network-online.target - Network is Online.
+         Starting systemd-networkd-persiste…tent Storage in systemd-networkd...
+[  OK  ] Finished systemd-networkd-persiste…istent Storage in systemd-networkd.
+[  OK  ] Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+[  OK  ] Reached target sysinit.target - System Initialization.
+[  OK  ] Started apt-daily.timer - Daily apt download activities.
+[  OK  ] Started apt-daily-upgrade.timer - …y apt upgrade and clean activities.
+[  OK  ] Started dpkg-db-backup.timer - Daily dpkg database backup timer.
+[  OK  ] Started e2scrub_all.timer - Period…Metadata Check for All Filesystems.
+[  OK  ] Started fstrim.timer - Discard unused filesystem blocks once a week.
+[  OK  ] Started systemd-tmpfiles-clean.tim…y Cleanup of Temporary Directories.
+[  OK  ] Reached target timers.target - Timer Units.
+[  OK  ] Listening on sshd-unix-local.socke…temd-ssh-generator, AF_UNIX Local).
+[  OK  ] Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[  OK  ] Reached target sockets.target - Socket Units.
+[  OK  ] Reached target basic.target - Basic System.
+         Starting dnsmasq.service - dnsmasq…ight DHCP and caching DNS server...
+         Starting e2scrub_reap.service - Re…ne ext4 Metadata Check Snapshots...
+         Starting getty-static.service - ge…bus and logind are not available...
+         Starting sshd-keygen.service - Gen…ate sshd host keys on first boot...
+         Starting systemd-user-sessions.service - Permit User Sessions...
+[  OK  ] Finished systemd-user-sessions.service - Permit User Sessions.
+[  OK  ] Finished e2scrub_reap.service - Re…line ext4 Metadata Check Snapshots.
+[  OK  ] Started dnsmasq.service - dnsmasq …weight DHCP and caching DNS server.
+[  OK  ] Found device dev-ttyAMA0.device - /dev/ttyAMA0.
+[  OK  ] Finished getty-static.service - ge… dbus and logind are not available.
+[  OK  ] Reached target nss-lookup.target - Host and Network Name Lookups.
+[  OK  ] Started getty@tty1.service - Getty on tty1.
+[  OK  ] Started getty@tty2.service - Getty on tty2.
+[  OK  ] Started getty@tty3.service - Getty on tty3.
+[  OK  ] Started getty@tty4.service - Getty on tty4.
+[  OK  ] Started getty@tty5.service - Getty on tty5.
+[  OK  ] Started getty@tty6.service - Getty on tty6.
+[  OK  ] Started serial-getty@ttyAMA0.service - Serial Getty on ttyAMA0.
+[  OK  ] Reached target getty.target - Login Prompts.
+[  OK  ] Finished sshd-keygen.service - Generate sshd host keys on first boot.
+         Starting ssh.service - OpenBSD Secure Shell server...
+[  OK  ] Started ssh.service - OpenBSD Secure Shell server.
+[  OK  ] Reached target multi-user.target - Multi-User System.
+[  OK  ] Reached target graphical.target - Graphical Interface.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 localhost ttyAMA0
+
+localhost login: [  182.671659] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+[  242.716784] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+[  OK  ] Removed slice system-modprobe.slice - Slice /system/modprobe.
+[  OK  ] Stopped target graphical.target - Graphical Interface.
+[  OK  ] Stopped target multi-user.target - Multi-User System.
+[  OK  ] Stopped target getty.target - Login Prompts.
+[  OK  ] Stopped target nss-lookup.target - Host and Network Name Lookups.
+[  OK  ] Stopped target timers.target - Timer Units.
+[  OK  ] Stopped apt-daily-upgrade.timer - …y apt upgrade and clean activities.
+[  OK  ] Stopped apt-daily.timer - Daily apt download activities.
+[  OK  ] Stopped dpkg-db-backup.timer - Daily dpkg database backup timer.
+[  OK  ] Stopped e2scrub_all.timer - Period…Metadata Check for All Filesystems.
+[  OK  ] Stopped fstrim.timer - Discard unused filesystem blocks once a week.
+[  OK  ] Stopped systemd-tmpfiles-clean.tim…y Cleanup of Temporary Directories.
+[  OK  ] Closed systemd-rfkill.socket - Loa…ll Switch Status /dev/rfkill Watch.
+         Stopping dnsmasq.service - dnsmasq…ight DHCP and caching DNS server...
+[  OK  ] Stopped getty-static.service - get… dbus and logind are not available.
+         Stopping getty@tty1.service - Getty on tty1...
+         Stopping getty@tty2.service - Getty on tty2...
+         Stopping getty@tty3.service - Getty on tty3...
+         Stopping getty@tty4.service - Getty on tty4...
+         Stopping getty@tty5.service - Getty on tty5...
+         Stopping getty@tty6.service - Getty on tty6...
+         Stopping serial-getty@ttyAMA0.service - Serial Getty on ttyAMA0...
+         Stopping ssh.service - OpenBSD Secure Shell server...
+         Stopping systemd-networkd-persiste…tent Storage in systemd-networkd...
+         Stopping systemd-random-seed.service - Load/Save OS Random Seed...
+[  OK  ] Stopped systemd-udev-load-credenti…- Load udev Rules from Credentials.
+[  302.763790] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+[  OK  ] Stopped getty@tty1.service - Getty on tty1.
+[  OK  ] Stopped getty@tty2.service - Getty on tty2.
+[  OK  ] Stopped getty@tty3.service - Getty on tty3.
+[  OK  ] Stopped getty@tty4.service - Getty on tty4.
+[  OK  ] Stopped getty@tty5.service - Getty on tty5.
+[  OK  ] Stopped getty@tty6.service - Getty on tty6.
+[  OK  ] Stopped serial-getty@ttyAMA0.service - Serial Getty on ttyAMA0.
+[!p]104[?7h[6n[32766;32766H[6n[  OK  ] Stopped ssh.service - OpenBSD Secure Shell server.
+[  OK  ] Stopped systemd-networkd-persisten…istent Storage in systemd-networkd.
+[  OK  ] Stopped dnsmasq.service - dnsmasq …weight DHCP and caching DNS server.
+[  OK  ] Stopped systemd-random-seed.service - Load/Save OS Random Seed.
+[  OK  ] Removed slice system-getty.slice - Slice /system/getty.
+[  OK  ] Removed slice system-serial\x2dget…slice - Slice /system/serial-getty.
+[  OK  ] Stopped target network-online.target - Network is Online.
+[  OK  ] Stopped sshd-keygen.service - Generate sshd host keys on first boot.
+         Stopping systemd-user-sessions.service - Permit User Sessions...
+[  OK  ] Stopped systemd-user-sessions.service - Permit User Sessions.
+[  OK  ] Stopped target basic.target - Basic System.
+[  OK  ] Stopped target network.target - Network.
+[  OK  ] Stopped target paths.target - Path Units.
+[  OK  ] Stopped systemd-ask-password-conso…equests to Console Directory Watch.
+[  OK  ] Stopped systemd-ask-password-wall.…d Requests to Wall Directory Watch.
+[  OK  ] Stopped target remote-fs.target - Remote File Systems.
+[  OK  ] Stopped target slices.target - Slice Units.
+[  OK  ] Removed slice user.slice - User and Session Slice.
+[  OK  ] Stopped target sockets.target - Socket Units.
+[  OK  ] Closed sshd-unix-local.socket - Op…temd-ssh-generator, AF_UNIX Local).
+[  OK  ] Closed systemd-hostnamed.socket - Hostname Service Socket.
+[  OK  ] Stopped target sysinit.target - System Initialization.
+[  OK  ] Unset automount proc-sys-fs-binfmt…ormats File System Automount Point.
+         Stopping systemd-networkd.service - Network Configuration...
+[  OK  ] Stopped systemd-update-done.service - Update is Completed.
+[  OK  ] Stopped ldconfig.service - Rebuild Dynamic Linker Cache.
+[  OK  ] Stopped systemd-journal-catalog-up….service - Rebuild Journal Catalog.
+[  OK  ] Stopped systemd-tmpfiles-setup.ser…reate System Files and Directories.
+[  OK  ] Stopped target local-fs.target - Local File Systems.
+[  OK  ] Stopped target local-fs-pre.target…Preparation for Local File Systems.
+         Unmounting run-lock.mount - Legacy Locks Directory /run/lock...
+         Unmounting tmp.mount - Temporary Directory /tmp...
+[  OK  ] Stopped systemd-tmpfiles-setup-dev…Create Static Device Nodes in /dev.
+[  OK  ] Stopped systemd-networkd.service - Network Configuration.
+[  OK  ] Stopped target network-pre.target - Preparation for Network.
+[  OK  ] Closed systemd-networkd.socket - Network Service Netlink Socket.
+[  OK  ] Stopped systemd-network-generator.…ork Units from Kernel Command Line.
+[  OK  ] Stopped systemd-sysctl.service - Apply Kernel Variables.
+[  OK  ] Stopped systemd-modules-load.service - Load Kernel Modules.
+[  OK  ] Stopped systemd-sysusers.service - Create System Users.
+[  OK  ] Stopped systemd-remount-fs.service…mount Root and Kernel File Systems.
+[  OK  ] Stopped systemd-tmpfiles-setup-dev…ic Device Nodes in /dev gracefully.
+[  OK  ] Unmounted tmp.mount - Temporary Directory /tmp.
+[  OK  ] Unmounted run-lock.mount - Legacy Locks Directory /run/lock.
+[  OK  ] Stopped target swap.target - Swaps.
+[  OK  ] Reached target shutdown.target - System Shutdown.
+[  OK  ] Reached target umount.target - Unmount All Filesystems.
+[  OK  ] Reached target final.target - Late Shutdown Services.
+[  OK  ] Finished systemd-reboot.service - System Reboot.
+[  OK  ] Reached target reboot.target - System Reboot.
+[  305.099244] systemd-shutdown[1]: Failed to ping hardware watchdog, ignoring: Inappropriate ioctl for device
+[  305.100485] systemd-shutdown[1]: Failed to disable hardware watchdog, ignoring: Inappropriate ioctl for device
+[  305.602796] reboot: Restarting system

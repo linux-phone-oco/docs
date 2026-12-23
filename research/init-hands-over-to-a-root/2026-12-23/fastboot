@@ -1,0 +1,15 @@
+#!/bin/sh
+# VM ONLY, a stand-in for fastboot on PATH inside the private network namespace: "-s vm boot FILE" starts the virtual
+# machine (with this folder's kernel and ramdisk; FILE is the phone's boot image and is not used). It never calls the
+# real fastboot, and no phone answers to the serial "vm".
+[ "$1 $2 $3" = "-s vm boot" ] || { echo "stand-in fastboot: only '-s vm boot FILE', not: $*" >&2; exit 1; }
+V=${VM_DIR:?}
+Q=${QEMU:-/nix/store/xpzp1g6k9328b96c8gwv16kkh5vpysh9-qemu-11.1.2/bin/qemu-system-aarch64}
+R=${VM_RUN:?}
+nohup timeout -k 10s 20m "$Q" \
+    -M virt -cpu max -smp 4 -m 3072 -display none -no-reboot -kernel "$V/Image.gz" -initrd "$V/ramdisk.gz" \
+    -append "console=ttyAMA0 net.ifnames=0 loglevel=5 panic=5" \
+    -netdev tap,id=n,ifname=tap0,script=no,downscript=no -device e1000,netdev=n \
+    -serial "file:$R/console" -chardev "file,id=w,path=$R/pets" -device pci-serial,chardev=w \
+    > "$R/qemu.log" 2>&1 < /dev/null &
+echo $! > "$R/qemu.pid"

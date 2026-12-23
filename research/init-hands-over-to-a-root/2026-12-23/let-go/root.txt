@@ -1,0 +1,21 @@
+uptime 138
+pid 1: systemd
+[    3.525742] surya-small: starting /bin/lpoco-lease-petter
+[    3.786435] VM: /dev/watchdog0 is ttyS0 (4:64), a stand-in
+[    3.892580] lpoco-lease-petter: found the watchdog /dev/watchdog0: watchdog0, driver qcom_wdt, device stand-in, identity not known - opening it
+[    3.901846] lpoco-lease-petter: holding the watchdog /dev/watchdog0
+[    3.904418] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+[   63.958461] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+[   67.964145] lpoco-lease-petter: lease taken at 67 s: held until 156 s
+[   75.973793] lpoco-lease-petter: entered the root: the lease's place is there now, and in the ramdisk while it is there
+[  106.668626] surya-small: switch_root /mm /sbin/init: handing over - udhcpd, telnetd and the shells are ended, /proc, /sys and /dev moved
+[  124.026007] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+petter pid 83, started at 3 s of uptime: /bin/petter.real --window 180 --hard-limit 900 --lease-ahead 120 --lease /run/surya/lease --watchdog /dev/watchdog0 --watchdog-driver qcom_wdt --root /mm 
+l-wx------ 1 root root 64 Apr 13 19:38 7 -> /dev/watchdog0
+     82       1 init
+uptime 140 lease  running
+[  124.026007] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+uptime 161 lease  running
+[  124.026007] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+uptime 182 lease  running
+[  124.026007] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
