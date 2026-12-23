@@ -45,3 +45,23 @@ twice, equal, `rootfs.img` 52af5dd3. Made with `osfact rootfs now --device`: no 
 commands are `one.sh` (first start), `twice.sh` (second), `copy.sh`. Their paths are those of the day's build folder, which is gone.
 `initrd-init.sh` is the init of a small initramfs: busybox and the four virtio modules Debian's kernel keeps apart. `list-6.txt` names
 every file fetched for this, with size and sha256. `first-start.txt` and `second-start.txt` are what the machine answered.
+
+## The second round, the same day: surya's whole root
+
+Asked for by surya's lane after the first: her two own packages and the sensor unit in the root, `qrtr-tools` left out (surya's kernel has that
+name service built in), `NetworkManager-wait-online` kept off, the lease file in `/run`, and two copies side by side. 211 packages, built twice,
+equal, `rootfs.img` 9ab1b2e6. The parts that changed, the commands and the answers are in `second-round/`.
+
+| Asked | Seen |
+|---|---|
+| the sensor unit is skipped, not failed | yes: loaded, inactive, its condition not met |
+| the sensor files' writable copy | there, 538 files, all owned by `fastrpc` |
+| a file put by hand in it stays | yes, over the second start |
+| the cable without NetworkManager's wait | `dnsmasq` is the only unit that asks for `network-online.target`; configured 14.7 s after the kernel's start, dnsmasq up at 19.4 s, lease at 22.3 s, 24.6 s after power-on. No faster than the first round: NetworkManager had nothing to wait for in either. What it saves with Wi-Fi to join is not shown |
+| failed units | `tqftpserv` and `qcom-modem-setup`, both on surya's list; no other |
+| the lease with another MAC address | given at the second start |
+| two copies side by side | their host keys and machine ids differ |
+
+**How the two packages got in, and what is missing for it.** osfact takes packages only from signed https repositories, so a throwaway one was
+served from this machine. The packed root then names `https://127.0.0.1:18471/ours` in its `sources.list`, which a phone can never reach. It
+needs an answer before surya's real root: docs item `osfact-takes-a-package-the-lab-keeps-to-itself`.

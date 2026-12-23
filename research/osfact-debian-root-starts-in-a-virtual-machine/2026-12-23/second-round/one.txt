@@ -1,0 +1,209 @@
+lab machine's address after 24.6 s: 172.16.44.2 from 172.16.44.1 lease 43200
+ssh by the key after 30.3 s
+
+## system state
+degraded
+settled after 99.5 s
+Startup finished in 2.718s (kernel) + 1min 34.649s (userspace) = 1min 37.368s 
+graphical.target reached after 1min 34.424s in userspace.
+console=ttyAMA0 net.ifnames=0 loglevel=4 
+6.12.122+deb13-cloud-arm64
+
+## failed units
+qcom-modem-setup.service loaded failed failed Qualcomm modem setup
+tqftpserv.service        loaded failed failed QRTR TFTP service
+-- qcom-modem-setup.service
+I: Waited 45 seconds for modem device to appear
+E: No modem available.
+qcom-modem-setup.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+qcom-modem-setup.service: Failed with result 'exit-code'.
+Failed to start qcom-modem-setup.service - Qualcomm modem setup.
+qcom-modem-setup.service: Consumed 6.372s CPU time, 6.2M memory peak.
+-- tqftpserv.service
+tqftpserv.service: Main process exited, code=exited, status=1/FAILURE
+tqftpserv.service: Failed with result 'exit-code'.
+tqftpserv.service: Scheduled restart job, restart counter is at 5.
+tqftpserv.service: Start request repeated too quickly.
+tqftpserv.service: Failed with result 'exit-code'.
+Failed to start tqftpserv.service - QRTR TFTP service.
+
+## host keys
+-rw------- 1 root root  505 2026-12-23 06:37:56.204000000 +0000 /etc/ssh/ssh_host_ecdsa_key
+-rw------- 1 root root  411 2026-12-23 06:37:56.224000000 +0000 /etc/ssh/ssh_host_ed25519_key
+-rw------- 1 root root 2602 2026-12-23 06:37:56.172000000 +0000 /etc/ssh/ssh_host_rsa_key
+256 SHA256:egyrrXVfOMwLU6OH6fxSmGpy9QnygglcL1lLlLZMTNs root@localhost (ED25519)
+2026-12-23T06:39:20+00:00
+ssh.service              loaded active   running   OpenBSD Secure Shell server
+sshd-keygen.service      loaded active   exited    Generate sshd host keys on first boot
+sshd@sshd-keygen.service loaded inactive dead      OpenBSD Secure Shell server per-connection daemon
+sshd-unix-local.socket   loaded active   listening OpenSSH Server Socket (systemd-ssh-generator, AF_UNIX Local)
+[   14.145208] localhost systemd[1]: Listening on sshd-unix-local.socket - OpenSSH Server Socket (systemd-ssh-generator, AF_UNIX Local).
+[   14.583211] localhost systemd[1]: Starting sshd-keygen.service - Generate sshd host keys on first boot...
+[   16.772410] localhost ssh-keygen[293]: ssh-keygen: generating new host keys: RSA ECDSA ED25519
+[   16.841479] localhost systemd[1]: Finished sshd-keygen.service - Generate sshd host keys on first boot.
+[   18.455969] localhost.localdomain systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+[   19.454515] localhost.localdomain sshd[359]: Server listening on 0.0.0.0 port 22.
+[   19.456812] localhost.localdomain sshd[359]: Server listening on :: port 22.
+[   19.459850] localhost.localdomain systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+
+## machine id
+80da0c4669a04034becb44c6ae348676
+
+## password login
+root@172.16.44.1: Permission denied (publickey,password).
+no account has a password
+permitrootlogin without-password
+passwordauthentication yes
+
+## our units and theirs
+surya-call-uplink: success loaded active running enabled yes 
+surya-audio-heal: success loaded inactive dead enabled yes 
+q6voiced: success loaded active running enabled yes 
+rmtfs: success loaded inactive dead enabled no 
+tqftpserv: exit-code loaded failed failed enabled yes 
+qcom-modem-setup: exit-code loaded failed failed enabled yes 
+qbootctl: success masked inactive dead masked no 
+ModemManager: success loaded active running enabled yes 
+NetworkManager: success loaded active running enabled yes 
+iio-sensor-proxy: success loaded inactive dead static no 
+dnsmasq: success loaded active running enabled yes 
+systemd-networkd: success loaded active running enabled yes 
+systemd-networkd-wait-online: success masked inactive dead masked no 
+Starting surya-audio-heal.service - Restart the ADSP when a boot left it without the sound card (surya)...
+no adsp remoteproc
+surya-audio-heal.service: Deactivated successfully.
+Finished surya-audio-heal.service - Restart the ADSP when a boot left it without the sound card (surya).
+ExecStart=/usr/bin/q6voiced
+ExecStart=
+ExecStart=/usr/libexec/q6voiced hw:0,6
+
+## enabled
+bluetooth.service bootmac-bluetooth.service dnsmasq.service e2scrub_reap.service getty@.service hexagonrpcd-adsp-sensorspd.service ModemManager.service NetworkManager-dispatcher.service NetworkManager.service q6voiced.service qcom-modem-setup.service rmtfs.service ssh.service sshd-keygen.service surya-audio-heal.service surya-call-uplink.service systemd-network-generator.service systemd-networkd.service systemd-pstore.service tqftpserv-populate-readwrite.service tqftpserv.service systemd-networkd.socket remote-fs.target apt-daily-upgrade.timer apt-daily.timer dpkg-db-backup.timer e2scrub_all.timer fstrim.timer 
+## the cable
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+usb0             UP             172.16.44.1/24 fe80::5054:ff:fe44:1/64 
+  1 lo   loopback carrier  unmanaged
+  2 usb0 ether    routable configured
+lo:loopback:connected (externally)
+usb0:ethernet:unmanaged
+active
+[    8.607532] localhost systemd[1]: Listening on systemd-networkd.socket - Network Service Netlink Socket.
+[   11.378877] localhost systemd[1]: Starting systemd-networkd.service - Network Configuration...
+[   12.402605] localhost systemd-networkd[259]: lo: Link UP
+[   12.402797] localhost systemd-networkd[259]: lo: Gained carrier
+[   12.532439] localhost kernel: virtio_net virtio1 usb0: renamed from eth0
+[   12.795543] localhost systemd-networkd[259]: eth0: Interface name change detected, renamed to usb0.
+[   12.798389] localhost systemd[1]: Started systemd-networkd.service - Network Configuration.
+[   12.853082] localhost systemd[1]: Starting systemd-networkd-persistent-storage.service - Enable Persistent Storage in systemd-networkd...
+[   13.185191] localhost systemd[1]: Finished systemd-networkd-persistent-storage.service - Enable Persistent Storage in systemd-networkd.
+[   14.710611] localhost systemd-networkd[259]: usb0: Configuring with /etc/systemd/network/50-usb0.network.
+[   14.771548] localhost systemd-networkd[259]: usb0: Link UP
+[   14.780629] localhost systemd-networkd[259]: usb0: Gained carrier
+[   15.945009] localhost systemd-networkd[259]: usb0: Gained IPv6LL
+[   16.251709] localhost NetworkManager[299]: <info>  [1798007875.7245] Read config: /etc/NetworkManager/NetworkManager.conf, /usr/lib/NetworkManager/conf.d/50-surya-usb0.conf
+[   18.264489] localhost.localdomain NetworkManager[299]: <info>  [1798007877.7372] device (usb0): carrier: link connected
+[   18.281531] localhost.localdomain NetworkManager[299]: <info>  [1798007877.7544] manager: (usb0): new Ethernet device (/org/freedesktop/NetworkManager/Devices/2)
+[   18.398531] localhost.localdomain systemd[1]: Starting dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server...
+[   19.198471] localhost.localdomain dnsmasq[362]: started, version 2.91 DNS disabled
+[   19.198899] localhost.localdomain dnsmasq[362]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+[   19.200375] localhost.localdomain dnsmasq-dhcp[362]: DHCP, IP range 172.16.44.2 -- 172.16.44.2, lease time 12h
+[   19.200676] localhost.localdomain dnsmasq-dhcp[362]: DHCP, sockets bound exclusively to interface usb0
+[   19.382021] localhost.localdomain systemd[1]: Started dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.
+[   22.295861] localhost.localdomain dnsmasq-dhcp[362]: DHCPDISCOVER(usb0) 02:7d:1d:db:a6:f3
+[   22.296660] localhost.localdomain dnsmasq-dhcp[362]: DHCPOFFER(usb0) 172.16.44.2 02:7d:1d:db:a6:f3
+
+## way back
+kernel.panic = 5
+kernel.panic_on_rcu_stall = 1
+
+## boot partition
+0
+total 12
+drwxr-xr-x 2 root root 4096 Jan  1  2026 .
+drwxr-xr-x 4 root root 4096 Jan  1  2026 ..
+-rw-r--r-- 1 root root  361 Jan  1  2026 zz-qcom-bootimg
+211
+
+## versions from forky
+rmtfs:
+  Installed: 1.3-1
+tqftpserv:
+  Installed: 1.3-1
+iio-sensor-proxy:
+  Installed: 3.9-1
+libssc2:
+  Installed: 0.4.4-2.1
+deb http://deb.debian.org/debian trixie main non-free-firmware
+deb http://deb.debian.org/debian trixie-updates main non-free-firmware
+deb http://security.debian.org/debian-security trixie-security main non-free-firmware
+deb http://deb.debian.org/debian forky main
+deb [signed-by=/etc/apt/keyrings/surya-trial.asc] https://127.0.0.1:18471/ours trixie main
+cat: /etc/resolv.conf: No such file or directory
+
+## slowest
+53.644s qcom-modem-setup.service
+ 7.216s dev-vda.device
+ 3.161s NetworkManager.service
+ 3.136s user@0.service
+ 2.738s systemd-tmpfiles-setup.service
+ 2.411s systemd-udev-trigger.service
+ 2.258s sshd-keygen.service
+ 2.245s polkit.service
+      6 tqftpserv.service: Failed with result 'exit-code'.
+      1 tqftpserv.service: Start request repeated too quickly.
+      1 qcom-modem-setup.service: Failed with result 'exit-code'.
+      1 pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+      1 dev-disk-by\x2dpartlabel-persist.device: Job dev-disk-by\x2dpartlabel-persist.device/start timed out.
+      1 Timed out waiting for device dev-disk-by\x2dpartlabel-persist.device - /dev/disk/by-partlabel/persist.
+      1 Starting of proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point unsupported.
+      1 Failed to start tqftpserv.service - QRTR TFTP service.
+      1 Failed to start qcom-modem-setup.service - Qualcomm modem setup.
+      1 Failed to find module 'autofs4'
+      1 Dependency failed for tqftpserv-populate-readwrite.service - Populate tqftp readwrite data from persist partition.
+      1 /usr/lib/udev/rules.d/90-alsa-restore.rules:22 The line has no effect any more, dropping.
+      1 /usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.
+      1 /usr/lib/udev/rules.d/90-alsa-restore.rules:18 The line has no effect any more, dropping.
+      1 /usr/lib/udev/rules.d/90-alsa-restore.rules:18 GOTO="alsa_restore_std" has no matching label, ignoring.
+
+## keys and id
+80da0c4669a04034becb44c6ae348676
+256 SHA256:egyrrXVfOMwLU6OH6fxSmGpy9QnygglcL1lLlLZMTNs root@localhost (ED25519)
+2026-12-23 06:37:56.224000000 +0000 /etc/ssh/ssh_host_ed25519_key
+ActiveState=active
+ConditionResult=yes
+
+## the cable's seconds
+[   14.710611] localhost systemd-networkd[259]: usb0: Configuring with /etc/systemd/network/50-usb0.network.
+[   14.780629] localhost systemd-networkd[259]: usb0: Gained carrier
+[   18.344393] localhost.localdomain systemd[1]: Reached target network-online.target - Network is Online.
+[   18.398531] localhost.localdomain systemd[1]: Starting dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server...
+[   19.382021] localhost.localdomain systemd[1]: Started dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.
+[   19.454515] localhost.localdomain sshd[359]: Server listening on 0.0.0.0 port 22.
+[   22.326089] localhost.localdomain dnsmasq-dhcp[362]: DHCPACK(usb0) 172.16.44.2 02:7d:1d:db:a6:f3
+masked
+network-online.target
+  dnsmasq.service
+
+## sensors
+success loaded inactive enabled no 
+fastrpc:x:997:997:FastRPC to the Hexagon DSPs:/run/fastrpc:/usr/sbin/nologin
+fastrpc:fastrpc /var/lib/hexagonrpcd-sensors
+fastrpc:fastrpc /var/lib/hexagonrpcd-sensors/sensors/persist/registry/registry
+0
+538
+193
+ath10k
+firmware-xiaomi-surya	2026.05.17+git971dfbf-1
+hexagonrpcd-sns	0.5.0+24.g40e5041-1
+dpkg-query: no packages found matching qrtr-tools
+deb http://deb.debian.org/debian forky main
+deb [signed-by=/etc/apt/keyrings/surya-trial.asc] https://127.0.0.1:18471/ours trixie main
+[Unit]
+ConditionFirstBoot=
+ConditionPathExists=!/etc/ssh/ssh_host_ecdsa_key
+ConditionPathExists=!/etc/ssh/ssh_host_ecdsa_key.pub
+ConditionPathExists=!/etc/ssh/ssh_host_ed25519_key
+ConditionPathExists=!/etc/ssh/ssh_host_ed25519_key.pub
+ConditionPathExists=!/etc/ssh/ssh_host_rsa_key
+ConditionPathExists=!/etc/ssh/ssh_host_rsa_key.pub
+off after 151.7 s
