@@ -17173,10 +17173,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Asked by surya's coordinator 2026-12-23, the one tool piece blocking surya's Debian root from memory: today PID 1 ends in a sleep loop and image-install sends switch_root from the telnet shell, which is not PID 1, so busybox refuses it. walleye solved it in its own lab (walleye-switch-root, walleye-handover, a loop in its hand-written init); surya is the second phone, so it goes in the shared init beside init-starts-a-program (#872). Design: surya-lab research surya-way-into-root (#566), 'What the shared tools lack'. Walleye moves to it by its own item once its edges are released.
+: Asked by surya's coordinator 2026-12-23, the one tool piece blocking surya's Debian root from memory: today PID 1 ends in a sleep loop and image-install sends switch_root from the telnet shell, which is not PID 1, so busybox refuses it. walleye solved it in its own lab (walleye-switch-root, walleye-handover, a loop in its hand-written init); surya is the second phone, so it goes in the shared init beside init-starts-a-program (#872). Design: surya-lab research surya-way-into-root (#566), 'What the shared tools lack'. Walleye moves to it by its own item once its edges are released. In progress since 2026-12-23 16:10 by the Top's builder subagent, on lab-tools branch builder/init-hands-over-to-a-root (its last VM runs); b-lt-o lands it when sent, and starts no copy of its own.
 
 Opened
 : 2026-12-23
@@ -17352,8 +17352,45 @@ Note
 Opened
 : 2026-12-23
 
+Needs
+: build
+
+Device
+: xiaomi-surya
+
 Proof
 : image-install test: a plan made, then [install.way_back] changed in device.toml: run now refuses naming the file and says make the plan again, before the device is touched; with device.toml not there it says so and goes on; an unchanged declaration runs as before and a dry run lists the same
 
+Rank
+: 5
+
 About
 : image-install-is-a-tool
+
+
+<a id="osfact-systemd-part-names-a-timer"></a>
+### osfact: on systemd a part's service that a timer carries is switched on by its timer, and a named unit with no [Install] is said at compose
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Met by surya's builder 2026-12-23 putting lpoco-health 0.64.2 into its Debian root (asked by surya's coordinator; it does not hold surya's first start, but the schedule must be back before the root is written to the phone). The commons part parts/health/suite.toml says services = [lpoco-health]; osfact's systemd adapter (osfact/src/initsys.rs, enable) writes 'enable lpoco-health.service' into the preset. The .deb's lpoco-health.service has no [Install]: it is carried by lpoco-health.timer, which has WantedBy=timers.target (read on lab-tools main 2d0b0ed2: health/suite/lpoco-health.service and .timer). Seen with systemd 262: the preset ends 0, is-enabled says static for the service and disabled for the timer, so osfact verify --root refuses the root - and without that check the health check would never run. compose accepts it, so it shows only after a pack. Wanted: a part can name a timer on systemd - for instance Debian's [names.services] giving lpoco-health.timer and the adapter keeping a suffix it is given - and compose or pack saying when a named unit has no [Install]. Walleye's Debian root meets the same. Until then surya's root carries the package without its schedule and its start program runs the check over ssh. Touches osfact (the redesign's claim): agree the files with b-of-it-2. Beside it: osfact-deb-root-with-services-built-and-verified-on-ci (rank 14) would have caught it - CI builds no Debian root from a composition with a service.
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: osfact test from parts/health/suite.toml and the lpoco-health .deb's units: a Debian composition enables lpoco-health.timer, osfact verify --root passes on a root built from it, and compose (or pack, before the build) refuses a service whose unit has no [Install] naming it
+
+About
+: typed-system-relations
