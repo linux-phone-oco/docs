@@ -5862,33 +5862,6 @@ About
 : agent-folder
 
 
-<a id="lab-tools-how-it-stands"></a>
-### lab-tools-how-it-stands
-
-Brief
-: lab-tools 2026-12-23 evening: main 2d0b0ed2, osfact 0.59.1, image-install 0.1.0, lpoco 0.64.2; the owner's order is landed; queue and holds named
-
-Project
-: linux-phone-oco/lab-tools
-
-Date
-: 2026-12-23
-
-Question
-: Where does lab-tools stand after the renewed owner's day, and what comes next?
-
-Found
-: Owner: b-lt-o--builder--lab-tools--owner, the session the scheduled lab-tools-builder task started on 2026-12-23 and orchestration renewed into (it reports to o-lpoco-o--orchestrator--linux-phone-oco--owner). Read back from lab-tools origin/main 2d0b0ed2: osfact 0.59.1, image-install 0.1.0, image-set 0.1.0, lpoco family 0.64.2, lpoco-manifest 0.70.1, lpoco-attended 0.47.48, lpoco-lease-petter 0.2.0.
-LANDED this stretch, each diff read first: #874 udev and kmod (osfact 0.57.0); rhizoid's bumps #877 (lpoco-manifest 0.69.0) and #883 (0.69.1) with lpoco-attended 0.47.46 and 0.47.47; b-of-it-2's #879 kept-file mark (osfact 0.58.0) and #881 other-distribution line (0.58.1); landing 4, #885 image-install takes over osfact's device side (osfact 0.59.0, release #887); #888 no-declaration in lpoco-health (0.64.1); #890 arm64 .debs on the lpoco-health release (first on 0.64.2). init-starts-a-program recorded done. #891 (lpoco-manifest 0.70.0 for lpoco-attended) was landed by another.
-OPEN: lab-tools #795 (host timers) stays open, its item paused. No worktree, branch or process of this owner is left; the earlier read worktree read-1798024930 is removed at the end.
-QUEUE, by orchestration's rank: lpoco-layer-pack-device-debs-whole (5; agree each osfact file with the osfact builder first). Filed this day: devlab-notify-test-text-file-busy (a flaky test that stopped a landing's local check twice this day), neard-deb-needs-its-source-beside-it (waits on the author), release-plz-bumps-lease-petter-for-others-changes. Rows with what was read: init-says-ready-without-usb0 (still so), osfact-file-names-its-reader (no second case).
-HOLDS: walleye's osfact, lpoco-bringup and lpoco-lab edges are held; surya's osfact and image-install pins are held on docs' main; move no pin by hand.
-WAYS learned this day: a background land prints nothing while its local make land-check runs (about 10 minutes) - an empty output is not a dead land, and a second land on the same branch races the first in its worktree (three runs lost). A Release run can fail on GitHub's side (createCommitOnBranch): one re-run of the failed job passed. A CI job can stall in apt-get on the runner far past its usual time with its log not ended, so land keeps waiting: cancel and re-run that job - but land then merged at once, counting the cancelled check as no longer pending; read main's CI on the merge commit afterwards. The lpoco-manifest pin of lpoco-attended conflicts on rebase after every lpoco-attended release (its own version line): keep main's version, the branch's tag, and let cargo metadata settle the lock. assets.yml's which-release block is copied six times (a refactor nobody filed).
-
-About
-: osfact-boot-and-pack
-
-
 <a id="init-hands-over-to-a-root"></a>
 ### init-hands-over-to-a-root
 
@@ -5912,3 +5885,31 @@ About
 
 Material
 : research/init-hands-over-to-a-root/2026-12-23/
+
+
+<a id="lab-tools-how-it-stands"></a>
+### lab-tools-how-it-stands
+
+Brief
+: lab-tools 2026-12-23 night: main 4d5078cf, osfact 0.61.1, lpoco 0.65.2, image-install 0.1.0; the owner's queue is landed; what the renewed owner takes first
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Question
+: Where does lab-tools stand when its owner renews on the night of 2026-12-23, and what does the renewed owner take first?
+
+Found
+: Hand-over of b-lt-o--builder--lab-tools--owner (the session the scheduled lab-tools-builder task started on 2026-12-23 and orchestration renewed into; it reports to o-lpoco-o--orchestrator--linux-phone-oco--owner, who starts the renewed owner from this row). Read back from lab-tools origin/main 4d5078cf: osfact 0.61.1, image-install 0.1.0, image-set 0.1.0, lpoco family 0.65.2, lpoco-manifest 0.71.2, lpoco-attended 0.47.50 (pins lpoco-manifest 0.71.0), lpoco-lease-petter 0.2.0.
+LANDED by this owner on 2026-12-23, each diff read first: #874 udev and kmod (osfact 0.57.0); rhizoid's pin bumps #877, #883, #898 with lpoco-attended 0.47.46, 0.47.47, 0.47.50; b-of-it-2's #879 and #881; landing 4, #885 image-install (osfact 0.59.0); #888 no-declaration in lpoco-health; #890 the arm64 .debs on the lpoco-health release (from 0.64.2 on); #896 the notify test; #900 a timer-carried service on systemd (osfact 0.61.0); #902 the boot image made at pack time (lpoco-layer 0.65.2, osfact 0.61.1). Landed by others and released here: #891 and #893 (pin bumps), #895 init-hands-over-to-a-root by the Top's builder (lpoco-bringup 0.65.0, osfact 0.60.0). The items are recorded done with their proofs; each of the two last was built by a builder subagent, reviewed by a programmer subagent and read by the owner.
+OPEN: #904, rhizoid's bump of lpoco-attended's pin to lpoco-manifest 0.71.1 (main has 0.71.2 since; whether it lands or the next one is orchestration's word). #795 (host timers) stays open, its item paused. No worktree, branch or process of this owner is left; builder/refactor-attended-lib-is-the-whole-runner is another's.
+QUEUE, by orchestration's rank: image-install-plan-names-its-declaration (5, the Top's: ask before the write), fastboot-asks-the-product (5), then the rows the picking query gives. Filed this day and not built: bootimg-made-on-the-phone-by-a-program, neard-deb-needs-its-source-beside-it (orchestration weighs it: walleye may take Debian's own neard), release-plz-bumps-lease-petter-for-others-changes. Rows with what was read: init-says-ready-without-usb0 (still so on 2026-12-23 before #895; read again), osfact-file-names-its-reader (no second case).
+FOR THE LABS: surya has every version and sum from this owner (lpoco-attended 0.47.50, osfact 0.61.0's binary and Debian file sums, the lpoco-health .debs of 0.64.2); walleye's coordinator gets image-install's version from the Top, and for its Debian root needs osfact 0.61.x (the timer), the lpoco-health and lpoco-console-scale .debs of an lpoco-health release, and for its device .debs what lpoco-layer-pack-device-debs-whole's row lists.
+HOLDS: walleye's osfact, lpoco-bringup and lpoco-lab edges are held; surya's osfact and image-install pins are held on docs' main; move no pin by hand.
+WAYS learned this day: a background land prints nothing while its local make land-check runs (10 to 15 minutes now, the hand-over's tests start virtual machines) - an empty output is not a dead land, and a second land on the same branch races the first. After every release main's Cargo.lock moves: a branch cut before it is rebased, main's lock taken and cargo metadata run, before land; a pull request left conflicting gets no CI run at all (land then says no checks appeared). rhizoid opens a bump as a draft when its gate fails: read the gate's output, and if it was a fetch failure mark it ready (gh pr ready) and land. The lpoco-attended pin line conflicts on rebase after each lpoco-attended release: keep main's version, the branch's tag. A Release run can fail on GitHub's side (createCommitOnBranch): re-run the failed job once. A CI job can stall in apt-get on the runner: cancel and re-run it, then read main's CI on the merge commit, since land merged while the re-run was in progress (told to ideal-agent's owner). The real Debian build job now takes about 15 minutes of its 30. Messages to a session need its whole id.
+
+About
+: osfact-boot-and-pack

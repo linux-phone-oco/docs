@@ -431,3 +431,35 @@ Text
 
 About
 : agent-folder
+
+
+<a id="2026-12-23-212000"></a>
+### 2026-12-23-212000
+
+At
+: 2026-12-23T21:20:00+01:00
+
+By
+: author
+
+Text
+: since syrya boots image, if it done properly, composed onto base image with topics, osfact and so on(actually fill so on based on best we have), does it makes sense for surya to have it and write last tryed image as default, and the same for walleye, with this composed image sharing (properly, not copied over) best things we have discovered, like automatic font scale of the tty, and have it all as a flow, where newly composed image with latest compositions (new topics, features, modules, etc) ran with boot from ram/fastboot or something and when its stable and covered with health tests(in proper established way, suit(need to actually look the best we have)) then its written as new default and the work continues ?
+
+About
+: 2026-12-01-bringup-on-the-composed-base
+
+
+<a id="2026-12-23-212406"></a>
+### 2026-12-23-212406
+
+At
+: 2026-12-23T21:24:06+01:00
+
+By
+: author
+
+Text
+: "systems that replace the whole image and keep your own data apart from it, such as ChromeOS and NixOS." i dont see how that fits , what data we want to carry over ? we want the composition to work perfectly, not dependent of some outer states in the system, users files and configs arent no where near to be our concern, or what is this about, what am i missing ?
+
+About
+: 2026-12-23-the-default-is-the-newest-proven-composition
