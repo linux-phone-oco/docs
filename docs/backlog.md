@@ -17194,6 +17194,62 @@ About
 : lpoco-host
 
 
+<a id="template-stale-rendered-pages"></a>
+### device-template's docs/*.md (21 pages tad render wrote on 2026-11-17) go, or are made again by a renderer the template carries - and the made ones are marked linguist-generated, as docs' are
+
+Project
+: linux-phone-oco/device-template
+
+Status
+: open
+
+Note
+: Found 2026-12-23 marking rendered pages for land 0.3.128 (the Top's ask): device-template renders no page since tad 0.16.0 (its Makefile has no render target), so its 21 pages are stale copies that every new lab inherits. Nothing to mark today. The one layout for a phone's lab decides which pages a lab has; until then a new lab should start with none of these.
+
+Opened
+: 2026-12-23
+
+Device
+: google-walleye
+
+Proof
+: device-template's main carries no page nothing writes; a page it does write is marked generated and checked so by its verify
+
+Rank
+: 20
+
+About
+: device-template
+
+
+<a id="vm-starts-a-packed-root"></a>
+### A tool of ours starts a packed root in a virtual machine and enters it as a phone would - a ramdisk, the root into a tmpfs, switch_root, the checks read back - for both phones' roots
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Gap from surya's coordinator 2026-12-23 (surya-lab #573): surya's harness is shell scripts copied from research to research (surya-lab research/surya-bare-root-packed/2026-12-23-ram); walleye's root would use it too. init-hands-over-to-a-root needs the same for its proof (bringup/tests/start_qemu.rs), so it may grow from there. Not urgent.
+
+Opened
+: 2026-12-23
+
+Device
+: xiaomi-surya
+
+Proof
+: lab-tools' own test: a packed root started in QEMU from a ramdisk into a tmpfs, entered by switch_root, reports its checks back (no failed unit), with no shell script copied from a lab
+
+Rank
+: 12
+
+About
+: lpoco-host
+
+
 <a id="devlab-notify-test-text-file-busy"></a>
 ### devlab's notify test fails now and then with 'curl: Text file busy', and a landing's local check with it
 
@@ -17218,6 +17274,9 @@ Device
 Proof
 : devlab notify::tests::the_token_is_on_curls_standard_input_never_in_its_arguments passes 200 runs in a row under cargo test's threads
 
+Rank
+: 6
+
 About
 : lpoco-host
 
@@ -17229,16 +17288,13 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: dropped
 
 Note
-: Left by lpoco-health-release-carries-arm64-debs 2026-12-23: CI's arm64 job packs and installs neard too, but it is upstream's (Intel, linux-nfc), built by us from its unchanged v0.20 source, GPL-2.0-only (packaging/neard/APKBUILD, the nfpm config and src/main.c agree). Its binary may be passed on only with the source beside it (section 3), so no lab can be told may_be_passed_on = true from a release that carries the .deb alone. Missing: the source tarball as an asset beside the .deb, and the decision to distribute it from this release. Until then walleye's Debian profile has no neard. Worth a look beside it: our signed apk repository already publishes neard by its recipe; whether the source is offered there was not checked.
+: Left by lpoco-health-release-carries-arm64-debs 2026-12-23: CI's arm64 job packs and installs neard too, but it is upstream's (Intel, linux-nfc), built by us from its unchanged v0.20 source, GPL-2.0-only (packaging/neard/APKBUILD, the nfpm config and src/main.c agree). Its binary may be passed on only with the source beside it (section 3), so no lab can be told may_be_passed_on = true from a release that carries the .deb alone. Missing: the source tarball as an asset beside the .deb, and the decision to distribute it from this release. Until then walleye's Debian profile has no neard. Worth a look beside it: our signed apk repository already publishes neard by its recipe; whether the source is offered there was not checked. Dropped 2026-12-23 by orchestration: no need to pass neard on from our release - Debian forky (testing) and sid ship neard 0.20-3 for arm64 (packages.debian.org, read 2026-12-23; not in trixie), and a phone's Debian root takes it from forky as surya takes four packages (decision 2026-12-23-surya-four-packages-from-testing). Nothing waits on the author.
 
 Opened
 : 2026-12-23
-
-Waits
-: the author's word on passing neard on from our release
 
 Needs
 : build
@@ -17274,5 +17330,30 @@ Device
 Proof
 : lpoco/tests: a release after a change outside lease-petter/ leaves lpoco-lease-petter's version as it was
 
+Rank
+: 30
+
 About
 : lease-petter-shared
+
+
+<a id="image-install-plan-names-its-declaration"></a>
+### image-install: a plan names the declaration it came from, and run now refuses when device.toml reads differently
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From the Top 2026-12-23, on reading lab-tools #885; the hole image-install/README.md names (Coming from osfact's install): a plan made before a change in device.toml still runs, since run now holds a plan only to its images' sha256. For a tool that writes to a phone that is a stale way back or a stale partition name, run without a word. The Top's proposal: the plan names the declaration it came from - its path, and the sha256 of the values it read ([install], [boot] back_wait, [device]) - and run now refuses when that file is there and reads differently, saying make the plan again; where the file is not there it says so and goes on. Same kind as fastboot-asks-the-product: ask before the write; the Top asks for a rank next to it (orchestration's to set). To weigh in the design: the plan file is byte for byte what osfact wrote (image-install/tests/before_the_cut.rs), so the new key is a new version of the plan's form; the sum is over the values read, not the file's bytes, so a comment or another table's change does not refuse a run. Walleye moves to image-install by an item of its own; surya designs on it now.
+
+Opened
+: 2026-12-23
+
+Proof
+: image-install test: a plan made, then [install.way_back] changed in device.toml: run now refuses naming the file and says make the plan again, before the device is touched; with device.toml not there it says so and goes on; an unchanged declaration runs as before and a dry run lists the same
+
+About
+: image-install-is-a-tool
