@@ -2,6 +2,8 @@
 # tables.toml declares the tables and the rules across them.
 SHELL := /bin/bash
 TAD ?= tad
+# the pages bin/render-pages.sh writes; .gitattributes marks exactly these generated (make verify holds them equal)
+RENDERED := docs/guidebook.md face/graph/bringup.json
 
 .PHONY: setup check canon render feeds sql verify land-regen
 setup:            ## install tad from its pinned release (its checksum checked)
@@ -36,6 +38,10 @@ verify: check     ## what CI runs: data is valid and canonical, the made pages f
 	  echo "data/ or docs/ was not canonical/fresh and has been rewritten. Review and commit:"; \
 	  diff <(echo "$$before") <(echo "$$after") || true; exit 1; \
 	fi; echo "verify: data canonical, docs fresh"
+	@marked="$$(grep -v '^#' .gitattributes | grep 'linguist-generated' | cut -d' ' -f1 | sort | tr '\n' ' ')"; \
+	want="$$(printf '%s\n' $(RENDERED) | sort | tr '\n' ' ')"; \
+	[ "$$marked" = "$$want" ] || { echo "verify: .gitattributes marks [$$marked] as generated; the pages made are [$$want]" >&2; exit 1; }; \
+	echo "verify: the made pages, and only they, are marked generated"
 	@./bin/check-principles.sh
 	@./bin/check-device-layer.sh
 	@./bin/check-bringup-steps.sh
