@@ -11415,3 +11415,24 @@ Rejected
 
 About
 : lease-petter-shared
+
+---
+
+
+<a id="2026-12-23-osfact-takes-a-package-the-lab-keeps-to-itself"></a>
+### osfact takes a package the lab keeps to itself
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-23
+
+Done
+: Built [package_files] in device.toml and image-set.json version 2 (may_not_be_passed_on) on a lab-tools branch and sent it to lab-tools' owner; proven by an offline Debian pack from empty folders, not on a phone. Image-install (landing 4) not started; its hand-over is at the end of the builder's brief.
+
+Rejected
+: A review's finding that a file's package which is only a dependency came from a repository without a word: it is refused now, not taken silently.
+
+About
+: osfact-takes-a-package-the-lab-keeps-to-itself
