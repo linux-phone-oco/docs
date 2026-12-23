@@ -16671,13 +16671,13 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: in-progress
+: done
 
 Note
-: Built: branch builder/osfact-debian-root-has-udev in lab-tools (48e3d84a), sent to its owner to land. Found by surya's trial root of 2026-12-23 (surya-lab #538: core, way-back, lab/usb-access; osfact 0.54.0): udev is a separate Debian package of priority important, outside the required set, so a small root has none; osfact's own two trial roots did not show it, network-manager pulls udev in.
+: Done 2026-12-23: lab-tools #874 (main e27c4088), released as osfact 0.57.0; the real amd64 build passed in the CI job osfact-deb. Found by surya's trial root of 2026-12-23 (surya-lab #538: core, way-back, lab/usb-access; osfact 0.54.0): udev is a separate Debian package of priority important, outside the required set, so a small root has none; osfact's own two trial roots did not show it, network-manager pulls udev in.
 The distribution file names udev and kmod. Both, because udev asks for libkmod2 and not for kmod, which is modprobe. The test on the smallest composition is the real build of the distribution alone (osfact/tests/rootfs_deb.rs, the CI job osfact-deb): udev's units and modprobe are in it.
 Proof 2026-12-23, offline on the lab machine: surya's three parts with a throwaway key and the link file of the virtual machine's card, 125 packages, built twice, equal (rootfs.img e6046593). In a virtual machine: running, no failed unit, device units for the disk, usb0 and ttyAMA0, the serial getty active, usb0 named by the .link file, and virtio_balloon loaded by udev once the kernel's modules were put in. Not shown: a phone.
-WITH THE RELEASE: a part that names udev or kmod is refused on Debian, so surya's parts/core.toml drops its udev line in the change that moves the pin, and its kept root's packages file lacks kmod, so its next root is made without --pins once or with kmod added. "Device units exist after a start" as a lasting check belongs to osfact-debian-root-starts-in-a-virtual-machine.
+TAKING 0.57.0: a part that names udev or kmod is refused on Debian, so surya's parts/core.toml drops its udev line in the change that moves the pin, and its kept root's packages file lacks kmod, so its next root is made without --pins once or with kmod added. "Device units exist after a start" as a lasting check belongs to osfact-debian-root-starts-in-a-virtual-machine.
 
 Opened
 : 2026-12-23
@@ -16715,3 +16715,89 @@ Device
 
 About
 : osfact-root-deb
+
+
+<a id="osfact-kept-file-says-not-passed-on"></a>
+### A lab's own file osfact keeps (OUT/kept) carries, beside it, the mark that it may not be passed on, as its [package_files] may_be_passed_on = false says
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: in-progress
+
+Note
+: Built and reviewed: branch builder/osfact-kept-file-says-not-passed-on in lab-tools (c853c000), sent to its owner to land. Beside each file in OUT/kept that [package_files] does not say may_be_passed_on of lies FILE.may-not-be-passed-on, a short text, listed in SHA256SUMS: a copy of the folder or of NAME* carries it, and a copy that lost it is refused by sha256sum -c and by osfact. One with may_be_passed_on = true has none. A folder kept before is still installed from, and the one written from it has the marks. An OUT/kept that lacks them is refused before a build, saying the way on, since a kept folder is never changed.
+Proof 2026-12-23: osfact's tests (tests/package_files.rs runs the keeping step for both words, tests/pack_kept_packages.rs the folder); and for real, offline, with kmod standing in for a lab's file: an unmarked folder in, a marked one out; a second pack from the marked one gives the same root (rootfs.img f72162c3) and the same SHA256SUMS.
+Known limits: the mark says nothing to who copies the .deb alone by its full name; and what is marked is what device.toml says, so an entry taken out of [package_files] takes the mark with it (the pins still refuse such a pack, by their file line). An osfact from before this refuses a marked folder, naming the mark.
+
+Opened
+: 2026-12-23
+
+Device
+: xiaomi-surya
+
+Proof
+: osfact's own test: a pack with a may_be_passed_on = false file leaves a mark beside it in OUT/kept that a copy carries, and one with true leaves none
+
+Rank
+: 4
+
+About
+: osfact-boot-and-pack
+
+
+<a id="osfact-package-files-other-distribution-said"></a>
+### osfact says when a [package_files] table names another distribution than the root's, instead of skipping it without a word
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: in-progress
+
+Note
+: Built and reviewed: branch builder/osfact-package-files-other-distribution-said in lab-tools (4b8d42c3), on top of osfact-kept-file-says-not-passed-on, sent to its owner to land. A pack of a Debian image with a table for Alpine says "[package_files.alpine]: not taken, this image is of debian (files for: neard)", in a dry run too. A table of a distribution osfact does not know is refused, as before. Proof: osfact's own test, tests/package_files.rs.
+
+Opened
+: 2026-12-23
+
+Device
+: xiaomi-surya
+
+Proof
+: osfact's own test: a device.toml with [package_files] for another distribution packs with a line naming the table it did not take
+
+Rank
+: 6
+
+About
+: osfact-boot-and-pack
+
+
+<a id="arm64-debian-root-check-tool"></a>
+### One lab-tools tool installs a phone's .debs in an arm64 Debian root on the host: root image by digest, Debian's qemu-user in a user namespace only, env -i chroot
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Proposed by walleye's builder 2026-12-23 (google-walleye-lab #2108, research debs-in-arm64-trixie): surya-lab's debian/check.sh (four steps) and debian/enter-arm64.sh ran for walleye unchanged - walleye's linux-google-walleye and google-walleye-boot install and list in arm64 trixie that way, and the host's binfmt entries were the same before and after. So one tool for both phones, taking per phone only a packages folder, optional files to lay in and the script run in the root. Two seams to lift from surya's files: the binfmt entry's name (surya-aarch64), and DEBIAN/../rootfs and DEBIAN/in-the-root.sh found by layout rather than by argument. Until it exists walleye keeps its run as text only (run.sh.txt, in-the-root.sh.txt), with no repeatable check of its own. Surya's coordinator agreed the way (surya-lab research surya-kernel-is-a-deb).
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: the tool installs walleye's and surya's .debs in arm64 trixie from each lab's packages folder by argument, nothing installed on the host and its binfmt entries unchanged; both labs' CI or land-check calls it
+
+About
+: osfact-boot-and-pack
