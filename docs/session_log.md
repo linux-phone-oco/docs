@@ -11454,3 +11454,27 @@ Done
 
 About
 : image-install-is-a-tool
+
+---
+
+
+<a id="2026-12-23-lab-tools-owner-renewed-init-starts-a-program-done"></a>
+### lab-tools' owner renewed; init-starts-a-program read back and recorded done
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-23
+
+Done
+: The renewed owner (started by the scheduled lab-tools-builder task, made the owner by orchestration's word, from the hand-over lab-tools-how-it-stands) read #873 back from main c626e13b: osfact 0.56.0, the lpoco family 0.63.0, lpoco-manifest 0.69.0. init-starts-a-program is done with its proof. Two rows got what the first look found: osfact-file-names-its-reader has no second case yet, init-says-ready-without-usb0 is still so after #872.
+
+Considered
+: Building init-says-ready-without-usb0 from the picking query before the owner's order came: left, the order is orchestration's.
+
+Rejected
+: Landing #875 as it is: it pins lpoco-attended to lpoco-manifest 0.68.0, which has no [[boot.start]]; asked orchestration for rhizoid's bump to 0.69.0.
+
+About
+: init-starts-a-program
