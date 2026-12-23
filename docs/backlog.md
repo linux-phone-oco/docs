@@ -16079,6 +16079,7 @@ Status
 
 Note
 : Step 6 of research surya-on-debian. health/suite/lib.sh finds the sound server through a logged-in user's session (session_user); without one, surya's speaker-stereo, earpiece, microphone-hears and call-echo are skipped, so a bare root could not show that sound works. Choose: a sound server run as a service (PipeWire, one owner of the card, needed for calls and Bluetooth sound later) or the sound device directly with the UCM profile. A skipped check must stay visible as not measured. Also from surya, and not surya's own: pon-reason, power-radios-basics, buttons-rtc-sim. Way taken 2026-12-23 (surya's coordinator and orchestration): the ALSA device directly with the card's UCM verb; a PipeWire-level check is a later item. Names: read surya-lab main's rootfs/sound/usr/share/alsa/ucm2/Xiaomi/surya/ (HiFi.conf, VoiceCall.conf), not a message: speaker and earpiece share one PCM, the two mics another, one of each at a time; call-echo also rests on surya-call-uplink. Measured on the old image only; on a bare root nothing is measured yet.
+2026-12-23, from surya's coordinator: surya's Debian root started from memory (health 35 pass, 0 fail); its sound part comes in a few runs, which makes this point 3 of lab-tools' three on surya's road-to-the-wipe list, after lpoco-health-lab-pieces-asks-the-package-tool and osfact-writes-a-phone-without-slots.
 
 Opened
 : 2026-12-22
@@ -16107,6 +16108,7 @@ Status
 
 Note
 : Step 11 of research surya-on-debian. Not a concern of making images (the author, turn 2026-12-22-234715); the id is older than that word. Today osfact/src/slot.rs (0.46.0) writes only NAME_{other}; surya has one boot partition and no slots, so its root (userdata) and boot image (boot) cannot be written. The slot rule protects the way back; without slots that is a checked file on the lab machine, so the step must name it, with its hash, and refuse without it. Needed for the wipe only, not for any image nor for the first boot from memory.
+2026-12-23, from surya's coordinator after surya's first Debian start from memory: its blocker image-install-is-a-tool is done (image-install 0.1.0), so the write is image-install's now. What surya needs of it, with the proof, is surya-lab item surya-write-read-back: a finished image written to a named partition and read back, refused unless the way back's files are named and their sums checked. One measured fact before any design: on surya the sdX letters are NOT stable across starts (boot, dtbo and vbmeta were on sde one day, on sdf the next). So a partition is named by its partlabel alone, looked up at the moment of the write, checked for its size and that the label exists exactly once, and read back by the same label; a plan or a device.toml that names /dev/sdX is refused. Point 2 of lab-tools' three on surya's road-to-the-wipe list.
 
 Opened
 : 2026-12-22
@@ -17513,3 +17515,87 @@ Proof
 
 About
 : packages-set-up-the-distribution-way
+
+
+<a id="lpoco-health-lab-pieces-asks-the-package-tool"></a>
+### lpoco-health's lab-pieces asks the root's own package tool (dpkg as well as apk), and says not known where none can be asked
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen on surya's first Debian start from memory, 2026-12-23 (surya-lab item surya-pieces-on-debian; surya's road-to-the-wipe list, point 1 of lab-tools' three, small). Read on lab-tools main 4d5078cf, health/suite/checks/base/94-lab-pieces.sh: the check asks 'apk list --installed' alone; when that fails it says the skip, then empties PIECE_PACKAGES - and the loop's ${PIECE_PACKAGES:-lpoco-health} falls back to its default, so 'lpoco-health missing' follows as a pass. Wanted: ask dpkg-query where that is the package tool (the version it holds, in the same row), and where nothing can be asked no package row at all but the one skip. The row stays a fact the lab compares, never a verdict.
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: health test, from text a Debian root printed (surya's first start): on a root with dpkg and no apk, piece-package:lpoco-health carries the version dpkg holds; on a root with neither tool every package row is a skip saying not known, and no row says missing as a pass
+
+About
+: lpoco-health
+
+
+<a id="osfact-image-carries-its-date-as-the-clocks-floor"></a>
+### osfact: a root carries its own declared date as the clock's floor (systemd: the mtime of /usr/lib/clock-epoch)
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From surya's coordinator 2026-12-23, after the author's ruling that a composition keeps nothing across starts (decision 2026-12-23-a-composition-depends-on-no-outer-state) and the Top's on the clock; it holds for every phone. systemd 257 (src/core/clock-warp.c) starts the clock at the maximum of its built-in epoch, the mtime of /usr/lib/clock-epoch and timesync's kept file; surya's first Debian start said 2026-04-13, Debian's package build date. Wanted: osfact writes /usr/lib/clock-epoch with the snapshot's date as mtime - a declared date, equal in both packs; not the fixed 2026-01-01 it gives other files, and not the time of packing. For an init other than systemd: whatever that one reads, or said as not carried. Touches osfact (the redesign's claim): agree the files with the osfact builder. Before surya is written to its storage; it blocks no run.
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: osfact test: a Debian composition's root has /usr/lib/clock-epoch whose mtime is the snapshot's declared date, the same in two packs; an init that reads no such file is said as not carried; CI's real Debian build reads it back
+
+About
+: typed-system-relations
+
+
+<a id="lpoco-health-report-says-what-its-clock-rests-on"></a>
+### lpoco-health: each report says what its clock rests on - measured, with source and when, or the floor
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From surya's coordinator 2026-12-23, beside osfact-image-carries-its-date-as-the-clocks-floor; it holds for every phone. In the facts every report line carries (health/src/main.rs, facts): clock = measured, with source and when, or floor. Read from a mark in /run left by whoever set the time (surya's start program leaves /run/clock-measured today; the name and form are this item's to choose and declare, surya follows) or from /run/systemd/timesync/synchronized. A report stamped by the floor alone must never read as a measured time. Before surya is written to its storage; it blocks no run.
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: health test: with the mark of a set clock in /run the facts say clock = measured with its source and when; with /run/systemd/timesync/synchronized they say so; with neither they say floor, and a reader that files runs by date sees it
+
+About
+: lpoco-health
