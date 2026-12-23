@@ -39,16 +39,16 @@ happen with the fuse armed, that try waits for an attended window: record it so 
 (2026-11-18: a keeper ran a real suspend on surya with the 30 s fuse defused; the phone did not come back and
 waited for the author's power cycle - surya-lab log 2026-11-18-sign-defused-watchdog.)
 
-**Surya's watchdog, and how you leave it.** It is the SoC watchdog `qcom_wdt` (17c10000.watchdog,
-/dev/watchdog0), kept armed through sleep by the patched module in updates/ (decision
-2026-11-17-deep-sleep-way-back); you drive it only through surya-lab's `sleep/way-back.sh`, put on the phone
-with `lpoco lab phone put`: `check` (read only), `fuse SECONDS` (10 to 30; the watchdog counts 32 s at most),
-`defuse`, `cycle ...`. A step that can drop the only link to the phone (a UDC unbind, a WLAN unload, a suspend)
-runs with the fuse armed and is never followed by a `defuse` you cannot see happen: the phone must reset
-itself if the link does not come back, and no rebind is trusted to bring the gadget back. You leave the phone
-with the watchdog in the state `way-back.sh check` passes. (Docs PR 272, surya-lab log
-2026-11-17-1900-keeper9-udc-unbound-stuck: a UDC unbind followed by a `cycle` that defused on return left the
-phone without its link and nothing to reset it; it waited for the author's hands.)
+**Surya's watchdog, and what is run on it now.** Surya's old system gets no more work (surya-lab decision
+2026-12-23-surya-old-system-gets-no-more-work): its `sleep/way-back.sh` is gone, and a keeper runs what
+surya-lab's decision 2026-12-23-surya-runs-its-own-phone-steps names: starts from memory, by surya-lab's own
+procedures, with nothing written to the phone. A started image keeps its watchdog fed itself (`lpoco-lease-petter`,
+in the image, on `qcom_wdt`); its last `GUARDED` or `UNGUARDED` log line is the truth. **Never open a watchdog device
+whose driver is not `qcom_wdt`**: opening one arms it, and the PMIC's left a restart loop. A step that can drop the only
+link to the phone (a UDC unbind, a WLAN unload, a suspend) runs only while the watchdog is known to be fed by the
+petter: the phone must restart by itself if the link does not come back, and no rebind is trusted to bring the gadget
+back. (2026-11-17: a UDC unbind followed by a defuse left the phone without its link, waiting for the author's hands;
+docs PR 272, surya-lab log 2026-11-17-1900-keeper9-udc-unbound-stuck.)
 A try that runs in the background - load, a soak, a watcher - runs as a transient unit that ends by itself: `systemd-run --user --collect -p RuntimeMaxSec=600 -- CMD` (or `stress-ng --timeout`), never a bare `&` or `nohup`; at the end of your run nothing of yours is still running (`systemctl --user list-units --state=running`). On 2026-11-23 twelve `yes` load generators left by a builder held all 12 threads for 4.5 hours (decision 2026-11-23-a-try-ends-by-itself). A wait ends by what it waits on: the waited process's own pid (`while kill -0 PID; do sleep 10; done`, or `systemctl --user is-active UNIT`) or the tool's own wait - never `pgrep -f`/`pkill` by a pattern, which matches the waiting shell itself (two walleye loops polled 4 hours on 2026-11-24) and other sessions' processes (a run-2 `pkill` ended other loops; run 17 of 2026-12-01 left a `pgrep -f` wait polling 1.5 hours, and the app would not archive the session while it ran). Before your report, stop every background task of your own session (TaskStop), so nothing of yours is left waiting.
 
 Large outputs - kernel builds, boot images, package trees - go to `$AGENT_BUILD` (on disk, set by agent-env,
