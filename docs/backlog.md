@@ -16338,3 +16338,66 @@ Rank
 
 About
 : lpoco-host
+
+
+<a id="osfact-a-part-says-the-host-s-address"></a>
+### osfact: a part says the address the lab machine gets over the cable, as it says the phone's
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Asked by surya's lane coordinator, 2026-12-23: the lab machine needs an address on the cable too, and walleye's run 43 was lost because it came 3 s late. Today a part does it with dnsmasq (package, service, etc/dnsmasq.conf), the same on Alpine and Debian: walleye's lab/usb-access. Next: read the times in surya's virtual start with dnsmasq. If they are too long, or the file is written a second time by hand, let [[network]] say it (gives_host = "172.16.44.2"): networkd has DHCPServer= on the link, Alpine needs a small server.
+
+Opened
+: 2026-12-23
+
+Waits
+: surya's Debian root started in a virtual machine: the times seen with dnsmasq
+
+About
+: osfact-file-names-its-reader
+
+
+<a id="osfact-networkmanager-leaves-the-set-interface"></a>
+### osfact: NetworkManager leaves alone an interface whose address a part said and networkd sets
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Asked by surya's lane coordinator, 2026-12-23. Surya's modem part brings NetworkManager into the same root, and it is expected to take a wired link nobody claimed (not tried). Where the root holds NetworkManager and networkd sets an interface, the networkd adapter (osfact/src/netsys.rs) writes NetworkManager's unmanaged-devices line for that interface too: its Setting takes any number of files. The adapter then has to know what packages the image holds. Until then surya's part may place that file itself. Try first in the virtual machine whether NetworkManager does take it.
+
+Opened
+: 2026-12-23
+
+Waits
+: surya's modem part, the first root that holds NetworkManager
+
+About
+: osfact-file-names-its-reader
+
+
+<a id="osfact-verify-says-whether-a-file-runs"></a>
+### osfact verify --root holds a file to whether it can be run, not only to its text
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: in-progress
+
+Note
+: Built: branch builder/osfact-verify-says-whether-a-file-runs in lab-tools, on top of osfact-a-part-says-an-address; it lands after it. First case: surya's file over qcom-phone-utils' kernel hook, which writes the boot partition when run with mobile.model= on the command line. osfact's tests: 579 passed, 0 failed.
+
+Opened
+: 2026-12-23
+
+About
+: osfact-a-part-says-what-stays-off
