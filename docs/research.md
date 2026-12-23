@@ -5690,3 +5690,35 @@ About
 
 Material
 : research/tools-and-bundles-picture/2026-12-23/
+
+
+<a id="osfact-debian-root-built-without-docker"></a>
+### osfact-debian-root-built-without-docker
+
+Brief
+: A pinned small Debian entered by osfact's kind of namespace builds arm64 trixie roots on the lab machine, offline, byte-equal twice, three named packages from testing
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Question
+: Can the lab machine build a Debian root with no docker and no root install, twice the same, with testing's three packages for surya?
+
+Found
+: Yes, on the lab machine, 2026-12-23, with no network, no docker and no root install. A small Debian (the official trixie-slim layer for amd64, 95e67d9a, and 20 packages, mmdebstrap 1.5.7 among them) was unpacked and entered in the kind of user namespace osfact makes; in it mmdebstrap --mode=root --variant=minbase built arm64 roots, their scripts run by the pinned qemu-aarch64.
+ROOTS, each built twice and byte-equal, all four at once in under two minutes: trixie with systemd-sysv, 82 packages, tar 5d923089; the same with testing's tqftpserv 1.3-1, iio-sensor-proxy 3.9-1 and libssc2 0.4.4-2.1, 97 packages, tar b94aaf1f. Read from the root's dpkg status: the three are installed whole and every other package is at trixie's version, with testing forbidden (-1) but for the three names (990).
+SOURCES: snapshot.debian.org at 20261218T000000Z; both release files' signatures good by gpgv with the base's keys.
+LEARNED: (1) minbase is every package of priority required, not only the essential ones: resolved wrongly by hand, the first build stopped half way at eight missing files; osfact must resolve the set it really installs and name what is missing first. (2) The root's sources.list names whatever the build used, so osfact has to write the real servers. (3) A pack keeps its tool folder's files and list too, so the whole build can be repeated.
+NOT SHOWN: that either root starts, in a virtual machine or on a phone. The recipe and the lists are in the material; the files are in ~/lab-material/debian/trial-20261218 (117 packages, the base, three indexes; 113 MB).
+
+Sources
+: mmdebstrap-1,snapshot-debian-org,apt-preferences-5
+
+About
+: osfact-root-deb
+
+Material
+: research/osfact/2026-12-23-debian-trial/

@@ -13807,9 +13807,8 @@ Status
 : in-progress
 
 Note
-: Landing 1b. Decisions 2026-12-23-kept-packages-become-a-repository-when-used (a root pinned by date) and 2026-12-23-the-deb-adapter-brings-its-own-debian (how it is built without docker or a root install).
-NEXT: a trial on the lab machine, one small trixie arm64 root and one with testing's tqftpserv, iio-sensor-proxy and libssc2, each built twice and equal; then the code, CI taking the same way.
-THE TRIAL'S FILES: ~/lab-material/debian/trial-20261218/ on the lab machine once the author's yes is given (at most 200 MB: the base, three indexes, the packages; SHA256SUMS beside them). WHY: to show the way works before it is coded. END: removed when landing 1b is on main and its test builds the same on CI, unless a root made from them is proven on a phone; then they are that root's kept packages.
+: Landing 1b, being built on branch builder/osfact-deb-root-pinned-by-date in lab-tools, on top of landing 1a. Decisions 2026-12-23-kept-packages-become-a-repository-when-used and 2026-12-23-the-deb-adapter-brings-its-own-debian. The trial showed the way works: research osfact-debian-root-built-without-docker, with the three lessons the code must hold.
+THE TRIAL'S FILES: ~/lab-material/debian/trial-20261218/ on the lab machine (113 MB, SHA256SUMS), fetched 2026-12-23 on the author's yes. WHY: landing 1b is proven on them, offline. END: removed when landing 1b is on main and its test builds the same on CI, unless a root made from them is proven on a phone; then they are that root's kept packages.
 Snapshot states no limit on use, and others report being slowed: what was fetched is kept and not asked for twice. Our own debs come from our repository, not from snapshot.
 
 Opened
