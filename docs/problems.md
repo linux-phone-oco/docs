@@ -550,3 +550,22 @@ By
 
 Kind
 : stale
+
+
+<a id="osfact-debian-trial-scripts-are-kept-shell-logic"></a>
+### osfact-debian-trial-scripts-are-kept-shell-logic
+
+Project
+: linux-phone-oco/docs
+
+What
+: research/osfact/2026-12-23-debian-trial holds two new scripts with logic kept so the build can be repeated, not one-offs (practice 21; decision 2026-12-02-system-relations-are-osfact-s-typed-model): fetch-list.sh:10-23 a function, two while-read loops, a regex gate and awk summing that fetch and pin files by size and sha256, which osfact models; tools.sh:3 picks .deb files by guessing package name and architecture from the file name (index(a[k], n"_")==1 && ~ /_(amd64|all).deb$/), which the Packages index and dpkg model. Landed by builder--osfact--interworkable-tools in #1432 while docs-shell-logic-to-rust says no new one is added; why the shell-logic check let them through is not known yet. Seen by the drift round 2026-12-23 (ideal-agent shell-logic: 2 of 3 new .sh carry logic).
+
+Seen
+: 2026-12-23
+
+By
+: patrol
+
+Kind
+: lacking

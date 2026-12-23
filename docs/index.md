@@ -25,7 +25,7 @@ The memory of linux-phone-oco, whose goal is Linux phones as good as Android for
 - [Manual Work](manual_work.md): 14
 - [Milestones](milestones.md): 24
 - [Platforms](platforms.md): 7
-- [Problems](problems.md): 28
+- [Problems](problems.md): 29
 - [Research](research.md): 221
 - [Session Log](session_log.md): 499
 - [Shell Releases](shell_releases.md): 2
