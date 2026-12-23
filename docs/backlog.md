@@ -16499,3 +16499,24 @@ Opened
 
 About
 : lpoco-health
+
+
+<a id="osfact-takes-a-package-the-lab-keeps-to-itself"></a>
+### osfact: a package that is a file on the lab machine, never published, goes into a root without a repository in the root's sources
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Surya's firmware-xiaomi-surya may never be published, and hexagonrpcd-sns is not decided; both are files on the lab machine. osfact takes packages only from a signed https repository ([[repository]]), and writes that repository into the root's own sources.list. For the virtual start of 2026-12-23 a throwaway repository on 127.0.0.1 did it, and the packed root names an address no phone can reach, so every apt update there would complain.
+Needed: a package given as a file with its sha256, installed with the others, kept in OUT/kept like them, and named in no source of the root. An image that holds such a package must say so, since it may not be passed on either (image-set.json has no word for that yet; a new key is a new version of the format).
+Next: a design with surya's lane, small: where it is said (a part names the package; the file and its sum are the lab's, given on the command line or in device.toml), for deb first.
+
+Opened
+: 2026-12-23
+
+About
+: osfact-debian-root-starts-in-a-virtual-machine

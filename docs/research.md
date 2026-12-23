@@ -5755,3 +5755,32 @@ About
 
 Material
 : research/osfact-debian-root-starts-in-a-virtual-machine/2026-12-23/
+
+
+<a id="surya-whole-debian-root-starts-in-a-virtual-machine"></a>
+### surya-whole-debian-root-starts-in-a-virtual-machine
+
+Brief
+: Surya's whole Debian root, her own two packages in it, starts in a virtual machine and holds her list; osfact cannot yet take a package the lab keeps to itself
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Question
+: Does surya's root hold her list with her own two packages, NetworkManager's wait kept off, and as two copies side by side?
+
+Found
+: Yes. The root with firmware-xiaomi-surya and hexagonrpcd-sns, 211 packages, starts, and every line of surya-lab's debian/first-start.md that a virtual machine can answer holds, but for one: lpoco-health's word for missing hardware (first round; not asked again). The sensor unit is skipped, its writable copy is made and owned by fastrpc, and a file put in it by hand is there after a second start; two copies started side by side differ in keys and machine id; a lab machine with a new MAC address gets its lease. Only tqftpserv and qcom-modem-setup fail, for want of the modem.
+With NetworkManager-wait-online kept off nothing but dnsmasq asks for the network being online. It was no faster here, 24.6 s to the lab machine's address: NetworkManager had nothing to wait for in either round.
+A GAP: osfact has no way to take a package file the lab keeps to itself. A throwaway signed repository on this machine did it for the trial, and the root then names an address no phone can reach.
+Still only the phone shows: surya's kernel and drivers, the sound processor, a real USB gadget.
+The build was removed after the record: it held the firmware, which may not leave the lab machine.
+
+About
+: osfact-debian-root-starts-in-a-virtual-machine
+
+Material
+: research/osfact-debian-root-starts-in-a-virtual-machine/2026-12-23/

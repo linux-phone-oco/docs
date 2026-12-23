@@ -1,0 +1,15 @@
+lab machine's address after 30.8 s: 172.16.44.2 from 172.16.44.1 lease 43200
+ssh by the key after 35.6 s
+
+## keys and id
+80da0c4669a04034becb44c6ae348676
+256 SHA256:egyrrXVfOMwLU6OH6fxSmGpy9QnygglcL1lLlLZMTNs root@localhost (ED25519)
+2026-12-23 06:37:56.224000000 +0000 /etc/ssh/ssh_host_ed25519_key
+ActiveState=inactive
+ConditionResult=no
+
+## state
+degraded
+qcom-modem-setup.service 
+put by hand
+off after 108.3 s

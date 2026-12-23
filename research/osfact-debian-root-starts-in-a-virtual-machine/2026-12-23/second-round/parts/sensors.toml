@@ -1,0 +1,60 @@
+for = "sensors"
+packages = ["hexagonrpcd-sns", "firmware-xiaomi-surya", "iio-sensor-proxy", "libssc2"]
+services = ["hexagonrpcd-adsp-sensorspd"]
+
+[[file]]
+path = "usr/lib/systemd/system/hexagonrpcd-adsp-sensorspd.service"
+mode = 0o644
+content = '''
+# The sensor core of surya's audio DSP reads its files from the phone through this daemon. It keeps postmarketOS's unit
+# name, which the lab's checks and sleep tools know. The root it serves is writable: without that the DSP crashes.
+[Unit]
+Description=Serve the ADSP's sensor files (surya)
+ConditionPathExists=/dev/fastrpc-adsp
+After=systemd-tmpfiles-setup.service
+Conflicts=suspend.target
+Before=suspend.target
+
+[Service]
+ExecStart=/usr/libexec/hexagonrpcd-sns -f /dev/fastrpc-adsp -d adsp -s -R /var/lib/hexagonrpcd-sensors
+Restart=always
+RestartSec=3
+User=fastrpc
+Group=fastrpc
+
+[Install]
+WantedBy=multi-user.target
+'''
+
+[[file]]
+path = "usr/lib/tmpfiles.d/surya-sensors.conf"
+mode = 0o644
+content = '''
+# The writable copy of the sensor files the DSP is served, made once from the firmware package; the DSP then writes its
+# registry in it (decision 2026-11-17-sensors-registry-kept-current). A copy that is there is left alone.
+C /var/lib/hexagonrpcd-sensors - - - - /usr/share/qcom/sm7150/Xiaomi/surya
+d /var/lib/hexagonrpcd-sensors/sensors/persist - - - -
+d /var/lib/hexagonrpcd-sensors/sensors/persist/registry - - - -
+C /var/lib/hexagonrpcd-sensors/sensors/persist/registry/registry - - - - /usr/share/qcom/sm7150/Xiaomi/surya/sensors/registry
+Z /var/lib/hexagonrpcd-sensors - fastrpc fastrpc -
+'''
+
+[[file]]
+path = "usr/lib/udev/rules.d/90-surya-sensors.rules"
+mode = 0o644
+content = '''
+# iio-sensor-proxy 3.9 reads only light and compass from a sensor hub; surya's accelerometer and proximity work too.
+SUBSYSTEM=="misc", KERNEL=="fastrpc-adsp", ENV{IIO_SENSOR_PROXY_TYPE}+="ssc-accel ssc-proximity"
+'''
+
+[[file]]
+path = "usr/lib/systemd/system-sleep/surya-sensors-resume"
+mode = 0o755
+content = '''
+#!/bin/sh
+# systemd-sleep hook: the sensors daemon is stopped for a suspend (its unit Conflicts=suspend.target) but
+# nothing starts it again on return - Restart=always does not apply to a stop by conflict, and a start from
+# the hook itself is refused while suspend.target's job is still queued. Start it a moment later, apart.
+[ "$1" = post ] && systemd-run --quiet --on-active=3 --unit=surya-sensors-resume systemctl start hexagonrpcd-adsp-sensorspd.service
+exit 0
+'''
