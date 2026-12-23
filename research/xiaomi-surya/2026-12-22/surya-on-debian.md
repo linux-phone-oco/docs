@@ -168,14 +168,18 @@ be done now, or **waits** for the new shape. "Who" is whose repository the work 
 | 6 | The sound checks run without a graphical session | **free** | lab-tools | medium | - | no |
 | 7 | Surya declared in osfact's new shape; boot image and bare root made twice, equal; the root starts in the virtual machine | waits | surya | medium | 2, 3, 4, 5 | no |
 | 8 | Everything only the phone holds is read off it, below. **Done 2026-12-23**, every partition equal by hash | **free** | surya | small | 1 | **yes**, a person |
-| 9 | First boot, attended, from memory: first the small image alone, which shows whether this phone starts from memory and comes back by itself; then the Debian root | waits | surya | medium | 7, 8 | **yes**, a person |
-| 10 | Parts added one at a time, still from memory, until run 20261119-174310 is met | waits | surya | large | 6, 9 | **yes** |
+| 9 | First boot, from memory: first the small image alone, which shows whether this phone starts from memory and comes back by itself; then the Debian root | waits | surya | medium | 7, 8 | **yes**, a keeper |
+| 10 | Parts added one at a time, still from memory, until run 20261119-174310 is met | waits | surya | large | 6, 9 | **yes**, a keeper |
 | 11 | A tool that writes a finished image to a named place on a device, here a phone without slots | waits | not decided | small | - | no |
-| 12 | **The wipe:** Debian written to the phone as its only system, the old one gone | waits | surya | small | 10, 11 | **yes**, a person, the author's go |
-| 13 | SIM back in: calls, SMS, data measured | waits | surya | small | 12 | **yes**, a person |
-| 14 | The kernel on a supported line, with the PMIC watchdog: bringing the topics over is **free**; its proof on the phone waits | both | surya | large | 2, 12 | **yes** |
+| 12 | **The wipe:** Debian written to the phone as its only system, the old one gone | waits | surya | small | 10, 11 | **yes**, a keeper, on the author's go |
+| 13 | SIM back in: calls, SMS, data measured | waits | surya | small | 12 | **yes**: the author puts the card in, a keeper measures |
+| 14 | The kernel on a supported line, with the PMIC watchdog: bringing the topics over is **free**; its proof on the phone waits | both | surya | large | 2, 12 | **yes**, a keeper |
 
 Steps 1, 2, 3, 5 and 8 are done (2026-12-23); of step 1 a copy on another disk is left.
+
+**Who is at the phone** (corrected 2026-12-23 on the author's question; surya-lab decision `2026-12-23-surya-runs-its-own-phone-steps`): a keeper, under
+the phone's lease and a go that names the image and its outcomes, as walleye's keepers do. No program asks a person. The author's are the go
+before anything is written, what only hands can do, and what only eyes or ears can judge.
 
 **Making images never needs the writing side.** Steps 1 to 8 use none of it. osfact 0.46.0 already packs a declaration that
 has no `[install]` table: it makes the images and a plan that only starts them from memory. Steps 9 and 10 need something that starts an
@@ -228,11 +232,13 @@ systems read; sound checks for a phone without a shell, which walleye has always
 ### How the first boot is made safe
 
 1. Nothing is written, and the image restarts the phone by itself when the lab machine goes quiet or a bound runs out; the phone then
-   starts what is on its storage. A person holds the power key only when none of that acted.
+   starts what is on its storage. When none of that acted, the keeper stops and leaves the phone alone; the author is asked for one press of
+   the power key, when it suits them.
 2. If something was damaged all the same: the kept image to `userdata`, U-Boot to `boot`, both from the lab machine. That is
    why step 1 is first: its download is gone. A second copy is made (2026-12-23), on the same disk; one on another disk waits for the author's.
 3. In November the phone also still held an e/OS recovery on a partition of its own, which no step writes; it was read off in step 8.
-4. The phone is attended: in November one reboot froze and one trial boot hung, neither leaving a trace.
+4. In November one reboot froze and one trial boot hung, neither leaving a trace. That can happen again; it costs one press of the power key
+   later, not somebody waiting beside the phone.
 
 ### What the wipe would lose, read off first (step 8)
 
