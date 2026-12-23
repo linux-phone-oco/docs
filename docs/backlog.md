@@ -15764,7 +15764,7 @@ Status
 : open
 
 Note
-: Step 4 of research surya-on-debian. No Debian root of osfact has started anywhere yet. Start one under qemu-system-aarch64 with Debian's own arm64 kernel (not a phone's), composed of health/suite and one service, and check: sshd-keygen makes the host keys on the first boot, ssh lets in, our units are active, lpoco-health writes its report. Then a second start, to see that nothing depended on being first. The lab machine has neither mmdebstrap nor qemu-system-aarch64; CI builds these roots already (job osfact-deb). Builds on osfact-deb-root-with-services-built-and-verified-on-ci, and serves walleye-debian-root-boots-and-reports as much as surya. It uses the root alone, without a boot image or anything that writes: a check that osfact's pieces can be used alone.
+: Step 4 of research surya-on-debian. No Debian root of osfact has started anywhere yet. Start one under qemu-system-aarch64 with Debian's own arm64 kernel (not a phone's), composed of health/suite and one service, and check: sshd-keygen makes the host keys on the first boot, ssh lets in, our units are active, lpoco-health writes its report. Then a second start, to see that nothing depended on being first. What it must show for surya is written: surya-lab debian/first-start.md. One line of it holds for any Debian root: openssh-server makes host keys when it is installed, so the packed root must drop them, or every phone gets the same (seen in surya-lab's debian/check.sh, 2026-12-23). The lab machine has neither mmdebstrap nor qemu-system-aarch64 of its own; CI builds these roots already (job osfact-deb). Builds on osfact-deb-root-with-services-built-and-verified-on-ci, and serves walleye-debian-root-boots-and-reports as much as surya. It uses the root alone, without a boot image or anything that writes: a check that osfact's pieces can be used alone.
 
 Opened
 : 2026-12-22
@@ -16025,10 +16025,11 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Gap raised by walleye's builder 2026-12-22 (google-walleye-lab #2020, research charger-online-root; decision 2026-12-23-walleye-charger-root-waits-for-its-pins). Landing 1a of osfact's design; decision 2026-12-23-kept-packages-become-a-repository-when-used. Built on branch builder/osfact-keeps-a-root-s-pinned-apks in lab-tools, in review; to be proven on the real packages below.
+: Done 2026-12-23 for apk: lab-tools #843 (main 1d65244d), released by #844 (main 9e816405) as osfact 0.48.0, lpoco family 0.62.1, lpoco-manifest 0.67.1. Proof in CI job 'osfact builds a foreign root': root_scripts (a first pack of a real Alpine root keeps its files), pack_pins_versions and pack_kept_packages (the same bytes from a kept folder while no repository answers), all passed. The first try (#841, closed) failed there: apk fetches no file for a package that installs none (alpine-base), so the files are now fetched after the builds, each held to a trusted key and to the root's own checksum. deb keeps nothing yet: item osfact-deb-pack-installs-pinned-versions (landing 1b). Walleye's osfact pin stays at 0.46.0.
+Gap raised by walleye's builder 2026-12-22 (google-walleye-lab #2020, research charger-online-root; decision 2026-12-23-walleye-charger-root-waits-for-its-pins). Landing 1a of osfact's design; decision 2026-12-23-kept-packages-become-a-repository-when-used.
 THE PACKAGES of step 2's root (8b06d486), whole files as their archives signed them: ~/lab-material/walleye/kept-packages/8b06d486/ on the lab machine, with SHA256SUMS. Fetched 2026-12-23 on the author's yes: 71 of 72, each held by apk verify to its signature and bytes and to its C: line in that root. The last, ssl_client 1.37.0-r32, is served by seven mirrors of Alpine's list (mirror.pilotfiber.com/alpinelinux among them). WHY: Alpine dropped these versions, and that root cannot be made again without them. END: they go when no proven root pinned to them is used or compared with any more; walleye's coordinator says when. Never published: private use only.
 LEARNED: apk index holds only a package's signed head and lets altered contents through; apk verify holds every byte.
 
@@ -16125,3 +16126,82 @@ Note
 
 Opened
 : 2026-12-22
+
+
+<a id="template-tables-toml-not-own"></a>
+### device-template's idealkb.toml stops listing tables.toml under own, so a new phone's lab takes idealkb's tables (composed_pages, turns, hardware) by follow
+
+Project
+: linux-phone-oco/device-template
+
+Status
+: open
+
+Note
+: From the Top 2026-12-23 (found by b-ikb; ikb 0.12.3 names it): in google-walleye-lab tables.toml listed under own left the base without idealkb's composed_pages, turns and hardware tables. The labs fix theirs first; then the template follows.
+
+Opened
+: 2026-12-23
+
+Waits
+: the labs' own fixes (google-walleye-lab, surya-lab) landing first
+
+About
+: commons-only
+
+
+<a id="docs-tables-toml-own-check"></a>
+### docs keeps owning tables.toml for its reason; check whether any of idealkb's tables (composed_pages, turns, hardware, ...) is missing from it
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: From the Top 2026-12-23, beside template-tables-toml-not-own: only a check, docs' reason for owning the file stands; ikb 0.12.3 names the gap.
+
+Opened
+: 2026-12-23
+
+About
+: commons-only
+
+
+<a id="procedure-runs-what-is-written"></a>
+### A procedure never runs an older build of its steps: rust-script does not see a change in the steps crate
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From surya's step 8 (surya-lab #515, 2026-12-23). An entry file procedures/NAME.rs takes its steps from procedures/steps by path; rust-script 0.36 rebuilt nothing after procedures/steps had changed and ran the older build. On a phone that is a run of steps nobody reviewed. surya's entry files say --force, by hand; walleye's have the same shape and were not looked at. The runner should see to it (lpoco attended run building anew when the steps crate changed), so no person has to remember a flag. Beside rust-script-cache-owned, which owns the cache but not this.
+
+Opened
+: 2026-12-23
+
+About
+: lpoco-host
+
+
+<a id="phone-gives-a-file"></a>
+### lpoco lab phone copies a file or a partition off the phone, hashed at both ends
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From surya's step 8 (surya-lab #515, 2026-12-23): phone put exists, its opposite does not, so the read-off carries bytes as base64 through phone root and does its own hashing (surya-lab procedures/steps/src/read_off.rs). Wanted: bytes to a new local file, mode 600, sha256 taken on both sides, a refusal when they differ. Also from there: lpoco lab fastboot boot takes the serial only from the manifest, so a first visit to a phone, whose serial is just being read, needs a copy of device.toml with it written in.
+
+Opened
+: 2026-12-23
+
+About
+: lpoco-host
