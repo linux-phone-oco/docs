@@ -11346,3 +11346,27 @@ Rejected
 
 About
 : osfact-keeps-a-root-s-pinned-apks
+
+---
+
+
+<a id="2026-12-23-walleye-osfact-to-0-48-edge-held"></a>
+### walleye's osfact pin moved to 0.48.0 with its edge still held
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-23
+
+Done
+: On the Top's word and walleye's go (no phone run), rhizoid moved walleye's osfact pin 0.46.0 -> 0.48.0 (google-walleye-lab #2045, checks passed, read back from main): the osfact edge was restored only in orchestration's worktree for that one bump run and the file put back, so docs' main kept it held throughout (decision 2026-12-22-walleye-osfact-pin-held-for-the-redesign). The redesign's claim passes from b-of-it to b-of-it-2--builder--osfact--interworkable-tools; landing 4's release still waits for the Top.
+
+Considered
+: Landing the edge restore, bumping, and landing the hold again
+
+Rejected
+: Two graph landings with the edge open between them: the hourly timer could carry a later osfact release into walleye in that window
+
+About
+: base-graph

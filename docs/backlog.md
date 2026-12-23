@@ -13807,9 +13807,11 @@ Status
 : in-progress
 
 Note
-: Landing 1b, being built on branch builder/osfact-deb-root-pinned-by-date in lab-tools, on top of landing 1a. Decisions 2026-12-23-kept-packages-become-a-repository-when-used and 2026-12-23-the-deb-adapter-brings-its-own-debian. The trial showed the way works: research osfact-debian-root-built-without-docker, with the three lessons the code must hold.
-THE TRIAL'S FILES: ~/lab-material/debian/trial-20261218/ on the lab machine (113 MB, SHA256SUMS), fetched 2026-12-23 on the author's yes. WHY: landing 1b is proven on them, offline. END: removed when landing 1b is on main and its test builds the same on CI, unless a root made from them is proven on a phone; then they are that root's kept packages.
-Snapshot states no limit on use, and others report being slowed: what was fetched is kept and not asked for twice. Our own debs come from our repository, not from snapshot.
+: Landing 1b: built, reviewed twice, sent to lab-tools' owner to land (branch builder/osfact-deb-root-pinned-by-date at 304619bc). Decisions 2026-12-23-the-deb-adapter-brings-its-own-debian and 2026-12-23-a-debian-root-keeps-its-files-too.
+PROOF, on the lab machine 2026-12-23, from empty folders, the snapshot's files of 20261218T000000Z served from a local address: rootfs.img of the shipped set (109 packages) is 192567e0c11ab842148b8a9ca82299d54db9f4504d4f994e08f194253e2e419f, of the same with four packages of forky (125) 4a891df5cce7409331ead8272107e09c1e254e10aa35c5f79fccfa0d67743bfb. Its builder packed each twice and once more from the kept files with the server stopped, all equal; an independent reviewer got the same sums, the forky set again from kept files. A tampered index, InRelease and package file were each refused.
+ONLY CI SHOWS (job osfact-deb): Debian's own qemu-user, the shipped file's real addresses, an amd64 root. No Debian root has started anywhere yet.
+THE TRIAL'S FILES: ~/lab-material/debian/trial-20261218/ on the lab machine (131 MB, SHA256SUMS), fetched 2026-12-23 on the author's yes. WHY: these landings are proven on them, offline. END: removed when this is on main and its test builds the same on CI, unless a root made from them is proven on a phone; then they are that root's kept packages.
+Snapshot states no limit on use, and others report being slowed: what was fetched is kept and not asked for twice. Our own debs come from our repository, not from snapshot; it must publish Packages.xz.
 
 Opened
 : 2026-12-03
@@ -15874,10 +15876,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 2. Before the crate move: the form is refused by osfact's own version number.
+: Landing 2, reviewed, sent to lab-tools' owner to land: branch builder/osfact-retired-lease-form-removed at 2961d42a. previous_form.rs stays, with no form in it, for the next one a breaking release replaces. Closes osfact-previous-lease-form-taken-out too.
 
 Opened
 : 2026-12-23
@@ -15896,10 +15898,11 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 3. back_wait is no longer asked of a device to pack it.
+: Landing 3, reviewed: branch builder/osfact-writes-its-image-set in lab-tools, on top of 1b; it lands after it. osfact pack writes image-set.json last; osfact rootfs now --device makes the root alone and asks for no [boot]; osfact boot now makes the boot image alone; back_wait is asked only of a device that has [install]. Decision 2026-12-23-image-set-types-are-a-module-until-image-install.
+Proof 2026-12-23, offline from the kept files of 1b: the root alone, of a device file with no [boot], and a whole pack both gave rootfs.img 192567e0, boot.img and root.tar.gz as 1b's; both sets listed the files' own sums and sizes. On CI: tests/pack_kept_packages.rs, the ignored build.
 
 Opened
 : 2026-12-23
@@ -15940,10 +15943,13 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 6. Surya's: qbootctl and the boot-image hook of qcom-phone-utils; three packages from testing. Not tried: whether a file laid over the hook does.
+: Landing 6, reviewed: branch builder/osfact-a-part-says-what-stays-off in lab-tools, on top of landing 3; it lands after it. A part's services_off keeps a service a package brings off; osfact compose lists it, osfact verify --root asks for it (root-service-off). Decision 2026-12-23-a-part-says-what-stays-off.
+Named packages from a second suite came with landing 1b already ([[from_suite]], whose `only` cannot be left out).
+The boot-image hook needs no code: surya's part places its own file at etc/kernel/postinst.d/zz-qcom-bootimg with the default mode 0644, and run-parts does not run it (osfact/docs/design.md).
+Proof 2026-12-23, offline on the lab machine: a Debian root with surya's four packages of forky and tqftpserv kept off, built twice, equal (rootfs.img 6a6acf26); verify --root says its unit is masked. Not shown: a start, and an upgrade of the package on a device.
 
 Opened
 : 2026-12-23
@@ -16202,6 +16208,131 @@ Note
 
 Opened
 : 2026-12-23
+
+About
+: lpoco-host
+
+
+<a id="fastboot-asks-the-product"></a>
+### lpoco lab fastboot and flash ask the bootloader its product, not only its serial, before anything is started or written
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From surya, 2026-12-23. devlab/src/fastboot.rs reaches a phone by [fastboot] serial and compares nothing else; state prints the product, boot and flash do not look at it. A wrong serial in a manifest would then start or write another phone: surya's was a guess (dc21014b, the chip's number) for five weeks, its real one is fcbd04b4. Wanted: [fastboot] product in the manifest, asked with getvar in the same breath as the serial, refused when it differs or is missing. osfact's plans ask getvar product already (install tests); one rule for both.
+
+Opened
+: 2026-12-23
+
+About
+: lpoco-host
+
+
+<a id="lease-petter-shared"></a>
+### walleye's petter becomes a shared lab-tools part under a neutral name: it keeps a boot lease, pets the hardware watchdog while the lease holds, and lets the phone restart by itself when the host goes quiet; one job, no device known
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From the Top 2026-12-23, because surya's first image needs it. Source: google-walleye-lab tools/walleye-petter (cli.rs: --window, --hard-limit, --lease-ahead, --lease, --root, --beat, --watchdog, each with a WALLEYE_PETTER_* env; phone.rs holds /dev/kmsg and /proc/sysrq-trigger), its static build build/build-petter-bin.sh, decision 2026-12-04-walleye-the-lease-is-an-uptime-deadline-read-by-a-petter-that-enters-the-root. By walleye's coordinator it can be shared as it is: only the name and default paths say walleye. Name and contract to agree with walleye's and surya's coordinators (proposed: lpoco-lease-petter, env LEASE_PETTER_*, no default naming a device). Must fit osfact's rule: a tool that does one job and knows no device. Walleye moves to it later by its own item; nothing forces it off tools/walleye-petter. Built by the lab-tools owner only between osfact landings. Surya's coordinator 2026-12-23: yes to lpoco-lease-petter, LEASE_PETTER_* and the contract. Adds: the petter says at its start which watchdog it holds (driver and node, from sysfs; surya has qcom_wdt at 17c10000.watchdog as /dev/watchdog0 and a pm8916_wdt that must never be petted or armed); a --watchdog device that is not there is said and the start still ends by its window; --root stays optional (surya's first image enters no root); the hand-over test stays. For its docs: on surya the watchdog's bite is the last way back, the petter's own restart the main one (one half-alive hang warned without a reset). Walleye's coordinator's answer pending. Taken in from boot-petter-and-restart-shared (walleye's coordinator, dropped as its twin): released as a static aarch64 binary with its sha256; its fall-back stays sysrq s, then b, then reboot(2); walleye's images keep passing --lease /run/walleye/lease, so no declared path changes; the log prefix is neutral. Surya's first small image waits for this release (the Top, 2026-12-23). Walleye's coordinator 2026-12-23: yes to the name and contract. Settled: --window, --hard-limit, --lease-ahead required; --beat defaults to 2; --lease and --watchdog have no default, and a line without them is refused (walleye's init build/initramfs-osfact-lease/init:28 passes neither today; walleye's move adds both). The crate's README names the lease file's form as the contract the writer (lpoco lab's keeper, [install.lease.*]) and the petter share: one line, a deadline in whole seconds of CLOCK_BOOTTIME uptime. The sysrq s, b, reboot(2) fall-back is general; its reason (reboot -f hangs with ipa) is walleye's research, cited. Measured on the phone: the static petter ran on walleye in run 36 (research walleye-proven-4-lease-run-36-the-lease-holds-and-lapses: lease taken at 5 s, root entered at 7.9 s, the lease held the boot past the 180 s window) and runs 38 and 39 booted the same image; walleye device.toml:548's "never booted" is stale (walleye queues its fix). Not known yet: any run on surya.
+
+Opened
+: 2026-12-23
+
+Device
+: xiaomi-surya
+
+Proof
+: lab-tools' own tests carried from walleye-petter's (line, handover in QEMU where the host has it), with no device name in the binary, its usage or its defaults
+
+Rank
+: 2
+
+About
+: lpoco-host
+
+
+<a id="boot-petter-and-restart-shared"></a>
+### walleye-petter and walleye-reboot become lab-tools' shared parts under neutral names, released as static aarch64 binaries with sha256
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: dropped
+
+Note
+: Dropped 2026-12-23 by orchestration as the twin of lease-petter-shared (the petter, with the agreed name lpoco-lease-petter), reboot-to-a-word-shared (the restart) and lease-petter-falls-back-to-a-choice (the later option), which carry all it said; surya's coordinator asked to keep one. It said: Agreed 2026-12-23 by the walleye and surya coordinators; the Top gave orchestration the go for this one item. Source: google-walleye-lab tools/walleye-petter (the lease's deadman: rule and bounds general, every value on its line or in WALLEYE_PETTER_* env; fall-back sysrq s, then b, then reboot(2)) and tools/walleye-reboot (the restart with a word), built by build/build-petter-bin.sh and build-reboot-bin.sh. Only the names, the WALLEYE_PETTER_* variables, the default /run/walleye/lease and the log prefix are walleye's. Move with the tests as they are, the QEMU hand-over test included. Neutral defaults; walleye's images keep passing --lease /run/walleye/lease, so no declared path changes. One option for surya, only if its bootloader refuses a start from memory: the fall-back chooses between a plain restart (walleye's, the default) and the bootloader (a one-slot phone whose image had to be written to boot); it does not hold up the move. Until the release: walleye keeps its own, frozen except for a fix that goes to this item first; surya may read it, not copy it (the Top). After: walleye takes the released binary at its next image that is rebuilt anyway, and removes tools/walleye-petter and tools/walleye-reboot then.
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lab-tools releases the two binaries with sha256; their tests (walleye's, renamed) pass in lab-tools CI, the QEMU hand-over included; walleye's next rebuilt image carries the released petter with --lease /run/walleye/lease and its proven lease run passes
+
+About
+: osfact-boot-and-pack
+
+
+<a id="reboot-to-a-word-shared"></a>
+### walleye-reboot becomes a shared tool of its own: restart the phone with a word (bootloader), knowing no device
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Asked by surya's coordinator 2026-12-23 beside lease-petter-shared; source google-walleye-lab's walleye-reboot (the restart2 'bootloader' of linux-to-bootloader-by-restart2). Name and contract to agree with both coordinators. Released as a static aarch64 binary with its sha256 (build-reboot-bin.sh's way), beside lpoco-lease-petter.
+
+Opened
+: 2026-12-23
+
+Device
+: xiaomi-surya
+
+Rank
+: 2
+
+About
+: lpoco-host
+
+
+<a id="lease-petter-falls-back-to-a-choice"></a>
+### lpoco-lease-petter's fall-back is a choice: a plain restart (the default) or the bootloader
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Later, holds nothing up (surya's coordinator 2026-12-23): surya needs it only if its bootloader refuses a start from memory.
+
+Opened
+: 2026-12-23
+
+Device
+: xiaomi-surya
+
+Rank
+: 20
 
 About
 : lpoco-host

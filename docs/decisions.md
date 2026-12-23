@@ -5965,3 +5965,141 @@ repro-env: the same idea with a lockfile, but it needs podman; its lockfile is t
 
 About
 : osfact-keeps-a-root-s-pinned-apks
+
+
+<a id="2026-12-23-surya-four-packages-from-testing"></a>
+### 2026-12-23-surya-four-packages-from-testing
+
+Brief
+: Amends surya-debian-first: four packages by name from testing (forky), not three: rmtfs 1.3-1 joins tqftpserv, iio-sensor-proxy and libssc2
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-23
+
+Decision
+: In 2026-12-22-surya-debian-first-a-clean-replacement, 'three of them from testing by name' reads: four of them, tqftpserv, rmtfs, iio-sensor-proxy and libssc2, from the suite named forky. The rest of that decision stands.
+
+Why
+: The kept image and walleye's modem image both run rmtfs 1.3; trixie's 1.1-4 has run on neither phone, and the plan's word that it fits rested on no run. A modem fault on Debian is then not also a change of version. trixie meets its dependencies: surya-lab's debian/check.sh installs all four in an arm64 root, and osfact's builder had apt resolve them at snapshot 20261218T000000Z, 125 packages, only these four from testing. The suite by its name, because 'testing' becomes the release after forky one day and the four would move with it.
+
+Rejected
+: 1.1-4 because it is stable's: nobody has seen it serve this modem. All modem packages from testing: nothing shows qrtr-tools 1.1 to be a problem. Editing the first decision: a decision is amended, not edited.
+
+About
+: xiaomi-surya
+
+Research
+: surya-on-debian
+
+Amends
+: 2026-12-22-surya-debian-first-a-clean-replacement
+
+
+<a id="2026-12-23-surya-refusal-writes-boot-only"></a>
+### 2026-12-23-surya-refusal-writes-boot-only
+
+Brief
+: Amends surya-debian-first: if the bootloader refuses a start from memory, only boot is written, on the author's go; the wipe stays last. No separate start of the kept image
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-23
+
+Decision
+: In 2026-12-22-surya-debian-first-a-clean-replacement, 'If the bootloader refuses a start from memory, the wipe comes first and the reflash is the way back' no longer holds: the small image is written to boot alone, userdata keeps the old system, and writing U-Boot back to boot brings it back. The reading off is done; the kept U-Boot image is not started from memory on its own. The rest stands. Whole, with how a start comes back: surya-lab's decision 2026-12-23-surya-first-start-comes-back.
+
+Why
+: Writing boot can be undone from the kept U-Boot image and answers the same question as the wipe would. The author, 2026-12-23, on the separate start: do we really need it, given walleye's safe restarts (his turn is in surya-lab's base).
+
+Rejected
+: The wipe first, as before: it gives up the old system to learn whether Linux starts. Starting the kept image anyway: it equals the stored one, so its yes proves little.
+
+About
+: xiaomi-surya
+
+Research
+: surya-on-debian
+
+Amends
+: 2026-12-22-surya-debian-first-a-clean-replacement
+
+
+<a id="2026-12-23-a-debian-root-keeps-its-files-too"></a>
+### 2026-12-23-a-debian-root-keeps-its-files-too
+
+Brief
+: Amends kept-packages-become-a-repository-when-used: a Debian pack keeps its .debs, signed indexes and tool folder too; the date still pins it
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Decision
+: In 2026-12-23-kept-packages-become-a-repository-when-used, the point on Debian reads: a pack of a Debian root keeps its files too, as every pack does. Kept are the .deb files, the signed indexes apt resolved them from, and the tool folder with its list; a later pack makes the root again from them with no network. The date still pins the root, and snapshot.debian.org stays the place its files come from when there is no kept folder. The rest of that decision stands.
+
+Why
+: The author, 2026-12-23, on Alpine's files that disappear and on saving walleye's: "Yes, save them". A date alone pins a root only while one server of others answers, and that server is known to slow those who ask much. The kept files cost little (109 packages in the shipped set) and were shown to work: made again from them with the server stopped, the root had the same bytes. Debian's signed indexes can be kept as they are, so no key of ours is needed, unlike apk's.
+
+Rejected
+: Keeping no files for Debian (the decision as it stood): one server's answer between a proven root and its repeat. Keeping the files without the indexes: then an index of ours would have to be made and signed, as for apk.
+
+About
+: osfact-deb-pack-installs-pinned-versions
+
+
+<a id="2026-12-23-a-part-says-what-stays-off"></a>
+### 2026-12-23-a-part-says-what-stays-off
+
+Brief
+: A part's services_off keeps a service a package brings off (systemd: masked; OpenRC: in no runlevel); an unwanted file is replaced by a part's own
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Decision
+: What a package brings and must not act is said by a part. A service: services_off = ["NAME"], a neutral name; the init's adapter keeps it off when the root is built, after everything that switches services on. On systemd the unit is masked. On OpenRC it is taken out of every runlevel, and a service that needs it still starts it. A name no package brings stops the build, a name that is only another name of a unit is refused, and a service both on and off is refused when composing. osfact verify asks for each one.
+A file a package brings needs no new word: a part's [[file]] at the same path takes its place. For a script that run-parts runs, such as /etc/kernel/postinst.d/zz-qcom-bootimg, a file with the default mode 0644 is not run.
+
+Why
+: Surya needs qcom-phone-utils for three services, and it brings qbootctl, which marks an A/B slot the phone does not have, and a hook that writes boot images. A part could only add. Shown on captured roots of both inits, where a service that was on was found to be off afterwards; systemctl says "masked". The file's way was in osfact already (a file a package shipped is replaced); run-parts running executables only is run-parts(8).
+
+Rejected
+: A "disable" line in the image's preset: it undoes the unit's own links only, so a unit that another one wants would still start, and one without an [Install] section could not be named at all. Leaving the package out: its other three services are wanted. A word of its own for files: [[file]] does it.
+
+About
+: osfact-a-part-says-what-stays-off
+
+
+<a id="2026-12-23-image-set-types-are-a-module-until-image-install"></a>
+### 2026-12-23-image-set-types-are-a-module-until-image-install
+
+Brief
+: Amends osfact-makes-images: image-set.json's types stay a module of osfact until image-install needs them; a new key is a new version
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Decision
+: In 2026-12-23-osfact-makes-images-image-install-installs-them, the types of image-set.json are a module of osfact (image_set) until image-install exists, and become the small crate then, in landing 4. A set lists what its own run made: a whole pack, the root alone or the boot image alone. A reader refuses a key it does not know, so a new key, such as a disk image's sector_size, is a new version of the format. The set names its schema at the release that wrote it.
+
+Why
+: A crate has a release, a tag and a changelog of its own, and nobody but osfact uses these types before image-install does (yagni). The module names nothing of osfact but the digest's word, so the cut later is a move.
+
+Rejected
+: The crate now: a release of its own with one user. An open format, where a reader passes over a key it does not know: a writer of phones would then skip what it was told.
+
+About
+: osfact-writes-its-image-set
