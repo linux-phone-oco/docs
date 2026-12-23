@@ -11391,3 +11391,27 @@ Considered
 
 Rejected
 : One item per line: the lines of one check or one cause go in one item for its owner, so the queue is not flooded. Filing the steward's landings: whether the author asked for them is not measured, and the way is ideal-agent's and the top's to judge, so it goes in the report.
+
+---
+
+
+<a id="2026-12-23-lab-tools-owner-osfact-series-petter-restart2"></a>
+### osfact's series landed; lpoco-lease-petter and restart2 released
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-23
+
+Done
+: b-lt-o--builder--lab-tools--owner landed, each read first: osfact 1b #847 (0.49.0), retired lease form #849 (0.50.0), image-set #852 (0.51.0), services_off #855 (0.52.0), a part's address #858 (0.53.0), verify #860 (0.53.1), first-boot files #862 (0.54.0); stacked branches rebased with the landed commit dropped. Then lpoco-lease-petter #865 (tag lpoco-lease-petter-v0.1.0) and restart2's static release #867 (on lpoco-ffs-acm-v0.62.10), both built by a subagent from walleye's sources to the contract settled with orchestration and both coordinators, reviewed by a second subagent, their assets downloaded and their sums checked. init-starts-a-program is being built on a branch.
+
+Considered
+: The petter named its watchdog only after opening it, and opening arms it: raised, and --watchdog-driver became required, read from sysfs before the open (surya's research 2026-11-18-surya-pmic-bite-restarts). The review found an unguarded boot held by a renewed lease up to the hard limit: orchestration chose the window. Releases #861, #864, #866 and #869 were landed by the lab host's timer lpoco-host-releases, not by this session; each held versions and changelogs only. One existing osfact test failed once under load (item install-slot-start-test-timed-under-load).
+
+Rejected
+: A new tool for reboot-to-a-word: restart2 in lpoco-ffs-acm is walleye-reboot already. Naming the watchdog after the open: it arms the wrong one all the same. Re-opening the watchdog's path after the check: the same node is opened through /proc instead. One release per branch for the last two osfact branches was not kept: the host timer landed them.
+
+About
+: lease-petter-shared
