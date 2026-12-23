@@ -500,3 +500,12 @@ read as /7); 4 L devlab's baseline per composition and its judge verb (a refusal
 timer; 6 L promote procedure with the petter's fall-back (after the refactor lands); 7 W+S the first write, asked once of the
 author on each phone, fastboot's slot question answered first on walleye; 8 S console/readable as the first N+1; 9 L shared
 parts (no-storage, words-to-the-kernel-log, usb-access's shape); then S's hardware parts, each through promote.
+
+## 14. Proven means healthy, with 0 fail (the Top, 2026-12-23, from walleye's run 54)
+
+Walleye's run 54 reported UNHEALTHY, 10 failing of 42 (nine parts not brought up, one check reading an empty number),
+and "the same as N" counted it as passed. So (c) gains a rule, beside "no check worse than N" and not in its place:
+- a composition is proven only if its own health report says healthy with 0 fail;
+- what is not there yet is declared as a known gap in the lab's manifest, naming its item;
+- a known gap whose check starts to pass is reported, so that it is taken off the list.
+devlab's judge refuses N itself when N has an undeclared failure. Test: N with one undeclared failure is refused as N.
