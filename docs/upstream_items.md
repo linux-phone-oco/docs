@@ -1010,7 +1010,7 @@ Waits
 : its topic branch on v7.3 made and pushed by walleye's builder, then the author's authorship, sign-off and go; a clean boot of the exact series (walleye's walleye-upstream-panel-series)
 
 Note
-: Today one source file, google-walleye-lab kernel/panel-samsung-s6e3fa5.c, copied in by the build; the binding is not written yet. Walleye named the docs home upstream/dri-devel/ in PR 637.
+: Today one source file, google-walleye-lab kernel/panel-samsung-s6e3fa5.c, copied in by the build; the binding is not written yet. Walleye named the docs home upstream/dri-devel/ in PR 637. | 2026-12-23 (walleye's builder): topic/walleye-panel-s6e3fa5 at f2ea0c8d8aa3 also reads DCS 0x0A after display on; the on-demand debugfs read is carried apart as topic/panel-power-mode-debugfs, its upstream item held (google-walleye-lab #2172).
 
 Last update
 : 2026-11-23

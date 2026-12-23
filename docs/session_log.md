@@ -11592,3 +11592,45 @@ Done
 
 About
 : image-install-is-a-tool
+
+---
+
+
+<a id="2026-12-23-one-flow-and-lab-layout-recorded"></a>
+### orchestration: the one-flow and lab-layout design recorded after the Top's reading
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-23
+
+Done
+: A steward subagent wrote the design from both labs at main and the lane coordinators' answers; the Top read it and changed five things (one petter fall-back on both phones; the hour's health read at its end; console/readable first on surya; shared parts before hardware; a refusal proven on purpose), added as section 13. Recorded: research phone-lab-layout-look-around with its material, decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default, lab-tools items devlab-judges-against-n (5), promote-procedure (7, after refactor-attended-lib-is-the-whole-runner at 6 and with lease-petter-falls-back-to-a-choice at 7), shared-parts-before-hardware (8); ranks for surya's road (lpoco-health-lab-pieces-asks-the-package-tool 1, osfact-writes-a-phone-without-slots and image-install-plan-names-its-declaration 2, the two clock rows 3, console-readable-on-debian 4); orchestration's two rows that duplicated lab-tools' owner's dropped. The labs' own pieces go to their coordinators for their bases.
+
+Considered
+: Filing the labs' pieces in their bases myself: their queues are their coordinators'.
+
+About
+: one-flow-to-the-default
+
+---
+
+
+<a id="2026-12-23-walleye-edges-restored-after-migration"></a>
+### orchestration: walleye's osfact, lpoco-bringup and lpoco-lab edges restored after its migration; image-install's edge added
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-23
+
+Done
+: Walleye's image-install migration landed (google-walleye-lab #2177, 288e66a3: osfact 0.61.0, lpoco-bringup and lpoco-lab 0.65.1, image-install 0.1.0 by bin/install-image-install.sh). On walleye's coordinator's ask the three held edges are back as they stood (their HELD comments and unpinned entries taken out), and a new edge moves image-install by the version line of bin/install-image-install.sh. rhizoid 0.5.2's dry run reads all four: image-install current at 0.1.0; osfact behind to 0.61.1, lpoco-bringup and lpoco-lab to 0.65.3, for the timer. The merged bump branch rhizoid/bump/walleye-image-install-migration is deleted.
+
+Considered
+: Keeping the edges held until walleye's Debian root work: walleye asked for them back now.
+
+About
+: base-graph

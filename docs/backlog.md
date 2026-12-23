@@ -13618,37 +13618,6 @@ About
 : osfact-root-deb
 
 
-<a id="console-readable-on-debian"></a>
-### console/readable installs on Debian: its terminus console font mapped in distributions/debian's names
-
-Project
-: linux-phone-oco/lab-tools
-
-Status
-: done
-
-Note
-: Landed lab-tools #734: distributions/debian maps font-terminus to console-setup-linux (Uni3-Terminus*.psf.gz, trixie contents search 2026-12-02); console-scale --fonts-dir finds the Terminus font by height under Alpine's or Debian's names. Proof: osfact/tests/console_readable.rs on_debian_the_terminus_console_fonts_..., ffs-acm/tests/console_scale.rs the_font_is_found_by_its_height_.... Not covered: a deb of lpoco-console-scale and its systemd unit (the part's service is OpenRC-only).
-
-Opened
-: 2026-12-02
-
-Needs
-: build
-
-Device
-: google-walleye
-
-Proof
-: an osfact test: compose of console/readable with distributions/debian resolves the font to a package trixie holds, and the composed root's console-scale step finds a Terminus .psf
-
-Rank
-: 12
-
-About
-: console-readable-on-any-device
-
-
 <a id="osfact-device-proven-composition"></a>
 ### A device's proven composition as osfact data: its declaration lists each image's parts, each with the run that proved it on that device, commons parts included
 
@@ -15870,14 +15839,11 @@ Note
 Opened
 : 2026-12-20
 
-Needs
-: build
-
 Device
 : google-walleye
 
 Rank
-: 11
+: 6
 
 About
 : our-tools-refactor-to-the-canon
@@ -16122,8 +16088,14 @@ Waits kind
 Blocked by
 : image-install-is-a-tool
 
+Needs
+: build
+
+Device
+: xiaomi-surya
+
 Rank
-: 8
+: 2
 
 About
 : base-distro
@@ -16654,7 +16626,7 @@ Device
 : xiaomi-surya
 
 Rank
-: 20
+: 7
 
 About
 : lpoco-host
@@ -17356,9 +17328,6 @@ Note
 Opened
 : 2026-12-23
 
-Needs
-: build
-
 Device
 : xiaomi-surya
 
@@ -17366,7 +17335,7 @@ Proof
 : image-install test: a plan made, then [install.way_back] changed in device.toml: run now refuses naming the file and says make the plan again, before the device is touched; with device.toml not there it says so and goes on; an unchanged declaration runs as before and a dry run lists the same
 
 Rank
-: 5
+: 2
 
 About
 : image-install-is-a-tool
@@ -17471,7 +17440,7 @@ Note
 (d) Where the default lives and how it falls back, per phone: walleye by slots and tries (runs 38, 39); surya with one boot partition: fall back to the bootloader, or a second start in recovery.
 (e) Struck (decision 2026-12-23-a-composition-depends-on-no-outer-state): nothing is carried from one default to the next.
 (f) How others do it, for (c) and (d): A/B with tries, boot counting, falling back. Take what fits; build nothing that exists.
-Then the pieces as items, each with its proof, in the order that brings surya and walleye to the same flow soonest.
+Then the pieces as items, each with its proof, in the order that brings surya and walleye to the same flow soonest. | 2026-12-23, orchestration: the points are answered by decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default (design research/bringup/2026-12-23/one-flow-and-lab-layout.md, section 6, with section 13 the Top's reading). Proof adds: once, on purpose, a candidate with a known fault is refused by name. Pieces 1-4 now: walleye's migration, surya's proven/1, walleye's proven/5 = charger, lab-tools devlab-judges-against-n.
 
 Opened
 : 2026-12-23
@@ -17524,22 +17493,23 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
 : Seen on surya's first Debian start from memory, 2026-12-23 (surya-lab item surya-pieces-on-debian; surya's road-to-the-wipe list, point 1 of lab-tools' three, small). Read on lab-tools main 4d5078cf, health/suite/checks/base/94-lab-pieces.sh: the check asks 'apk list --installed' alone; when that fails it says the skip, then empties PIECE_PACKAGES - and the loop's ${PIECE_PACKAGES:-lpoco-health} falls back to its default, so 'lpoco-health missing' follows as a pass. Wanted: ask dpkg-query where that is the package tool (the version it holds, in the same row), and where nothing can be asked no package row at all but the one skip. The row stays a fact the lab compares, never a verdict.
+Done 2026-12-23: lab-tools #905 (main, before 334350e0), released as lpoco-health 0.65.3 (#906), read back from the release: lpoco-health_0.65.3_arm64.deb sha256 600910ec43c232c5c51ac8e48d5faf7b5f812253778d1d7e0331f25ab431efed, lpoco-console-scale_0.65.3_arm64.deb sha256 b8b1c05dc577374a661483891840748654aaf288e33f33801c9a10029def5a4e, both checked with sha256sum -c, and the health .deb holds the changed check. The tool is chosen by the database the root holds: dpkg where /var/lib/dpkg/status is there and apk's is not, else apk (either program can sit on the other distribution, so not by command -v). A tool that is missing or fails gives the one skip and no package row; a package removed with its configuration left reads missing. dpkg's version of our .deb is plain X.Y.Z, which lpoco host's reader (host/src/pieces.rs) takes as it is; a Debian revision (-1) would read as stale against a three-part pin - not ours today. Proof: health/tests/pieces_report.rs, five tests seen failing first, the dpkg line captured from surya-lab ac83a71 research/surya-bare-root-first-boot/2026-12-23-root-health-vm/output.txt; tried with real dpkg in debian:trixie and real apk in alpine (Alpine's rows byte-equal). Not known yet: on a phone. A gap named by its builder: choosing the tool and reading its answer is more logic in shell - its Rust home would be an lpoco-health pieces subcommand.
 
 Opened
 : 2026-12-23
-
-Needs
-: build
 
 Device
 : xiaomi-surya
 
 Proof
 : health test, from text a Debian root printed (surya's first start): on a root with dpkg and no apk, piece-package:lpoco-health carries the version dpkg holds; on a root with neither tool every package row is a skip saying not known, and no row says missing as a pass
+
+Rank
+: 1
 
 About
 : lpoco-health
@@ -17560,14 +17530,14 @@ Note
 Opened
 : 2026-12-23
 
-Needs
-: build
-
 Device
 : xiaomi-surya
 
 Proof
 : osfact test: a Debian composition's root has /usr/lib/clock-epoch whose mtime is the snapshot's declared date, the same in two packs; an init that reads no such file is said as not carried; CI's real Debian build reads it back
+
+Rank
+: 3
 
 About
 : typed-system-relations
@@ -17588,6 +17558,34 @@ Note
 Opened
 : 2026-12-23
 
+Device
+: xiaomi-surya
+
+Proof
+: health test: with the mark of a set clock in /run the facts say clock = measured with its source and when; with /run/systemd/timesync/synchronized they say so; with neither they say floor, and a reader that files runs by date sees it
+
+Rank
+: 3
+
+About
+: lpoco-health
+
+
+<a id="lab-pieces-reads-dpkg"></a>
+### The health suite's lab-pieces check reads a Debian root's packages by dpkg too, and says not known rather than missing when it can read neither
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: dropped
+
+Note
+: Dropped 2026-12-23 by orchestration: the same as lpoco-health-lab-pieces-asks-the-package-tool, filed by lab-tools' owner from surya's coordinator at the same time; that row holds it, at rank 1.
+
+Opened
+: 2026-12-23
+
 Needs
 : build
 
@@ -17595,7 +17593,200 @@ Device
 : xiaomi-surya
 
 Proof
-: health test: with the mark of a set clock in /run the facts say clock = measured with its source and when; with /run/systemd/timesync/synchronized they say so; with neither they say floor, and a reader that files runs by date sees it
+: not written: the suite's test on a Debian root fixture (dpkg status lists lpoco-health) passes lab-pieces, and on a root with neither apk nor dpkg it says not known yet
+
+Rank
+: 1
 
 About
-: lpoco-health
+: health
+
+
+<a id="clock-floor-measured-or-floor"></a>
+### A root's clock never starts before its own build date, and a health report says whether its time was measured (set by the lab or the network) or is the floor
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: dropped
+
+Note
+: Dropped 2026-12-23 by orchestration: the same as osfact-image-carries-its-date-as-the-clocks-floor and lpoco-health-report-says-what-its-clock-rests-on, filed by lab-tools' owner at the same time; those rows hold it, at rank 3.
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: not written: a root built by osfact starts with its clock at or after its build date, and lpoco-health's report carries time_source measured or floor
+
+Rank
+: 3
+
+About
+: health
+
+
+<a id="console-readable-on-debian"></a>
+### The shared part console/readable works on a Debian root: lpoco-console-scale's arm64 .deb sets the font scale and its health check passes
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: For surya's road (the Top's order, fourth; surya-lab item surya-part-console, the author's word in decision 2026-12-23-the-default-is-the-newest-proven-composition that every phone has it). What Debian lacks goes into lab-tools' part, not the lab's. The first Debian run did not measure it (no modetest).
+Read 2026-12-23 on lab-tools main 4d5078cf by the lab-tools owner: nothing is left to build. parts/console/readable.toml names kbd, font-terminus, libdrm-tests and lpoco-console-scale; Debian's [names.packages] maps font-terminus to console-setup-linux, kbd and libdrm-tests are Debian's own names, and lpoco-console-scale's arm64 .deb is on each lpoco-health release since 0.64.2 (0.65.3: sha256 b8b1c05dc577374a661483891840748654aaf288e33f33801c9a10029def5a4e) with a unit that has an [Install]. A lab takes the part with [package_files.debian.lpoco-console-scale]. It stays open until console-readable passes in a health run on a Debian root (surya's console/readable, N+1).
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: console-readable passes in the health check on a Debian root (CI's arm64 trixie, then surya)
+
+Rank
+: 4
+
+About
+: health
+
+
+<a id="devlab-judges-against-n"></a>
+### devlab keeps a baseline for each composition (state/DEV/baseline-proven-N.txt) and gains a judge verb that says whether a candidate's starts are no worse than N
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Piece 4 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default (now, before Sunday). Judge: 3 cold starts from memory, one up 60 minutes with its health read at the end and compared with N's, no check of N's baseline worse, the part's own checks pass, no warning outside known_warnings; refuses by name more than one unproven part, a run not from memory, fewer starts or less time, a regression, a read-back that differs.
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: not written: devlab's tests fail first on a made-up regression against N, on a candidate with two unproven parts, and on a candidate with a known fault given on purpose, each refused naming its check
+
+Rank
+: 5
+
+About
+: one-flow-to-the-default
+
+
+<a id="promote-procedure"></a>
+### One shared promote procedure (lpoco-attended step groups: try, judge, write, start from storage, judge) each lab runs with its own device.toml, with the lease petter's fall-back to the bootloader
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Piece 6 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default. Built from rhizoid assemble, osfact pack, 96-composed-base.sh, lpoco-health, devlab judge, image-install, the lease petter, restart2, qbootctl for walleye's slot. Takes lease-petter-falls-back-to-a-choice as its fall-back (one rule on both phones). Waits for refactor-attended-lib-is-the-whole-runner (its step groups) and devlab-judges-against-n.
+
+Opened
+: 2026-12-23
+
+Blocked by
+: refactor-attended-lib-is-the-whole-runner,devlab-judges-against-n
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: its dry run in both labs' CI
+
+Rank
+: 7
+
+About
+: one-flow-to-the-default
+
+
+<a id="shared-parts-before-hardware"></a>
+### no-storage, words-to-the-kernel-log and lab/usb-access's one shape (the phone's values by osfact's computed value) are shared parts in lab-tools, before surya adds touch and sound
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Piece 9 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default, moved before surya's hardware parts by the Top's reading. Then each lab drops its copy (a step of its own, by its builder).
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: osfact check passes and both labs' packs are equal before and after
+
+Rank
+: 8
+
+About
+: one-flow-to-the-default
+
+
+<a id="ram-boot-slot-rules"></a>
+### image-install holds the slot rules for every phone with slots: a RAM boot only while the current slot is marked successful; putting N's slot back is set_active plus the mark, named
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's decision 2026-12-23-ram-boot-leaves-marks-refused-image-does-not (google-walleye-lab research fastboot-boot-slot-state, #2173), filed for the one fall-back rule of docs decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default, so it lives in one place, the tool that starts from memory and writes (image-install). Rules: (1) a RAM boot (fastboot boot) is refused unless the current slot reads successful; never between set_active and the mark. (2) The outcome guarded: a refused image marks the CURRENT slot unbootable - seen once, 2026-11-17; Qualcomm's published ABL does that and never sets successful; Google's walleye binary differs at least in its tries (1, not 7). (3) Putting N's slot back is two writes, set_active and the successful mark, each named in the plan and in the one ask of the author. Ground: 22 kept before/after pairs on walleye show no slot flag changed by a RAM boot that started. Phones without slots (surya) are untouched by it. Walleye's item walleye-ram-boot-slot-rules waits on it ((google-walleye-lab #2176)).
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: image-install's test with a fake fastboot whose getvar slot-successful says no refuses the RAM boot by name; one that says yes runs it; a put-back plan lists set_active and the mark as its two writes
+
+Rank
+: 7
+
+About
+: one-flow-to-the-default
