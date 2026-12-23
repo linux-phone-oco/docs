@@ -83,6 +83,12 @@ Judge only after measuring; what is not measured is "not known yet".
    in your docs worktree (both read-only). A pin `behind` for longer than one round, a `moved-by-hand` line new since
    your last round, or a lane's image built while its `kernel/topics.toml` is missing is a sign for orchestration
    (pins, the graph) or the lane (its kernel); the author's condition on pins is "no drift and busy work".
+9. **Waits on the author**: `tad q author-waits --format csv` in your worktree of each base (docs, device-template,
+   surya-lab, google-walleye-lab; a base whose idealkb pin is before 0.41.0 has no such query yet, and is named so).
+   Report per base the count by kind (hands, money, post, direction) and the three oldest. Each wait whose kind
+   shows `missing` is a sign for that base's owner - orchestration for docs and device-template, the lane's
+   coordinator for its lab - who gives it its kind or takes the wait away (the author's turn 2026-12-23: agents do
+   not stall on him; idealkb item author-waits-named).
 
 ## Where each sign is filed
 
