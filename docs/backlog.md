@@ -13158,10 +13158,12 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Decision 2026-12-02-system-relations-are-osfact-s-typed-model point 1b. First case: etc/network/interfaces read by ifupdown's ifup (walleye's lab/usb-access); today osfact-debian-profile.sh checks usr/sbin/ifup by hand.
+: The first piece is built, for the programs that set an interface's address: branch builder/osfact-a-part-says-an-address in lab-tools (2d6844f8), sent to its owner to land after osfact-writes-its-image-set and osfact-a-part-says-what-stays-off. Decision 2026-12-23-a-part-says-an-address-the-distribution-who-sets-it. It settles the first case without a reads_by word: a part that says an address places no file.
+Proof 2026-12-23, offline on the lab machine: a real Debian root with the part, verify --root says networkd is enabled and its wait-online unit masked; walleye's present device.toml and parts compose on Alpine unchanged. Not shown: usb0 up and dnsmasq answering in a started root.
+Left: reads_by for files of any other program. Look first whether a second case has come; walleye's osfact-debian-profile.sh step 5 can ask osfact once walleye takes this release.
 
 Opened
 : 2026-12-02
@@ -13804,14 +13806,14 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: in-progress
+: done
 
 Note
-: Landing 1b: built, reviewed twice, sent to lab-tools' owner to land (branch builder/osfact-deb-root-pinned-by-date at 304619bc). Decisions 2026-12-23-the-deb-adapter-brings-its-own-debian and 2026-12-23-a-debian-root-keeps-its-files-too.
+: Done: lab-tools #847, main 84c5d4db, read back 2026-12-23: the merged tree is the branch's. CI's job osfact-deb passed on it: Debian's own emulator, the real snapshot addresses and an amd64 root, each root built twice equal, one packed again from its kept files with no network (4 tests, 672 s).
 PROOF, on the lab machine 2026-12-23, from empty folders, the snapshot's files of 20261218T000000Z served from a local address: rootfs.img of the shipped set (109 packages) is 192567e0c11ab842148b8a9ca82299d54db9f4504d4f994e08f194253e2e419f, of the same with four packages of forky (125) 4a891df5cce7409331ead8272107e09c1e254e10aa35c5f79fccfa0d67743bfb. Its builder packed each twice and once more from the kept files with the server stopped, all equal; an independent reviewer got the same sums, the forky set again from kept files. A tampered index, InRelease and package file were each refused.
-ONLY CI SHOWS (job osfact-deb): Debian's own qemu-user, the shipped file's real addresses, an amd64 root. No Debian root has started anywhere yet.
-THE TRIAL'S FILES: ~/lab-material/debian/trial-20261218/ on the lab machine (131 MB, SHA256SUMS), fetched 2026-12-23 on the author's yes. WHY: these landings are proven on them, offline. END: removed when this is on main and its test builds the same on CI, unless a root made from them is proven on a phone; then they are that root's kept packages.
 Snapshot states no limit on use, and others report being slowed: what was fetched is kept and not asked for twice. Our own debs come from our repository, not from snapshot; it must publish Packages.xz.
+No Debian root has started anywhere yet.
+THE TRIAL'S FILES: ~/lab-material/debian/trial-20261218/ on the lab machine (131 MB, SHA256SUMS), fetched 2026-12-23 on the author's yes. WHY: surya's first Debian root and its virtual start are to be made from them, offline. END: removed once surya's own root has kept files of its own, unless a root made from them is proven on a phone; then they are that root's kept packages.
 
 Opened
 : 2026-12-03
