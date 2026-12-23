@@ -13164,6 +13164,7 @@ Note
 : The first piece is on main, for the programs that set an interface's address: lab-tools #858 (main fa69d1de), released as osfact 0.53.0. Decision 2026-12-23-a-part-says-an-address-the-distribution-who-sets-it. It settles the first case without a reads_by word: a part that says an address places no file.
 Proof 2026-12-23, offline on the lab machine: a real Debian root with the part, verify --root says networkd is enabled and its wait-online unit masked; walleye's present device.toml and parts compose on Alpine unchanged.
 Left: reads_by for files of any other program. Look first whether a second case has come; walleye's osfact-debian-profile.sh step 5 can ask osfact once walleye takes this release.
+Looked 2026-12-23 on main of lab-tools (c626e13b), google-walleye-lab and surya-lab: no second case has come. Every [[file]] a part places has its reader in that part's own packages or in lpoco-health's package: etc/dnsmasq.conf beside packages = [dnsmasq], etc/lpoco-health/health.env and the device checks, root/.ssh/authorized_keys, surya's usr/lib/sysctl.d. The proof still names etc/network/interfaces, which no part places since #858: write a new proof when a case comes.
 
 Opened
 : 2026-12-02
@@ -16411,10 +16412,11 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
 : Blocks surya's first small image (surya-lab surya-small-image-packed, #527), beside lease-petter-shared. lpoco bringup initramfs init (bringup/src/init.sh) has no line that starts a program, so the petter cannot be in an image made by it; walleye keeps a hand-written init for the same reason (google-walleye-lab research walleye-generated-init-gaps, gap 1). Proposed: [[boot.start]] after = "qcom-wdt" (a module of /modules.list; absent: after all), run = ["/bin/lpoco-lease-petter", ...] as argv, on_exit = "restart" (sysrq s, then b: a petter that ended must not leave the phone up unwatched) or "nothing". The petter's values are the device's own: written once in device.toml, tested there. Proof: an emulated start in which the program runs, and one in which it ends and the machine restarts. The Top's go 2026-12-23: built by the lab-tools owner after lease-petter-shared, between osfact's landings, once b-of-it-2 has said whether the generated init is in osfact's redesign. Conditions: the init knows nothing of a lease - it only starts each declared program with its arguments, in the background, before it waits; and both phones end with one way. Walleye's today (google-walleye-lab build/initramfs-osfact-lease/init:28, hand-written): ( /bin/walleye-petter --window 180 --hard-limit 900 --lease-ahead 120 --root /mm; then on its end a kernel-log line, reboot -f, sleep 5, sysrq b ) & - so the declaration needs a general 'when it ends' (say it, then restart) as well as program and arguments, or walleye keeps a second way; walleye moves to it by an item of its own.
+Done 2026-12-23: lab-tools #872 (main a5a247af), released by #873 (main c626e13b) as lpoco-bringup 0.63.0, lpoco-manifest 0.69.0 and osfact 0.56.0, read back from main's tags. [[boot.start]]: run (argv), on_exit (restart or nothing, no default), after (a module of /modules.list); restart is lpoco-lease-petter's own fall back, so both end one way. Proof: bringup/tests/start.rs, and start_qemu.rs, which boots the generated init in QEMU on the lab machine's kernel - the program runs with its arguments, and one that ends restarts the machine (CI skips it: no busybox on the runner). Before a lab adds the table: lpoco-attended on lpoco-manifest 0.69.0 (rhizoid's bump) and its release. Walleye moves to it by an item of its own.
 
 Opened
 : 2026-12-23
@@ -16443,6 +16445,7 @@ Status
 
 Note
 : Seen in an emulated start of surya's ramdisk and read in bringup/src/init.sh: after the ifconfig that may fail, telnetd is started, its result is not asked, and the lines 'telnetd on ...' and 'ready' come in every case. A run that reads the log after a lost start (pstore) is then told the network was there. Wanted: telnetd only when usb0 is up, its own failure said, and 'ready' only when all of it holds; else 'NOT ready: ' and what is missing. Beside it, numbered steps (step N: ...) as walleye's hand init has, so a start that stops says where.
+Read 2026-12-23 on lab-tools main c626e13b, after #872: still so - init.sh starts udhcpd and telnetd and says 'telnetd on' and 'ready' whatever the ifconfig gave. bringup/tests/start_qemu.rs (from #872) boots the generated init in QEMU and can carry the proof: one start with ecm in the list, one without.
 
 Opened
 : 2026-12-23
