@@ -6,6 +6,8 @@ decided: 2026-11-23-structure-* (tad q about --subject self-explaining-structure
 
 # The map of linux-phone-oco
 
+Everything we make, beyond linux-phone-oco, is on [one overview](https://github.com/grenudi/one-overview/blob/main/OVERVIEW.md).
+
 linux-phone-oco brings mainline Linux to phones, one piece of hardware at a time, everything upstream.
 This page says where each thing lives. If something is not where this page says, the page or the thing is
 wrong: tell the steward.
