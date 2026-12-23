@@ -197,9 +197,11 @@ comes. So a pack keeps the package files it installed, and a later pack can inst
 |---|---|
 | kept packages | a folder beside the pack's other files: each package file as the archive served it, and their `SHA256SUMS` |
 | `osfact pack ... --kept DIR` | every pinned package is taken from the folder and held to its sha256; none is looked for elsewhere in silence |
-| the package-format port | one more question to a format: how a folder of its packages becomes a source to install from. apk and deb each answer it; nothing above the port knows which |
+| the package-format port | one more question to a format: where the pinned versions are still to be had. apk answers with a repository made of the folder for that one pack; deb with Debian's own archive by date, snapshot.debian.org, and keeps no files |
 
-A root proven before this has no such folder. Its files have to be fetched while the archives still serve them.
+A root proven before this has no such folder. Its files have to be fetched while the archives still serve them. The same files can
+be served by our own package repository when someone else needs them: decision
+2026-12-23-kept-packages-become-a-repository-when-used.
 
 ### Why no finer
 
@@ -279,7 +281,8 @@ commit of its own.
 | # | Landing | Behaviour |
 |---|---|---|
 | 1 | The maker is freed inside the crate: `[install]` leaves its `Declaration`, plan making leaves `pack`. A test fails when a maker module names a device module. Every bad `[install]` is still refused | same |
-| 1a | A pack keeps its package files, and a later pack installs from them, for apk and deb alike | adds |
+| 1a | A pack of an apk root keeps its package files, and a later pack installs from them | adds |
+| 1b | A Debian root says the date it was packed at, and is packed again from Debian's archive of that date, with the packages taken from testing pinned by it too | adds |
 | 2 | The retired form of the lease table is removed, with a test that it stays refused | same |
 | 3 | `osfact pack` also writes `image-set.json`; `boot` makes the boot image alone; `rootfs` makes a root from device, distribution and parts; `back_wait` is no longer asked | adds |
 | 4 | The crate `image-install` with the whole device side, moved as it is; osfact loses `install` and writes no plan. Its release, its binary and `lpoco-lab manifest check` come with it | commands move |

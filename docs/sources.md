@@ -10685,3 +10685,67 @@ Author
 
 Takes
 : no cycles; depend toward what is stable
+
+
+<a id="martin-design-principles-and-patterns"></a>
+### Design Principles and Design Patterns
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://staff.cs.utu.fi/~jounsmed/doos_06/material/DesignPrinciplesAndPatterns.pdf
+
+Author
+: Robert C. Martin
+
+Takes
+: The granule of reuse is the granule of release; a dependency on a package is one on everything in it; no cycles
+
+
+<a id="ubuntu-metapackages"></a>
+### Metapackages (Ubuntu project documentation)
+
+Project
+: linux-phone-oco/docs
+
+Url
+: https://ubuntu.com/project/docs/how-ubuntu-is-made/concepts/metapackages/
+
+By
+: Ubuntu
+
+Takes
+: A package that installs no files itself and only declares dependencies
+
+
+<a id="snapshot-debian-org"></a>
+### snapshot.debian.org
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://snapshot.debian.org/
+
+Author
+: Debian
+
+Takes
+: every past state of the Debian archives by date, testing included; check-valid-until=no for an old one; no limit on use is stated
+
+
+<a id="gnu-gpl-faq"></a>
+### Frequently Asked Questions about the GNU Licenses
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://www.gnu.org/licenses/gpl-faq.en.html
+
+Author
+: Free Software Foundation
+
+Takes
+: who passes on a GPL binary offers its source; use inside one organisation is not passing on

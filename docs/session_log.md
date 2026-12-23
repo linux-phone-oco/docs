@@ -11280,3 +11280,21 @@ Done
 
 About
 : base-graph
+
+---
+
+
+<a id="2026-12-23-tools-and-bundles-whole"></a>
+### Steward: all our tools and bundles drawn, the rule tested and given its home
+
+Project
+: linux-phone-oco/docs
+
+Entry date
+: 2026-12-23
+
+Done
+: Read every tool repository on main; wrote the evidence and the page's drawing; put the rule in the software canon (its PR 64); filed six findings with their owners. Changed no tool. b-of-it's part of the page kept, its rule's wording amended.
+
+About
+: tools-and-bundles-picture

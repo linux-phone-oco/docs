@@ -13798,7 +13798,7 @@ About
 
 
 <a id="osfact-deb-pack-installs-pinned-versions"></a>
-### osfact's deb adapter installs a root's pinned versions, so a proven Debian root packs byte-equal later
+### A Debian root is pinned by the date it was packed at, testing's packages too, so it can be packed again
 
 Project
 : linux-phone-oco/lab-tools
@@ -13807,13 +13807,10 @@ Status
 : open
 
 Note
-: Left by osfact-pack-pins-package-versions (decision 2026-12-03-a-root-says-its-packages-versions-and-a-pack-is-pinned-to-them): a Debian root says its versions (usr/share/osfact/packages), and pack --pins is refused by the deb adapter naming this item. Not known yet: the way - a Debian archive keeps one version of a package, so the pins likely need the archive as it was (snapshot.debian.org at a time the root records) rather than NAME=VERSION; look around first. The lab host has no mmdebstrap, so the real proof needs a place that has.
+: Decision 2026-12-23-kept-packages-become-a-repository-when-used: a root is pinned by the date it was packed at, and the deb adapter installs from snapshot.debian.org at that date (check-valid-until=no), testing's three packages of surya too. To look at when built: snapshot states no limit on use, so a cache; and our own debs come from our repository, not from snapshot. The real proof runs on CI (the lab host has no mmdebstrap). First left by osfact-pack-pins-package-versions.
 
 Opened
 : 2026-12-03
-
-Blocked by
-: osfact-keeps-a-root-s-pinned-apks
 
 Needs
 : build
@@ -13825,7 +13822,7 @@ Proof
 : osfact's own test, failing first: a Debian root packed with --pins from an earlier pack's OUT/packages has the earlier pack's sha256 while the archive holds newer versions
 
 Rank
-: 16
+: 2
 
 About
 : osfact-boot-and-pack
@@ -15811,6 +15808,15 @@ Note
 Opened
 : 2026-12-22
 
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Rank
+: 6
+
 About
 : audio-speaker
 
@@ -15840,22 +15846,6 @@ About
 : base-distro
 
 
-<a id="tools-and-bundles-picture"></a>
-### The picture of all our tools and bundles: each tool's job, users, needs and what ships it
-
-Project
-: linux-phone-oco/docs
-
-Status
-: open
-
-Note
-: The author's turn 2026-12-22 (tools and bundles). As it is: a steward; as it should be, for osfact and lab-tools: b-of-it (our-tools-refactor-to-the-canon). STANDS: research/tools-and-bundles-picture/2026-12-23/lab-tools-as-it-is.md draws lab-tools' eleven crates, read at add64961. NEXT: (1) lab-tools' users outside it and whether lab, bringup and osfact do one job; (2) the other tools the same way: land, rhizoid, conveyor, tad, ikb, argenv, rust-ide-one, ideal-agent and what else there is, keeping apart repository, crate, command, package, bundle and shared version; (3) test the rule and look at how others say it; (4) one page with one drawing, as it is and as it should be, with b-of-it. Change nothing in the tools. AGREED WITH b-of-it (2026-12-23): it writes the one page, in research/tools-and-bundles-picture/, and the one decision, both here, scoped to osfact and lab-tools; the steward adds the other tools to that page. Where the general rule lives is the Top's to say.
-
-Opened
-: 2026-12-22
-
-
 <a id="osfact-maker-knows-no-device"></a>
 ### osfact's image side names nothing that reaches a device
 
@@ -15863,10 +15853,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 1. In work: branch builder/osfact-maker-knows-no-device in lab-tools.
+: Done: lab-tools #839, read back from main 2026-12-23. The fence, osfact/tests/maker_knows_no_device.rs, names file, line and module: a line using crate::lease in relations.rs failed it as relations.rs:10: lease.
 
 Opened
 : 2026-12-23
@@ -16036,9 +16026,9 @@ Status
 : open
 
 Note
-: Gap raised by walleye's builder 2026-12-22 (google-walleye-lab #2020, research charger-online-root; decision 2026-12-23-walleye-charger-root-waits-for-its-pins). One answer for apk and deb: research osfact-as-tools-that-work-together, its page's landing 1a, straight after osfact-maker-knows-no-device. A pack keeps the package files it installed with their SHA256SUMS; a later pack installs from them (--kept DIR), behind the package-format port. It only adds, so walleye can take it by an ordinary bump before osfact's commands move.
-MEASURED 2026-12-23, by headers only: of the 72 packages step 2's root (8b06d486) pins, 71 are still served though gone from Alpine's index: 67 by dl-cdn.alpinelinux.org (busybox r32, apk-tools 3.0.12, libapk 3.0.12 and mdev-conf 4.10-r1 among them), our own four at 0.60.5 by our repository. ssl_client 1.37.0-r32 answers 404 there and on three mirrors. The files may go any day: fetching them now (about 14 MB) is urgent and waits on a go.
-Not known yet: where a copy of ssl_client r32 is; without it this one root cannot be made byte-equal.
+: Gap raised by walleye's builder 2026-12-22 (google-walleye-lab #2020, research charger-online-root; decision 2026-12-23-walleye-charger-root-waits-for-its-pins). Landing 1a of osfact's design; decision 2026-12-23-kept-packages-become-a-repository-when-used. Built on branch builder/osfact-keeps-a-root-s-pinned-apks in lab-tools, in review; to be proven on the real packages below.
+THE PACKAGES of step 2's root (8b06d486), whole files as their archives signed them: ~/lab-material/walleye/kept-packages/8b06d486/ on the lab machine, with SHA256SUMS. Fetched 2026-12-23 on the author's yes: 71 of 72, each held by apk verify to its signature and bytes and to its C: line in that root. The last, ssl_client 1.37.0-r32, is served by seven mirrors of Alpine's list (mirror.pilotfiber.com/alpinelinux among them). WHY: Alpine dropped these versions, and that root cannot be made again without them. END: they go when no proven root pinned to them is used or compared with any more; walleye's coordinator says when. Never published: private use only.
+LEARNED: apk index holds only a package's signed head and lets altered contents through; apk verify holds every byte.
 
 Opened
 : 2026-12-22
@@ -16060,3 +16050,76 @@ Rank
 
 About
 : osfact-boot-and-pack
+
+
+<a id="family-list-declared"></a>
+### The lpoco family is declared as a bundle, outside the tools in it
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen 2026-12-23 (research all-tools-as-they-are): the family's list is a constant in host/src/family.rs, so a new program means changing lpoco-host, itself a member. Next: one declared list that lpoco-host reads (assets.yml types the same names), and say whether attended, osfact and image-install belong to it.
+
+Opened
+: 2026-12-23
+
+About
+: our-tools-refactor-to-the-canon
+
+
+<a id="phone-lock-is-a-format"></a>
+### Everything that changes the phone takes the same lock
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen 2026-12-23 in the code, not met in practice: lpoco-lab holds STATE/phone.lock for each change (decision 2026-11-17-the-phone-is-held); osfact's install changes the same phone and never names it, and no taker was found in lpoco-attended or walleye's steps. Next: with image-install-is-a-tool, declare the lock's path and meaning as a format, and image-install takes it; a test holds the lock and sees the install wait or refuse.
+
+Opened
+: 2026-12-23
+
+About
+: our-tools-refactor-to-the-canon
+
+
+<a id="lab-flash-is-two-jobs"></a>
+### lpoco-lab flash leaves its making to osfact and its writing to image-install
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen 2026-12-23: devlab/src/flash.rs bakes files and services into a copy of a finished image, then writes it by fastboot; it is surya's only writer ([flash] in its device.toml). lpoco-lab kernel also packs a ramdisk of its own. Next: only once image-install can write surya's storage and osfact makes surya's image; until then flash stays.
+
+Opened
+: 2026-12-23
+
+About
+: our-tools-refactor-to-the-canon
+
+
+<a id="tools-and-bundles-picture"></a>
+### The picture of all our tools and bundles: each tool's job, users, needs and what ships it
+
+Project
+: linux-phone-oco/docs
+
+Status
+: done
+
+Note
+: Done 2026-12-23: the page tools-and-bundles.md (rule, drawing as it is and as it should be, what should change and whose it is), with lab-tools-as-it-is.md and all-tools-as-they-are.md as evidence. The rule's home: software canon, principle a-tool-needs-no-bundle. What is left is the owners': family-list-declared, phone-lock-is-a-format, lab-flash-is-two-jobs here; three upstream items to ideal-agent, idealkb and tad.
+
+Opened
+: 2026-12-22

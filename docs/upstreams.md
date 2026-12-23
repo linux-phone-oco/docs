@@ -326,3 +326,16 @@ Notes
 
 Fork of
 : kmscon
+
+
+<a id="tad-engine"></a>
+### tad (creation-guidelines/tad-engine)
+
+Kind
+: code-project
+
+Address
+: https://github.com/creation-guidelines/tad-engine
+
+How
+: a message to its owner session (b-te-o--builder--tad-engine--owner), or an upstream item

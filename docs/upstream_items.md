@@ -1594,3 +1594,78 @@ Note
 
 Last update
 : 2026-12-12
+
+
+<a id="land-is-a-tool-alone"></a>
+### land is used by many tools but comes only with all of ideal-agent
+
+Upstream
+: ideal-agent
+
+Form
+: finding
+
+State
+: ready
+
+From work
+: all-tools-as-they-are
+
+About
+: tools-and-bundles-picture
+
+Note
+: A question for the owner, not a verdict: lpoco-host, lpoco-lab and every session run land, and it is had only by building ideal-agent. Since it moved in: 14 version tags, 8 commits to land's code. Its files take only the idea marks from the crate; guard.rs and session_work.rs use its default_branch_here. Decision 2026-12-09-land-is-ideal-agents-verb turned a second binary down (one more to build and pin); canon principle a-tool-needs-no-bundle came after. Could go with shell-reader-own-crate.
+
+Last update
+: 2026-12-23
+
+
+<a id="ikb-one-route-to-tad"></a>
+### ikb is built with tad 0.8.0 and runs the tad on PATH (0.19.1)
+
+Upstream
+: idealkb
+
+Form
+: finding
+
+State
+: ready
+
+From work
+: all-tools-as-they-are
+
+About
+: tools-and-bundles-picture
+
+Note
+: ikb/Cargo.toml pins tad-v0.8.0 as a library (statements, set, base, Declaration); compose.rs, edit.rs, main.rs and name.rs start the program tad. Two versions of one tool answer inside one command. No wrong answer was seen. Next: one route, or the library's pin moved with the program's.
+
+Last update
+: 2026-12-23
+
+
+<a id="tad-mover-knows-ikb"></a>
+### tad's pin mover reads each base's ikb pin: a tool that knows its user
+
+Upstream
+: tad-engine
+
+Form
+: finding
+
+State
+: ready
+
+From work
+: all-tools-as-they-are
+
+About
+: tools-and-bundles-picture
+
+Note
+: bin/update-pins.sh lines 27-33 hold a base's tad pin until its ikb pin reaches 0.11.1. The program tad does not know ikb. Next: drop the wait if every base is past ikb 0.11.1, or give it to whoever moves both pins.
+
+Last update
+: 2026-12-23
