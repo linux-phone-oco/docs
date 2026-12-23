@@ -5662,3 +5662,31 @@ About
 
 Material
 : research/osfact/2026-12-23/
+
+
+<a id="all-tools-as-they-are"></a>
+### all-tools-as-they-are
+
+Brief
+: Most tools stand alone; land, lpoco-lab, tad's pin mover and the undeclared lpoco family go against the rule; lab, bringup and osfact do three jobs with crossed lines
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-23
+
+Question
+: Who uses lab-tools from outside, do lab, bringup and osfact do one job, what is every other tool and bundle, and does the rule hold on all of them?
+
+Found
+: Walleye's lab takes each tool at its own pin; surya's leans on lpoco-lab. Making, putting on a phone, and working with a running phone are three jobs; lpoco-lab flash is a third writer and also bakes into images. Only lpoco-lab takes the phone's lock. Nearly every tool is built with argenv, so 'never each other's code' was too strict: a tool may stand on what is beneath it. Bundles: rust-ide-one, ideal-agent and idealkb are declared; the lpoco family and the lab machine's pins are not. Whole: the material.
+
+Sources
+: martin-design-principles-and-patterns,ubuntu-metapackages
+
+About
+: tools-and-bundles-picture
+
+Material
+: research/tools-and-bundles-picture/2026-12-23/

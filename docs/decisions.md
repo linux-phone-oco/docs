@@ -5870,3 +5870,68 @@ About
 
 Research
 : osfact-as-tools-that-work-together
+
+
+<a id="2026-12-23-a-tool-may-stand-on-one-beneath"></a>
+### 2026-12-23-a-tool-may-stand-on-one-beneath
+
+Brief
+: The rule's home is the software canon (a-tool-needs-no-bundle); a tool may stand on a library or tool beneath it, by what that one offers and releases
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Decision
+: The rule of 2026-12-23-a-tool-needs-no-bundle is the software canon's principle a-tool-needs-no-bundle; docs applies it to lab-tools and does not restate it. Its words 'two tools share a format, never each other's code' become: a tool may stand on a library or a tool beneath it, through what that one offers and releases; two tools side by side share a format, not each other's insides. The rest of that decision stands, osfact's cut with it.
+
+Why
+: Tested on all our tools: nearly all are built with argenv, tad and rhizoid also with schema-from-types, and ikb with tad, and those are right. No canon principle said the rule in other words, and it binds all our code (the Top's pick in the brief).
+
+Rejected
+: docs or ideal-agent as the home: they apply it or point at it. Keeping the first words with argenv as an exception: the exception would be nearly every tool. Extending separation-of-concerns: the bundle would be lost in one general line.
+
+About
+: tools-and-bundles-picture
+
+Research
+: all-tools-as-they-are
+
+Amends
+: 2026-12-23-a-tool-needs-no-bundle
+
+
+<a id="2026-12-23-kept-packages-become-a-repository-when-used"></a>
+### 2026-12-23-kept-packages-become-a-repository-when-used
+
+Brief
+: A pack keeps signed package files and no index; they become a package repository when used, privately for one pack or served by the conveyor; Debian's snapshot is already that
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Decision
+: What a pack keeps is the package files as their archive signed them, with their SHA256SUMS, and no index. An index is made from them when they are used, so there is one way to install: from a package repository.
+- In the lab: a private folder. osfact makes a repository of it for the one pack, with a key that ends with the pack.
+- Served, when someone else needs it: the same files go through the conveyor's alpine lane, which already keeps every released version of our own packages and signs the index with our key. osfact then reads it as any other [[repository]], with --pins and nothing more.
+- Debian: snapshot.debian.org is that archive already, with Debian's own signed indexes for any date. The deb adapter pins a root by the date it was packed at, and keeps no files.
+Serving other people's packages waits until someone outside the lab needs them.
+
+Why
+: The author, 2026-12-23: "we already have a concept of making a repo like arch-repo, and packaging and serving with such repo, does it makes sense to do something similar for this ?" It does: apk installs well only from a repository. Measured by landing 1a's builder: files named on apk's command line give another root (packages in another order, noarch kept as noarch), a repository made of them gives the same bytes.
+An index is derived from the files, so a kept one is a second copy that can drift, and it would need a lasting signing key on the lab machine. Alpine's signature stays inside each package either way.
+Serving binaries under the GPL asks us to offer their source for as long as we serve them; use inside the lab does not count as passing on (GNU's GPL FAQ, read through a summary, not word for word).
+
+Rejected
+: Serving Alpine's packages from our repository now: a duty to offer sources, for one user, the lab.
+Keeping the archive's own signed index with the files: exact for a root packed from now on, but an already proven root's index is gone, so a second way would be needed for it.
+A signed index in the lab's folder: a lasting key on the lab machine to look after, for nothing the one-pack key does not do.
+Keeping .deb files as well: Debian already keeps every version by date.
+
+About
+: osfact-keeps-a-root-s-pinned-apks

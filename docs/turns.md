@@ -383,3 +383,35 @@ About
 
 After
 : 2026-12-22-235417
+
+
+<a id="2026-12-23-010903"></a>
+### 2026-12-23-010903
+
+At
+: 2026-12-23T01:09:03+01:00
+
+By
+: author
+
+Text
+: another point to advance in debian direction
+
+About
+: debian-as-walleye-base
+
+
+<a id="2026-12-23-010754"></a>
+### 2026-12-23-010754
+
+At
+: 2026-12-23T01:07:54+01:00
+
+By
+: author
+
+Text
+: what do you mean by download ? we already have a concept of making a repo like arch-repo, and packaging and serving with such repo, does it makes sense to do something similar for this ?
+
+About
+: osfact-keeps-a-root-s-pinned-apks
