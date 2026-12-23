@@ -1,0 +1,4 @@
+95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 29929815 base/debian-trixie-slim-amd64-20261218.tar.gz https://raw.githubusercontent.com/debuerreotype/docker-debian-artifacts/487d9833dca11a746bb161bf9c7d7277a17c41b3/trixie/slim/oci/blobs/rootfs.tar.gz
+be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412 9679304 index/trixie-main-amd64-Packages.xz https://snapshot.debian.org/archive/debian/20261218T000000Z/dists/trixie/main/binary-amd64/Packages.xz
+5b9a010e6730e4019e90fcb81c92ad59f061955890d691b7d111637d3f8d3dab 9614816 index/trixie-main-arm64-Packages.xz https://snapshot.debian.org/archive/debian/20261218T000000Z/dists/trixie/main/binary-arm64/Packages.xz
+acbfa1b8effda7b388556195c697916c5c1bc3166a1e10bc8ea487ebdc20d09d 10171616 index/testing-main-arm64-Packages.xz https://snapshot.debian.org/archive/debian/20261218T000000Z/dists/testing/main/binary-arm64/Packages.xz
