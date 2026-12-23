@@ -87,22 +87,24 @@ followers = [
 # lpoco-bringup as a lab's install script installs it (walleye's land-check runs it): a line of the script. Its
 # lpoco-bringup reads the lab's device.toml, so a manifest table newer than the pin fails land-check (2026-11-26:
 # 0.51.1 refused [connections] and held google-walleye-lab #1154)
-[[tool]]
-name = "lpoco-bringup"
-source = "linux-phone-oco/lab-tools"
-tag_prefix = "lpoco-bringup-v"
-pin = "bin/install-bringup.sh"
-line = 'version="${LPOCO_BRINGUP_VERSION:-{version}}"'
-followers = ["linux-phone-oco/google-walleye-lab"]
+# HELD 2026-12-23 until walleye's migration run ends (walleye's coordinator): restore by taking "# held: " off this edge.
+# held: [[tool]]
+# held: name = "lpoco-bringup"
+# held: source = "linux-phone-oco/lab-tools"
+# held: tag_prefix = "lpoco-bringup-v"
+# held: pin = "bin/install-bringup.sh"
+# held: line = 'version="${LPOCO_BRINGUP_VERSION:-{version}}"'
+# held: followers = ["linux-phone-oco/google-walleye-lab"]
 # osfact and image-install as walleye's install scripts install them: a line of each script (restored 2026-12-23
 # after walleye's image-install migration landed, google-walleye-lab #2177; image-install's edge new then)
-[[tool]]
-name = "osfact"
-source = "linux-phone-oco/lab-tools"
-tag_prefix = "osfact-v"
-pin = "bin/install-osfact.sh"
-line = 'version="${OSFACT_VERSION:-{version}}"'
-followers = ["linux-phone-oco/google-walleye-lab"]
+# HELD 2026-12-23 until walleye's migration run ends (walleye's coordinator): restore by taking "# held: " off this edge.
+# held: [[tool]]
+# held: name = "osfact"
+# held: source = "linux-phone-oco/lab-tools"
+# held: tag_prefix = "osfact-v"
+# held: pin = "bin/install-osfact.sh"
+# held: line = 'version="${OSFACT_VERSION:-{version}}"'
+# held: followers = ["linux-phone-oco/google-walleye-lab"]
 
 [[tool]]
 name = "image-install"
@@ -260,13 +262,14 @@ line = 'IDEALKB_VERSION := {version}'
 followers = ["git-rhizoid/rhizoid"]
 
 # lpoco-lab as walleye's device.toml names its schema: the #:schema line (restored 2026-12-23 after #2177)
-[[tool]]
-name = "lpoco-lab"
-source = "linux-phone-oco/lab-tools"
-tag_prefix = "lpoco-lab-v"
-pin = "device.toml"
-line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/lpoco-lab-v{version}/manifest/device.schema.json'
-followers = ["linux-phone-oco/google-walleye-lab"]
+# HELD 2026-12-23 until walleye's migration run ends (walleye's coordinator): restore by taking "# held: " off this edge.
+# held: [[tool]]
+# held: name = "lpoco-lab"
+# held: source = "linux-phone-oco/lab-tools"
+# held: tag_prefix = "lpoco-lab-v"
+# held: pin = "device.toml"
+# held: line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/lpoco-lab-v{version}/manifest/device.schema.json'
+# held: followers = ["linux-phone-oco/google-walleye-lab"]
 
 [[tool]]
 name = "land"
