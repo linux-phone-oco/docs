@@ -17873,16 +17873,16 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: From surya's coordinator 2026-12-24 (surya's keeper, lpoco-lab 0.65.x on the host): phone root - and sh, most likely, not measured - replaces output bytes that are not UTF-8, so a tar or an image streamed through it arrives corrupted and nothing says so. Three tars broke that way and only their checksums showed it; base64 around the stream worked, and surya's copies are checked and right. Wanted: the output passed through as bytes, or a refusal when it is not text and standard output is not a terminal. Not read in the code yet: the first step is to find where the output becomes a String (a lossy conversion) and which verbs share it. The verb that fetches a file or a stream hashed at both ends is item phone-gives-a-file; this one is the silent change of bytes, which holds whatever that verb does. Not urgent for surya. Unranked: orchestration's to rank.
+: From surya's coordinator 2026-12-24 (surya's keeper): phone root - and sh, most likely, not measured - replaces output bytes that are not UTF-8, so a tar or an image streamed through it arrives corrupted and nothing says so. Three tars broke that way and only their checksums showed it; base64 around the stream worked, and surya's copies are checked and right. MEASURED 2026-12-24 by surya's keeper, lpoco-lab 0.65.4, lpoco-lab phone root --device surya-lab/device.toml, standard input a script that prints all 256 byte values once: on the phone 256 bytes, sha256 40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880; as it arrives on the lab machine 512 bytes, sha256 0f1a0d9c96b61c6dd842f73714f9e10c01c40383217f0a095c08145ef36b081b; 0x00 to 0x7f unchanged, every byte from 0x80 to 0xff become ef bf bd (U+FFFD) - a lossy conversion to UTF-8 (128 + 128 x 3 = 512); exit status and standard error say nothing. THE TOP'S WORD 2026-12-24, before the no-slots write: (1) the command passes the phone's bytes on as they are, standard output and standard error; text is made only where a program reads text; (2) the class, not the one place: from_utf8_lossy stands in about twenty places in attended, devlab and the others - each read once: harmless where the output is a word or a line for a person, a fault where it is stored, hashed, compared or passed on, and there invalid bytes are an error with a name; (3) released, and the tool's help says phone-gives-a-file (sums at both ends) is the proper way for files. A copy either lab took through phone root or sh without a sum may be changed: the lanes are told. In work by lab-tools' owner.
 
 Opened
 : 2026-12-23
 
 Proof
-: not written: a devlab test whose stand-in phone prints bytes that are not UTF-8: phone root's standard output, to a pipe, holds the same bytes (their sha256 equal), or the command ends with a status that is not 0 naming it; never changed bytes with status 0
+: it needs no phone: a devlab test whose stand-in phone is a child that prints the 256 byte values once - phone root's standard output, to a pipe, is those 256 bytes (sha256 40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880, as surya's phone counted them); fails today with 512 bytes
 
 About
 : lpoco-host
