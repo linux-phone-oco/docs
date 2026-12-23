@@ -5887,3 +5887,28 @@ WAYS learned this day: a background land prints nothing while its local make lan
 
 About
 : osfact-boot-and-pack
+
+
+<a id="init-hands-over-to-a-root"></a>
+### init-hands-over-to-a-root
+
+Brief
+: PID 1 of the shared init hands over to a root, proven in VMs with surya's kernel, ramdisk and root; a root busybox cannot start would panic, so the check is wide; not run on a phone
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Question
+: How does the shared bring-up init hand a phone over to a full root without losing its watchdog, and what of walleye's own solution does it take?
+
+Found
+: [boot] hand_over = true: switch_root in the image's shell asks PID 1 (walleye's shape), which checks the root (mount point of another filesystem, not noexec or under /proc /sys /dev, program for this machine, interpreter, loader, libraries), answers 0 or 2 with why, ends udhcpd, telnetd and terminal shells, moves /proc /sys /dev and runs busybox switch_root. The petter (--root ROOT, beat at most 2 s) keeps the watchdog open and reads the lease on the root's own /run; its hard limit counts from boot. A process whose standard input is not a terminal stays (surya's kmsg sender). In QEMU with surya's kernel, small ramdisk, packed root and image-install 0.1.0: systemd running, lease renewed past the window; let go, it restarts. One broken run was image-install's 60 s limit on unpacking under an emulated, loaded CPU, before any ask. Not on a phone.
+
+About
+: init-hands-over-to-a-root
+
+Material
+: research/init-hands-over-to-a-root/2026-12-23/
