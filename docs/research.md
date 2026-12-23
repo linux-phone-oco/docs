@@ -5472,28 +5472,6 @@ About
 : agent-folder
 
 
-<a id="lab-tools-how-it-stands"></a>
-### lab-tools-how-it-stands
-
-Brief
-: lab-tools paused 2026-12-20 at rest: main 9dfc753d, osfact 0.46.0, lpoco 0.61.6; nothing of the owner's open; next items named
-
-Project
-: linux-phone-oco/lab-tools
-
-Date
-: 2026-12-20
-
-Question
-: Where does lab-tools stand at the pause of 2026-12-20, and what does its owner take first on resume?
-
-Found
-: At rest by the author's word (2026-12-20). Landed and released this day, each recorded done with its proof: refactor-host-timer-units-three-copies (#819), refactor-host-lib-is-a-catch-all (#822), refactor-host-main-is-an-amalgam (#827), refactor-devlab-command-tree-typed-three-times (#830) - b-ot-rttc's branches, landed by the owner; osfact-way-back-from-the-image-shell (#824, osfact 0.44.0), osfact-image-proves-its-started-slot (#832, osfact 0.45.0), manifest-names-an-image-s-root-sum (#834, osfact 0.46.0, lpoco-manifest 0.66.0); and a second source for e2fsprogs in the checks (#825). Decisions: 2026-12-20-osfact-the-tool-that-reaches-the-bootloader-may, 2026-12-20-osfact-the-started-image-says-the-slot-it, 2026-12-20-an-image-declares-its-root-s-sum-images-name. No worktree, process or pull request of the owner is left. On resume, in the order orchestration ranks (tad q ready --for builder --show ready): first b-ot-rttc's unlanded branch builder/refactor-attended-lib-is-the-whole-runner (item refactor-attended-lib-is-the-whole-runner; rebase on main, land) and whatever else it filed meanwhile; then host-timers-replace-cron (its old PR #795 builder/host-timers-pause is open since 2026-12-09 and far behind main: read it before building again), health-device-package, osfact-deb-root-with-services-built-and-verified-on-ci. Open and not the owner's: lab-tools PR #836 (rhizoid bump of lpoco-manifest to 0.65.10, behind 0.66.0 - rhizoid's to renew or close). Walleye's lane, on its coordinator's word: declare [install.way_back.to_bootloader] port/receive, [install.connection] started_slot and [images.NAME] root_sha256 in its device.toml and move its osfact pin (0.43.0) to 0.46.0. Not known yet: any phone run of the three osfact paths; what a slot-started image's command line says; whether the ramdisk's busybox nc takes the tool. Seen once, not acted on: osfact/tests/install_live.rs failed two tests under heavy machine load and passed on the rerun; a land-check stopped once on a network SSL error in an attended test.
-
-About
-: osfact-boot-and-pack
-
-
 <a id="lore-2026-12-21-daily"></a>
 ### lore-2026-12-21-daily
 
@@ -5784,3 +5762,31 @@ About
 
 Material
 : research/osfact-debian-root-starts-in-a-virtual-machine/2026-12-23/
+
+
+<a id="lab-tools-how-it-stands"></a>
+### lab-tools-how-it-stands
+
+Brief
+: lab-tools 2026-12-23: main a5a247af, osfact 0.55.0, lpoco 0.62.11; two PRs wait (#873 release, #874 udev); renewed owner's queue and the holds named
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Question
+: Where does lab-tools stand when its owner renews on 2026-12-23, and what does the renewed owner take first?
+
+Found
+: Hand-over of b-lt-o--builder--lab-tools--owner (session of 2026-12-23, renewed by orchestration's word; it reports to o-lpoco-o--orchestrator--linux-phone-oco--owner). Read back from lab-tools origin/main a5a247af: osfact 0.55.0, lpoco-manifest 0.68.0, lpoco family 0.62.11, lpoco-lease-petter 0.1.0.
+LANDED this day by the owner, each diff read first: osfact's redesign series from b-of-it and b-of-it-2 - maker-knows-no-device #839 (0.47.0), keeps-a-root-s-pinned-apks #843 (0.48.0; a first try #841 held on CI, fixed), deb root pinned by date #847 (0.49.0), retired lease form #849 (0.50.0), image-set #852 (0.51.0), services_off #855 (0.52.0), a part's address #858 (0.53.0), verify's run bit #860 (0.53.1), first-boot files #862 (0.54.0), package files #870 (0.55.0). The owner's own, each built by a subagent and reviewed by a second: lpoco-lease-petter #865 (tag lpoco-lease-petter-v0.1.0, asset sha256 9f8bacebc59466122eec47c5459dded4ee4d4c0b8bf07d70dd538a67c4fab894), restart2's static release #867 (on lpoco-ffs-acm-v0.62.10, sha256 7ef0d1055fe31da1f32ddc80cf4f9d6b79c455719107aec570d9a03db7951fdd), init-starts-a-program #872 ([[boot.start]]: after, run, on_exit; the petter's restart order; the initramfs build refuses a program not in the ramdisk). Surya ran both released binaries in emulated machines and they held (surya-lab #536); no phone has.
+OPEN, the renewed owner's first acts: (1) release PR #873 is init-starts-a-program's release (expected osfact about 0.56.0, family 0.63.0, lpoco-manifest 0.69.0 - read them back, not known yet); the host timer takes it. Then record init-starts-a-program done with its proof (not recorded yet) and tell orchestration and surya's coordinator (local_eafa87d1-e684-4666-8453-2cfb84ae92c3) the versions. (2) #874 builder/osfact-debian-root-has-udev (48e3d84a, b-of-it-2's, reviewed): this owner pushed it and opened the PR, then stopped its land on orchestration's word; CI may have finished - land it from b-of-it-2's worktree, its amd64 real build (tests/rootfs_deb.rs) runs there for the first time; tell b-of-it-2 (local_f4e036d8-f6fd-4595-b21e-8276c2dd29a3) and surya's coordinator the version. (3) Landing 4, builder/image-install-is-a-tool (1127e3cc), from builder--osfact--interworkable-tools (the Top's subagent): commands move; walleye's edges are held, so it lands and releases as usual. It must sit on [[boot.start]] (#872): rebase, then regenerate both device schemas (cargo run -q -p osfact --locked -- schema --kind declaration > osfact/schema/declaration.schema.json; cargo run -q -p lpoco-manifest --locked -- schema > manifest/device.schema.json).
+QUEUE to build, by rank: lpoco-health-release-carries-arm64-debs (4; widened to lpoco-console-scale and neard where CI's same job builds and installs them; say whose build neard is before attaching it), lpoco-health-says-skip-for-hardware-a-machine-has-not (4; walleye's report must not change unasked), lpoco-layer-pack-device-debs-whole (5; agree each osfact file with the osfact builder first, its landing 8 touches nfpm.rs). Small follow-ups not filed as rows yet: the petter says a refused lease twice without --root (surya's finding); devlab notify::tests::the_token_is_on_curls_standard_input_never_in_its_arguments failed once with 'curl: Text file busy' (a script written and run at once; passed on the rerun); CI skips bringup's QEMU proofs (no busybox on the runner; BRINGUP_INIT_QEMU=required would fail the skip); a [[boot.start]] program that is present but cannot run (wrong machine kind, missing interpreter) still passes the build's check. Filed by others: install-slot-start-test-timed-under-load, osfact-composition-refuses-a-mode-it-cannot-read.
+BEFORE A LAB ADDS [[boot.start]], in order: #873's release; rhizoid's bump of lpoco-attended's lpoco-manifest pin (a branch rhizoid/bump/lpoco-manifest-0.68.0 exists; #868 at 0.67.8 is behind) and lpoco-attended's release; the lab's lpoco-attended tag in procedures/steps/Cargo.toml and the new binaries on the lab host; then the table. Surya's says after = qcom-wdt.
+HOLDS: walleye's osfact, lpoco-bringup and lpoco-lab edges are held (decision 2026-12-23-walleye-lpoco-edges-held-before-landing-4): walleye stays on osfact 0.48.0; move no pin by hand. lab-tools #795 (host timers, 2026-12-09) stays open, its item paused.
+WAYS learned this day: the lab host's timer lpoco-host-releases lands every waiting release PR within about five minutes (its commits say Landed-by: lpoco-host-releases), so a release cannot be held by leaving its PR alone. land refuses a change that takes out lines main added in its last 20 commits; for a meant move, read which lines, then LAND_REVERT_OK=1. A stacked branch lands after git rebase --onto origin/main LANDED-COMMIT. land needs the branch's worktree to stay until it ends: one removed under it failed a test with No such file. Cargo.lock of a branch cut before a release must be rebased before land. Messages to a session need its whole id. Leftovers: none of this session's - no worktree, no process, its build folder empty; worktrees of others' open branches (image-install-is-a-tool, osfact-debian-root-has-udev, refactor-attended-lib-is-the-whole-runner, a rhizoid bump) are theirs.
+
+About
+: osfact-boot-and-pack

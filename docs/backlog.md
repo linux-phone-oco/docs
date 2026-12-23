@@ -15922,10 +15922,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 4, then 5 (the circle inside it undone). Its release, binary and lpoco-lab manifest check come with it. The name waits on the Top.
+: Landing 4 built on lab-tools branch builder/image-install-is-a-tool, sent to the lab-tools owner to land and release 2026-12-23. image-install (crate and command) has osfact's whole device side; image-set is the types both depend on; osfact writes no plan. Commands: osfact pack, then image-install plan now --device F --set OUT/image-set.json; image-install run now --plan F. A lab's changes: lab-tools image-install/README.md, 'Coming from osfact's install'. Proven on the lab machine, offline from walleye's kept packages and empty folders: old and new packs give byte-equal rootfs.img, boot.img, root.tar.gz, image set, three plans and dry runs; captured old output is held by image-install/tests/before_the_cut.rs; the sides are held by image-install/tests/sides (whole crates: maker osfact, contract image-set, device image-install). Not proven: any phone run by image-install. NEXT: lab-tools lands and releases image-set 0.1.0 and image-install 0.1.0; walleye takes it on purpose (its edges are held); then landing 5.
 
 Opened
 : 2026-12-23
