@@ -569,3 +569,25 @@ By
 
 Kind
 : lacking
+
+
+<a id="launcher-acts-before-its-brief"></a>
+### launcher-acts-before-its-brief
+
+Project
+: linux-phone-oco/docs
+
+What
+: The lab-tools-builder launcher's stored prompt starts a builder off the picking query before orchestration's brief reaches it: on 2026-12-14 one built an item nobody had named; on 2026-12-23 a renewed owner (local_26f442ad) saw its predecessor's live session, read AGENTS.md's 'only its owner lands' as not meaning itself, and stopped. A renewal is said only in a later message, so the start does not know whether it is the owner, which item is its, or that its predecessor is at rest.
+
+Seen
+: 2026-12-23
+
+By
+: orchestration
+
+Countermeasure
+: Not yet chosen: a launcher that waits for its brief, or one whose stored prompt names the renewal and the hand-over row to start from.
+
+Kind
+: unclear
