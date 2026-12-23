@@ -16492,10 +16492,19 @@ Status
 : open
 
 Note
-: Seen 2026-12-23 in research debian-root-first-start-in-a-virtual-machine, with no device profile in the root. surya-lab's debian/first-start.md asks for 'not measured'. Next: read whether a device profile already turns these into skip; if so the root needs one, and nothing changes in the suite.
+: Seen 2026-12-23 in research debian-root-first-start-in-a-virtual-machine, with no device profile in the root. surya-lab's debian/first-start.md asks for 'not measured'. Next: read whether a device profile already turns these into skip; if so the root needs one, and nothing changes in the suite. Read 2026-12-23 by orchestration on lab-tools main: health/suite/lib.sh sources /etc/lpoco-health/health.env, written from device.toml [health]; a part is skipped only when listed in ABSENT (absent()), so with no health.env at all - as in surya's trial root, 35 of 82 checks failing - every hardware check runs and fails. The Top's go 2026-12-23, in the same stretch as the arm64 .debs (the author wants the check in both Debian roots from the start; a check that cries wolf gets ignored). The rule to look for, the suite's to design: the device's own declaration says what it has; a declared part that is missing fails, an undeclared one is skipped, and with no declaration the report says so once instead of failing part by part. Weigh against today's ABSENT (opt-out) and both labs' present health.env, so that walleye's report does not change unasked.
 
 Opened
 : 2026-12-23
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Rank
+: 4
 
 About
 : lpoco-health
@@ -16583,9 +16592,6 @@ Note
 Opened
 : 2026-12-23
 
-Needs
-: build
-
 Device
 : google-walleye
 
@@ -16593,7 +16599,116 @@ Proof
 : lpoco layer pack of walleye writes linux-google-walleye with its modules, google-walleye-config with the layer's files, and a bootimg package whose image honours [boot] (gzip, AVB footer, partition size) and fits 32 MiB; each installs in arm64 trixie in CI
 
 Rank
-: 4
+: 5
 
 About
 : osfact-boot-and-pack
+
+
+<a id="lpoco-health-release-carries-arm64-debs"></a>
+### lpoco-health's release carries its arm64 .debs as assets (with their sha256), as CI's ours-as-deb-arm64 already builds them, so a device.toml can name lpoco-health by file and sha256
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Asked by surya's coordinator 2026-12-23: a Debian root cannot have lpoco-health yet (osfact 0.54.0: no source gives lpoco-health); lpoco-health-v0.62.8 carries only the x86_64 binary. With osfact-takes-a-package-the-lab-keeps-to-itself it unlocks health in both phones' Debian roots for now; the lasting way is osfact-deb-publish-kept-and-repository (blocked by conveyor-deb-lane). The Top's go 2026-12-23 (the author asked for the systems covered by the health check from the start): built by the renewed lab-tools owner after init-starts-a-program, before lpoco-layer-pack-device-debs-whole. Attach only what CI built and installed in the same run, with sha256; the labs name it in [package_files] with may_be_passed_on = true (our own, 0BSD). Widened 2026-12-23 (the Top, from google-walleye-lab #2102: walleye's Debian profile stops at no source gives lpoco-console-scale, lpoco-health, neard): the same item carries the arm64 .debs of lpoco-console-scale and neard too, if CI's same job builds and installs them; for any not from that job, the row says what is missing. neard: say whose it is - our own build (0BSD) or upstream's neard (its own licence, which decides may_be_passed_on) - before it is attached.
+
+Opened
+: 2026-12-23
+
+Device
+: xiaomi-surya
+
+Proof
+: the release's assets list the arm64 .debs with sums that match what CI built, read back from the release
+
+Rank
+: 4
+
+About
+: lpoco-health
+
+
+<a id="osfact-pack-reads-the-index-once"></a>
+### An unpinned pack reads the package index once and builds both roots from it, or says a source changed between its builds - never 'the two builds differ' for a publish in between
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Sign from walleye via the Top 2026-12-23: a pack stopped at 'the two builds differ' when our own repository published between its two builds (lpoco-console-scale 0.62.9 -> 0.62.10); it passed on the next run. The refusal is right, the reason it gives is not. In osfact's redesign claim: for b-of-it-2 or between its landings, agreed with it.
+
+Opened
+: 2026-12-23
+
+Device
+: google-walleye
+
+Proof
+: osfact's own test: a stand-in index that changes between the two builds gives either equal roots (one read) or a refusal naming the source that changed
+
+Rank
+: 12
+
+About
+: osfact-boot-and-pack
+
+
+<a id="osfact-debian-root-has-udev"></a>
+### osfact's Debian root has udev and kmod by the distribution file, not by the chance of another package
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: in-progress
+
+Note
+: Built: branch builder/osfact-debian-root-has-udev in lab-tools (48e3d84a), sent to its owner to land. Found by surya's trial root of 2026-12-23 (surya-lab #538: core, way-back, lab/usb-access; osfact 0.54.0): udev is a separate Debian package of priority important, outside the required set, so a small root has none; osfact's own two trial roots did not show it, network-manager pulls udev in.
+The distribution file names udev and kmod. Both, because udev asks for libkmod2 and not for kmod, which is modprobe. The test on the smallest composition is the real build of the distribution alone (osfact/tests/rootfs_deb.rs, the CI job osfact-deb): udev's units and modprobe are in it.
+Proof 2026-12-23, offline on the lab machine: surya's three parts with a throwaway key and the link file of the virtual machine's card, 125 packages, built twice, equal (rootfs.img e6046593). In a virtual machine: running, no failed unit, device units for the disk, usb0 and ttyAMA0, the serial getty active, usb0 named by the .link file, and virtio_balloon loaded by udev once the kernel's modules were put in. Not shown: a phone.
+WITH THE RELEASE: a part that names udev or kmod is refused on Debian, so surya's parts/core.toml drops its udev line in the change that moves the pin, and its kept root's packages file lacks kmod, so its next root is made without --pins once or with kmod added. "Device units exist after a start" as a lasting check belongs to osfact-debian-root-starts-in-a-virtual-machine.
+
+Opened
+: 2026-12-23
+
+Device
+: xiaomi-surya
+
+Rank
+: 4
+
+About
+: osfact-root-deb
+
+
+<a id="osfact-small-gaps-from-surya"></a>
+### osfact, from surya's first root: a tar from rootfs now, a part's file by name, a reference distribution by name, a schema on compose's output
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From surya's trial root (surya-lab #538, #539), none blocking. (1) rootfs now writes no root.tar.gz, as pack does, so verify --root cannot be run on its output: surya read the files out of the image with debugfs. Or verify takes the image. (2) A part's [[file]] holds its text only; from = "rootfs/way-back/...", as a ramdisk's files have, would end surya's copies, now held equal by its parts stage (rootfs/, tests/health/, health.env). (3) The reference distributions are compiled in but cannot be named or printed: --distro debian; surya pins a downloaded copy by sha256. (4) compose --format json names no schema (the canon's schema-from-the-types).
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+About
+: osfact-root-deb
