@@ -1,0 +1,4 @@
+#!/bin/sh
+# VM ONLY, the plan's back_on: the machine came back to its known good once it restarted, which -no-reboot shows as
+# QEMU having ended.
+! kill -0 "$(cat "${VM_RUN:?}/qemu.pid")" 2>/dev/null

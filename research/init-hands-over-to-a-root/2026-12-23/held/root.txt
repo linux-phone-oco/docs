@@ -1,0 +1,31 @@
+uptime 133
+pid 1: systemd
+[    2.263835] surya-small: starting /bin/lpoco-lease-petter
+[    2.420783] VM: /dev/watchdog0 is ttyS0 (4:64), a stand-in
+[    2.496909] lpoco-lease-petter: found the watchdog /dev/watchdog0: watchdog0, driver qcom_wdt, device stand-in, identity not known - opening it
+[    2.503259] lpoco-lease-petter: holding the watchdog /dev/watchdog0
+[    2.504248] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+[   62.563007] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+[   66.569524] lpoco-lease-petter: lease taken at 66 s: held until 155 s
+[   76.587401] lpoco-lease-petter: entered the root: the lease's place is there now, and in the ramdisk while it is there
+[  108.555864] surya-small: switch_root /mm /sbin/init: handing over - udhcpd, telnetd and the shells are ended, /proc, /sys and /dev moved
+[  122.623556] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+petter pid 83, started at 2 s of uptime: /bin/petter.real --window 180 --hard-limit 900 --lease-ahead 120 --lease /run/surya/lease --watchdog /dev/watchdog0 --watchdog-driver qcom_wdt --root /mm 
+l-wx------ 1 root root 64 Apr 13 19:38 7 -> /dev/watchdog0
+     82       1 init
+uptime 135 lease  running
+[  122.623556] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+uptime 156 lease 245 running
+[  122.623556] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+uptime 177 lease 245 running
+[  122.623556] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+uptime 198 lease 275 running
+[  182.671659] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+uptime 220 lease 305 running
+[  182.671659] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+uptime 241 lease 305 running
+[  182.671659] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+uptime 262 lease 335 running
+[  242.716784] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
+uptime 283 lease 365 running
+[  242.716784] lpoco-lease-petter: GUARDED: /dev/watchdog0 qcom_wdt stand-in
