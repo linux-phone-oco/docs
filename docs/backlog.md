@@ -6260,7 +6260,7 @@ Status
 : in-progress
 
 Note
-: Researched 2026-11-19 (agnostic-layer-how-it-stands); decision 2026-11-19-device-layer-declared-once waits on the author's word; then the items about agnostic-layer, first lpoco-layer-pack's failing test
+: Researched 2026-11-19 (agnostic-layer-how-it-stands); decision 2026-11-19-device-layer-declared-once waits on the author's word; then the items about agnostic-layer, first lpoco-layer-pack's failing test | 2026-12-23 (the Top): the wait on the author's word falls - his direction since says it twice over (Debian on surya, plain Alpine on walleye, shared parts named and not copied: decisions 2026-11-24-plain-alpine-not-nura, 2026-12-23-the-default-is-the-newest-proven-composition), and lpoco layer pack builds and serves both (lpoco-layer-pack, lpoco-layer-pack-device-debs-whole, lab-tools #902). Decision 2026-11-19-device-layer-declared-once is taken. What is really left: layer-apk-via-nfpm (in progress), layer-test-in-lab-tools, layer-install-test-per-distro, layer-archlinux-on-pacman-lane (when asked); done when those are.
 
 Opened
 : 2026-11-19
@@ -15839,6 +15839,9 @@ Note
 Opened
 : 2026-12-20
 
+Needs
+: build
+
 Device
 : google-walleye
 
@@ -15887,10 +15890,13 @@ Status
 : in-progress
 
 Note
-: Paused 2026-12-20 at the author's word (all lanes finish what is in hand, then pause); nothing building. Hand-over, builder--our-tools--refactor-to-the-canon: remark maps landed - lab-tools remark-lab-tools-map (docs #1374), tad remark-tad-map (tad-engine #170), argenv remark-argenv-map (argenv #82). Landed: tad #171-#174, #176, #177; argenv #83-#87; lab-tools #819, #822 (by its owner). Filed, waiting for the lab-tools owner to land: refactor-host-main-is-an-amalgam (7), refactor-devlab-command-tree-typed-three-times (10), refactor-attended-lib-is-the-whole-runner (11) - their worktrees stay until then. Next, in order: refactor-bringup-five-jobs-one-crate (12; ask orchestration first - kernel-gate-in-lab-tools may claim bringup), tad remark-tad-field-types-are-strings, argenv remark-argenv-check-rules-typed-three-times and its gap-* items, then the follow-ups devlab-cli-split-by-command-group, attended-state-owned-by-its-modules, tad check-reports-an-unreadable-table, tad statements-path-wrappers-removed (after ikb-statements-through-base). Ways that held: one programmer subagent builds at a time with a separate reviewer; pins captured from the old code before every move; a behaviour change is its own commit with a decision; lab-tools refactors are pushed branches its owner lands.
+: Paused 2026-12-20 at the author's word (all lanes finish what is in hand, then pause); nothing building. Hand-over, builder--our-tools--refactor-to-the-canon: remark maps landed - lab-tools remark-lab-tools-map (docs #1374), tad remark-tad-map (tad-engine #170), argenv remark-argenv-map (argenv #82). Landed: tad #171-#174, #176, #177; argenv #83-#87; lab-tools #819, #822 (by its owner). Filed, waiting for the lab-tools owner to land: refactor-host-main-is-an-amalgam (7), refactor-devlab-command-tree-typed-three-times (10), refactor-attended-lib-is-the-whole-runner (11) - their worktrees stay until then. Next, in order: refactor-bringup-five-jobs-one-crate (12; ask orchestration first - kernel-gate-in-lab-tools may claim bringup), tad remark-tad-field-types-are-strings, argenv remark-argenv-check-rules-typed-three-times and its gap-* items, then the follow-ups devlab-cli-split-by-command-group, attended-state-owned-by-its-modules, tad check-reports-an-unreadable-table, tad statements-path-wrappers-removed (after ikb-statements-through-base). Ways that held: one programmer subagent builds at a time with a separate reviewer; pins captured from the old code before every move; a behaviour change is its own commit with a decision; lab-tools refactors are pushed branches its owner lands. | 2026-12-23 (the Top): the pause of 2026-12-20 is over - the author has let every lane go on since 2026-12-22. What holds it now is the week's budget, not his word: after 2026-12-27 18:00. Its first piece, the attended lib (refactor-attended-lib-is-the-whole-runner), has its place in lab-tools' order (rank 6).
 
 Opened
 : 2026-12-20
+
+Waits
+: after 2026-12-27 18:00 (the week's budget)
 
 Rank
 : 12
@@ -16078,9 +16084,6 @@ Note
 
 Opened
 : 2026-12-22
-
-Waits
-: osfact's redesign says where writing to a device lives (our-tools-refactor-to-the-canon)
 
 Waits kind
 : none
@@ -17328,6 +17331,9 @@ Note
 Opened
 : 2026-12-23
 
+Needs
+: build
+
 Device
 : xiaomi-surya
 
@@ -17440,7 +17446,7 @@ Note
 (d) Where the default lives and how it falls back, per phone: walleye by slots and tries (runs 38, 39); surya with one boot partition: fall back to the bootloader, or a second start in recovery.
 (e) Struck (decision 2026-12-23-a-composition-depends-on-no-outer-state): nothing is carried from one default to the next.
 (f) How others do it, for (c) and (d): A/B with tries, boot counting, falling back. Take what fits; build nothing that exists.
-Then the pieces as items, each with its proof, in the order that brings surya and walleye to the same flow soonest. | 2026-12-23, orchestration: the points are answered by decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default (design research/bringup/2026-12-23/one-flow-and-lab-layout.md, section 6, with section 13 the Top's reading). Proof adds: once, on purpose, a candidate with a known fault is refused by name. Pieces 1-4 now: walleye's migration, surya's proven/1, walleye's proven/5 = charger, lab-tools devlab-judges-against-n. | 2026-12-23: proven needs the composition's own report healthy with 0 fail, gaps declared by item (design section 14, from walleye's run 54).
+Then the pieces as items, each with its proof, in the order that brings surya and walleye to the same flow soonest. | 2026-12-23, orchestration: the points are answered by decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default (design research/bringup/2026-12-23/one-flow-and-lab-layout.md, section 6, with section 13 the Top's reading). Proof adds: once, on purpose, a candidate with a known fault is refused by name. Pieces 1-4 now: walleye's migration, surya's proven/1, walleye's proven/5 = charger, lab-tools devlab-judges-against-n. | 2026-12-23: proven needs the composition's own report healthy with 0 fail, gaps declared by item (design section 14, from walleye's run 54). | 2026-12-23: the first write on each phone needs no word of the author; the six-point gate of decision 2026-12-23-the-gate-to-the-first-write-is-quality stands in its place (design section 15); promote-procedure checks points 1, 4 and 5 and names the runs of 2 and 3.
 
 Opened
 : 2026-12-23
@@ -17530,6 +17536,9 @@ Note
 Opened
 : 2026-12-23
 
+Needs
+: build
+
 Device
 : xiaomi-surya
 
@@ -17557,6 +17566,9 @@ Note
 
 Opened
 : 2026-12-23
+
+Needs
+: build
 
 Device
 : xiaomi-surya
@@ -17706,7 +17718,7 @@ Status
 : open
 
 Note
-: Piece 6 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default. Built from rhizoid assemble, osfact pack, 96-composed-base.sh, lpoco-health, devlab judge, image-install, the lease petter, restart2, qbootctl for walleye's slot. Takes lease-petter-falls-back-to-a-choice as its fall-back (one rule on both phones). Waits for refactor-attended-lib-is-the-whole-runner (its step groups) and devlab-judges-against-n.
+: Piece 6 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default. Built from rhizoid assemble, osfact pack, 96-composed-base.sh, lpoco-health, devlab judge, image-install, the lease petter, restart2, qbootctl for walleye's slot. Takes lease-petter-falls-back-to-a-choice as its fall-back (one rule on both phones). Waits for refactor-attended-lib-is-the-whole-runner (its step groups) and devlab-judges-against-n. | 2026-12-23: the first write's gate is quality, not the author's word (decision 2026-12-23-the-gate-to-the-first-write-is-quality, design section 15). The procedure checks points 1 (healthy, 0 fail, three starts, the hour with health at its end), 4 (the way back: its files on two devices with equal sums, its dry run listing exactly its writes) and 5 (the plan writes only named partitions, never boot chain, partition layout, calibration or radio) on every run, refusing by name; it names the runs that showed 2 (the write on a virtual machine's disks laid out as the phone's) and 3 (storage start and fall-back: good, failing, hanging root) and refuses when either is missing or older than the plan; 6 (both coordinators read the evidence) stays with them.
 
 Opened
 : 2026-12-23
@@ -17721,7 +17733,7 @@ Device
 : xiaomi-surya
 
 Proof
-: its dry run in both labs' CI
+: its dry run in both labs' CI; and its tests refuse by name a plan that writes an unnamed partition, a way back whose two copies differ, and a missing virtual-machine run for points 2 and 3
 
 Rank
 : 7
@@ -17771,7 +17783,7 @@ Status
 : open
 
 Note
-: From walleye's decision 2026-12-23-ram-boot-leaves-marks-refused-image-does-not (google-walleye-lab research fastboot-boot-slot-state, #2173), filed for the one fall-back rule of docs decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default, so it lives in one place, the tool that starts from memory and writes (image-install). Rules: (1) a RAM boot (fastboot boot) is refused unless the current slot reads successful; never between set_active and the mark. (2) The outcome guarded: a refused image marks the CURRENT slot unbootable - seen once, 2026-11-17; Qualcomm's published ABL does that and never sets successful; Google's walleye binary differs at least in its tries (1, not 7). (3) Putting N's slot back is two writes, set_active and the successful mark, each named in the plan and in the one ask of the author. Ground: 22 kept before/after pairs on walleye show no slot flag changed by a RAM boot that started. Phones without slots (surya) are untouched by it. Walleye's item walleye-ram-boot-slot-rules waits on it ((google-walleye-lab #2176)).
+: From walleye's decision 2026-12-23-ram-boot-leaves-marks-refused-image-does-not (google-walleye-lab research fastboot-boot-slot-state, #2173), filed for the one fall-back rule of docs decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default, so it lives in one place, the tool that starts from memory and writes (image-install). Rules: (1) a RAM boot (fastboot boot) is refused unless the current slot reads successful; never between set_active and the mark. (2) The outcome guarded: a refused image marks the CURRENT slot unbootable - seen once, 2026-11-17; Qualcomm's published ABL does that and never sets successful; Google's walleye binary differs at least in its tries (1, not 7). (3) Putting N's slot back is two writes, set_active and the successful mark, each named in the plan and in the first write gate evidence (decision 2026-12-23-the-gate-to-the-first-write-is-quality: no ask of the author). Ground: 22 kept before/after pairs on walleye show no slot flag changed by a RAM boot that started. Phones without slots (surya) are untouched by it. Walleye's item walleye-ram-boot-slot-rules waits on it ((google-walleye-lab #2176)).
 
 Opened
 : 2026-12-23
@@ -17790,3 +17802,87 @@ Rank
 
 About
 : one-flow-to-the-default
+
+
+<a id="storage-check-reads-busybox-df"></a>
+### lpoco-health's base storage check reads the root's use with df -P, which busybox and coreutils both answer, and says not known when no number is read
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: done
+
+Note
+: From walleye (b-w-rsh, google-walleye-lab #2183, 2026-12-23): health/suite/checks/base/10-storage.sh reads df --output=pcent /; busybox df refuses --output, so the number is empty and ${use:-100} turns it into a fail. Walleye's root (busybox only) says '1 failing of 42' for this alone, which holds walleye's proven/5 (healthy with 0 fail). Release then goes into walleye's root. | Done 2026-12-24: lab-tools #909 (main 9e692efd), released in lpoco-health 0.65.4; read back by orchestration from the release: lpoco-health_0.65.4_arm64.deb sha256 7f8f50274642dcc1b956daa79b852a30f014ca8d0f62b22b15801c2afd08a48c matches its .sha256, and its checks/base/10-storage.sh reads df -Pk / and says not known when no number comes.
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: the suite's test with a busybox df and a coreutils df reads the same percent; with a df that prints no number the check says not known, not fail
+
+Rank
+: 2
+
+About
+: health
+
+
+<a id="manifest-prints-health-env"></a>
+### A host command prints a manifest's health.env (lpoco-lab manifest health-env --device device.toml), so a lab reads it instead of keeping a typed copy
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye (google-walleye-lab #2183, 2026-12-23): lpoco-lab manifest has only check; walleye keeps a typed copy in parts/lab/health.toml and a test reads device.toml with awk. With the command, the copy and the awk go.
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: lpoco-lab's test prints health.env from a fixture device.toml equal to what the image's health part writes
+
+Rank
+: 9
+
+About
+: health
+
+
+<a id="phone-output-byte-for-byte"></a>
+### lpoco lab phone root and sh pass the phone's output byte for byte, or refuse what is not text when standard output is no terminal
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From surya's coordinator 2026-12-24 (surya's keeper, lpoco-lab 0.65.x on the host): phone root - and sh, most likely, not measured - replaces output bytes that are not UTF-8, so a tar or an image streamed through it arrives corrupted and nothing says so. Three tars broke that way and only their checksums showed it; base64 around the stream worked, and surya's copies are checked and right. Wanted: the output passed through as bytes, or a refusal when it is not text and standard output is not a terminal. Not read in the code yet: the first step is to find where the output becomes a String (a lossy conversion) and which verbs share it. The verb that fetches a file or a stream hashed at both ends is item phone-gives-a-file; this one is the silent change of bytes, which holds whatever that verb does. Not urgent for surya. Unranked: orchestration's to rank.
+
+Opened
+: 2026-12-23
+
+Proof
+: not written: a devlab test whose stand-in phone prints bytes that are not UTF-8: phone root's standard output, to a pipe, holds the same bytes (their sha256 equal), or the command ends with a status that is not 0 naming it; never changed bytes with status 0
+
+About
+: lpoco-host

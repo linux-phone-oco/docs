@@ -2031,7 +2031,7 @@ Tracked by
 ### 2026-11-19-device-layer-declared-once
 
 Brief
-: Recommended for the author's word: each phone's device layer declared once in device.toml [layer], packed per format by lpoco layer pack (nfpm), apk then deb; upstream first; base stays postponed
+: Taken: each phone's device layer declared once in device.toml [layer], packed per format by lpoco layer pack (nfpm), apk then deb; upstream first; carried out by agnostic-layer's items
 
 Project
 : linux-phone-oco/docs
@@ -6395,3 +6395,44 @@ About
 
 Research
 : phone-lab-layout-look-around
+
+
+<a id="2026-12-23-the-gate-to-the-first-write-is-quality"></a>
+### 2026-12-23-the-gate-to-the-first-write-is-quality
+
+Brief
+: The first default on each phone is written when its quality gate is met, not when the author is asked; he is told before and after
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-23
+
+Decision
+: Takes out the asks to the author in 2026-12-23-the-default-is-the-newest-proven-composition and 2026-12-23-one-lab-layout-and-the-flow-to-the-default: the first write of the default on surya (boot and userdata; the old system goes) and on walleye (our slot, and its mark as successful) need no word of his any more. In its place stands the gate:
+(1) the composition is proven by the flow's own rule: healthy with 0 fail, three starts from memory, the hour, health at its end;
+(2) the write was shown whole on a virtual machine's disks laid out as the phone's: partitions by label, wrong names and sizes refused, read back;
+(3) the start from storage and its fall-back were shown there too: a good root, a failing one, a hanging one;
+(4) the way back is there and checked on the day: its files on two devices with equal sums, its dry run listing exactly its writes;
+(5) the plan writes nothing but the named partitions: never the boot chain, the partition table's layout, calibration or radio;
+(6) the lane's coordinator and the Top Coordinator have each read the evidence, not the report.
+Any point not met stops the write. What is lost for good is said to the author beforehand, so that he can speak; no answer is waited for.
+
+Why
+: The author, 2026-12-23: 'i already gave a word, why do you make this a gatekeeper when the gate isnt about it me its about quality'. His direction was given on 2026-12-22 (a clean replacement on surya) and 2026-12-23 (the newest proven composition is the default).
+
+Rejected
+: Asking him once per phone when all is proven: he adds no knowledge the evidence lacks, and it hands over a judgement that is the agents'. No gate at all: the write on surya cannot be undone for the old system's data.
+
+About
+: bringup
+
+Amends
+: 2026-12-23-the-default-is-the-newest-proven-composition
+
+Scope
+: every phone's lab, lab-tools
+
+Tracked by
+: one-flow-to-the-default
