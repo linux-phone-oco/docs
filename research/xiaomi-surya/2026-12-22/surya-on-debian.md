@@ -167,26 +167,30 @@ be done now, or **waits** for the new shape. "Who" is whose repository the work 
 | 5 | What surya's parts will carry, as Debian packages and plain files: firmware, sensor daemon, sound profile, services | **free** | surya | large | - | no |
 | 6 | The sound checks run without a graphical session | **free** | lab-tools | medium | - | no |
 | 7 | Surya declared in osfact's new shape; boot image and bare root made twice, equal; the root starts in the virtual machine | waits | surya | medium | 2, 3, 4, 5 | no |
-| 8 | Everything only the phone holds is read off it, below; and one start from memory of the U-Boot image it already uses | **free** | surya | small | 1 | **yes**, a person |
-| 9 | First boot, attended, from memory: first the small image alone, then the Debian root | waits | surya | medium | 7, 8 | **yes**, a person |
+| 8 | Everything only the phone holds is read off it, below. **Done 2026-12-23**, every partition equal by hash | **free** | surya | small | 1 | **yes**, a person |
+| 9 | First boot, attended, from memory: first the small image alone, which shows whether this phone starts from memory and comes back by itself; then the Debian root | waits | surya | medium | 7, 8 | **yes**, a person |
 | 10 | Parts added one at a time, still from memory, until run 20261119-174310 is met | waits | surya | large | 6, 9 | **yes** |
 | 11 | A tool that writes a finished image to a named place on a device, here a phone without slots | waits | not decided | small | - | no |
 | 12 | **The wipe:** Debian written to the phone as its only system, the old one gone | waits | surya | small | 10, 11 | **yes**, a person, the author's go |
 | 13 | SIM back in: calls, SMS, data measured | waits | surya | small | 12 | **yes**, a person |
 | 14 | The kernel on a supported line, with the PMIC watchdog: bringing the topics over is **free**; its proof on the phone waits | both | surya | large | 2, 12 | **yes** |
 
+Steps 1, 2, 3, 5 and 8 are done (2026-12-23); of step 1 a copy on another disk is left.
+
 **Making images never needs the writing side.** Steps 1 to 8 use none of it. osfact 0.46.0 already packs a declaration that
 has no `[install]` table: it makes the images and a plan that only starts them from memory. Steps 9 and 10 need something that starts an
 image from memory and enters a root, step 12 something that writes it. Where those two live is the redesign's to say; the steps
 hold either way.
 
-The second half of step 8 is new. The phone starts, from memory, the very image it holds in its boot partition, once
-their hashes are seen to be equal. That adds nothing unknown and writes nothing, and it answers early whether
-our phone takes `fastboot boot` at all.
+Until 2026-12-23 step 8 also held one start from memory of the U-Boot image the phone already uses. The author asked what it was for, and
+it is dropped: the image equals the stored one, so a silent fall to the storage would have looked like a yes. The small image of step 9 is
+ours and says so when it answers. How it comes back by itself, taken from walleye and changed where surya has one slot:
+surya-lab `procedures/first-start-from-memory.md`, decision `2026-12-23-surya-first-start-comes-back`.
 
 **This is not a system beside the old one.** Nothing is set up to choose between two systems. Until step 12 the old
 system is only what is still on the storage while the new one runs from memory. If the phone refuses to start from
-memory, steps 11 and 12 come before 9, and the way back is the reflash alone.
+memory, the small image is written to `boot` alone, on the author's go: `userdata` keeps the old system, and writing U-Boot back brings it
+back. The wipe stays step 12. (Until 2026-12-23 this page had steps 11 and 12 come first.)
 
 ### What surya asks of osfact
 
@@ -223,10 +227,11 @@ systems read; sound checks for a phone without a shell, which walleye has always
 
 ### How the first boot is made safe
 
-1. Nothing is written. A person holds the power key; the phone then starts what is on its storage.
+1. Nothing is written, and the image restarts the phone by itself when the lab machine goes quiet or a bound runs out; the phone then
+   starts what is on its storage. A person holds the power key only when none of that acted.
 2. If something was damaged all the same: the kept image to `userdata`, U-Boot to `boot`, both from the lab machine. That is
-   why step 1 is first: today one folder holds the only copy, and its download is gone.
-3. In November the phone also still held an e/OS recovery on a partition of its own, which no step writes.
+   why step 1 is first: its download is gone. A second copy is made (2026-12-23), on the same disk; one on another disk waits for the author's.
+3. In November the phone also still held an e/OS recovery on a partition of its own, which no step writes; it was read off in step 8.
 4. The phone is attended: in November one reboot froze and one trial boot hung, neither leaving a trace.
 
 ### What the wipe would lose, read off first (step 8)
@@ -254,10 +259,9 @@ with the recorded run. After step 12: sm7150-mainline's newest branch if it is o
 
 ## Not known yet
 
-- whether our phone takes `fastboot boot` (step 8 answers it), and Linux straight from its bootloader
+- whether our phone takes `fastboot boot`, and Linux straight from its bootloader: step 9's small image answers both
 - whether the testing packages work on trixie on the phone (their stated dependencies are met)
 - whether `ipa_fws` in the root is harmless: `droid-juicer` leaves it out for surya, saying it crashes the boot; the Nura image has it
-- whether the USB gadget modules have to go into the small image's ramdisk
 
 ## Sources
 
