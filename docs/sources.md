@@ -10749,3 +10749,51 @@ Author
 
 Takes
 : who passes on a GPL binary offers its source; use inside one organisation is not passing on
+
+
+<a id="mmdebstrap-1"></a>
+### mmdebstrap(1), trixie
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://manpages.debian.org/trixie/mmdebstrap/mmdebstrap.1.en.html
+
+Author
+: Johannes Schauer Marin Rodrigues
+
+Takes
+: root mode and what it needs; the host side needs apt and dpkg
+
+
+<a id="repro-env"></a>
+### repro-env
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://github.com/kpcyrd/repro-env
+
+Author
+: kpcyrd
+
+Takes
+: a build environment locked by image digest and each package by url and sha256
+
+
+<a id="apt-preferences-5"></a>
+### apt_preferences(5), trixie
+
+Project
+: linux-phone-oco/lab-tools
+
+Url
+: https://manpages.debian.org/trixie/apt/apt_preferences.5.en.html
+
+Author
+: Debian
+
+Takes
+: a suite forbidden at -1 and named packages allowed from it
