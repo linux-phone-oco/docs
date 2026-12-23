@@ -11478,3 +11478,27 @@ Rejected
 
 About
 : init-starts-a-program
+
+---
+
+
+<a id="2026-12-23-lab-tools-owner-the-order-landed"></a>
+### lab-tools' renewed owner: the order landed - udev, the bumps, two osfact follow-ups, image-install, the two health items
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-23
+
+Done
+: Eight landings and their releases read back from main (lab-tools-how-it-stands has the list and versions). Landing 4 was rebased three times and reviewed by a programmer subagent before it landed; its one should-fix (the image-install asset job) was taken. The two health items were each built by a builder subagent, reviewed by a programmer subagent, read by the owner and landed: no-declaration (#888) and the arm64 .debs (#890), whose assets were downloaded and checked against their sums on lpoco-health-v0.64.2.
+
+Considered
+: Landing b-of-it-2's two follow-ups after landing 4, as first ranked: the Top set them before it. Attaching neard's .deb: left, GPL-2.0-only asks for its source beside it.
+
+Rejected
+: Starting a land again when its output stayed empty: it was alive; three runs raced and were lost (how-it-stands, ways learned). Landing #875 (lpoco-manifest 0.68.0): no [[boot.start]] in it; closed for #877.
+
+About
+: image-install-is-a-tool

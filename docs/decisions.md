@@ -6242,3 +6242,28 @@ Rejected
 
 About
 : image-install-is-a-tool
+
+
+<a id="2026-12-23-with-no-declaration-the-parts-are-not-measured"></a>
+### 2026-12-23-with-no-declaration-the-parts-are-not-measured
+
+Brief
+: lpoco-health on a machine with no health.env says each part not measured and names that once; with a health.env nothing changes
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Decision
+: A condition of the suite, no-declaration (health/suite/conditions/05-declaration.sh), holds when /etc/lpoco-health/health.env is not there. Every check that can fail for a part that is not there, and the two keep-awake checks, asks it first (skip_on, as for no-sim): a skip a part, and the verdict names the condition once. With a health.env every check answers as before.
+
+Why
+: Only health.env says what a machine has; with none every part check ran as if it had every part: 19 fails of 36 answers in a virtual machine (research debian-root-first-start-in-a-virtual-machine). The author wants the check in both Debian roots from the start, and a check that cries wolf gets ignored. The suite already had the mechanism (conditions, skip_on), and both package forms ship the conditions folder whole. Keep-awake is asked too: with no declaration nothing says the machine is a phone the lab keeps.
+
+Rejected
+: Expecting only what the declaration names present: walleye's health.env names nothing present, so its report would change unasked. Telling a virtual machine or a wrong device apart by its hardware: a guess, and a real phone with a dead part would look like one.
+
+About
+: lpoco-health-says-skip-for-hardware-a-machine-has-not

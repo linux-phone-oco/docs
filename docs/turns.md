@@ -415,3 +415,19 @@ Text
 
 About
 : osfact-keeps-a-root-s-pinned-apks
+
+
+<a id="2026-12-23-135654"></a>
+### 2026-12-23-135654
+
+At
+: 2026-12-23T13:56:54+01:00
+
+By
+: author
+
+Text
+: agents shouldnt stall on awaiting something from me, something that they can research,lookaround,design the best way, in alignment with our ways and so on.
+
+About
+: agent-folder
