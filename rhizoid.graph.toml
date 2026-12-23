@@ -159,6 +159,13 @@ followers = ["linux-phone-oco/surya-lab"]
 #   copies = [{ file = "parts/**/*.toml", line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/osfact-v{version}/osfact/schema/part.schema.json' }],
 #   followers = ["linux-phone-oco/surya-lab"]
 # The glob takes every part surya adds; the two sums are set by surya's builder on the bump's branch.
+# surya-lab's image-install pin (device.toml [procedures.surya-pack-root]: image_install, image_install_sha256;
+# declared by surya-lab #573 at 0.1.0) is held the same way, out of the graph: no timer moves it before surya's
+# Debian start from memory has run (surya's coordinator, 2026-12-23), and rhizoid does not move the sum beside it.
+# The edge an on-purpose bump runs with, in orchestration's worktree only:
+#   [[tool]] name = "image-install", source = "linux-phone-oco/lab-tools", tag_prefix = "image-install-v",
+#   pin = "device.toml", key = "procedures.surya-pack-root.image_install", value = "{version}",
+#   followers = ["linux-phone-oco/surya-lab"]
 
 [[tool]]
 name = "lpoco-attended"
