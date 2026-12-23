@@ -11322,3 +11322,27 @@ Rejected
 
 About
 : osfact-maker-knows-no-device
+
+---
+
+
+<a id="2026-12-23-osfact-keeps-a-root-s-pinned-apks-landed"></a>
+### osfact redesign landing 1a landed and released, after one held try
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-23
+
+Done
+: b-lt-o--builder--lab-tools--owner read the diff of builder/osfact-keeps-a-root-s-pinned-apks and landed it. First try (5965e5ed, lab-tools #841): CI job 'osfact builds a foreign root' failed in tests/root_scripts.rs - rootfs now's keep step found no file for alpine-base-3.24.4-r0.apk; held, the log sent to b-of-it, the PR closed. Second try (b8f6eb35): read what changed since the first, landed as #843; the job's three tests passed, the two that had never run in CI among them. Release PR #844 read (versions and changelogs only) and landed: osfact 0.48.0, lpoco family 0.62.1, lpoco-manifest 0.67.1; tags read back from origin.
+
+Considered
+: Whether the item is done while its title says apk and deb alike: deb refuses and names its own item, osfact-deb-pack-installs-pinned-versions (landing 1b, in progress), so this one is recorded done for apk and says so.
+
+Rejected
+: Leaving #841 open while the fix was built: orchestration's brief has no turn end with a PR open, and land opens a new one for the same branch. Landing rhizoid's bump #842 (lpoco-manifest 0.67.0 for lpoco-attended): pins are not this session's.
+
+About
+: osfact-keeps-a-root-s-pinned-apks
