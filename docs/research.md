@@ -5943,3 +5943,28 @@ WAYS learned this day: a background land prints nothing while its local make lan
 
 About
 : osfact-boot-and-pack
+
+
+<a id="attended-reply-path-on-a-real-ntfy-server"></a>
+### attended-reply-path-on-a-real-ntfy-server
+
+Brief
+: lpoco-attended 0.47.51 against a real ntfy 2.26.0 on 127.0.0.1: one publish with its button parsed, another id's reply ignored, the prompt's own reply ends the ask as by: ntfy
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Question
+: Does ask_author's reply path work against a real ntfy server, not only the test's stand-in?
+
+Found
+: On the lab machine, lab-tools main ebbd51c9 (lpoco-attended 0.47.51), ntfy-sh 2.26.0 from lab-tools' nixpkgs pin, served on 127.0.0.1 with a message cache, topics of its own, no token; the example procedure with the test's stand-in phone; no phone and no topic of the author's (live.sh is the whole run). The server stored one message on the topic: title 'ask the author: ...', body do/check/until/reply, and the Actions header parsed into one http action, label ok, method POST, url SERVER/REPLY_TOPIC, body 'ID ok', clear true (published.jsonl). A reply '0-0 a blank screen' left the run waiting 8 s later; a POST of 'ID ok' to the reply topic - what the button's action says - ended the ask within 3 s: 'answer: ok; by: ntfy', all steps passed, exit 0 (run.log, replies.jsonl). since= with the publish's own time field returned both replies. Not measured: a tap of the button in the phone's app, and a server that needs the token to read the reply topic.
+
+About
+: attended-ask-author-direct
+
+Material
+: research/attended-ask-author-direct/2026-12-23/

@@ -10211,10 +10211,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: in-progress
+: done
 
 Note
-: Built and landed (lab-tools #523); proved against a stand-in server. Left: the live proof - the author creates the ntfy topic and installs the app, writes ~/.config/lpoco-attended/notify (mode 600) on the lab; walleye's keeper witnesses a prompt reaching his phone and his reply the run. Follow-ups: clear the phone's notice when a prompt ends; the button needs an open reply topic. 2026-12-23: the notify file is in place on the lab (mode 600, since 2026-11-28) and the author uses it daily, so delivery to his phone is shown. Left, and ours: the reply path - a keeper's run whose ask_author goes to a test topic (never his) and a scripted reply on that topic reaches the run's answer file; that proves the program end to end without him.
+: Done 2026-12-23. Built and landed (lab-tools #523), proved against a stand-in server; delivery to the author's phone is shown by his daily use of the notify file (mode 600, since 2026-11-28). The reply path is proved against a real ntfy server (2.26.0, served on the lab machine, its own topics, never his): research attended-reply-path-on-a-real-ntfy-server - one publish with its button parsed as POST 'ID ok' to the reply topic, a reply for another id ignored, the prompt's own reply the answer, by: ntfy, exit 0. Run by the builder with the tests' stand-in phone, not by a keeper: no phone is part of it. Not measured: a tap of the button in the phone's app (the first real ask of a keeper's run shows it). Follow-ups not filed: clear the phone's notice when a prompt ends; the button needs an open reply topic.
 
 Opened
 : 2026-11-28
@@ -17440,7 +17440,7 @@ Note
 (d) Where the default lives and how it falls back, per phone: walleye by slots and tries (runs 38, 39); surya with one boot partition: fall back to the bootloader, or a second start in recovery.
 (e) Struck (decision 2026-12-23-a-composition-depends-on-no-outer-state): nothing is carried from one default to the next.
 (f) How others do it, for (c) and (d): A/B with tries, boot counting, falling back. Take what fits; build nothing that exists.
-Then the pieces as items, each with its proof, in the order that brings surya and walleye to the same flow soonest. | 2026-12-23, orchestration: the points are answered by decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default (design research/bringup/2026-12-23/one-flow-and-lab-layout.md, section 6, with section 13 the Top's reading). Proof adds: once, on purpose, a candidate with a known fault is refused by name. Pieces 1-4 now: walleye's migration, surya's proven/1, walleye's proven/5 = charger, lab-tools devlab-judges-against-n.
+Then the pieces as items, each with its proof, in the order that brings surya and walleye to the same flow soonest. | 2026-12-23, orchestration: the points are answered by decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default (design research/bringup/2026-12-23/one-flow-and-lab-layout.md, section 6, with section 13 the Top's reading). Proof adds: once, on purpose, a candidate with a known fault is refused by name. Pieces 1-4 now: walleye's migration, surya's proven/1, walleye's proven/5 = charger, lab-tools devlab-judges-against-n. | 2026-12-23: proven needs the composition's own report healthy with 0 fail, gaps declared by item (design section 14, from walleye's run 54).
 
 Opened
 : 2026-12-23
@@ -17675,7 +17675,7 @@ Status
 : open
 
 Note
-: Piece 4 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default (now, before Sunday). Judge: 3 cold starts from memory, one up 60 minutes with its health read at the end and compared with N's, no check of N's baseline worse, the part's own checks pass, no warning outside known_warnings; refuses by name more than one unproven part, a run not from memory, fewer starts or less time, a regression, a read-back that differs.
+: Piece 4 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default (now, before Sunday). Judge: 3 cold starts from memory, one up 60 minutes with its health read at the end and compared with N's, no check of N's baseline worse, the part's own checks pass, no warning outside known_warnings; refuses by name more than one unproven part, a run not from memory, fewer starts or less time, a regression, a read-back that differs. | 2026-12-23 (the Top, from walleye's run 54: UNHEALTHY, 10 of 42 failing, counted as passed by 'the same as N'): a composition is proven only if its own report says healthy with 0 fail; what is not there yet is a known gap declared in the lab's manifest naming its item; a known gap whose check starts to pass is reported so it is taken off. 'No check worse than N' stands beside that. Design section 14.
 
 Opened
 : 2026-12-23
@@ -17687,7 +17687,7 @@ Device
 : xiaomi-surya
 
 Proof
-: not written: devlab's tests fail first on a made-up regression against N, on a candidate with two unproven parts, and on a candidate with a known fault given on purpose, each refused naming its check
+: not written: devlab's tests fail first on a made-up regression against N, on a candidate with two unproven parts, and on a candidate with a known fault given on purpose, each refused naming its check; and N with one undeclared failure is refused as N; a known gap whose check passes is reported
 
 Rank
 : 5
