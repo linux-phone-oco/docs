@@ -87,19 +87,34 @@ followers = [
 # lpoco-bringup as a lab's install script installs it (walleye's land-check runs it): a line of the script. Its
 # lpoco-bringup reads the lab's device.toml, so a manifest table newer than the pin fails land-check (2026-11-26:
 # 0.51.1 refused [connections] and held google-walleye-lab #1154)
-# lpoco-bringup's edge to google-walleye-lab is held with osfact's, until the Top's word (2026-12-23): the release
-# after osfact's landing 4 (image-install-is-a-tool, where `osfact install` moves out) moves commands, and walleye
-# takes it on purpose, not by the timer. The edge comes back as it was: [[tool]] name = "lpoco-bringup",
-# source = "linux-phone-oco/lab-tools", tag_prefix = "lpoco-bringup-v", pin = "bin/install-bringup.sh",
-# line = 'version="${LPOCO_BRINGUP_VERSION:-{version}}"', followers = ["linux-phone-oco/google-walleye-lab"].
+[[tool]]
+name = "lpoco-bringup"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "lpoco-bringup-v"
+pin = "bin/install-bringup.sh"
+line = 'version="${LPOCO_BRINGUP_VERSION:-{version}}"'
+followers = ["linux-phone-oco/google-walleye-lab"]
+# osfact and image-install as walleye's install scripts install them: a line of each script (restored 2026-12-23
+# after walleye's image-install migration landed, google-walleye-lab #2177; image-install's edge new then)
+[[tool]]
+name = "osfact"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "osfact-v"
+pin = "bin/install-osfact.sh"
+line = 'version="${OSFACT_VERSION:-{version}}"'
+followers = ["linux-phone-oco/google-walleye-lab"]
+
+[[tool]]
+name = "image-install"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "image-install-v"
+pin = "bin/install-image-install.sh"
+line = 'version="${IMAGE_INSTALL_VERSION:-{version}}"'
+followers = ["linux-phone-oco/google-walleye-lab"]
+
 
 # the kernel fork assembles its phones' test kernels from topics; it releases with torvalds/linux (decision
 # 2026-11-23-structure-git-flows-run-on-rhizoid, MAP.md's kernel branches)
-# osfact's edge to google-walleye-lab is held while osfact is redesigned into interworkable tools (the Top's word
-# 2026-12-22): walleye stays on its pinned osfact 0.46.0 until the Top says the bump may come. The edge comes back as
-# it was: [[tool]] name = "osfact", source = "linux-phone-oco/lab-tools", tag_prefix = "osfact-v",
-# pin = "bin/install-osfact.sh", line = 'version="${OSFACT_VERSION:-{version}}"',
-# followers = ["linux-phone-oco/google-walleye-lab"]. See unpinned.osfact below.
 
 [[integration]]
 repo = "grenudi/linux"
@@ -198,7 +213,7 @@ follower = "grenudi/lab-machine"
 file = "lab.toml"
 table = "tools"
 git_only = false
-unpinned = { "lpoco-bringup" = "held 2026-12-23 with osfact until the Top's word: the release after osfact's landing 4 moves commands; its edge is in the comment where it stood", "lpoco-lab" = "held 2026-12-23 with osfact until the Top's word, as lpoco-bringup; its edge is in the comment where it stood", osfact = "held 2026-12-22 by the Top while osfact is redesigned into interworkable tools: walleye stays on 0.46.0; its edge is in the comment above the kernel integration, to restore on the Top's word", nfpm = "its asset name holds the version, so tag and asset move together - one edge cannot move both yet", tad = "pinned by hand for now; an edge comes with lab-machine item host-tad-follows", shellcheck = "its asset name holds the version, as nfpm's does - one edge cannot move tag and asset yet", oco-work = "not known yet: no living repository to pin it to" }
+unpinned = { nfpm = "its asset name holds the version, so tag and asset move together - one edge cannot move both yet", tad = "pinned by hand for now; an edge comes with lab-machine item host-tad-follows", shellcheck = "its asset name holds the version, as nfpm's does - one edge cannot move tag and asset yet", oco-work = "not known yet: no living repository to pin it to" }
 
 [[pins]]
 follower = "linux-phone-oco/google-walleye-lab"
@@ -244,11 +259,14 @@ pin = "Makefile"
 line = 'IDEALKB_VERSION := {version}'
 followers = ["git-rhizoid/rhizoid"]
 
-# lpoco-lab's edge to google-walleye-lab (device.toml's #:schema line) is held with osfact's, until the Top's word
-# (2026-12-23), for the same reason as lpoco-bringup's. The edge comes back as it was: [[tool]] name = "lpoco-lab",
-# source = "linux-phone-oco/lab-tools", tag_prefix = "lpoco-lab-v", pin = "device.toml",
-# line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/lpoco-lab-v{version}/manifest/device.schema.json',
-# followers = ["linux-phone-oco/google-walleye-lab"].
+# lpoco-lab as walleye's device.toml names its schema: the #:schema line (restored 2026-12-23 after #2177)
+[[tool]]
+name = "lpoco-lab"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "lpoco-lab-v"
+pin = "device.toml"
+line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/lpoco-lab-v{version}/manifest/device.schema.json'
+followers = ["linux-phone-oco/google-walleye-lab"]
 
 [[tool]]
 name = "land"
