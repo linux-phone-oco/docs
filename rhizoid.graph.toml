@@ -16,7 +16,7 @@ land = ["land"]
 "grenudi/lab-machine" = "grenudi/lab-machine"
 "grenudi/sxmo-utils" = "linux-phone-oco/sxmo-utils"
 # the one kernel clone (moved 2026-11-23 from surya-audio/linux; decision 2026-11-23-structure-lab-machine-homes)
-"grenudi/linux" = "linux-phone-oco/linux"
+"grenudi/linux" = "linux-phone-oco/linux"  # the clone's origin is https://github.com/grenudi/linux.git since 2026-12-23 (the fork moved from linux-phone-oco/linux)
 
 # idealkb -> the bases that follow it: each pins a release, keeps some files as its own, and keeps the source's marked
 # part of tables.toml between idealkb:begin and idealkb:end
