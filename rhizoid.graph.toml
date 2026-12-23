@@ -123,31 +123,30 @@ upstream = "sm7150-mainline/linux"
 
 # lpoco-attended as a Cargo git dependency of a lab's attended steps: the tag holds more than the version, a bump
 # must build (cargo check, which also rewrites that crate's own Cargo.lock), and the lock goes in with the pin
-# HELD 2026-12-23 for the author's visit with surya (surya's coordinator): no bump of surya-lab's procedures/steps lands until it says the visit is over - the author's line begins with git pull --ff-only, and a runner nobody walked through must not reach his hands. Restore by taking the "# held: " off both edges below.
-# held: [[tool]]
-# held: name = "lpoco-attended"
-# held: source = "linux-phone-oco/lab-tools"
-# held: tag_prefix = "lpoco-attended-v"
-# held: pin = "procedures/steps/Cargo.toml"
-# held: key = "dependencies.lpoco-attended.tag"
-# held: value = "lpoco-attended-v{version}"
-# held: gate = ["cargo", "check", "--manifest-path", "procedures/steps/Cargo.toml"]
-# held: also = ["procedures/steps/Cargo.lock"]
-# held: followers = ["linux-phone-oco/surya-lab"]
+[[tool]]
+name = "lpoco-attended"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "lpoco-attended-v"
+pin = "procedures/steps/Cargo.toml"
+key = "dependencies.lpoco-attended.tag"
+value = "lpoco-attended-v{version}"
+gate = ["cargo", "check", "--manifest-path", "procedures/steps/Cargo.toml"]
+also = ["procedures/steps/Cargo.lock"]
+followers = ["linux-phone-oco/surya-lab"]
 
 # surya-lab's steps crate names lpoco-manifest by its tag too (surya-lab #538): it must agree with the one
 # lpoco-attended's own dependency names, so the cargo check gate refuses a bump that runs ahead of lpoco-attended's,
 # and the bump comes again once lpoco-attended's release names the same manifest
-# held: [[tool]]
-# held: name = "lpoco-manifest"
-# held: source = "linux-phone-oco/lab-tools"
-# held: tag_prefix = "lpoco-manifest-v"
-# held: pin = "procedures/steps/Cargo.toml"
-# held: key = "dependencies.lpoco-manifest.tag"
-# held: value = "lpoco-manifest-v{version}"
-# held: gate = ["cargo", "check", "--manifest-path", "procedures/steps/Cargo.toml"]
-# held: also = ["procedures/steps/Cargo.lock"]
-# held: followers = ["linux-phone-oco/surya-lab"]
+[[tool]]
+name = "lpoco-manifest"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "lpoco-manifest-v"
+pin = "procedures/steps/Cargo.toml"
+key = "dependencies.lpoco-manifest.tag"
+value = "lpoco-manifest-v{version}"
+gate = ["cargo", "check", "--manifest-path", "procedures/steps/Cargo.toml"]
+also = ["procedures/steps/Cargo.lock"]
+followers = ["linux-phone-oco/surya-lab"]
 
 # surya-lab's osfact pin (device.toml [procedures.surya-pack-root]: osfact, osfact_sha256, distribution_sha256) has
 # no edge on purpose, as walleye's is held (surya's coordinator, 2026-12-23): it moves once, to the release with
@@ -192,7 +191,7 @@ follower = "grenudi/lab-machine"
 file = "lab.toml"
 table = "tools"
 git_only = false
-unpinned = { "lpoco-attended" = "surya-lab's edge held 2026-12-23 for the author's visit (walleye's edge stands)", "lpoco-manifest" = "surya-lab's edge held 2026-12-23 for the author's visit", "lpoco-bringup" = "held 2026-12-23 with osfact until the Top's word: the release after osfact's landing 4 moves commands; its edge is in the comment where it stood", "lpoco-lab" = "held 2026-12-23 with osfact until the Top's word, as lpoco-bringup; its edge is in the comment where it stood", osfact = "held 2026-12-22 by the Top while osfact is redesigned into interworkable tools: walleye stays on 0.46.0; its edge is in the comment above the kernel integration, to restore on the Top's word", nfpm = "its asset name holds the version, so tag and asset move together - one edge cannot move both yet", tad = "pinned by hand for now; an edge comes with lab-machine item host-tad-follows", shellcheck = "its asset name holds the version, as nfpm's does - one edge cannot move tag and asset yet", oco-work = "not known yet: no living repository to pin it to" }
+unpinned = { "lpoco-bringup" = "held 2026-12-23 with osfact until the Top's word: the release after osfact's landing 4 moves commands; its edge is in the comment where it stood", "lpoco-lab" = "held 2026-12-23 with osfact until the Top's word, as lpoco-bringup; its edge is in the comment where it stood", osfact = "held 2026-12-22 by the Top while osfact is redesigned into interworkable tools: walleye stays on 0.46.0; its edge is in the comment above the kernel integration, to restore on the Top's word", nfpm = "its asset name holds the version, so tag and asset move together - one edge cannot move both yet", tad = "pinned by hand for now; an edge comes with lab-machine item host-tad-follows", shellcheck = "its asset name holds the version, as nfpm's does - one edge cannot move tag and asset yet", oco-work = "not known yet: no living repository to pin it to" }
 
 [[pins]]
 follower = "linux-phone-oco/google-walleye-lab"
