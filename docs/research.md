@@ -5722,3 +5722,36 @@ About
 
 Material
 : research/osfact/2026-12-23-debian-trial/
+
+
+<a id="debian-root-first-start-in-a-virtual-machine"></a>
+### debian-root-first-start-in-a-virtual-machine
+
+Brief
+: A Debian root of osfact starts in a virtual machine: reached over the cable by key after one fix; two more faults found that no check of the packed root shows
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Question
+: Does a Debian root osfact packed start, and does it show what surya-lab's debian/first-start.md asks of a first start?
+
+Found
+: Yes, after one fix in osfact. It was the first start of any of our Debian roots, 2026-12-23, under qemu-system-aarch64 with Debian's own arm64 kernel; the page in the material folder has each line of the list with what was seen, and the scripts.
+THREE FAULTS, none of which a check of the packed root had shown:
+1. No Debian root could be reached over ssh. The root is packed without host keys, and Debian's sshd-keygen.service makes them only at a first boot (ConditionFirstBoot=yes), which the empty machine id of our roots is not. Cured in osfact: branch builder/osfact-first-boot-files-are-made, a drop-in, seen working in a root osfact built.
+2. The cable's lease can lock the lab machine out for 12 hours. dnsmasq keeps its leases in /var/lib/misc, the part has one address to give, and a lab machine that comes back with another MAC address gets "no address available". Cured by dhcp-leasefile=/run/dnsmasq.leases in the part's etc/dnsmasq.conf: two starts with two new MAC addresses, a lease each. It is the parts' to change (surya, walleye's lab/usb-access); a root run from memory never showed it.
+3. lpoco-health says fail, not skip, for hardware the machine has not: 19 fail, 7 pass, 10 skip, with no device profile given.
+THE CABLE'S TIMES, emulated, so only their order says something: usb0 configured 14.7 s after the kernel's start, dnsmasq up at 17.2 s, the lab machine's address 22.5 s after power-on, ssh at 26.7 s. dnsmasq waits for network-online.target, so for NetworkManager-wait-online: under 3 s here, where NetworkManager manages nothing; with Wi-Fi to join it may be much longer. Not tried.
+UNITS THAT FAIL WITHOUT THE PHONE: qrtr-ns and tqftpserv (no QRTR in this kernel), qcom-modem-setup (45 s, then "No modem available"). rmtfs stays inactive. No other unit failed.
+WHAT IT RAN ON: qemu 11.1.2 from the nix store, /nix/store/xpzp1g6k9328b96c8gwv16kkh5vpysh9-qemu-11.1.2, found there, not installed; nix's clean-up may take it. A lasting proof on CI pins: qemu-system-arm as a .deb of the same dated snapshot, by sha256, unpacked like osfact's own tool folder; the kernel linux-image-6.12.122+deb13-cloud-arm64 6.12.122-1 and busybox-static 1:1.37.0-6+b9 of that snapshot, by sha256 (list-6.txt in the material); and the root's own pins and kept files.
+NOT SHOWN: surya's kernel, firmware and drivers; her own two packages and the sensor unit that stands on them; a real USB gadget (a network card named usb0 stood in for it); an upgrade of a package.
+
+About
+: osfact-debian-root-starts-in-a-virtual-machine
+
+Material
+: research/osfact-debian-root-starts-in-a-virtual-machine/2026-12-23/

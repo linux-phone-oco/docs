@@ -1,0 +1,72 @@
+lab machine's address after 25.6 s: 172.16.44.2 from 172.16.44.1 lease 43200
+ssh by the key after 32.6 s
+
+## keys and id
+d190f699aa2d4b4fad944097de181aba
+256 SHA256:m2XQGc6Oi7b8kdE/5zmrQW2HfTegznsJidAxvFOZGLI root@localhost (ED25519)
+2026-12-23 05:58:12.300000000 +0000 /etc/ssh/ssh_host_ed25519_key
+ActiveState=inactive
+ConditionResult=no
+
+## failed units
+degraded
+qcom-modem-setup.service qrtr-ns.service 
+active active active active active active 
+## health reports
+102
+total 40
+drwxr-xr-x  4 root root  4096 2026-12-23 06:04:32.476000000 +0000 .
+drwxr-xr-x 19 root root  4096 2026-12-23 06:01:21.040000000 +0000 ..
+drwxr-xr-x  2 root root  4096 2026-12-23 06:01:21.516000000 +0000 20261223-060032.evidence
+-rw-r--r--  1 root root 11676 2026-12-23 06:01:21.052000000 +0000 20261223-060032.jsonl
+drwxr-xr-x  2 root root  4096 2026-12-23 06:04:32.728000000 +0000 20261223-060344.evidence
+-rw-r--r--  1 root root 11676 2026-12-23 06:04:32.472000000 +0000 20261223-060344.jsonl
+lrwxrwxrwx  1 root root    21 2026-12-23 06:04:32.476000000 +0000 latest.jsonl -> 20261223-060344.jsonl
+ -2 af446ca23aac4a4ca9bed2b9f07b05f1 Wed 2026-12-23 05:58:06 UTC Wed 2026-12-23 06:01:31 UTC
+ -1 0655c0cfd5954083a6d4cb31dffd7dbf Wed 2026-12-23 06:01:52 UTC Wed 2026-12-23 06:08:33 UTC
+  0 f8692a6734f94fb698c80d21966ad543 Wed 2026-12-23 06:09:50 UTC Wed 2026-12-23 06:11:20 UTC
+
+## what the reports say
+20261223-060032.jsonl
+     19 "outcome":"fail"
+      7 "outcome":"pass"
+     10 "outcome":"skip"
+20261223-060344.jsonl
+     19 "outcome":"fail"
+      7 "outcome":"pass"
+     10 "outcome":"skip"
+latest.jsonl
+     19 "outcome":"fail"
+      7 "outcome":"pass"
+     10 "outcome":"skip"
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"kernel","detail":"the system is 1 GB on a partition of 1 GB","device":"unknown","kernel":"6.12.122+deb13-cloud-arm64","layer":"base","outcome":"pass","run":"20261223-060344","shell":"none","test":"root-fills-its-partition"}
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"kernel","detail":"failed: qcom-modem-setup.service qrtr-ns.service tqftpserv.service qcom-modem-setup.service qrt
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"wifi","detail":"interface none","device":"unknown","kernel":"6.12.122+deb13-cloud-arm64","layer":"base","outcome"
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"modem-data","detail":"ModemManager: no modem after 30 s","device":"unknown","kernel":"6.12.122+deb13-cloud-arm64"
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"bluetooth","detail":"","device":"unknown","kernel":"6.12.122+deb13-cloud-arm64","layer":"base","outcome":"fail","
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"bluetooth","detail":"adapter powered: no adapter","device":"unknown","kernel":"6.12.122+deb13-cloud-arm64","layer
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"display-panel","detail":"panel: none","device":"unknown","kernel":"6.12.122+deb13-cloud-arm64","layer":"base","ou
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"display-panel","detail":"brightness none","device":"unknown","kernel":"6.12.122+deb13-cloud-arm64","layer":"base"
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"touchscreen","detail":"no touch input device","device":"unknown","kernel":"6.12.122+deb13-cloud-arm64","layer":"b
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"haptics","detail":"no force-feedback input device","device":"unknown","kernel":"6.12.122+deb13-cloud-arm64","laye
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"nfc","detail":"no NFC device","device":"unknown","kernel":"6.12.122+deb13-cloud-arm64","layer":"base","outcome":"
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"usb-otg","detail":"no USB role switch","device":"unknown","kernel":"6.12.122+deb13-cloud-arm64","layer":"base","o
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"audio-headphone","detail":"headset jack detectors: 0 (sound through it is a witnessed test)","device":"unknown","
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"fingerprint","detail":"fingerprint reader devices: 0","device":"unknown","kernel":"6.12.122+deb13-cloud-arm64","l
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"camera-rear","detail":"image sensors bound: 0","device":"unknown","kernel":"6.12.122+deb13-cloud-arm64","layer":"
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"camera-front","detail":"image sensors bound: 0","device":"unknown","kernel":"6.12.122+deb13-cloud-arm64","layer":
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"sensors","detail":"IIO sensors: 0 (voltage meters not counted); through iio-sensor-proxy: none","device":"unknown
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"sensors","detail":"no proximity sensor exposed (iio-sensor-proxy has none)","device":"unknown","kernel":"6.12.122
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"deep-sleep","detail":"wake lock lpoco-awake in /sys/power/wake_lock: cat: /sys/power/wake_lock: No such file or d
+{"at":"2026-12-23T06:03:44Z","boot":"0655c0cf-d595-4083-a6d4-cb31dffd7dbf","booted":"unknown","component":"deep-sleep","detail":"lpoco-awake: inactive","device":"unknown","kernel":"6.12.122+deb13-cloud-arm64","layer":"ba
+
+## the cable, from the journal
+[   20.662534] localhost systemd-networkd[260]: usb0: Configuring with /etc/systemd/network/50-usb0.network.
+[   20.706100] localhost systemd-networkd[260]: usb0: Gained carrier
+[   22.799544] localhost.localdomain systemd[1]: Finished NetworkManager-wait-online.service - Network Manager Wait Online.
+[   22.821720] localhost.localdomain systemd[1]: Reached target network-online.target - Network is Online.
+[   23.120612] localhost.localdomain sshd[369]: Server listening on 0.0.0.0 port 22.
+[   23.740859] localhost.localdomain dnsmasq-dhcp[383]: DHCPACK(usb0) 172.16.44.2 ba:14:5c:14:57:a1
+[   24.074747] localhost.localdomain systemd[1]: Started dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.
+off after 111.7 s

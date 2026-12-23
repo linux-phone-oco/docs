@@ -1,0 +1,11 @@
+for = "the virtual machine only: its network card stands in for the cable"
+
+[[file]]
+path = "etc/systemd/network/10-usb0.link"
+content = """
+[Match]
+MACAddress=52:54:00:44:00:01
+
+[Link]
+Name=usb0
+"""

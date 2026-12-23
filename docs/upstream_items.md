@@ -1669,3 +1669,43 @@ Note
 
 Last update
 : 2026-12-23
+
+
+<a id="htc-radio-smem"></a>
+### soc: qcom: write the HTC radio shared memory item (134) from /chosen/radio, so the MSM8998 Pixel 2's modem gets its radio description
+
+Upstream
+: linux-arm-msm
+
+Form
+: patch
+
+State
+: draft
+
+From work
+: 2026-11-29-walleye-kernel-work-in-topics-one-proven-list
+
+Domain
+: modem
+
+Tags
+: modem,smem,msm8998
+
+About
+: walleye-bootimage
+
+Local ref
+: linux-phone-oco/linux topic/htc-radio-smem @20ac475908fb on v7.3
+
+Carried in
+: fork-linux/topic/htc-radio-smem
+
+Waits
+: a keeper run that shows the modem leaves factory-test with the item written (google-walleye-lab item walleye-modem-htc-radio-smem); then the author's word: sending is his
+
+Note
+: From google-walleye-lab item walleye-modem-htc-radio-smem (its base holds the research). Two commits: the binding of the bootloader's htc,htc_radio_smem node and the driver (drivers/soc/qcom/htc_radio_smem.c, QCOM_HTC_RADIO_SMEM), written from the behaviour of the vendor kernel's drivers/htc_radio, no code taken. Compiles with W=1; checkpatch --strict clean but for the MAINTAINERS note; dt_binding_check not run (no dtschema on the lab machine). Not known yet: that the modem reads it.
+
+Last update
+: 2026-12-23

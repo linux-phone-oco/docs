@@ -1,0 +1,36 @@
+for = "modem, Wi-Fi, mobile data"
+packages = ["network-manager", "modemmanager", "qrtr-tools", "rmtfs", "tqftpserv", "wireless-regdb"]
+
+[[file]]
+path = "usr/lib/NetworkManager/conf.d/50-surya-usb0.conf"
+mode = 0o644
+content = '''
+# The cable to the lab machine is systemd-networkd's (the part's [[network]]). NetworkManager keeps to Wi-Fi and mobile data.
+[keyfile]
+unmanaged-devices=interface-name:usb0
+'''
+
+[[file]]
+path = "usr/lib/NetworkManager/system-connections/mobile.nmconnection"
+mode = 0o600
+content = '''
+# The phone's mobile data (NetworkManager). No APN: the modem's default profile
+# attaches with the network's own APN, and asking for it again ("web.vodafone.de") is refused as a second
+# connection to the same APN (2026-11-17, Vodafone.de). Routes rank below Wi-Fi.
+[connection]
+id=mobile
+uuid=5c1e9a2e-7d1b-4f0e-9b6a-6a3f2d0c1e11
+type=gsm
+autoconnect=true
+
+[gsm]
+
+[ipv4]
+method=auto
+route-metric=700
+
+[ipv6]
+addr-gen-mode=default
+method=auto
+route-metric=700
+'''

@@ -1,0 +1,25 @@
+for = "the lab over the cable: the address, one lease for the lab machine, the key"
+packages = ["dnsmasq"]
+services = ["dnsmasq"]
+
+[[network]]
+interface = "usb0"
+address = "172.16.44.1/24"
+
+[[file]]
+path = "etc/dnsmasq.conf"
+content = """
+interface=usb0
+bind-dynamic
+port=0
+dhcp-option=3
+dhcp-option=6
+dhcp-range=172.16.44.2,172.16.44.2,255.255.255.0,12h
+"""
+
+[[file]]
+path = "root/.ssh/authorized_keys"
+mode = 0o600
+content = """
+ssh-ed25519 (the throwaway key of these starts)
+"""

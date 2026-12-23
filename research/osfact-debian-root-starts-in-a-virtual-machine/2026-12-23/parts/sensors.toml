@@ -1,0 +1,2 @@
+for = "sensors, without surya's own two packages"
+packages = ["iio-sensor-proxy", "libssc2"]
