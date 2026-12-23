@@ -1,0 +1,10 @@
+for = "way back"
+
+[[file]]
+path = "usr/lib/sysctl.d/90-lpoco-way-back.conf"
+mode = 0o644
+content = '''
+# A stalled resume ends in a panic and a reboot, not minutes of silence (decision 2026-11-18-resume-stall-way).
+kernel.panic_on_rcu_stall = 1
+kernel.panic = 5
+'''

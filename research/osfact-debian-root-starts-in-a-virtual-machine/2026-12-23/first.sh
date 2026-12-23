@@ -1,0 +1,13 @@
+say() { printf '\n## %s\n' "$*"; }
+say "system state"; timeout 400 ssh $O root@172.16.44.1 'systemctl is-system-running --wait'; echo "settled after $(at) s"; g 'systemd-analyze time; cat /proc/cmdline; uname -r'
+say "failed units"; g 'systemctl --failed --no-legend --plain; for u in $(systemctl --failed --no-legend --plain | cut -d" " -f1); do echo "-- $u"; journalctl -b -u $u --no-pager -o cat | tail -n 6; done'
+say "host keys"; g 'ls -la --time-style=full-iso /etc/ssh/ssh_host_*_key; ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub; date --iso-8601=seconds; systemctl list-units --all --no-legend --plain "*keygen*" "ssh*"; journalctl -b --no-pager -o short-monotonic | grep -i -E "ssh|keygen" | head -8'
+say "machine id"; g 'cat /etc/machine-id'
+say "password login"; ssh -F none -o UserKnownHostsFile="$R/known" -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive -o BatchMode=yes root@172.16.44.1 true 2>&1 | tail -n 1; g 'cut -d: -f1,2 /etc/shadow | grep -v ":[*!]" || echo "no account has a password"; sshd -T | grep -i -E "^(permitrootlogin|passwordauthentication)"'
+say "our units and theirs"; g 'for u in surya-call-uplink surya-audio-heal q6voiced rmtfs tqftpserv qcom-modem-setup qbootctl ModemManager NetworkManager iio-sensor-proxy dnsmasq systemd-networkd systemd-networkd-wait-online; do printf "%s: " $u; systemctl show $u -p LoadState -p ActiveState -p SubState -p Result -p ConditionResult -p UnitFileState --value | tr "\n" " "; echo; done; journalctl -b -u surya-audio-heal --no-pager -o cat; systemctl cat q6voiced | grep ExecStart'
+say "enabled"; g 'systemctl list-unit-files --state=enabled --no-legend --plain | cut -d" " -f1 | tr "\n" " "'
+say "the cable"; g 'ip -br addr; networkctl --no-pager --no-legend; nmcli -t -f DEVICE,TYPE,STATE device; systemctl is-active network-online.target; journalctl -b --no-pager -o short-monotonic | grep -E "usb0|networkd|dnsmasq" | head -24'
+say "way back"; g 'sysctl kernel.panic kernel.panic_on_rcu_stall'
+say "boot partition"; g 'grep -c mobile.model= /proc/cmdline; ls -la /etc/kernel/postinst.d/; dpkg --audit; dpkg-query -W | wc -l'
+say "versions from forky"; g 'apt-cache policy rmtfs tqftpserv iio-sensor-proxy libssc2 2>/dev/null | grep -E "^[a-z]|Installed"; cat /etc/apt/sources.list /etc/resolv.conf 2>&1'
+say "slowest"; g 'systemd-analyze blame --no-pager | head -8; journalctl -b -p warning --no-pager -o cat | sort | uniq -c | sort -rn | head -20'

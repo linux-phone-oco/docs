@@ -1,0 +1,199 @@
+lab machine's address after 22.5 s: 172.16.44.2 from 172.16.44.1 lease 43200
+ssh by the key after 26.7 s
+
+## system state
+degraded
+settled after 99.4 s
+Startup finished in 2.693s (kernel) + 1min 34.467s (userspace) = 1min 37.160s 
+graphical.target reached after 1min 34.238s in userspace.
+console=ttyAMA0 net.ifnames=0 loglevel=4 
+6.12.122+deb13-cloud-arm64
+
+## failed units
+qcom-modem-setup.service loaded failed failed Qualcomm modem setup
+qrtr-ns.service          loaded failed failed QIPCRTR Name Service
+tqftpserv.service        loaded failed failed QRTR TFTP service
+-- qcom-modem-setup.service
+I: Waited 45 seconds for modem device to appear
+E: No modem available.
+qcom-modem-setup.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+qcom-modem-setup.service: Failed with result 'exit-code'.
+Failed to start qcom-modem-setup.service - Qualcomm modem setup.
+qcom-modem-setup.service: Consumed 5.779s CPU time, 6M memory peak.
+-- qrtr-ns.service
+qrtr-ns.service: Main process exited, code=exited, status=1/FAILURE
+qrtr-ns.service: Failed with result 'exit-code'.
+qrtr-ns.service: Scheduled restart job, restart counter is at 5.
+qrtr-ns.service: Start request repeated too quickly.
+qrtr-ns.service: Failed with result 'exit-code'.
+Failed to start qrtr-ns.service - QIPCRTR Name Service.
+-- tqftpserv.service
+tqftpserv.service: Main process exited, code=exited, status=1/FAILURE
+tqftpserv.service: Failed with result 'exit-code'.
+tqftpserv.service: Scheduled restart job, restart counter is at 5.
+tqftpserv.service: Start request repeated too quickly.
+tqftpserv.service: Failed with result 'exit-code'.
+Failed to start tqftpserv.service - QRTR TFTP service.
+
+## host keys
+-rw------- 1 root root  505 2026-12-23 05:58:12.280000000 +0000 /etc/ssh/ssh_host_ecdsa_key
+-rw------- 1 root root  411 2026-12-23 05:58:12.300000000 +0000 /etc/ssh/ssh_host_ed25519_key
+-rw------- 1 root root 2602 2026-12-23 05:58:12.244000000 +0000 /etc/ssh/ssh_host_rsa_key
+256 SHA256:m2XQGc6Oi7b8kdE/5zmrQW2HfTegznsJidAxvFOZGLI root@localhost (ED25519)
+2026-12-23T05:59:39+00:00
+ssh.service              loaded active   running   OpenBSD Secure Shell server
+sshd-keygen.service      loaded active   exited    Generate sshd host keys on first boot
+sshd@sshd-keygen.service loaded inactive dead      OpenBSD Secure Shell server per-connection daemon
+sshd-unix-local.socket   loaded active   listening OpenSSH Server Socket (systemd-ssh-generator, AF_UNIX Local)
+[   11.151619] localhost systemd[1]: Listening on sshd-unix-local.socket - OpenSSH Server Socket (systemd-ssh-generator, AF_UNIX Local).
+[   11.671198] localhost systemd[1]: Starting sshd-keygen.service - Generate sshd host keys on first boot...
+[   13.856478] localhost ssh-keygen[291]: ssh-keygen: generating new host keys: RSA ECDSA ED25519
+[   14.047035] localhost systemd[1]: Finished sshd-keygen.service - Generate sshd host keys on first boot.
+[   15.958517] localhost.localdomain systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+[   16.787050] localhost.localdomain sshd[375]: Server listening on 0.0.0.0 port 22.
+[   16.791573] localhost.localdomain sshd[375]: Server listening on :: port 22.
+[   16.794333] localhost.localdomain systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+
+## machine id
+d190f699aa2d4b4fad944097de181aba
+
+## password login
+root@172.16.44.1: Permission denied (publickey,password).
+no account has a password
+permitrootlogin without-password
+passwordauthentication yes
+
+## our units and theirs
+surya-call-uplink: success loaded active running enabled yes 
+surya-audio-heal: success loaded inactive dead enabled yes 
+q6voiced: success loaded active running enabled yes 
+rmtfs: success loaded inactive dead enabled no 
+tqftpserv: exit-code loaded failed failed enabled yes 
+qcom-modem-setup: exit-code loaded failed failed enabled yes 
+qbootctl: success masked inactive dead masked no 
+ModemManager: success loaded active running enabled yes 
+NetworkManager: success loaded active running enabled yes 
+iio-sensor-proxy: success loaded inactive dead static no 
+dnsmasq: success loaded active running enabled yes 
+systemd-networkd: success loaded active running enabled yes 
+systemd-networkd-wait-online: success masked inactive dead masked no 
+Starting surya-audio-heal.service - Restart the ADSP when a boot left it without the sound card (surya)...
+no adsp remoteproc
+surya-audio-heal.service: Deactivated successfully.
+Finished surya-audio-heal.service - Restart the ADSP when a boot left it without the sound card (surya).
+ExecStart=/usr/bin/q6voiced
+ExecStart=
+ExecStart=/usr/libexec/q6voiced hw:0,6
+
+## enabled
+bluetooth.service bootmac-bluetooth.service dnsmasq.service e2scrub_reap.service getty@.service ModemManager.service NetworkManager-dispatcher.service NetworkManager-wait-online.service NetworkManager.service q6voiced.service qcom-modem-setup.service qrtr-ns.service rmtfs.service ssh.service sshd-keygen.service surya-audio-heal.service surya-call-uplink.service systemd-network-generator.service systemd-networkd.service systemd-pstore.service tqftpserv-populate-readwrite.service tqftpserv.service systemd-networkd.socket remote-fs.target apt-daily-upgrade.timer apt-daily.timer dpkg-db-backup.timer e2scrub_all.timer fstrim.timer 
+## the cable
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+usb0             UP             172.16.44.1/24 fe80::5054:ff:fe44:1/64 
+  1 lo   loopback carrier  unmanaged
+  2 usb0 ether    routable configured
+lo:loopback:connected (externally)
+usb0:ethernet:unmanaged
+active
+[    8.481987] localhost systemd[1]: Listening on systemd-networkd.socket - Network Service Netlink Socket.
+[   10.411229] localhost systemd[1]: Starting systemd-networkd.service - Network Configuration...
+[   11.617986] localhost systemd-networkd[262]: lo: Link UP
+[   11.618123] localhost systemd-networkd[262]: lo: Gained carrier
+[   11.748533] localhost kernel: virtio_net virtio1 usb0: renamed from eth0
+[   12.122178] localhost systemd-networkd[262]: eth0: Interface name change detected, renamed to usb0.
+[   12.341372] localhost systemd[1]: Started systemd-networkd.service - Network Configuration.
+[   13.183310] localhost systemd[1]: Starting systemd-networkd-persistent-storage.service - Enable Persistent Storage in systemd-networkd...
+[   13.737004] localhost systemd[1]: Finished systemd-networkd-persistent-storage.service - Enable Persistent Storage in systemd-networkd.
+[   14.039133] localhost NetworkManager[312]: <info>  [1798005492.5041] Read config: /etc/NetworkManager/NetworkManager.conf, /usr/lib/NetworkManager/conf.d/50-surya-usb0.conf
+[   14.678129] localhost systemd-networkd[262]: usb0: Configuring with /etc/systemd/network/50-usb0.network.
+[   14.715482] localhost systemd-networkd[262]: usb0: Link UP
+[   14.735948] localhost systemd-networkd[262]: usb0: Gained carrier
+[   15.809744] localhost.localdomain NetworkManager[312]: <info>  [1798005494.2745] device (usb0): carrier: link connected
+[   15.824339] localhost.localdomain NetworkManager[312]: <info>  [1798005494.2889] manager: (usb0): new Ethernet device (/org/freedesktop/NetworkManager/Devices/2)
+[   16.327486] localhost.localdomain systemd-networkd[262]: usb0: Gained IPv6LL
+[   16.635676] localhost.localdomain systemd[1]: Starting dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server...
+[   17.022906] localhost.localdomain dnsmasq[384]: started, version 2.91 DNS disabled
+[   17.023212] localhost.localdomain dnsmasq[384]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+[   17.024197] localhost.localdomain dnsmasq-dhcp[384]: DHCP, IP range 172.16.44.2 -- 172.16.44.2, lease time 12h
+[   17.024460] localhost.localdomain dnsmasq-dhcp[384]: DHCP, sockets bound exclusively to interface usb0
+[   17.223441] localhost.localdomain systemd[1]: Started dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.
+[   20.189894] localhost.localdomain dnsmasq-dhcp[384]: DHCPDISCOVER(usb0) ba:14:5c:14:57:a1
+[   20.190411] localhost.localdomain dnsmasq-dhcp[384]: DHCPOFFER(usb0) 172.16.44.2 ba:14:5c:14:57:a1
+
+## way back
+kernel.panic = 5
+kernel.panic_on_rcu_stall = 1
+
+## boot partition
+0
+total 12
+drwxr-xr-x 2 root root 4096 Jan  1  2026 .
+drwxr-xr-x 4 root root 4096 Jan  1  2026 ..
+-rw-r--r-- 1 root root  361 Jan  1  2026 zz-qcom-bootimg
+210
+
+## versions from forky
+rmtfs:
+  Installed: 1.3-1
+tqftpserv:
+  Installed: 1.3-1
+iio-sensor-proxy:
+  Installed: 3.9-1
+libssc2:
+  Installed: 0.4.4-2.1
+deb http://deb.debian.org/debian trixie main non-free-firmware
+deb http://deb.debian.org/debian trixie-updates main non-free-firmware
+deb http://security.debian.org/debian-security trixie-security main non-free-firmware
+deb http://deb.debian.org/debian forky main
+cat: /etc/resolv.conf: No such file or directory
+
+## slowest
+53.227s qcom-modem-setup.service
+ 7.577s dev-vda.device
+ 2.861s NetworkManager.service
+ 2.647s polkit.service
+ 2.438s user@0.service
+ 2.375s sshd-keygen.service
+ 2.143s systemd-udev-trigger.service
+ 2.100s systemd-logind.service
+      6 tqftpserv.service: Failed with result 'exit-code'.
+      6 qrtr-ns.service: Failed with result 'exit-code'.
+      1 tqftpserv.service: Start request repeated too quickly.
+      1 qrtr-ns.service: Start request repeated too quickly.
+      1 qcom-modem-setup.service: Failed with result 'exit-code'.
+      1 pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+      1 dev-disk-by\x2dpartlabel-persist.device: Job dev-disk-by\x2dpartlabel-persist.device/start timed out.
+      1 Timed out waiting for device dev-disk-by\x2dpartlabel-persist.device - /dev/disk/by-partlabel/persist.
+      1 Starting of proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point unsupported.
+      1 Failed to start tqftpserv.service - QRTR TFTP service.
+      1 Failed to start qrtr-ns.service - QIPCRTR Name Service.
+      1 Failed to start qcom-modem-setup.service - Qualcomm modem setup.
+      1 Failed to find module 'autofs4'
+      1 Dependency failed for tqftpserv-populate-readwrite.service - Populate tqftp readwrite data from persist partition.
+      1 /usr/lib/udev/rules.d/90-alsa-restore.rules:22 The line has no effect any more, dropping.
+      1 /usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.
+      1 /usr/lib/udev/rules.d/90-alsa-restore.rules:18 The line has no effect any more, dropping.
+      1 /usr/lib/udev/rules.d/90-alsa-restore.rules:18 GOTO="alsa_restore_std" has no matching label, ignoring.
+
+## keys and id
+d190f699aa2d4b4fad944097de181aba
+256 SHA256:m2XQGc6Oi7b8kdE/5zmrQW2HfTegznsJidAxvFOZGLI root@localhost (ED25519)
+2026-12-23 05:58:12.300000000 +0000 /etc/ssh/ssh_host_ed25519_key
+ActiveState=active
+ConditionResult=yes
+
+## health, our own package
+Preparing to unpack .../lpoco-health_0.62.2_arm64.deb ...
+Unpacking lpoco-health (0.62.2) ...
+Setting up lpoco-health (0.62.2) ...
+disabled
+Created symlink '/etc/systemd/system/timers.target.wants/lpoco-health.timer' → '/usr/lib/systemd/system/lpoco-health.timer'.
+Job for lpoco-health.service failed because the control process exited with error code.
+See "systemctl status lpoco-health.service" and "journalctl -xeu lpoco-health.service" for details.
+Result=exit-code
+/var/lib/lpoco-health/20261223-060032.evidence/errors.log
+/var/lib/lpoco-health/20261223-060032.evidence/failed-units.txt
+/var/lib/lpoco-health/20261223-060032.evidence/kernel.log
+/var/lib/lpoco-health/20261223-060032.jsonl
+     24 Dec
+off after 216.0 s

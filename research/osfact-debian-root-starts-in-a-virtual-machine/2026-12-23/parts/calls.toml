@@ -1,0 +1,62 @@
+for = "calls: surya's own files over qcom-phone-utils"
+packages = ["qcom-phone-utils", "modemmanager", "alsa-utils"]
+services = ["surya-call-uplink"]
+services_off = ["qbootctl"]
+
+[[file]]
+path = "etc/kernel/postinst.d/zz-qcom-bootimg"
+mode = 0o644
+content = '''
+#!/bin/sh
+# Does nothing, on purpose. Debian's qcom-phone-utils puts a hook here that writes the phone's boot partition when a kernel
+# package is installed. Surya has one boot partition and no second slot: only the lab machine writes it, with an image that has
+# started before. This file stands in the hook's place, and does nothing even if it is run.
+exit 0
+'''
+
+[[file]]
+path = "usr/lib/systemd/system/q6voiced.service.d/surya.conf"
+mode = 0o644
+content = '''
+# Debian's wrapper takes sound device 4 for a phone it does not know; surya's VoiceMMode1 PCM is card 0, device 6.
+[Service]
+ExecStart=
+ExecStart=/usr/libexec/q6voiced hw:0,6
+'''
+
+[[file]]
+path = "usr/lib/systemd/system/surya-call-uplink.service"
+mode = 0o644
+content = '''
+[Unit]
+Description=Keep the call uplink capture running while a call is up (surya)
+After=ModemManager.service
+
+[Service]
+ExecStart=/usr/libexec/surya-call-uplink
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+'''
+
+[[file]]
+path = "usr/libexec/surya-call-uplink"
+mode = 0o755
+content = '''
+#!/bin/sh
+# Keep a 1-channel capture running on MultiMedia3 (the mic's TX_CODEC_DMA_TX_3 port) for as long as
+# ModemManager has a call up: the DSP's call uplink carries nothing without a running capture on that port
+# (pulpoff/linux-surya). The samples go nowhere, unless /run/devlab/call-uplink.raw is asked for (a test).
+pid=""
+while sleep 1; do
+	if mmcli -m any --voice-list-calls 2>/dev/null | grep -qE '\((active|held|ringing-out|dialing)\)'; then
+		if [ -z "$pid" ] || ! kill -0 "$pid" 2>/dev/null; then
+			out=/dev/null; [ -e /run/devlab/call-uplink.want ] && out=/run/devlab/call-uplink.raw
+			arecord -q -D hw:0,2 -f S16_LE -r 48000 -c 1 -t raw "$out" & pid=$!
+		fi
+	elif [ -n "$pid" ]; then
+		kill "$pid" 2>/dev/null; pid=""
+	fi
+done
+'''

@@ -14340,10 +14340,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Left by manifest-breaking-change-keeps-followers-landing (lab-tools #779). From osfact 0.40 the reader refuses [install.lease] as one lease of the whole device by itself (previous_form::LEASE_OF_THE_DEVICE, refused_from 0.40) and the tests follow the version, so nothing breaks at that release; what is left is dead code. Next, once osfact 0.40 is released: take out the entry, Leases' of_the_device and its branch in the reader, the version branches of osfact/tests/previous_form.rs and devlab/tests/manifest_check.rs (keeping one test that the old table is refused naming the new form), and the fixture; previous_form.rs stays for the next form. No tripwire test was made on purpose: a test failing at the release would stall release-plz's unattended release change.
+: Done with osfact-retired-lease-form-removed: lab-tools #849. The old table stays refused, naming [install.lease.IMAGE] (osfact/tests/previous_form.rs, devlab/tests/manifest_check.rs).
 
 Opened
 : 2026-12-04
@@ -15765,16 +15765,16 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Step 4 of research surya-on-debian. No Debian root of osfact has started anywhere yet. Start one under qemu-system-aarch64 with Debian's own arm64 kernel (not a phone's), composed of health/suite and one service, and check: sshd-keygen makes the host keys on the first boot, ssh lets in, our units are active, lpoco-health writes its report. Then a second start, to see that nothing depended on being first. What it must show for surya is written: surya-lab debian/first-start.md. One line of it holds for any Debian root: openssh-server makes host keys when it is installed, so the packed root must drop them, or every phone gets the same (seen in surya-lab's debian/check.sh, 2026-12-23). The lab machine has neither mmdebstrap nor qemu-system-aarch64 of its own; CI builds these roots already (job osfact-deb). Builds on osfact-deb-root-with-services-built-and-verified-on-ci, and serves walleye-debian-root-boots-and-reports as much as surya. It uses the root alone, without a boot image or anything that writes: a check that osfact's pieces can be used alone.
+: Done by hand on the lab machine, 2026-12-23, with surya's list: research debian-root-first-start-in-a-virtual-machine (scripts, answers, and what a lasting proof pins). The fix it asked of osfact is on branch builder/osfact-first-boot-files-are-made in lab-tools (ff1c09a9), last of the series its owner lands. Left: the same start on CI, from pinned files, so that every osfact release is held to it. First make run.sh's work a test of osfact's (Rust, ignored, in the job osfact-deb), then the kernel, qemu and busybox by sha256 from the dated snapshot.
 
 Opened
 : 2026-12-22
 
 Waits
-: osfact's new shape (our-tools-refactor-to-the-canon)
+: osfact's series on lab-tools main
 
 About
 : base-distro
@@ -15878,10 +15878,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: in-progress
+: done
 
 Note
-: Landing 2, reviewed, sent to lab-tools' owner to land: branch builder/osfact-retired-lease-form-removed at 2961d42a. previous_form.rs stays, with no form in it, for the next one a breaking release replaces. Closes osfact-previous-lease-form-taken-out too.
+: Done: lab-tools #849, on main 2026-12-23 (286e23ad), released by #851. previous_form.rs stays, with no form in it, for the next one a breaking release replaces.
 
 Opened
 : 2026-12-23
@@ -15900,11 +15900,12 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: in-progress
+: done
 
 Note
-: Landing 3, reviewed: branch builder/osfact-writes-its-image-set in lab-tools, on top of 1b; it lands after it. osfact pack writes image-set.json last; osfact rootfs now --device makes the root alone and asks for no [boot]; osfact boot now makes the boot image alone; back_wait is asked only of a device that has [install]. Decision 2026-12-23-image-set-types-are-a-module-until-image-install.
+: Done: lab-tools #852, on main 2026-12-23 (790a97c4), read back: image_set.rs, pack.rs and their tests are the branch's.
 Proof 2026-12-23, offline from the kept files of 1b: the root alone, of a device file with no [boot], and a whole pack both gave rootfs.img 192567e0, boot.img and root.tar.gz as 1b's; both sets listed the files' own sums and sizes. On CI: tests/pack_kept_packages.rs, the ignored build.
+osfact rootfs now --device made the root of the first virtual start.
 
 Opened
 : 2026-12-23
@@ -16244,7 +16245,7 @@ Status
 : open
 
 Note
-: From the Top 2026-12-23, because surya's first image needs it. Source: google-walleye-lab tools/walleye-petter (cli.rs: --window, --hard-limit, --lease-ahead, --lease, --root, --beat, --watchdog, each with a WALLEYE_PETTER_* env; phone.rs holds /dev/kmsg and /proc/sysrq-trigger), its static build build/build-petter-bin.sh, decision 2026-12-04-walleye-the-lease-is-an-uptime-deadline-read-by-a-petter-that-enters-the-root. By walleye's coordinator it can be shared as it is: only the name and default paths say walleye. Name and contract to agree with walleye's and surya's coordinators (proposed: lpoco-lease-petter, env LEASE_PETTER_*, no default naming a device). Must fit osfact's rule: a tool that does one job and knows no device. Walleye moves to it later by its own item; nothing forces it off tools/walleye-petter. Built by the lab-tools owner only between osfact landings. Surya's coordinator 2026-12-23: yes to lpoco-lease-petter, LEASE_PETTER_* and the contract. Adds: the petter says at its start which watchdog it holds (driver and node, from sysfs; surya has qcom_wdt at 17c10000.watchdog as /dev/watchdog0 and a pm8916_wdt that must never be petted or armed); a --watchdog device that is not there is said and the start still ends by its window; --root stays optional (surya's first image enters no root); the hand-over test stays. For its docs: on surya the watchdog's bite is the last way back, the petter's own restart the main one (one half-alive hang warned without a reset). Walleye's coordinator's answer pending. Taken in from boot-petter-and-restart-shared (walleye's coordinator, dropped as its twin): released as a static aarch64 binary with its sha256; its fall-back stays sysrq s, then b, then reboot(2); walleye's images keep passing --lease /run/walleye/lease, so no declared path changes; the log prefix is neutral. Surya's first small image waits for this release (the Top, 2026-12-23). Walleye's coordinator 2026-12-23: yes to the name and contract. Settled: --window, --hard-limit, --lease-ahead required; --beat defaults to 2; --lease and --watchdog have no default, and a line without them is refused (walleye's init build/initramfs-osfact-lease/init:28 passes neither today; walleye's move adds both). The crate's README names the lease file's form as the contract the writer (lpoco lab's keeper, [install.lease.*]) and the petter share: one line, a deadline in whole seconds of CLOCK_BOOTTIME uptime. The sysrq s, b, reboot(2) fall-back is general; its reason (reboot -f hangs with ipa) is walleye's research, cited. Measured on the phone: the static petter ran on walleye in run 36 (research walleye-proven-4-lease-run-36-the-lease-holds-and-lapses: lease taken at 5 s, root entered at 7.9 s, the lease held the boot past the 180 s window) and runs 38 and 39 booted the same image; walleye device.toml:548's "never booted" is stale (walleye queues its fix). Not known yet: any run on surya.
+: From the Top 2026-12-23, because surya's first image needs it. Source: google-walleye-lab tools/walleye-petter (cli.rs: --window, --hard-limit, --lease-ahead, --lease, --root, --beat, --watchdog, each with a WALLEYE_PETTER_* env; phone.rs holds /dev/kmsg and /proc/sysrq-trigger), its static build build/build-petter-bin.sh, decision 2026-12-04-walleye-the-lease-is-an-uptime-deadline-read-by-a-petter-that-enters-the-root. By walleye's coordinator it can be shared as it is: only the name and default paths say walleye. Name and contract to agree with walleye's and surya's coordinators (proposed: lpoco-lease-petter, env LEASE_PETTER_*, no default naming a device). Must fit osfact's rule: a tool that does one job and knows no device. Walleye moves to it later by its own item; nothing forces it off tools/walleye-petter. Built by the lab-tools owner only between osfact landings. Surya's coordinator 2026-12-23: yes to lpoco-lease-petter, LEASE_PETTER_* and the contract. Adds: the petter says at its start which watchdog it holds (driver and node, from sysfs; surya has qcom_wdt at 17c10000.watchdog as /dev/watchdog0 and a pm8916_wdt that must never be petted or armed); a --watchdog device that is not there is said and the start still ends by its window; --root stays optional (surya's first image enters no root); the hand-over test stays. For its docs: on surya the watchdog's bite is the last way back, the petter's own restart the main one (one half-alive hang warned without a reset). Walleye's coordinator's answer pending. Taken in from boot-petter-and-restart-shared (walleye's coordinator, dropped as its twin): released as a static aarch64 binary with its sha256; its fall-back stays sysrq s, then b, then reboot(2); walleye's images keep passing --lease /run/walleye/lease, so no declared path changes; the log prefix is neutral. Surya's first small image waits for this release (the Top, 2026-12-23). Walleye's coordinator 2026-12-23: yes to the name and contract. Settled: --window, --hard-limit, --lease-ahead required; --beat defaults to 2; --lease and --watchdog have no default, and a line without them is refused (walleye's init build/initramfs-osfact-lease/init:28 passes neither today; walleye's move adds both). The crate's README names the lease file's form as the contract the writer (lpoco lab's keeper, [install.lease.*]) and the petter share: one line, a deadline in whole seconds of CLOCK_BOOTTIME uptime. The sysrq s, b, reboot(2) fall-back is general; its reason (reboot -f hangs with ipa) is walleye's research, cited. Measured on the phone: the static petter ran on walleye in run 36 (research walleye-proven-4-lease-run-36-the-lease-holds-and-lapses: lease taken at 5 s, root entered at 7.9 s, the lease held the boot past the 180 s window) and runs 38 and 39 booted the same image; walleye device.toml:548's "never booted" is stale (walleye queues its fix). Not known yet: any run on surya. Added 2026-12-23 (lab-tools owner's ask, orchestration's yes, both coordinators told): opening a watchdog arms it, so the petter reads the device's driver and node from sysfs before it opens and says them, and a required --watchdog-driver NAME (LEASE_PETTER_WATCHDOG_DRIVER) must match; another driver, or none said, opens nothing and the start ends by its window (surya's research 2026-11-18-surya-pmic-bite-restarts: /dev/watchdog0 was the PMIC watchdog on one kernel). Rejected: naming it after the open, which arms the wrong one all the same. Built on lab-tools branch builder/lease-petter-shared, waiting behind osfact's branches.
 
 Opened
 : 2026-12-23
@@ -16300,7 +16301,7 @@ Status
 : open
 
 Note
-: Asked by surya's coordinator 2026-12-23 beside lease-petter-shared; source google-walleye-lab's walleye-reboot (the restart2 'bootloader' of linux-to-bootloader-by-restart2). Name and contract to agree with both coordinators. Released as a static aarch64 binary with its sha256 (build-reboot-bin.sh's way), beside lpoco-lease-petter.
+: Asked by surya's coordinator 2026-12-23 beside lease-petter-shared; source google-walleye-lab's walleye-reboot (the restart2 'bootloader' of linux-to-bootloader-by-restart2). Name and contract to agree with both coordinators. Released as a static aarch64 binary with its sha256 (build-reboot-bin.sh's way), beside lpoco-lease-petter. The tool exists already: restart2 in lpoco-ffs-acm, lifted from walleye-reboot (same code and tests, no device name, only bootloader allowed); no new name. Missing only its release as a static aarch64 binary with its sha256.
 
 Opened
 : 2026-12-23
@@ -16401,3 +16402,100 @@ Opened
 
 About
 : osfact-a-part-says-what-stays-off
+
+
+<a id="init-starts-a-program"></a>
+### The generated bring-up init starts a declared program at a declared moment, and says what happens when it ends
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Blocks surya's first small image (surya-lab surya-small-image-packed, #527), beside lease-petter-shared. lpoco bringup initramfs init (bringup/src/init.sh) has no line that starts a program, so the petter cannot be in an image made by it; walleye keeps a hand-written init for the same reason (google-walleye-lab research walleye-generated-init-gaps, gap 1). Proposed: [[boot.start]] after = "qcom-wdt" (a module of /modules.list; absent: after all), run = ["/bin/lpoco-lease-petter", ...] as argv, on_exit = "restart" (sysrq s, then b: a petter that ended must not leave the phone up unwatched) or "nothing". The petter's values are the device's own: written once in device.toml, tested there. Proof: an emulated start in which the program runs, and one in which it ends and the machine restarts. The Top's go 2026-12-23: built by the lab-tools owner after lease-petter-shared, between osfact's landings, once b-of-it-2 has said whether the generated init is in osfact's redesign. Conditions: the init knows nothing of a lease - it only starts each declared program with its arguments, in the background, before it waits; and both phones end with one way. Walleye's today (google-walleye-lab build/initramfs-osfact-lease/init:28, hand-written): ( /bin/walleye-petter --window 180 --hard-limit 900 --lease-ahead 120 --root /mm; then on its end a kernel-log line, reboot -f, sleep 5, sysrq b ) & - so the declaration needs a general 'when it ends' (say it, then restart) as well as program and arguments, or walleye keeps a second way; walleye moves to it by an item of its own.
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Rank
+: 3
+
+About
+: lpoco-host
+
+
+<a id="init-says-ready-without-usb0"></a>
+### The generated bring-up init says ready and telnetd on ADDRESS even when usb0 did not come up
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen in an emulated start of surya's ramdisk and read in bringup/src/init.sh: after the ifconfig that may fail, telnetd is started, its result is not asked, and the lines 'telnetd on ...' and 'ready' come in every case. A run that reads the log after a lost start (pstore) is then told the network was there. Wanted: telnetd only when usb0 is up, its own failure said, and 'ready' only when all of it holds; else 'NOT ready: ' and what is missing. Beside it, numbered steps (step N: ...) as walleye's hand init has, so a start that stops says where.
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+About
+: lpoco-host
+
+
+<a id="bringup-image-smaller-gaps"></a>
+### lpoco bringup: ramdisk spec from a declaration, board-id checked, an emulated start, NCM as a choice
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From surya's small image (surya-lab #527), none of them blocking: (1) the ramdisk's spec and /modules.list are not made from a declaration: surya writes them in procedures/steps/src/ramdisk.rs, walleye by hand; look first at osfact-ramdisk-from-parts, which may be the home. (2) image check reads qcom,msm-id but not qcom,board-id, by which the bootloader also chooses. (3) no emulated start of a kernel and ramdisk; surya's run is its research surya-small-image-emulated. (4) the gadget is ECM only; surya's old system raises NCM with the same kernel, and surya takes ECM first.
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+About
+: lpoco-host
+
+
+<a id="lpoco-health-says-skip-for-hardware-a-machine-has-not"></a>
+### lpoco-health says fail for hardware the machine does not have, where nothing says it should: 19 of 36 answers in a virtual machine
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen 2026-12-23 in research debian-root-first-start-in-a-virtual-machine, with no device profile in the root. surya-lab's debian/first-start.md asks for 'not measured'. Next: read whether a device profile already turns these into skip; if so the root needs one, and nothing changes in the suite.
+
+Opened
+: 2026-12-23
+
+About
+: lpoco-health

@@ -6130,3 +6130,31 @@ Rejected
 
 About
 : osfact-file-names-its-reader
+
+
+<a id="2026-12-23-the-distribution-names-who-makes-first-boot-files"></a>
+### 2026-12-23-the-distribution-names-who-makes-first-boot-files
+
+Brief
+: A Debian root makes its ssh host keys at its first start: the distribution names the service, systemd's adapter has it run where none of the files is there
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Decision
+: A distribution names the service that makes the files its roots are packed without: [distro] made_at_first_boot_by = "sshd-keygen", beside made_at_first_boot. systemd's adapter writes a drop-in that takes the unit's own conditions back and has it run at a boot that finds none of those files. OpenRC's scripts ask by themselves and get nothing.
+
+Why
+: Seen in the first start of a Debian root (research debian-root-first-start-in-a-virtual-machine): ssh failed for want of a key. The root is packed without keys, the unit waits for a first boot, and the empty machine id we leave is none (machine-id(5)). None of the files, not any of them: a key type someone deletes on purpose stays deleted.
+
+Rejected
+: A machine id of "uninitialized", which makes the start a first boot: systemd then applies every preset to every unit, Debian's default being on, and runs its first-boot wizard; decision 2026-12-03-osfact-switches-its-composed-units-on-at-build left that way on purpose. Keys made at the build: the same keys on every phone. A service of our own: Debian has one.
+
+About
+: osfact-debian-root-starts-in-a-virtual-machine
+
+Research
+: debian-root-first-start-in-a-virtual-machine
