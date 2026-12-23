@@ -11574,3 +11574,21 @@ Rejected
 
 About
 : lpoco-layer-pack-device-debs-whole
+
+---
+
+
+<a id="2026-12-23-shown-on-a-phone-surya-first-debian-start"></a>
+### Shown on a phone: surya's Debian root started from memory on lab-tools' hand-over, petter, image-install and health .deb
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-23
+
+Done
+: As surya's coordinator and orchestration told it on 2026-12-23 (the numbers are surya-lab's research, landed by its keeper; cite that, not this line): first try, the hand-over at 17 s of uptime, systemd up at 24 s, lpoco-health 35 pass and 0 fail, and the old system came back. So init-hands-over-to-a-root (lpoco-bringup 0.65.0), image-install 0.1.0's switch-root, lpoco-lease-petter and the lpoco-health arm64 .deb of 0.64.2 are shown on a phone. Three rows were filed from it and two got surya's measured facts: lpoco-health-lab-pieces-asks-the-package-tool, osfact-image-carries-its-date-as-the-clocks-floor, lpoco-health-report-says-what-its-clock-rests-on; osfact-writes-a-phone-without-slots (partlabel alone, sdX letters move), health-sound-checks-without-a-graphical-session.
+
+About
+: image-install-is-a-tool
