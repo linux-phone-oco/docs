@@ -13161,8 +13161,8 @@ Status
 : in-progress
 
 Note
-: The first piece is built, for the programs that set an interface's address: branch builder/osfact-a-part-says-an-address in lab-tools (2d6844f8), sent to its owner to land after osfact-writes-its-image-set and osfact-a-part-says-what-stays-off. Decision 2026-12-23-a-part-says-an-address-the-distribution-who-sets-it. It settles the first case without a reads_by word: a part that says an address places no file.
-Proof 2026-12-23, offline on the lab machine: a real Debian root with the part, verify --root says networkd is enabled and its wait-online unit masked; walleye's present device.toml and parts compose on Alpine unchanged. Not shown: usb0 up and dnsmasq answering in a started root.
+: The first piece is on main, for the programs that set an interface's address: lab-tools #858 (main fa69d1de), released as osfact 0.53.0. Decision 2026-12-23-a-part-says-an-address-the-distribution-who-sets-it. It settles the first case without a reads_by word: a part that says an address places no file.
+Proof 2026-12-23, offline on the lab machine: a real Debian root with the part, verify --root says networkd is enabled and its wait-online unit masked; walleye's present device.toml and parts compose on Alpine unchanged.
 Left: reads_by for files of any other program. Look first whether a second case has come; walleye's osfact-debian-profile.sh step 5 can ask osfact once walleye takes this release.
 
 Opened
@@ -13907,6 +13907,7 @@ Status
 
 Note
 : Left by osfact-systemd-root-first-boot-applies-presets (lab-tools #757): the build step that applies the image's preset was proven on a debian:trixie container capture and in a dry run, never on a root osfact built - the lab host has no mmdebstrap, and CI's real deb build is of the shipped distribution alone, which composes no service and so has no preset file. Next: CI's real build (osfact/tests/rootfs_deb.rs, the ignored one, or a second one beside it) builds a Debian root from a composition with at least one service, twice the same bytes, and osfact verify --root passes on it.
+Since 2026-12-23 verify also says whether a file can be run (lab-tools #860), and no real build on CI runs verify --root yet: let the composition hold one executable [[file]] and one that is not.
 
 Opened
 : 2026-12-03
@@ -15768,13 +15769,10 @@ Status
 : in-progress
 
 Note
-: Done by hand on the lab machine, 2026-12-23, with surya's list: research debian-root-first-start-in-a-virtual-machine (scripts, answers, and what a lasting proof pins). The fix it asked of osfact is on branch builder/osfact-first-boot-files-are-made in lab-tools (ff1c09a9), last of the series its owner lands. Left: the same start on CI, from pinned files, so that every osfact release is held to it. First make run.sh's work a test of osfact's (Rust, ignored, in the job osfact-deb), then the kernel, qemu and busybox by sha256 from the dated snapshot.
+: Done by hand on the lab machine, 2026-12-23, with surya's list: research debian-root-first-start-in-a-virtual-machine (scripts, answers, and what a lasting proof pins). The fix it asked of osfact, ssh host keys made at the first start, is on main: lab-tools #862 (main de6d5ed6); its release comes after 0.53.1. Left: the same start on CI, from pinned files, so that every osfact release is held to it. First make run.sh's work a test of osfact's (Rust, ignored, in the job osfact-deb), then the kernel, qemu and busybox by sha256 from the dated snapshot.
 
 Opened
 : 2026-12-22
-
-Waits
-: osfact's series on lab-tools main
 
 About
 : base-distro
@@ -15946,13 +15944,13 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: in-progress
+: done
 
 Note
-: Landing 6, reviewed: branch builder/osfact-a-part-says-what-stays-off in lab-tools, on top of landing 3; it lands after it. A part's services_off keeps a service a package brings off; osfact compose lists it, osfact verify --root asks for it (root-service-off). Decision 2026-12-23-a-part-says-what-stays-off.
+: Done 2026-12-23, lab-tools #855 (main 4e0df307), released as osfact 0.52.0. A part's services_off keeps a service a package brings off; osfact compose lists it, osfact verify --root asks for it (root-service-off). Decision 2026-12-23-a-part-says-what-stays-off.
 Named packages from a second suite came with landing 1b already ([[from_suite]], whose `only` cannot be left out).
 The boot-image hook needs no code: surya's part places its own file at etc/kernel/postinst.d/zz-qcom-bootimg with the default mode 0644, and run-parts does not run it (osfact/docs/design.md).
-Proof 2026-12-23, offline on the lab machine: a Debian root with surya's four packages of forky and tqftpserv kept off, built twice, equal (rootfs.img 6a6acf26); verify --root says its unit is masked. Not shown: a start, and an upgrade of the package on a device.
+Proof 2026-12-23, offline on the lab machine: a Debian root with surya's four packages of forky and tqftpserv kept off, built twice, equal (rootfs.img 6a6acf26); verify --root says its unit is masked. Not shown: an upgrade of the package on a device.
 
 Opened
 : 2026-12-23
@@ -16392,10 +16390,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: in-progress
+: done
 
 Note
-: Built: branch builder/osfact-verify-says-whether-a-file-runs in lab-tools, on top of osfact-a-part-says-an-address; it lands after it. First case: surya's file over qcom-phone-utils' kernel hook, which writes the boot partition when run with mobile.model= on the command line. osfact's tests: 579 passed, 0 failed.
+: Done 2026-12-23, lab-tools #860 (main c199581a), released as osfact 0.53.1. First case: surya's file over qcom-phone-utils' kernel hook, which writes the boot partition when run with mobile.model= on the command line. osfact's tests: 579 passed, 0 failed. What its last review left: item osfact-composition-refuses-a-mode-it-cannot-read, and an executable file in osfact-deb-root-with-services-built-and-verified-on-ci.
 
 Opened
 : 2026-12-23
@@ -16521,3 +16519,23 @@ Opened
 
 About
 : osfact-debian-root-starts-in-a-virtual-machine
+
+
+<a id="osfact-composition-refuses-a-mode-it-cannot-read"></a>
+### osfact refuses a composition file whose mode is no mode when it reads it, not file by file in verify
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From the review of lab-tools #860, 2026-12-23, none of it a fault in a root made today. Composed.File.mode is a string that only verify.rs reads as a number: a composition file (--composition) with a mode that is none becomes one failed line per file, where composition::read should refuse the file by name. With it: osfact/README.md's root-file row says a file "can be run only where the composition's mode says so"; the check asks both ways, so "exactly where". tests/verify_root.rs, debian_root writes its files without a mode.
+FIRST TEST, failing: composition::read refuses a composition whose file has mode "rwx", naming the file and the mode.
+
+Opened
+: 2026-12-23
+
+About
+: osfact-verify-says-whether-a-file-runs
