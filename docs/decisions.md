@@ -6267,3 +6267,28 @@ Rejected
 
 About
 : lpoco-health-says-skip-for-hardware-a-machine-has-not
+
+
+<a id="2026-12-23-systemd-names-the-carrier-unit-a-unit-left-off-stops-the-build"></a>
+### 2026-12-23-systemd-names-the-carrier-unit-a-unit-left-off-stops-the-build
+
+Brief
+: On systemd a distribution names the unit that carries a service (a timer, socket or path) in [names.services]; a unit read back as not enabled stops the build
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Decision
+: A part names a service neutrally, once for every init. Where on systemd a timer, socket or path carries it, the distribution's [names.services] gives that unit (Debian: lpoco-health = lpoco-health.timer) and osfact's systemd adapter keeps a name ending in .timer, .socket or .path as it is and appends .service to any other, in every place that names a unit (preset, mask, drop-in). A name ending in .service is refused at compose. After the build switches units on, what systemctl is-enabled printed is judged by the rule verify --root uses, and the pack stops naming the unit, its state and the way on.
+
+Why
+: lpoco-health.service has no [Install]; its timer has. systemctl preset and is-enabled both end 0 over it (static), so a root packed with the health check never run, and only verify --root said so (surya's Debian root, 2026-12-23, systemd 262). The osfact redesign's builder, who owns these files, set the design in four points; CI's real Debian build passed with it.
+
+Rejected
+: Reading [Install] from unit files ourselves: compose reads no package's content, and systemd already says the state. Guessing the timer from the root. A key in the part for each init: the part would stop being one declaration for OpenRC and systemd. Saying it at compose, as the item first asked: not possible there.
+
+About
+: osfact-systemd-part-names-a-timer
