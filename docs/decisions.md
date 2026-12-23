@@ -6192,3 +6192,28 @@ About
 
 Research
 : surya-whole-debian-root-starts-in-a-virtual-machine
+
+
+<a id="2026-12-23-walleye-lpoco-edges-held-before-landing-4"></a>
+### 2026-12-23-walleye-lpoco-edges-held-before-landing-4
+
+Brief
+: Walleye's lpoco-bringup and lpoco-lab edges are held with osfact's before osfact's landing 4, so its release flows and reaches walleye only on purpose
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-23
+
+Decision
+: rhizoid.graph.toml loses its lpoco-bringup and lpoco-lab [[tool]] edges to google-walleye-lab (each kept whole in a comment to restore) and lists both in unpinned with the reason, until the Top's word; the release after landing 4 (image-install-is-a-tool, where osfact install moves out) then goes out as usual, landed by lpoco-host-releases.timer, and surya takes it on purpose by its own pins.
+
+Why
+: The Top's aim is that landing 4 reach walleye only by his word. Holding its release PR cannot hold: lpoco-host-releases.timer lands every declared repository's waiting release PR within five minutes (it landed lab-tools #861 and #864).
+
+Rejected
+: Holding the release PR (the host timer lands it anyway); keeping lab-tools out of lpoco-host-releases for the window (holds every other lab-tools release with it, and the timer is the lab machine's).
+
+About
+: base-graph

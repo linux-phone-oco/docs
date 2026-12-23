@@ -16240,10 +16240,11 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: From the Top 2026-12-23, because surya's first image needs it. Source: google-walleye-lab tools/walleye-petter (cli.rs: --window, --hard-limit, --lease-ahead, --lease, --root, --beat, --watchdog, each with a WALLEYE_PETTER_* env; phone.rs holds /dev/kmsg and /proc/sysrq-trigger), its static build build/build-petter-bin.sh, decision 2026-12-04-walleye-the-lease-is-an-uptime-deadline-read-by-a-petter-that-enters-the-root. By walleye's coordinator it can be shared as it is: only the name and default paths say walleye. Name and contract to agree with walleye's and surya's coordinators (proposed: lpoco-lease-petter, env LEASE_PETTER_*, no default naming a device). Must fit osfact's rule: a tool that does one job and knows no device. Walleye moves to it later by its own item; nothing forces it off tools/walleye-petter. Built by the lab-tools owner only between osfact landings. Surya's coordinator 2026-12-23: yes to lpoco-lease-petter, LEASE_PETTER_* and the contract. Adds: the petter says at its start which watchdog it holds (driver and node, from sysfs; surya has qcom_wdt at 17c10000.watchdog as /dev/watchdog0 and a pm8916_wdt that must never be petted or armed); a --watchdog device that is not there is said and the start still ends by its window; --root stays optional (surya's first image enters no root); the hand-over test stays. For its docs: on surya the watchdog's bite is the last way back, the petter's own restart the main one (one half-alive hang warned without a reset). Walleye's coordinator's answer pending. Taken in from boot-petter-and-restart-shared (walleye's coordinator, dropped as its twin): released as a static aarch64 binary with its sha256; its fall-back stays sysrq s, then b, then reboot(2); walleye's images keep passing --lease /run/walleye/lease, so no declared path changes; the log prefix is neutral. Surya's first small image waits for this release (the Top, 2026-12-23). Walleye's coordinator 2026-12-23: yes to the name and contract. Settled: --window, --hard-limit, --lease-ahead required; --beat defaults to 2; --lease and --watchdog have no default, and a line without them is refused (walleye's init build/initramfs-osfact-lease/init:28 passes neither today; walleye's move adds both). The crate's README names the lease file's form as the contract the writer (lpoco lab's keeper, [install.lease.*]) and the petter share: one line, a deadline in whole seconds of CLOCK_BOOTTIME uptime. The sysrq s, b, reboot(2) fall-back is general; its reason (reboot -f hangs with ipa) is walleye's research, cited. Measured on the phone: the static petter ran on walleye in run 36 (research walleye-proven-4-lease-run-36-the-lease-holds-and-lapses: lease taken at 5 s, root entered at 7.9 s, the lease held the boot past the 180 s window) and runs 38 and 39 booted the same image; walleye device.toml:548's "never booted" is stale (walleye queues its fix). Not known yet: any run on surya. Added 2026-12-23 (lab-tools owner's ask, orchestration's yes, both coordinators told): opening a watchdog arms it, so the petter reads the device's driver and node from sysfs before it opens and says them, and a required --watchdog-driver NAME (LEASE_PETTER_WATCHDOG_DRIVER) must match; another driver, or none said, opens nothing and the start ends by its window (surya's research 2026-11-18-surya-pmic-bite-restarts: /dev/watchdog0 was the PMIC watchdog on one kernel). Rejected: naming it after the open, which arms the wrong one all the same. Built on lab-tools branch builder/lease-petter-shared, waiting behind osfact's branches.
+: Done 2026-12-23: lab-tools #865 (main fe7e724c), tag lpoco-lease-petter-v0.1.0 (its own version, outside the family). Release asset, attached by CI and read back: lpoco-lease-petter-aarch64-unknown-linux-gnu, sha256 9f8bacebc59466122eec47c5459dded4ee4d4c0b8bf07d70dd538a67c4fab894, static aarch64, no device name in it; never replaced, so a device pins the hash. Proof on main: lease-petter/tests (line, the QEMU hand-over, watchdog, klog, lease_file, no_device_name, release). As built: --lease, --watchdog, --watchdog-driver, --window, --hard-limit, --lease-ahead required, --beat 2, --root optional; /proc, /sys and /dev mounted before the start. The driver is read from the device/driver link of the node's class device, found by its device number, before anything is opened, and compared whole; the node is held by an O_PATH handle and opened through /proc/self/fd. Holding nothing, the lease is not read and the boot ends at --window (where it differs from walleye-petter). Kernel-log contract, word for word in tests/klog.rs: 'lpoco-lease-petter: GUARDED: <device> <driver> <node>' and 'lpoco-lease-petter: UNGUARDED: <why> - no watchdog guards the boot and the lease is not read: ...', on every change and every 60 s of uptime. --lease is read only when a regular file. Not known yet: the released binary has not been executed anywhere (no aarch64 emulator on the lab host; QEMU ran the x86_64 build with a stand-in watchdog and a made-up sysfs); no run on surya; neither phone's driver link read on the phone. Walleye's move adds --lease, --watchdog and --watchdog-driver to its init line, by its own item.
+From the Top 2026-12-23, because surya's first image needs it. Source: google-walleye-lab tools/walleye-petter (cli.rs: --window, --hard-limit, --lease-ahead, --lease, --root, --beat, --watchdog, each with a WALLEYE_PETTER_* env; phone.rs holds /dev/kmsg and /proc/sysrq-trigger), its static build build/build-petter-bin.sh, decision 2026-12-04-walleye-the-lease-is-an-uptime-deadline-read-by-a-petter-that-enters-the-root. By walleye's coordinator it can be shared as it is: only the name and default paths say walleye. Name and contract to agree with walleye's and surya's coordinators (proposed: lpoco-lease-petter, env LEASE_PETTER_*, no default naming a device). Must fit osfact's rule: a tool that does one job and knows no device. Walleye moves to it later by its own item; nothing forces it off tools/walleye-petter. Built by the lab-tools owner only between osfact landings. Surya's coordinator 2026-12-23: yes to lpoco-lease-petter, LEASE_PETTER_* and the contract. Adds: the petter says at its start which watchdog it holds (driver and node, from sysfs; surya has qcom_wdt at 17c10000.watchdog as /dev/watchdog0 and a pm8916_wdt that must never be petted or armed); a --watchdog device that is not there is said and the start still ends by its window; --root stays optional (surya's first image enters no root); the hand-over test stays. For its docs: on surya the watchdog's bite is the last way back, the petter's own restart the main one (one half-alive hang warned without a reset). Walleye's coordinator's answer pending. Taken in from boot-petter-and-restart-shared (walleye's coordinator, dropped as its twin): released as a static aarch64 binary with its sha256; its fall-back stays sysrq s, then b, then reboot(2); walleye's images keep passing --lease /run/walleye/lease, so no declared path changes; the log prefix is neutral. Surya's first small image waits for this release (the Top, 2026-12-23). Walleye's coordinator 2026-12-23: yes to the name and contract. Settled: --window, --hard-limit, --lease-ahead required; --beat defaults to 2; --lease and --watchdog have no default, and a line without them is refused (walleye's init build/initramfs-osfact-lease/init:28 passes neither today; walleye's move adds both). The crate's README names the lease file's form as the contract the writer (lpoco lab's keeper, [install.lease.*]) and the petter share: one line, a deadline in whole seconds of CLOCK_BOOTTIME uptime. The sysrq s, b, reboot(2) fall-back is general; its reason (reboot -f hangs with ipa) is walleye's research, cited. Measured on the phone: the static petter ran on walleye in run 36 (research walleye-proven-4-lease-run-36-the-lease-holds-and-lapses: lease taken at 5 s, root entered at 7.9 s, the lease held the boot past the 180 s window) and runs 38 and 39 booted the same image; walleye device.toml:548's "never booted" is stale (walleye queues its fix). Not known yet: any run on surya. Added 2026-12-23 (lab-tools owner's ask, orchestration's yes, both coordinators told): opening a watchdog arms it, so the petter reads the device's driver and node from sysfs before it opens and says them, and a required --watchdog-driver NAME (LEASE_PETTER_WATCHDOG_DRIVER) must match; another driver, or none said, opens nothing and the start ends by its window (surya's research 2026-11-18-surya-pmic-bite-restarts: /dev/watchdog0 was the PMIC watchdog on one kernel). Rejected: naming it after the open, which arms the wrong one all the same. Built on lab-tools branch builder/lease-petter-shared, waiting behind osfact's branches.
 
 Opened
 : 2026-12-23
@@ -16296,10 +16297,11 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: Asked by surya's coordinator 2026-12-23 beside lease-petter-shared; source google-walleye-lab's walleye-reboot (the restart2 'bootloader' of linux-to-bootloader-by-restart2). Name and contract to agree with both coordinators. Released as a static aarch64 binary with its sha256 (build-reboot-bin.sh's way), beside lpoco-lease-petter. The tool exists already: restart2 in lpoco-ffs-acm, lifted from walleye-reboot (same code and tests, no device name, only bootloader allowed); no new name. Missing only its release as a static aarch64 binary with its sha256.
+: Done 2026-12-23: no new tool - restart2 in lpoco-ffs-acm is the shared one. lab-tools #867 (main f7442912) releases it as a static aarch64 binary with its sha256 on the family's lpoco-ffs-acm tag; first on lpoco-ffs-acm-v0.62.10 (release #869): restart2-aarch64-unknown-linux-gnu, sha256 7ef0d1055fe31da1f32ddc80cf4f9d6b79c455719107aec570d9a03db7951fdd, read back (sum holds, static aarch64, no device name). The hash moves with each family release; a device pins one. Proof: ffs-acm/tests/release.rs, tests/restart2.rs. Not known yet: this binary has not been executed anywhere; walleye's own walleye-reboot is what ran on a phone.
+Asked by surya's coordinator 2026-12-23 beside lease-petter-shared; source google-walleye-lab's walleye-reboot (the restart2 'bootloader' of linux-to-bootloader-by-restart2). Name and contract to agree with both coordinators. Released as a static aarch64 binary with its sha256 (build-reboot-bin.sh's way), beside lpoco-lease-petter. The tool exists already: restart2 in lpoco-ffs-acm, lifted from walleye-reboot (same code and tests, no device name, only bootloader allowed); no new name. Missing only its release as a static aarch64 binary with its sha256.
 
 Opened
 : 2026-12-23
@@ -16539,3 +16541,59 @@ Opened
 
 About
 : osfact-verify-says-whether-a-file-runs
+
+
+<a id="install-slot-start-test-timed-under-load"></a>
+### osfact's tests/install_slot_start.rs a_mount_the_image_refuses_stops_the_entry_at_that_line_with_its_status passes alone and fails under load: its outcome must not hang on time
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Seen by b-lt-o 2026-12-23: failed once in land's local check at load ~15 on 12 threads, passed five runs after and on the retry. Not known yet: whether it waits on a wall clock or on a stand-in's timing; read the test first. In osfact's redesign claim: for b-of-it-2 or between its landings.
+
+Opened
+: 2026-12-23
+
+Device
+: google-walleye
+
+Proof
+: the test passes in two land-checks run together at load 15 and more, as rust-script-cache-owned proved its pairs
+
+Rank
+: 9
+
+About
+: osfact-boot-and-pack
+
+
+<a id="lpoco-layer-pack-device-debs-whole"></a>
+### lpoco layer pack writes a device's .debs whole: its config package, the kernel's modules, and a boot image that reads [boot]
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Three gaps raised by walleye's builder 2026-12-23 (google-walleye-lab #2099, research deb-parts-packed), none bent around; lpoco layer pack 0.62.9 wrote linux-google-walleye_0.1.0_arm64.deb and google-walleye-boot_0.1.0_all.deb, two packs equal. (1) No google-walleye-config package is written: walleye's [layer] declares no file, so the device layer's .deb is the boot package alone - say how a device's config package is declared, or write it from the layer. (2) The kernel package has no modules: proven-4's build kept none though its config has 1503 =m - the package should carry the build's modules (or say they are absent and why). (3) The generated google-walleye-bootimg joins vmlinuz and the dtb as they are and reads neither [boot] kernel_compression = gzip, avb_footer nor partition_size: with walleye's 42 MB vmlinuz its image would not fit the 32 MiB boot partition. Nothing walleye makes today is affected (its images come from osfact pack); walleye's Debian root needs all three. Not known yet: the install in an arm64 trixie (the lab host has no emulator; lab-tools' CI job osfact-deb-arm64 can).
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: lpoco layer pack of walleye writes linux-google-walleye with its modules, google-walleye-config with the layer's files, and a bootimg package whose image honours [boot] (gzip, AVB footer, partition size) and fits 32 MiB; each installs in arm64 trixie in CI
+
+About
+: osfact-boot-and-pack
