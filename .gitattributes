@@ -2,3 +2,7 @@
 data/** rhizoid-records
 docs/** rhizoid-records
 research/** rhizoid-records
+# the pages bin/render-pages.sh writes, and only they: land (ideal-agent 0.3.128) settles them in a rebase by main's side
+# and make land-regen; make verify holds this list equal to RENDERED in the Makefile
+docs/guidebook.md linguist-generated=true
+face/graph/bringup.json linguist-generated=true
