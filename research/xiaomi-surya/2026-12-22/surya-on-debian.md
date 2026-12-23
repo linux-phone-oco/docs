@@ -60,7 +60,8 @@ otherwise. "Ours" is a file or package we keep.
 | Sensor reader | orientation, light, proximity | `iio-sensor-proxy` 3.7 in trixie cannot read this sensor hub; testing's 3.9 with `libssc2` 0.4.4 can | part `sensors`, both from testing |
 | `devlab-sensors-resume`, stop before sleep | the sound processor crashed after resume with the sensors attached, 0 of 3 with them stopped | ours, a systemd hook | part `sensors` |
 | `90-lpoco-way-back.conf` | a stalled resume turns into a restart | two kernel settings | shared: no line of it is surya's |
-| Orientation rule from the Nura image | the sensor sits turned by 180 degrees | one udev line | part `sensors` |
+| Sensor orientation | the sensor sits turned by 180 degrees | none needed: the turn is in the firmware repository since 971dfbf, which the kept image carries. The image has no such rule, and one beside it would turn it twice (corrected 2026-12-23, surya-lab research `surya-debian-pieces-fit`) | part `firmware` |
+| Accelerometer and proximity switched on | `iio-sensor-proxy` 3.9 asks a sensor hub for light and compass only | one udev line of ours, as postmarketOS has (added 2026-12-23) | part `sensors` |
 
 ### Replaced
 
