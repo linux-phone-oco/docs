@@ -6367,3 +6367,31 @@ Scope
 
 Tracked by
 : one-flow-to-the-default
+
+
+<a id="2026-12-23-one-lab-layout-and-the-flow-to-the-default"></a>
+### 2026-12-23-one-lab-layout-and-the-flow-to-the-default
+
+Brief
+: A phone's lab holds its facts, N, N-1 and a candidate; tools are named in lab-tools; history goes to research and git; one promote procedure judges by health and writes the default
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-23
+
+Decision
+: As research/bringup/2026-12-23/one-flow-and-lab-layout.md sections 5 to 9 say, with section 13 (the Top's reading) holding where they differ. Layout: device.toml the phone's facts plus N, N-1 and the candidate; boot-chain.toml everything never written, by partlabel; kernel/, parts/ (the phone's own only), procedures/, tools/, debian/ (surya), tests/ (no results), research/ (read by no tool) and the base; build/, dt/, rootfs/, provision/, tests/results/ go; shared parts and the flow's tools stay named in lab-tools. Flow: compose N plus one change, start it from memory, judge it by health against N's own baseline (devlab; 3 cold starts, one up 60 minutes with its health read at the end and compared, no new warning, the part's own checks pass), then one write through land and image-install, a start from storage judged again. A start from memory writes nothing. Fall-back, one rule on both phones: the lease petter keeps the watchdog until the root is up, else the bootloader by the word and the lab puts N-1 back; ABL's tries guard only the first starts after a write. Not covered: a hang before the petter runs (the power key). Nothing is carried between defaults; calibration and radio partitions are never written; logs and reports go to the lab machine. Order: pieces 1 to 4 now (walleye's migration; surya's proven/1 base-only; walleye's proven/5 the charger alone; devlab's judge), then the health timer, the promote procedure (after refactor-attended-lib-is-the-whole-runner lands), the first write asked once on each phone, surya's console/readable as its first N+1, shared parts before surya's hardware parts. device-template after Sunday.
+
+Why
+: The author's direction (decision 2026-12-23-the-default-is-the-newest-proven-composition) and his correction that the composition keeps no outer state; the Top's reading of the design, 2026-12-23; measured counts in research phone-lab-layout-look-around.
+
+Rejected
+: A separate images file (needs a new reader); an archive folder in the tree (history in the working tree); our own try counter or a failed-start count on userdata (kept state; ABL already counts); ABL alone for walleye's later defaults (once marked successful it stops counting, so a bad default would loop); console/readable last on surya (it is the easiest whole-flow candidate); hardware parts before the shared ones (built on copies); proven/5 with charger, modem and glass together (N plus one change).
+
+About
+: one-flow-to-the-default
+
+Research
+: phone-lab-layout-look-around
