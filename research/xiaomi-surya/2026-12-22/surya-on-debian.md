@@ -53,7 +53,7 @@ otherwise. "Ours" is a file or package we keep.
 | Sound profile, `ucm/` | stereo, both microphones, earpiece, calls; 20261119-174310 | `alsa-ucm-conf` 1.2.14 has none for surya; Mobian's copy has a speaker-only mono one | part `sound`; then to alsa-ucm-conf upstream |
 | `devlab-pd-mapper.conf` | the sound card appears: missing in 8 of 42 boots before, in 0 of 21 with it | kernel module, one line of ours | part `sound` |
 | `devlab-audio-heal` | restarts the sound processor when a boot has no card | ours, a systemd unit already | part `sound`, marked as a workaround (`surya-adsp-audio-boot-race`) |
-| Modem daemons | without them no SIM, calls, data | `qrtr-tools` 1.1, `rmtfs` 1.1, `modemmanager` 1.24.0 fit. **`tqftpserv` 1.1 does not**: before 1.2 it never writes the modem's short files, and the modem stays off (`modem-online-tqftpserv`) | the shared part `qcom/modem-userland`, with `tqftpserv` 1.3 from testing |
+| Modem daemons | without them no SIM, calls, data | `qrtr-tools` 1.1 and `modemmanager` 1.24.0 fit. `rmtfs` 1.1 has run on neither phone: 1.3, which both have run, comes from testing (corrected 2026-12-23, surya-lab decision `2026-12-23-surya-takes-rmtfs-from-testing`). **`tqftpserv` 1.1 does not**: before 1.2 it never writes the modem's short files, and the modem stays off (`modem-online-tqftpserv`) | the shared part `qcom/modem-userland`, with `tqftpserv` and `rmtfs` 1.3 from testing |
 | `mobile.nmconnection` | mobile data; 20261117-124832 | `network-manager` 1.52.1 | part `modem` |
 | `devlab-call-uplink` | the other side hears us only while a capture runs | ours, a systemd unit already | part `calls` |
 | Sensor daemon with our patch | the registry version file must be writable, else the sound processor crashes; 150 s without a crash with it | `hexagonrpcd` 0.3.2, testing 0.4.0, upstream 0.5.0: **none can write it**; the pull request was closed unmerged, the issue (#19) is open | part `sensors`: our build |
@@ -123,7 +123,7 @@ Without the fourth row the sound that works today could not be shown to work aft
 No. What was looked for, and found:
 
 - **Old packages in stable:** `tqftpserv`, `iio-sensor-proxy` and the missing `libssc2`. All three are in testing, and every
-  dependency they name is met by trixie. Not installed by us yet. Alpine 3.24 has the same fault in its `tqftpserv` (1.1.1).
+  dependency they name is met by trixie. Installed beside it on 2026-12-23 in an arm64 root, not run on the phone (surya-lab `surya-debian-pieces-fit`). Alpine 3.24 has the same fault in its `tqftpserv` (1.1.1).
 - **Ours on any distribution:** the patched sensor daemon, the firmware package, the sound profile.
 - **osfact on Debian is younger than on Alpine:** it cannot yet pack a proven root again from its recorded versions
   (`osfact-deb-pack-installs-pinned-versions`), and the lab machine has no `mmdebstrap`, so roots are built on CI.
@@ -198,7 +198,7 @@ The real case for the new design to be tested against. "Seen" was read from a fi
 | Two panels, one phone | the same image differs only in its device tree, Huaxing or Tianma; ours is Huaxing | seen: `device.toml`, both U-Boot images |
 | A bare Debian root as an image | ext4, trixie, arm64, systemd; it goes to one partition (`userdata`), with no partition table around it | our plan |
 | The disk image (fallback only) | a GPT with **4096-byte sectors**: an EFI partition of 480 MiB and an ext4 root; the EFI partition holds systemd-boot, a kernel, a ramdisk and both device trees; the whole goes to `userdata`. Needed only if the bootloader refuses Linux from a boot image | seen: the kept Nura image; pulpoff's U-Boot notes |
-| Packages from three sources in one root | trixie; three named ones from testing (`tqftpserv` 1.3-1, `iio-sensor-proxy` 3.9-1, `libssc2` 0.4.4-2.1); and local ones (kernel, firmware, sensor daemon, lpoco-health), one of which must never be published | seen: the archive's indexes |
+| Packages from three sources in one root | trixie; four named ones from testing (`tqftpserv` 1.3-1, `rmtfs` 1.3-1, `iio-sensor-proxy` 3.9-1, `libssc2` 0.4.4-2.1); and local ones (kernel, firmware, sensor daemon, lpoco-health), one of which must never be published | seen: the archive's indexes |
 | Packages that bring what we do not want | `qcom-phone-utils` is wanted for three services; its boot-image hook and `qbootctl` must stay off | seen: its file list |
 | Files and settings of a part | a unit's own setting (`q6voiced` on sound device 6), a systemd sleep hook, a udev rule, kernel settings, a module order | the sort above |
 | Parts shared with walleye | modem userland, USB access, health, console: one text for Alpine with OpenRC and Debian with systemd | walleye's declaration |
