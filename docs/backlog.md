@@ -17373,7 +17373,7 @@ About
 
 
 <a id="osfact-systemd-part-names-a-timer"></a>
-### osfact: on systemd a part's service that a timer carries is switched on by its timer, and a named unit with no [Install] is said at compose
+### osfact: on systemd a part's service that a timer carries is switched on by its timer, and a named unit with no [Install] is said at the build
 
 Project
 : linux-phone-oco/lab-tools
