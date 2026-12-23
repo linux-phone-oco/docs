@@ -13804,10 +13804,13 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Decision 2026-12-23-kept-packages-become-a-repository-when-used: a root is pinned by the date it was packed at, and the deb adapter installs from snapshot.debian.org at that date (check-valid-until=no), testing's three packages of surya too. To look at when built: snapshot states no limit on use, so a cache; and our own debs come from our repository, not from snapshot. The real proof runs on CI (the lab host has no mmdebstrap). First left by osfact-pack-pins-package-versions.
+: Landing 1b. Decisions 2026-12-23-kept-packages-become-a-repository-when-used (a root pinned by date) and 2026-12-23-the-deb-adapter-brings-its-own-debian (how it is built without docker or a root install).
+NEXT: a trial on the lab machine, one small trixie arm64 root and one with testing's tqftpserv, iio-sensor-proxy and libssc2, each built twice and equal; then the code, CI taking the same way.
+THE TRIAL'S FILES: ~/lab-material/debian/trial-20261218/ on the lab machine once the author's yes is given (at most 200 MB: the base, three indexes, the packages; SHA256SUMS beside them). WHY: to show the way works before it is coded. END: removed when landing 1b is on main and its test builds the same on CI, unless a root made from them is proven on a phone; then they are that root's kept packages.
+Snapshot states no limit on use, and others report being slowed: what was fetched is kept and not asked for twice. Our own debs come from our repository, not from snapshot.
 
 Opened
 : 2026-12-03

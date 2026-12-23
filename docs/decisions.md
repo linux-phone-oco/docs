@@ -5935,3 +5935,33 @@ Keeping .deb files as well: Debian already keeps every version by date.
 
 About
 : osfact-keeps-a-root-s-pinned-apks
+
+
+<a id="2026-12-23-the-deb-adapter-brings-its-own-debian"></a>
+### 2026-12-23-the-deb-adapter-brings-its-own-debian
+
+Brief
+: osfact's deb adapter runs a pinned mmdebstrap in a small pinned Debian it unpacks and enters itself: no docker, no root install, the same on CI
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Decision
+: The deb adapter builds a root with a small Debian of its own: the official trixie-slim base, pinned by sha256, with mmdebstrap and what it needs added from snapshot.debian.org, each pinned by sha256. osfact unpacks it and runs mmdebstrap in it, in the user namespace it already makes for every root. The host needs user namespaces, and no docker, no root install, no apt.
+The root's packages come from snapshot.debian.org at one date, which the root says and a later pack is given. Packages wanted from testing are named: testing is a second source of the same date with everything in it forbidden but those names, so a dependency only testing can meet stops the build.
+Chosen from documentation; a trial on the lab machine comes before the code is landed.
+
+Why
+: The lab machine cannot build a Debian root: mmdebstrap is not in Arch's repositories, and CI takes it from the runner unpinned. mmdebstrap is a Perl script that needs apt, dpkg, full perl and python3, so it comes with a Debian or not at all; its own source documents --mode=root under unshare --map-auto, which is what osfact does. A pinned folder also pins apt and dpkg, the gap landing 1a's proof showed for apk's tools.
+
+Rejected
+: A docker container pinned by digest (the Top's first pick): its default seccomp blocks the mounts mmdebstrap wants, and then some packages' scripts may fail; lifting it needs extra rights; the docker group is as good as root; osfact would stop where there is no docker.
+An mmdebstrap package in grenudi/arch-repository: a root install on every machine, Arch only, and neither apt nor the Debian around it pinned.
+mmdebstrap alone by checksum: it needs the rest, and ends as this folder.
+repro-env: the same idea with a lockfile, but it needs podman; its lockfile is the model.
+
+About
+: osfact-keeps-a-root-s-pinned-apks
