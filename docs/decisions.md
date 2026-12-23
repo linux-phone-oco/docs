@@ -6103,3 +6103,30 @@ Rejected
 
 About
 : osfact-writes-its-image-set
+
+
+<a id="2026-12-23-a-part-says-an-address-the-distribution-who-sets-it"></a>
+### 2026-12-23-a-part-says-an-address-the-distribution-who-sets-it
+
+Brief
+: A part says an interface's address, the distribution names the program that sets it (ifupdown, networkd), an adapter writes its file; an unread file is refused
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-23
+
+Decision
+: A part says an interface's address as a fact: [[network]] interface = "usb0", address = "172.16.43.1/24". The distribution's data names the program that sets it: [distro] network = "ifupdown" (Alpine) or "networkd" (Debian). An adapter in osfact for each (src/netsys.rs) writes that program's file and sees to its service: ifupdown's is one the distribution must run already, networkd is switched on, and the wait-online unit it brings is kept off.
+A part that places a file only another distribution's program reads is refused by name. A distribution that names no program is judged on nothing, and refuses a part that says an address. One fixed IPv4 address an interface is all it says so far.
+
+Why
+: walleye's lab/usb-access places etc/network/interfaces; in a Debian root nothing reads it and nothing said so (google-walleye-lab research usb0-reader-on-debian), and surya needs the same address. It is how osfact already treats services: the part says what, the distribution how, an adapter writes it. networkd is part of Debian's systemd package (257.13-1~deb13u1), so no package is added, and Alpine's file comes out byte for byte the one its proven root holds. The Top, 2026-12-23: "Go that way."
+The wait-online unit: networkd's unit names it in Also=, it waits two minutes for a link that must be online and then fails, and none of these must be.
+
+Rejected
+: Both programs' files in the part, side by side: osfact refuses networkd's on Alpine, where nothing reads it, and loosening that check would let unread files through in silence. ifupdown added to Debian's distribution file: one more package, not what a systemd distribution uses. The part naming a package ifupdown: it would add a package to the proven Alpine root, whose list is pinned.
+
+About
+: osfact-file-names-its-reader
