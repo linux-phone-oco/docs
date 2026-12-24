@@ -17891,10 +17891,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: in-progress
+: done
 
 Note
-: From surya's coordinator 2026-12-24 (surya's keeper): phone root - and sh, most likely, not measured - replaces output bytes that are not UTF-8, so a tar or an image streamed through it arrives corrupted and nothing says so. Three tars broke that way and only their checksums showed it; base64 around the stream worked, and surya's copies are checked and right. MEASURED 2026-12-24 by surya's keeper, lpoco-lab 0.65.4, lpoco-lab phone root --device surya-lab/device.toml, standard input a script that prints all 256 byte values once: on the phone 256 bytes, sha256 40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880; as it arrives on the lab machine 512 bytes, sha256 0f1a0d9c96b61c6dd842f73714f9e10c01c40383217f0a095c08145ef36b081b; 0x00 to 0x7f unchanged, every byte from 0x80 to 0xff become ef bf bd (U+FFFD) - a lossy conversion to UTF-8 (128 + 128 x 3 = 512); exit status and standard error say nothing. THE TOP'S WORD 2026-12-24, before the no-slots write: (1) the command passes the phone's bytes on as they are, standard output and standard error; text is made only where a program reads text; (2) the class, not the one place: from_utf8_lossy stands in about twenty places in attended, devlab and the others - each read once: harmless where the output is a word or a line for a person, a fault where it is stored, hashed, compared or passed on, and there invalid bytes are an error with a name; (3) released, and the tool's help says phone-gives-a-file (sums at both ends) is the proper way for files. A copy either lab took through phone root or sh without a sum may be changed: the lanes are told. In work by lab-tools' owner.
+: From surya's coordinator 2026-12-24 (surya's keeper): phone root - and sh, most likely, not measured - replaces output bytes that are not UTF-8, so a tar or an image streamed through it arrives corrupted and nothing says so. Three tars broke that way and only their checksums showed it; base64 around the stream worked, and surya's copies are checked and right. MEASURED 2026-12-24 by surya's keeper, lpoco-lab 0.65.4, lpoco-lab phone root --device surya-lab/device.toml, standard input a script that prints all 256 byte values once: on the phone 256 bytes, sha256 40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880; as it arrives on the lab machine 512 bytes, sha256 0f1a0d9c96b61c6dd842f73714f9e10c01c40383217f0a095c08145ef36b081b; 0x00 to 0x7f unchanged, every byte from 0x80 to 0xff become ef bf bd (U+FFFD) - a lossy conversion to UTF-8 (128 + 128 x 3 = 512); exit status and standard error say nothing. THE TOP'S WORD 2026-12-24, before the no-slots write: (1) the command passes the phone's bytes on as they are, standard output and standard error; text is made only where a program reads text; (2) the class, not the one place: from_utf8_lossy stands in about twenty places in attended, devlab and the others - each read once: harmless where the output is a word or a line for a person, a fault where it is stored, hashed, compared or passed on, and there invalid bytes are an error with a name; (3) released, and the tool's help says phone-gives-a-file (sums at both ends) is the proper way for files. A copy either lab took through phone root or sh without a sum may be changed: the lanes are told. In work by lab-tools' owner. | Done 2026-12-24, read back by orchestration: #913 released in 0.65.6 and #915 (62c02b58, command output kept or passed on is never made text lossily) is in lpoco-host 0.65.7 and 0.65.8; the host runs lpoco-host 0.65.8.
 
 Opened
 : 2026-12-23
@@ -18003,7 +18003,7 @@ About
 
 
 <a id="pack-folder-named-by-content"></a>
-### osfact pack writes each pack into a folder named by its content (root/SHA12) and refuses to write into a folder a plan was made from
+### osfact pack writes each pack into a folder named by all it holds - the root, the boot image (kernel and ramdisk) and the plans' declaration - and refuses to write into a folder a plan was made from
 
 Project
 : linux-phone-oco/lab-tools
@@ -18012,7 +18012,7 @@ Status
 : open
 
 Note
-: From walleye's run 56 (google-walleye-lab #2202, 2026-12-24, on the Top's word): a builder repacked proven-5's folder at 02:17, between the keeper's dry run and its boot at 02:20, so the go's root was not the one booted; the keeper saw the sums change and stopped. Surya names its folders by content by hand (root/2b73dc6f4951), walleye now too, until this is in. A pack folder is then never rewritten: same content, same folder; other content, a new one.
+: From walleye's run 56 (google-walleye-lab #2202, 2026-12-24, on the Top's word): a builder repacked proven-5's folder at 02:17, between the keeper's dry run and its boot at 02:20, so the go's root was not the one booted; the keeper saw the sums change and stopped. Surya names its folders by content by hand (root/2b73dc6f4951), walleye now too, until this is in. A pack folder is then never rewritten: same content, same folder; other content, a new one. | 2026-12-24 (walleye's bridge, google-walleye-lab #2230): a folder named by the ROOT alone cannot hold the same root with another boot image (ramdisk or kernel) or with other plans - the move fails and says so. And plans are made from the declaration, so a changed [install] with the same root and boot image would make other plans under the same name. So the name is one sum over the root, the boot image and the [install] declaration the plans come from.
 
 Opened
 : 2026-12-24
@@ -18024,7 +18024,7 @@ Device
 : google-walleye
 
 Proof
-: not written: osfact's test packs twice from one composition into one folder name, and packing changed content gives a new folder; a pack into a folder an image-install plan names is refused by name
+: not written: osfact's test packs twice from one composition into one folder name, and packing changed content gives a new folder; a pack into a folder an image-install plan names is refused by name; one root packed with two boot images, or with two [install] declarations, gives two folders
 
 Rank
 : 4
@@ -18612,16 +18612,13 @@ Project
 : linux-phone-oco/device-template
 
 Status
-: open
+: in-progress
 
 Note
-: Purpose: the next phone starts from what works today, not from November's shape, and finds the facts/tools/history split and the one flow ready. Waits on surya's S1 and S2 (walleye's W1-W4 landed 2026-12-24: #2213, #2217, #2220, #2211; device.toml 926 lines). Walleye's notes for it: the plans stay under research/ because CI reads them there; proven-images.toml keeps the keys the manifest has no place for (topics, plans) - so the template carries both until the manifest takes those keys. Takes in template-stale-rendered-pages and device-template-says-osfact.
+: Purpose: the next phone starts from what works today, not from November's shape, and finds the facts/tools/history split and the one flow ready. Waits on surya's S1 and S2 (walleye's W1-W4 landed 2026-12-24: #2213, #2217, #2220, #2211; device.toml 926 lines). Walleye's notes for it: the plans stay under research/ because CI reads them there; proven-images.toml keeps the keys the manifest has no place for (topics, plans) - so the template carries both until the manifest takes those keys. Takes in template-stale-rendered-pages and device-template-says-osfact. | 2026-12-24: unblocked - surya's S2 (surya-lab #621, e90a4e6) and S1 (#656, 23e2be5) are on main; a builder subagent of orchestration takes it.
 
 Opened
 : 2026-12-24
-
-Waits
-: surya's layout steps S1 and S2 landed
 
 Proof
 : not written: a new lab made from the template passes its own CI with the one layout (README Map, device.toml facts plus N/N-1/candidate, parts/, kernel/, procedures/, tests/ without results, research/), and template-drift finds no stale page
@@ -18840,5 +18837,129 @@ Device
 Proof
 : an osfact test from a device.toml: [package_files.alpine.NAME] with file and sha256 puts the package into a packed Alpine root, compose lists it and verify knows it; a file whose sha256 differs, a name a source of the root also carries, and a missing file are each refused by name; twice equal
 
+Rank
+: 3
+
 About
 : typed-system-relations
+
+
+<a id="usb-gate-holds-every-reboot"></a>
+### The shared-USB gate holds every way a run reboots the phone - through lpoco lab phone root and a procedure's own fastboot - not only the keeper's boot step
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: no reboot of either phone ever meets the other phone's run on the one USB, whichever tool starts it. From lab-tools' devlab builder (2026-12-24): a reboot through phone root or a procedure's own fastboot is not held by the USB gate (boot-waits-on-the-shared-usb).
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: with the other device's USB lock held, a reboot via lpoco lab phone root and a procedure's fastboot step each wait and name the holder
+
+Rank
+: 5
+
+About
+: lease-petter-shared
+
+
+<a id="phone-says-which-image-it-started"></a>
+### The phone says which image it started from (the boot image's and root's sums, read on the phone), and the health report carries it
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: a run's report proves which bytes were judged, so a go's image and the booted one can never silently differ (walleye's run 56). From lab-tools' devlab builder (2026-12-24): the phone does not say which image it started from.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: a health report from a fixture boot carries the boot image's and root's sha256 as read on the phone, and the judge refuses a report whose sums are not the go's
+
+Rank
+: 4
+
+About
+: health
+
+
+<a id="once-a-day-checks-run-per-boot"></a>
+### A once-a-day health check runs again on a second run in the same boot when the run asks it, instead of skipping
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: the three starts and the hour of a candidate each carry every check, so a judged run is never missing one because an earlier run in that boot took it. From lab-tools' devlab builder (2026-12-24): once-a-day checks skip on a second run in one boot.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: two suite runs in one fixture boot, the second asked whole, both carry the once-a-day check's outcome
+
+Rank
+: 6
+
+About
+: health
+
+
+<a id="image-install-lease-write-survives-a-short-gap"></a>
+### image-install's lease write survives a gap of a few seconds on the cable, and after a hand-over it never falls back to the ramdisk's shell
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: PURPOSE: the lease is what keeps a phone from restarting under a run; a write lost to a gap the phone would have survived ends an hour's proof for nothing, and an error that names the wrong shell sends the reader the wrong way. From walleye's coordinator 2026-12-24 (research lease-write-failures, google-walleye-lab). (1) One retry about 4 s after a failed ssh connect, still within WRITE_S = 10 (image-install/src/lease.rs:25): in run 58's hour the cable's address was gone for 3.2 s (the host's DHCP lease ran out at 3600 s) and the one write in that window failed for good; the hour probe's own ssh (ConnectTimeout=5, device.rs:396) can meet the same. (2) No shell fall-back after a hand-over: lease.rs:303-306 falls back to the ramdisk's shell while its connected flag is true, and that stays true after switch_root though telnetd is stopped, so 'the shell closed the connection' follows every failed write in a root. The cause of the gap itself is walleye's on the phone (the ramdisk's udhcpd gives 3600 s and the root's dnsmasq does not renew it: its item walleye-cable-lease-outlives-the-hour). Same crate as the no-slots write (osfact-writes-a-phone-without-slots), whose lease handling was reworked: build it after that lands, on its code. Unranked: orchestration's.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: image-install lease tests with the stand-in device: a connect refused once and accepted about 4 s later is one write, within the write's bound; refused throughout fails as today, named; after a hand-over a failed write is reported as the root's ssh failing and no line is sent to the ramdisk's shell
+
+About
+: image-install-is-a-tool
