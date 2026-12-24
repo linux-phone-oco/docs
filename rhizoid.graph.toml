@@ -276,3 +276,17 @@ pin = "lab.toml"
 key = "tools.land.version"
 rev_key = "tools.land.rev"
 followers = ["grenudi/lab-machine"]
+
+# lpoco-bringup as surya's packer names it: [procedures.surya-pack-small-image] bringup, the version the images are made
+# with (another one stops the packing). Live on surya's coordinator's word (2026-12-24), on one condition, its gate: a
+# bump lands only when surya's proven images packed again with the new version are byte for byte the declared ones
+# (surya-lab #648, procedures/repack-proven-equal.rs; it needs the clone's build/tools link, which ~/Projects' has).
+[[tool]]
+name = "lpoco-bringup"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "lpoco-bringup-v"
+pin = "device.toml"
+key = "procedures.surya-pack-small-image.bringup"
+value = "{version}"
+gate = ["procedures/repack-proven-equal.rs"]
+followers = ["linux-phone-oco/surya-lab"]
