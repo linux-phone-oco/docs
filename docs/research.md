@@ -5912,39 +5912,6 @@ Material
 : research/bringup/2026-12-23/
 
 
-<a id="lab-tools-how-it-stands"></a>
-### lab-tools-how-it-stands
-
-Brief
-: lab-tools 2026-12-23 late: main f6be965d, osfact 0.61.1, lpoco 0.65.3; nothing in flight; the renewed owner starts at rank 2, a phone without slots
-
-Project
-: linux-phone-oco/lab-tools
-
-Date
-: 2026-12-23
-
-Question
-: Where does lab-tools stand when its owner renews on the night of 2026-12-23, and what does the renewed owner take first?
-
-Found
-: STATE AT RENEWAL, 2026-12-23 late: lab-tools origin/main f6be965d - osfact 0.61.1, lpoco family 0.65.3, lpoco-manifest 0.71.2, lpoco-attended 0.47.50 (0.47.51 is release PR #908, on lpoco-manifest 0.71.2 by #907, which another landed; the host timer lands it: read it back and tell surya's coordinator), image-install 0.1.0, image-set 0.1.0. Since the list below was written: lpoco-health-lab-pieces-asks-the-package-tool is DONE (#905, lpoco-health 0.65.3, arm64 .deb sums in its row and with surya's coordinator). No build, branch, worktree or process of this owner is in flight.
-THE ORDER NOW, orchestration's ranks on docs main (the Top's word; this replaces the order in the next paragraph where they differ): rank 2 osfact-writes-a-phone-without-slots with image-install-plan-names-its-declaration (image-install's work: a named partition written and read back by partlabel alone, wrong names and sizes refused, the way back's files and sums asked first, shown on a virtual machine's disks; surya-lab item surya-write-read-back has what surya needs); rank 3 osfact-image-carries-its-date-as-the-clocks-floor, then lpoco-health-report-says-what-its-clock-rests-on (two crates, two landings; agree osfact's files with the osfact builder b-of-it-2, local_f4e036d8-f6fd-4595-b21e-8276c2dd29a3); rank 4 console-readable-on-debian - nothing to build, open until surya's health run passes it - and kernel-gate-in-lab-tools; rank 5 devlab-judges-against-n; rank 6 refactor-attended-lib-is-the-whole-runner - finished 2026-12-20 on branch builder/refactor-attended-lib-is-the-whole-runner at 148adb10 (its worktree of that name is still there) with 27 golden runs, forgotten in the pause, and it ages with every lpoco-attended release: rebase it on main (attended/ has moved: the lpoco-manifest pin, several releases), run the golden runs again, have it reviewed, land, before the promote procedure; rank 7 promote-procedure with lease-petter-falls-back-to-a-choice; rank 8 shared-parts-before-hardware (decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default). After surya's points also health-sound-checks-without-a-graphical-session (6).
-HOW THIS OWNER WORKED, for the next: each item to a builder subagent with the row whole, the files' owner's terms and a stop before landing; a programmer review inside it; the owner reads the diff, lands one at a time, reads the release back from the tags and the assets against their sums, records, and sends the lab its versions. A pin of lpoco-attended moves by rhizoid's bump PR alone.
-FIRST FOR THE RENEWED OWNER, the Top's order of 2026-12-23 night - surya's road to the wipe (surya-lab procedures/road-to-the-wipe.md) waits on lab-tools for these, in this order: (1) lpoco-health-lab-pieces-asks-the-package-tool - in work: a builder subagent of this owner is on branch builder/lpoco-health-lab-pieces-asks-the-package-tool (worktree of that name), committed and not landed when done; read its diff, land it, read the lpoco-health release and its arm64 .deb sums back, tell surya's coordinator. (2) osfact-writes-a-phone-without-slots: a named partition written and read back by image-install, wrong names and sizes refused, by partlabel alone (sdX letters move on surya), shown on a virtual machine's disks; image-install-plan-names-its-declaration belongs with it (ask before the write). (3) The clock: osfact-image-carries-its-date-as-the-clocks-floor, then lpoco-health-report-says-what-its-clock-rests-on. (4) console/readable's Debian mapping: read on lab-tools main 4d5078cf, it is there - font-terminus maps to console-setup-linux in Debian's [names.packages], kbd and libdrm-tests are Debian's own names, lpoco-console-scale's arm64 .deb is on each lpoco-health release and its unit has an [Install] - so surya takes the part with [package_files]; nothing to build unless its next root says otherwise. After these: health-sound-checks-without-a-graphical-session (surya's sound part comes in a few runs). BUILDS ON THE LAB MACHINE, the Top's word: low priority while the author may be at it - nice, idle I/O, at most half the cores; a land's own make land-check runs whole, so start one landing at a time.
-SHOWN ON A PHONE 2026-12-23: surya's Debian root started from memory on the first try on lpoco-bringup 0.65.0's hand-over, lpoco-lease-petter, image-install 0.1.0 and the lpoco-health .deb of 0.64.2 (the numbers are surya-lab's research).
-Hand-over of b-lt-o--builder--lab-tools--owner (the session the scheduled lab-tools-builder task started on 2026-12-23 and orchestration renewed into; it reports to o-lpoco-o--orchestrator--linux-phone-oco--owner, who starts the renewed owner from this row). Read back from lab-tools origin/main 4d5078cf: osfact 0.61.1, image-install 0.1.0, image-set 0.1.0, lpoco family 0.65.2, lpoco-manifest 0.71.2, lpoco-attended 0.47.50 (pins lpoco-manifest 0.71.0), lpoco-lease-petter 0.2.0.
-LANDED by this owner on 2026-12-23, each diff read first: #874 udev and kmod (osfact 0.57.0); rhizoid's pin bumps #877, #883, #898 with lpoco-attended 0.47.46, 0.47.47, 0.47.50; b-of-it-2's #879 and #881; landing 4, #885 image-install (osfact 0.59.0); #888 no-declaration in lpoco-health; #890 the arm64 .debs on the lpoco-health release (from 0.64.2 on); #896 the notify test; #900 a timer-carried service on systemd (osfact 0.61.0); #902 the boot image made at pack time (lpoco-layer 0.65.2, osfact 0.61.1). Landed by others and released here: #891 and #893 (pin bumps), #895 init-hands-over-to-a-root by the Top's builder (lpoco-bringup 0.65.0, osfact 0.60.0). The items are recorded done with their proofs; each of the two last was built by a builder subagent, reviewed by a programmer subagent and read by the owner.
-OPEN: #904, rhizoid's bump of lpoco-attended's pin to lpoco-manifest 0.71.1 (main has 0.71.2 since; whether it lands or the next one is orchestration's word). #795 (host timers) stays open, its item paused. No worktree, branch or process of this owner is left; builder/refactor-attended-lib-is-the-whole-runner is another's.
-QUEUE, by orchestration's rank: image-install-plan-names-its-declaration (5, the Top's: ask before the write), fastboot-asks-the-product (5), then the rows the picking query gives. Filed this day and not built: bootimg-made-on-the-phone-by-a-program, neard-deb-needs-its-source-beside-it (orchestration weighs it: walleye may take Debian's own neard), release-plz-bumps-lease-petter-for-others-changes. Rows with what was read: init-says-ready-without-usb0 (still so on 2026-12-23 before #895; read again), osfact-file-names-its-reader (no second case).
-FOR THE LABS: surya has every version and sum from this owner (lpoco-attended 0.47.50, osfact 0.61.0's binary and Debian file sums, the lpoco-health .debs of 0.64.2); walleye's coordinator gets image-install's version from the Top, and for its Debian root needs osfact 0.61.x (the timer), the lpoco-health and lpoco-console-scale .debs of an lpoco-health release, and for its device .debs what lpoco-layer-pack-device-debs-whole's row lists.
-HOLDS: walleye's osfact, lpoco-bringup and lpoco-lab edges are held; surya's osfact and image-install pins are held on docs' main; move no pin by hand.
-WAYS learned this day: a background land prints nothing while its local make land-check runs (10 to 15 minutes now, the hand-over's tests start virtual machines) - an empty output is not a dead land, and a second land on the same branch races the first. After every release main's Cargo.lock moves: a branch cut before it is rebased, main's lock taken and cargo metadata run, before land; a pull request left conflicting gets no CI run at all (land then says no checks appeared). rhizoid opens a bump as a draft when its gate fails: read the gate's output, and if it was a fetch failure mark it ready (gh pr ready) and land. The lpoco-attended pin line conflicts on rebase after each lpoco-attended release: keep main's version, the branch's tag. A Release run can fail on GitHub's side (createCommitOnBranch): re-run the failed job once. A CI job can stall in apt-get on the runner: cancel and re-run it, then read main's CI on the merge commit, since land merged while the re-run was in progress (told to ideal-agent's owner). The real Debian build job now takes about 15 minutes of its 30. Messages to a session need its whole id.
-
-About
-: osfact-boot-and-pack
-
-
 <a id="attended-reply-path-on-a-real-ntfy-server"></a>
 ### attended-reply-path-on-a-real-ntfy-server
 
@@ -5968,3 +5935,35 @@ About
 
 Material
 : research/attended-ask-author-direct/2026-12-23/
+
+
+<a id="lab-tools-how-it-stands"></a>
+### lab-tools-how-it-stands
+
+Brief
+: lab-tools 2026-12-24 early: main 62c02b58; the no-slots write is being reworked after a review; four builders on health, osfact, devlab, attended; the owner reads and lands one at a time
+
+Project
+: linux-phone-oco/lab-tools
+
+Date
+: 2026-12-24
+
+Question
+: Where does lab-tools stand on the morning of 2026-12-24, and what does its owner (or a renewed one) do next?
+
+Found
+: STATE 2026-12-24 early: lab-tools origin/main 62c02b58. Released: lpoco family 0.65.6 (lpoco-lab-x86_64 sha256 1bd8a4e7065b74476f09e501b00fde396c4044383cf777ed17dcb2dd6101fe73), image-install 0.2.0 (x86_64 sha256 80a68c24ebd594e0dae49130e0a59e76040f3ff05acfa66a3758766918b71350), lpoco-health 0.65.4's arm64 .deb 7f8f5027...a48c, lpoco-attended 0.47.51. #915 (the lossy class) is on main and NOT yet released: read its release (lpoco 0.65.7 and an lpoco-attended release), then record phone-output-byte-for-byte done and send both lanes the versions, with the note that a procedure's phone().sh and phone().root now fail on output that is not UTF-8 (kernel_log stays lenient).
+LANDED by this owner since the last row: #909 storage check reads df -Pk (lpoco-health 0.65.4; recorded done by orchestration); #911 a plan names its declaration (image-install 0.2.0; recorded done); #913 phone sh and root pass bytes on (lpoco-lab 0.65.6; the released binary gives surya's 256-byte proof); #915 output kept or passed on is never made text lossily (17 sites strict or bytes, 89 left as shown; 4 sites in image-install handed to its builder: device.rs:78 none, :277 and :459 keep the bytes and log them as they came, :155 clean() drops the byte after a lone 0xff).
+IN WORK, each by a builder subagent of the owner's session, each one commit on its branch with a STOP BEFORE LANDING; the owner reads the diff, lands one at a time (a land is silent 10-15 minutes in make land-check; never a second land on a branch), reads the release back from its assets and sums, records, tells the lab:
+(1) osfact-writes-a-phone-without-slots, FIRST and with the owner's own eyes: branch builder/osfact-writes-a-phone-without-slots (worktree of that name). Built once as ab0ec438 and sent back: an independent review reproduced a late shell answer read as the next command's (userdata written, 'nothing was written' said, the restart sent) among twelve findings; and surya's coordinator with the Top changed the design: two images (writer and written differ), boot first then userdata, each write run by itself and by name, the first block (boot) and first MiB (userdata) written last so a partition holds a whole image or none, userdata discarded first, read back past the page cache, blkid says one thing, a declared allow-list of labels plus a built-in never-write list, tests that kill the write at each stage (surya-lab procedures/first-write.md says why). When its commit is ready: ONE independent programmer review told it overwrites a phone's storage, then read, land, release, tell surya. Its VM test passes as a skip where QEMU or busybox is missing: CI does not run it yet. After it, same crate: install-check-can-fail-for-good (rank 8), then lease-petter-falls-back-to-a-choice (surya's written boot image needs it; lease-petter/).
+(2) health/: lpoco-health-report-says-what-its-clock-rests-on (branch of that id), then health-verdict-command.
+(3) osfact/: osfact-image-carries-its-date-as-the-clocks-floor, then pack-folder-named-by-content. osfact's files have an owner (b-of-it-2, idle): the report lists every osfact file touched, for it.
+(4) devlab/: devlab-judges-against-n (sections 13 and 14 of research/bringup/2026-12-23/one-flow-and-lab-layout.md win), then boot-waits-on-the-shared-usb.
+(5) attended/: refactor-attended-lib-is-the-whole-runner, rebased from 148adb10 onto main in its old worktree, main's changes (#915 too) re-applied in the modules, goldens recaptured from main where main's behaviour changed.
+A subagent stopped by a usage limit keeps its worktree: its uncommitted files are the state; a fresh builder is briefed from the row and that worktree. The builders' common ways were given as a file in the session's scratchpad (gone with the session): branch from origin/main in a worktree of one's own, touch only the named folders, proof first, cargo as nice -n 19 ionice -c3 -j 2 bounded by timeout, one conventional commit, a programmer review, stop before landing.
+THE ORDER after these (the Top, 2026-12-24: the weekly brake is off, the allowance is to be used): ram-boot-slot-rules (7, image-install, after the write), promote-procedure (7, after the attended refactor), shared-parts-before-hardware (8), manifest-prints-health-env (9), phone-gives-a-file (9), then the picking query. Left alone: bootimg-made-on-the-phone-by-a-program (unranked), osfact-file-names-its-reader (no second case).
+WAYS learned this night: a docs record cut from a stale read worktree conflicts - cut the branch after a fetch and check the cd took (a failed cd ran ikb in the read worktree once); orchestration records some items done itself - read the row on main before recording; a docs commit title over 100 characters is refused after the local check; ikb set on backlog takes two --key values, project then id; a release PR appears minutes after a landing and the host timer lands it, about 30 minutes in all; the released binary is proved by running it, not only by its sum (lpoco-lab 0.65.6 against the 256 byte values with a stand-in ssh).
+
+About
+: osfact-boot-and-pack
