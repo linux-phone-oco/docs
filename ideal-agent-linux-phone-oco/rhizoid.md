@@ -19,7 +19,7 @@ with `now`.
 | v0.2.0 | `status` reads every edge: slices, tool pins, forks, integrations (name scheme, topic base, branch against origin via ls-remote, recipe, worktrees) | `rhizoid status [--fetch]` |
 | v0.2.1-2 | `send-back` drafts a series' next version: rebased onto the maintainer's tree, format-patch with cover letter, `--base` and range-diff, checks run, a `-draft` tag. It never signs, sends or pushes | `rhizoid send-back topic/ITEM --onto REF --out DIR --config FILE --tested SHA` |
 | v0.2.3-6 | `bump` lists every pin of the graph in one place and moves tool pins on a branch, gated (`gate`) and with their lock files (`also`); `--push` / `--pr` | `rhizoid bump` / `rhizoid bump now --only OWNER/REPO --pr` |
-| v0.2.5 | `follow` lays an idealkb release into a base byte for byte as idealkb's `follow.sh` does (its conformance test runs both) | `rhizoid follow --source IDEALKB_CLONE BASE VERSION` |
+| v0.2.5 | `follow` lays an idealkb release into a base byte for byte; its rules are specified in rhizoid's docs/slice.md, each proven by rhizoid's own tests (v0.7.1) | `rhizoid follow --source IDEALKB_CLONE BASE VERSION` |
 | v0.3.0-1 | cuttings: `add` (fork an upstream), `import` (own an existing fork), `update` (merge the upstream in), `refresh`, `remove`, each recorded as a `[[fork]]` in the graph, the one place cuttings live (decision 2026-11-23-cuttings-live-in-the-graph). A fork whose changes are topic branches is `--patches integration`: its tracking is the `[[integration]]` edge's `releases`, and `update` merges and pushes nothing | `rhizoid import OWNER/REPO` then the same with `now` |
 | v0.3.2 | cut tags: a cutting with `cut_tags` tags a changed patch tip `RELEASE-cut.N` on `update ... now`. A `[[tool]]` with `tag_suffix = "-cut.N"` bumps to the newest cut, ordered by release then N (never by semver). Cargo `[patch."URL"]` keys work as pins | `rhizoid update MODULE` then the same with `now` |
 
@@ -47,7 +47,7 @@ rhizoid's own pin, `tools.rhizoid` in lab-machine's `lab.toml`, has its `[[tool]
 | orchestration | the whole graph's drift, one report | `rhizoid status --fetch` |
 | orchestration | every pin in one place, and moving tool pins | `rhizoid bump`, then `rhizoid bump now --only OWNER/REPO --pr` |
 | orchestration | own a fork as a cutting / take a new upstream | `rhizoid import OWNER/REPO` / `rhizoid add SOURCE` (plan), then the same with `now` |
-| ikb, every base that follows idealkb | lay an idealkb release into a base | `rhizoid follow --source IDEALKB_CLONE BASE VERSION`; it replaces `follow.sh` byte for byte, behind the shim in the git-rhizoid notes, once ikb takes it over |
+| ikb, every base that follows idealkb | lay an idealkb release into a base | `rhizoid follow --source IDEALKB_CLONE BASE VERSION`; idealkb's bin/follow.sh runs a pinned rhizoid since idealkb v0.47.0 (decision 2026-12-24-rhizoid-is-the-one-follow, git-rhizoid's design log) |
 | any builder of a Cargo module riding a cutting | pin the module to a cut | a `[[tool]]` with `tag_suffix = "-cut.N"`, moved by `rhizoid bump` |
 
 ## What waits on the author's go
