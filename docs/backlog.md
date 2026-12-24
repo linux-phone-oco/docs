@@ -15958,10 +15958,10 @@ Project
 : linux-phone-oco/device-template
 
 Status
-: open
+: done
 
 Note
-: Purpose: a new phone's lab starts from the way labs work today - osfact, parts, a kernel list - not from the older flash way. | For the template's owner; seen by the steward 2026-12-22, not changed there. README: "for a phone running postmarketOS" and "lpoco lab flash now IMAGE BOOTLOADER" describe the older way. A lab today declares parts/ and [[composition]] in device.toml, and osfact packs the image (google-walleye-lab is the example). "Surya is the first phone made this way" holds for the manifest only. The map has no parts/ line and lists procedures/, kernel/, tools/ and research/, which the template itself does not carry: say that a lab adds them. device.toml's comment "the postmarketOS codename" goes with it.
+: Purpose: a new phone's lab starts from the way labs work today - osfact, parts, a kernel list - not from the older flash way. | For the template's owner; seen by the steward 2026-12-22, not changed there. README: "for a phone running postmarketOS" and "lpoco lab flash now IMAGE BOOTLOADER" describe the older way. A lab today declares parts/ and [[composition]] in device.toml, and osfact packs the image (google-walleye-lab is the example). "Surya is the first phone made this way" holds for the manifest only. The map has no parts/ line and lists procedures/, kernel/, tools/ and research/, which the template itself does not carry: say that a lab adds them. device.toml's comment "the postmarketOS codename" goes with it. | 2026-12-24: done, device-template #77: README says a lab is device.toml, osfact parts, a kernel list and the one flow; provision and lpoco lab flash are gone, AGENTS.md follows.
 
 Opened
 : 2026-12-22
@@ -17197,10 +17197,10 @@ Project
 : linux-phone-oco/device-template
 
 Status
-: open
+: done
 
 Note
-: Found 2026-12-23 marking rendered pages for land 0.3.128 (the Top's ask): device-template renders no page since tad 0.16.0 (its Makefile has no render target), so its 21 pages are stale copies that every new lab inherits. Nothing to mark today. The one layout for a phone's lab decides which pages a lab has; until then a new lab should start with none of these.
+: Found 2026-12-23 marking rendered pages for land 0.3.128 (the Top's ask): device-template renders no page since tad 0.16.0 (its Makefile has no render target), so its 21 pages are stale copies that every new lab inherits. Nothing to mark today. The one layout for a phone's lab decides which pages a lab has; until then a new lab should start with none of these. | 2026-12-24: done, device-template #77: all docs/*.md and docs/README.md removed; tad renders nothing since 0.16.0 and ikb composes only docs/composed/, so main carries no page nothing writes.
 
 Opened
 : 2026-12-23
@@ -18612,10 +18612,10 @@ Project
 : linux-phone-oco/device-template
 
 Status
-: in-progress
+: done
 
 Note
-: Purpose: the next phone starts from what works today, not from November's shape, and finds the facts/tools/history split and the one flow ready. Waits on surya's S1 and S2 (walleye's W1-W4 landed 2026-12-24: #2213, #2217, #2220, #2211; device.toml 926 lines). Walleye's notes for it: the plans stay under research/ because CI reads them there; proven-images.toml keeps the keys the manifest has no place for (topics, plans) - so the template carries both until the manifest takes those keys. Takes in template-stale-rendered-pages and device-template-says-osfact. | 2026-12-24: unblocked - surya's S2 (surya-lab #621, e90a4e6) and S1 (#656, 23e2be5) are on main; a builder subagent of orchestration takes it.
+: Purpose: the next phone starts from what works today, not from November's shape, and finds the facts/tools/history split and the one flow ready. Waits on surya's S1 and S2 (walleye's W1-W4 landed 2026-12-24: #2213, #2217, #2220, #2211; device.toml 926 lines). Walleye's notes for it: the plans stay under research/ because CI reads them there; proven-images.toml keeps the keys the manifest has no place for (topics, plans) - so the template carries both until the manifest takes those keys. Takes in template-stale-rendered-pages and device-template-says-osfact. | 2026-12-24: unblocked - surya's S2 (surya-lab #621, e90a4e6) and S1 (#656, 23e2be5) are on main; a builder subagent of orchestration takes it. | 2026-12-24: done, device-template #77 (f0a85b2): the one layout (device.toml with N-1, N and candidate as '#> ' lines, parts/core.toml, kernel/ with an empty proven list, procedures/, research/, tests/ without results, README Map checked by layout-check in CI, text-tidy, and a CI job that makes a lab from the template and runs its checks). Not carried: boot-chain.toml and tests/host/proven-images.toml (no reader in a new lab, and a new data file needs a schema that neither has; both are said in prose). Proof: the template's CI on #77, the lab-made-from-it job included.
 
 Opened
 : 2026-12-24
@@ -18963,3 +18963,112 @@ Proof
 
 About
 : image-install-is-a-tool
+
+
+<a id="cable-lease-outlives-the-handover"></a>
+### The cable's DHCP lease outlives the hand-over: the root's dnsmasq is dhcp-authoritative and renews the lease the ramdisk's udhcpd gave, and both give one length
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: a default that stays up for days keeps the lab's cable address and its lease renewals without a gap; today every run past an hour loses it for about 3 s. From walleye's research lease-write-failures (google-walleye-lab #2238, 2026-12-24), seen on both phones: lpoco bringup's ramdisk udhcpd gives a 3600 s lease; after the hand-over the root's dnsmasq (the labs' usb-access parts) is not authoritative and will not renew a lease it never gave, so at 3600 s the host's NetworkManager drops the address about 3 s - walleye's proven/5 hour 05:38:08.86-05:38:12.0 (one lease write failed, about 31 s of margin left), surya's font hour 09:25:01-09:25:04 and proven/1's hour (dnsmasq logs the request at 3608 s). Cure: (a) dhcp-authoritative in the root's dnsmasq - in lab/usb-access's one shape (shared-parts-before-hardware; until part-file-names-a-declared-value lands, each lab's copy may take the line now); (b) lpoco bringup's udhcpd and the root give the same length; (b) alone only moves the moment. walleye-cable-lease-outlives-the-hour waits on it.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: a run past 3700 s on each phone shows no dhcp4 'no lease' on the cable and no failed lease write; a test of the usb-access part's dnsmasq config holds dhcp-authoritative and bringup's udhcpd lease length equal to it
+
+Rank
+: 2
+
+About
+: lease-petter-shared
+
+
+<a id="partition-root-on-a-one-slot-phone"></a>
+### [install.partition_root] can name a partition by its label, not only an A/B slot, so a one-slot phone (surya) declares where its default lives
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: the one flow writes a default on every phone the same way; a phone without slots names its boot and root partitions by label in the same table. Found by orchestration's device-template builder (2026-12-24, device-template #77): [install.partition_root] accepts only slot names, so a one-slot phone like surya cannot declare its default's place; partitions are named by partlabel only, as sdX letters move (surya). Beside osfact-writes-a-phone-without-slots.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: not written: lpoco-manifest's and image-install's tests read a one-slot device whose partition_root names boot and userdata by label, and plan a write to exactly those
+
+Rank
+: 2
+
+About
+: one-flow-to-the-default
+
+
+<a id="template-pins-have-edges"></a>
+### device-template's ideal-agent and text-tidy pins get rhizoid edges, so a new lab made from it follows them
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: Purpose: every pin a new lab starts with moves by rhizoid, never by hand. Found by orchestration's device-template builder (device-template #77, 2026-12-24): the template's ideal-agent and text-tidy pins have no edge in docs' graph.
+
+Opened
+: 2026-12-24
+
+Proof
+: rhizoid status with docs' graph lists both pins of device-template as followed, and a dry run reads their latest
+
+Rank
+: 8
+
+About
+: base-graph
+
+
+<a id="devlab-guard-reads-lines-with-shell-reader"></a>
+### devlab's guard reads command lines with the shell-reader crate and refuses a line it cannot read
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: PURPOSE: the guard is what keeps a command of an agent from changing a phone or the lab machine unseen; a line it cannot read must be a refusal, never a pass. From the owner of ideal-agent 2026-12-24 (its backlog shell-reader-own-crate, asked by b-of-it): the shell reader is a crate of its own at ideal-agent tag v0.3.142 - shell-reader = { git = https://github.com/grenudi/ideal-agent, tag = v0.3.142, package = shell-reader }, 0BSD, on brush-parser 0.5.0 (MIT), rust 1.88 - so devlab can drop its dependency on the whole of ideal-agent. simple_commands, unwrapped, is_assignment and parse keep their signatures. ONE THING MUST CHANGE: for a line the grammar cannot read, simple_commands and parse return nothing, so the guard of devlab must call shell_reader::read(line) and refuse on Err(Unread), as the guard of ideal-agent does (its src/guard.rs), or those lines pass unread. The new reader reads 21,494 of 81,861 real agent lines differently from the old one; the sampled ones were faults of the old reader (keywords taken as programs, so a line of then python3 passed; words split at a command substitution). The pin is a Cargo git tag: it moves by rhizoid, asked of orchestration. Needs a build; unranked: for orchestration - it guards a bound, so not low.
+
+Opened
+: 2026-12-24
+
+Proof
+: devlab guard tests: a line the grammar cannot read is refused, not passed; a keyword before a program (then python3) and a word holding a command substitution are read as the new reader reads them; the dependency tree of devlab holds shell-reader and no longer the whole of ideal-agent
+
+About
+: lpoco-host
