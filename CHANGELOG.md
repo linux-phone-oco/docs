@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.1](https://github.com/linux-phone-oco/docs/compare/v0.23.0...v0.23.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* make mask changes only what differs from origin/main ([#1590](https://github.com/linux-phone-oco/docs/issues/1590)) ([0afc01e](https://github.com/linux-phone-oco/docs/commit/0afc01e02a1e0023758c0c70eaa9700a7edf3724))
+
 ## [0.23.0](https://github.com/linux-phone-oco/docs/compare/v0.22.0...v0.23.0) (2026-12-12)
 
 
