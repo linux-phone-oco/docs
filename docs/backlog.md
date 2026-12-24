@@ -15890,13 +15890,10 @@ Status
 : in-progress
 
 Note
-: Paused 2026-12-20 at the author's word (all lanes finish what is in hand, then pause); nothing building. Hand-over, builder--our-tools--refactor-to-the-canon: remark maps landed - lab-tools remark-lab-tools-map (docs #1374), tad remark-tad-map (tad-engine #170), argenv remark-argenv-map (argenv #82). Landed: tad #171-#174, #176, #177; argenv #83-#87; lab-tools #819, #822 (by its owner). Filed, waiting for the lab-tools owner to land: refactor-host-main-is-an-amalgam (7), refactor-devlab-command-tree-typed-three-times (10), refactor-attended-lib-is-the-whole-runner (11) - their worktrees stay until then. Next, in order: refactor-bringup-five-jobs-one-crate (12; ask orchestration first - kernel-gate-in-lab-tools may claim bringup), tad remark-tad-field-types-are-strings, argenv remark-argenv-check-rules-typed-three-times and its gap-* items, then the follow-ups devlab-cli-split-by-command-group, attended-state-owned-by-its-modules, tad check-reports-an-unreadable-table, tad statements-path-wrappers-removed (after ikb-statements-through-base). Ways that held: one programmer subagent builds at a time with a separate reviewer; pins captured from the old code before every move; a behaviour change is its own commit with a decision; lab-tools refactors are pushed branches its owner lands. | 2026-12-23 (the Top): the pause of 2026-12-20 is over - the author has let every lane go on since 2026-12-22. What holds it now is the week's budget, not his word: after 2026-12-27 18:00. Its first piece, the attended lib (refactor-attended-lib-is-the-whole-runner), has its place in lab-tools' order (rank 6).
+: Paused 2026-12-20 at the author's word (all lanes finish what is in hand, then pause); nothing building. Hand-over, builder--our-tools--refactor-to-the-canon: remark maps landed - lab-tools remark-lab-tools-map (docs #1374), tad remark-tad-map (tad-engine #170), argenv remark-argenv-map (argenv #82). Landed: tad #171-#174, #176, #177; argenv #83-#87; lab-tools #819, #822 (by its owner). Filed, waiting for the lab-tools owner to land: refactor-host-main-is-an-amalgam (7), refactor-devlab-command-tree-typed-three-times (10), refactor-attended-lib-is-the-whole-runner (11) - their worktrees stay until then. Next, in order: refactor-bringup-five-jobs-one-crate (12; ask orchestration first - kernel-gate-in-lab-tools may claim bringup), tad remark-tad-field-types-are-strings, argenv remark-argenv-check-rules-typed-three-times and its gap-* items, then the follow-ups devlab-cli-split-by-command-group, attended-state-owned-by-its-modules, tad check-reports-an-unreadable-table, tad statements-path-wrappers-removed (after ikb-statements-through-base). Ways that held: one programmer subagent builds at a time with a separate reviewer; pins captured from the old code before every move; a behaviour change is its own commit with a decision; lab-tools refactors are pushed branches its owner lands. | 2026-12-23 (the Top): the pause of 2026-12-20 is over - the author has let every lane go on since 2026-12-22. What holds it now is the week's budget, not his word: after 2026-12-27 18:00. Its first piece, the attended lib (refactor-attended-lib-is-the-whole-runner), has its place in lab-tools' order (rank 6). | 2026-12-24 (the Top): the weekly brake is off (the author has a reset in hand); the budget wait falls, the refactor goes on now, attended lib first.
 
 Opened
 : 2026-12-20
-
-Waits
-: after 2026-12-27 18:00 (the week's budget)
 
 Rank
 : 12
@@ -17752,7 +17749,7 @@ Status
 : open
 
 Note
-: Piece 9 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default, moved before surya's hardware parts by the Top's reading. Then each lab drops its copy (a step of its own, by its builder).
+: Piece 9 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default, moved before surya's hardware parts by the Top's reading. Then each lab drops its copy (a step of its own, by its builder). | 2026-12-24 (the Top): its pieces are no-storage, words-to-the-kernel-log, lab/usb-access with key-only ssh, and Debian's timers off; now, in parallel with the other lab-tools work.
 
 Opened
 : 2026-12-23
@@ -18010,3 +18007,121 @@ Rank
 
 About
 : one-flow-to-the-default
+
+
+<a id="lab-built-programs-into-an-alpine-root"></a>
+### A lab-built program gets into an Alpine root: osfact takes [package_files] for apk (nfpm builds the apk as it does the deb), or lab-tools publishes the patched modem programs in its signed apk repository - the owner's choice
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's builders (2026-12-24), blocks walleye's proven/6 (the modem userland as a part). [package_files] is deb-only (osfact/src/apk.rs has no takes_package_files; pkgformat.rs refuses it) and a part's [[file]] is text only. Alpine 3.24 lacks what runs 42-46 used: rmtfs 1.3-r0 without the fsg_oem patch (the modem dies at 40 s without it; upstream draft rmtfs-fsg-oem-for-wahoo), tqftpserv 1.1.1-r0 without the short-WRQ fix 9ef11c0 (eb4b9a0 or later wanted), diag-router not packaged. Ways: (a) osfact [package_files] for apk; (b) rmtfs-fsg-oem, tqftpserv and diag-router in lab-tools' signed apk repository, as neard is. Owner decides which fits, records the decision with what was rejected.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: a walleye-shaped Alpine composition with the modem part packs a root holding rmtfs with fsg_oem, tqftpserv at eb4b9a0 or later and diag-router, and osfact verify --root passes on it
+
+Rank
+: 3
+
+About
+: one-flow-to-the-default
+
+
+<a id="outside-login-check"></a>
+### lpoco-lab reads a phone's ssh offer from the host: an outside-login check that measures 'Permission denied (publickey)' for a password or no key, and the key's login, without a session's own ssh
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's builders (2026-12-24): the guard refuses a session's own ssh to the phone, and lpoco-lab has nothing that reads the ssh offer from the host, so key-only ssh cannot be measured on any phone. usb-access's key-only ssh (shared-parts-before-hardware) needs it on both phones, surya's key-only fix too.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: lpoco-lab's test against a local sshd fixture: key-only refuses password and keyboard-interactive with publickey named, the lab key logs in, and an sshd offering passwords is reported as a fail
+
+Rank
+: 5
+
+About
+: health
+
+
+<a id="reports-carry-no-addresses"></a>
+### The health suite's reports carry no network identities: a check says that an address is there, or a count, never the address
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From surya's coordinator 2026-12-24, for surya's layout step S1; first of its two. Reports are kept and filed, and repositories are public: a report says that an interface has an address, or how many, and never the value. It holds for every phone and for the labs' own checks, which each lab's builder changes.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: a suite test: each check that reads a network identity, run against a stand-in that has one, prints a line that does not hold it; and a check over the suite's own files that no check prints one
+
+About
+: health
+
+
+<a id="gather-keeps-reports-in-the-lab-machines-state"></a>
+### devlab gather writes health reports to the lab machine's state and files its rows from there; lpoco host check reads them there
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From surya's coordinator 2026-12-24, for surya's layout step S1 (reports leave git; design section 8 of research/bringup/2026-12-23/one-flow-and-lab-layout.md): devlab/src/gather.rs writes to LAB/tests/results, so the next gather --land commits every report again; host/src/verbs/check.rs (print_stale_pieces) reads origin/main:tests/results. S1 waits on its release: tell surya's coordinator the versions. To weigh: walleye's lab still keeps tests/results in git - whether both ways are read for a time, or the lab's layout step moves them, is said in the design. Also from lab-tools' health builder 2026-12-24 (lpoco-health-report-says-what-its-clock-rests-on): the filer drops a report's new clock fields - records/test-run.sql and the test_results/test_runs tables of docs, surya-lab, google-walleye-lab and device-template name their columns - so a run stamped by the floor is filed looking like a measured one; those bases need clock columns (orchestration's and the labs').
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: a devlab test: gather with a stand-in phone writes the report under the state folder (~/.local/state/devlab/DEVICE/reports) and nothing under the lab's tests/results; a second gather --land commits no report again; host check's stale-pieces reading finds the report in the state folder
+
+About
+: lpoco-host
