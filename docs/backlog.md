@@ -18481,3 +18481,59 @@ Proof
 
 About
 : health
+
+
+<a id="osfact-part-says-which-paths-stay-out"></a>
+### osfact: a part says which paths of its packages stay out of the root (path_exclude), kept by the root for later installs
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From surya's coordinator 2026-12-24; does not block surya's next runs (touch, sensors), wanted before surya's Wi-Fi is written to storage. A part's path_exclude = [glob] reaches the build as dpkg's --path-exclude before the packages unpack; compose lists it, verify asks that none is there, and the root keeps it in /etc/dpkg/dpkg.cfg.d so a later install holds it too. Why: surya takes one file of Debian's firmware-atheros (the WCN3990 firmware) and carries 95 MiB of other chips' files; splitting the package ourselves would copy Debian's file into a package of ours. To weigh in the design: what the same word means on an apk root (apk has no path exclusion: refused there, or removed after unpack and said). osfact's files have an owner (b-of-it-2). Unranked: orchestration's.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: a root packed with a part's path_exclude holds the file the part names and none of the excluded, twice equal; compose lists it and verify refuses a root that holds an excluded path
+
+About
+: typed-system-relations
+
+
+<a id="osfact-part-places-a-symbolic-link"></a>
+### osfact: a part places a symbolic link in the root, as its ramdisk already can
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From surya's coordinator 2026-12-24; does not block surya's next runs, wanted before surya's Wi-Fi is written to storage. Why: wireless-regdb ships both databases and Debian chooses the one signed with its own key; a mainline kernel trusts only the upstream keys, so the part must choose the -upstream file by a link (firmware/updates/ is read first), not by a command that changes the running root. A mask to /dev/null is the same need: item console-readable-masks-debians-console-setup-rule rests on it (blocked by this unless an empty file serves). osfact's files have an owner (b-of-it-2). Unranked: orchestration's.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: the link is in the packed root with its target as declared, verify refuses a missing or different one, twice equal
+
+About
+: typed-system-relations
