@@ -11682,3 +11682,27 @@ Rejected
 
 About
 : image-install-plan-names-its-declaration
+
+---
+
+
+<a id="2026-12-24-the-template-is-the-one-layout-of-a-phone-s-lab"></a>
+### The template is the one layout of a phone's lab
+
+Project
+: linux-phone-oco/device-template
+
+Entry date
+: 2026-12-24
+
+Done
+: device-template #77 (f0a85b2) landed: a new lab starts as walleye's and surya's stand, with a CI job proving a lab made from it passes its checks. Items template-from-the-one-layout, template-stale-rendered-pages and device-template-says-osfact are done. Found, not changed there: surya's steps tests read research/ (proof.rs, from_memory_tests.rs), against the rule that no tool reads it; [install.partition_root] takes only NAME_{other}, so a one-slot phone cannot say where its default lives; boot-chain.toml and proven-images.toml have no schema and no producer, so no new repository can take them; the pins of ideal-agent (layout-check) and text-tidy have no rhizoid edge; the flow's judge and promote steps are not yet one command (devlab-judges-against-n, promote-procedure).
+
+Considered
+: Carrying boot-chain.toml and proven-images.toml as the design's section 9 and walleye's note say; keeping docs/ with a render target.
+
+Rejected
+: boot-chain.toml and proven-images.toml: land refuses a new data file with no schema and no producer is recorded; that check was not bypassed. docs/: nothing renders it. An osfact parts check in the template's CI: it would need an osfact pin no edge moves.
+
+About
+: template-from-the-one-layout
