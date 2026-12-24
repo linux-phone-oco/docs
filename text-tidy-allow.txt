@@ -1,0 +1,3 @@
+# Values `text-tidy check` passes, each with its reason: VALUE  # reason
+192.168.2.15  # Halium's documented address of its initrd's telnet
+192.168.2.1  # the host side in the same Halium guide

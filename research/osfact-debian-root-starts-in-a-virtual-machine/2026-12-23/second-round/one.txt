@@ -109,8 +109,8 @@ active
 [   19.200375] localhost.localdomain dnsmasq-dhcp[362]: DHCP, IP range 172.16.44.2 -- 172.16.44.2, lease time 12h
 [   19.200676] localhost.localdomain dnsmasq-dhcp[362]: DHCP, sockets bound exclusively to interface usb0
 [   19.382021] localhost.localdomain systemd[1]: Started dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.
-[   22.295861] localhost.localdomain dnsmasq-dhcp[362]: DHCPDISCOVER(usb0) 02:7d:1d:db:a6:f3
-[   22.296660] localhost.localdomain dnsmasq-dhcp[362]: DHCPOFFER(usb0) 172.16.44.2 02:7d:1d:db:a6:f3
+[   22.295861] localhost.localdomain dnsmasq-dhcp[362]: DHCPDISCOVER(usb0) 00:00:5e:00:53:14
+[   22.296660] localhost.localdomain dnsmasq-dhcp[362]: DHCPOFFER(usb0) 172.16.44.2 00:00:5e:00:53:14
 
 ## way back
 kernel.panic = 5
@@ -179,7 +179,7 @@ ConditionResult=yes
 [   18.398531] localhost.localdomain systemd[1]: Starting dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server...
 [   19.382021] localhost.localdomain systemd[1]: Started dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.
 [   19.454515] localhost.localdomain sshd[359]: Server listening on 0.0.0.0 port 22.
-[   22.326089] localhost.localdomain dnsmasq-dhcp[362]: DHCPACK(usb0) 172.16.44.2 02:7d:1d:db:a6:f3
+[   22.326089] localhost.localdomain dnsmasq-dhcp[362]: DHCPACK(usb0) 172.16.44.2 00:00:5e:00:53:14
 masked
 network-online.target
   dnsmasq.service

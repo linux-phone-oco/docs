@@ -117,8 +117,8 @@ active
 [   17.024197] localhost.localdomain dnsmasq-dhcp[384]: DHCP, IP range 172.16.44.2 -- 172.16.44.2, lease time 12h
 [   17.024460] localhost.localdomain dnsmasq-dhcp[384]: DHCP, sockets bound exclusively to interface usb0
 [   17.223441] localhost.localdomain systemd[1]: Started dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.
-[   20.189894] localhost.localdomain dnsmasq-dhcp[384]: DHCPDISCOVER(usb0) ba:14:5c:14:57:a1
-[   20.190411] localhost.localdomain dnsmasq-dhcp[384]: DHCPOFFER(usb0) 172.16.44.2 ba:14:5c:14:57:a1
+[   20.189894] localhost.localdomain dnsmasq-dhcp[384]: DHCPDISCOVER(usb0) 00:00:5e:00:53:13
+[   20.190411] localhost.localdomain dnsmasq-dhcp[384]: DHCPOFFER(usb0) 172.16.44.2 00:00:5e:00:53:13
 
 ## way back
 kernel.panic = 5

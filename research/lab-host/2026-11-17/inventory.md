@@ -1,6 +1,6 @@
 # The lab host as it stands, 2026-11-17 (read only, nothing changed)
 
-What this folder holds: what the lab host (grig, CachyOS) has today that a phone's bring-up needs, how each
+What this folder holds: what the lab host (labhost, CachyOS) has today that a phone's bring-up needs, how each
 part got there, and which of it is a hand step outside any tool. Measured from the host itself, the lab
 repositories at origin/main and today's session logs. The outside landscape is in `landscape.md`.
 

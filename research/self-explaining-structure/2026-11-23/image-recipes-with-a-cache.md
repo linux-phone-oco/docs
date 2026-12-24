@@ -44,13 +44,13 @@ its hash or builds it, on any machine. What is the best existing way, without in
    empty): sharing works by `nix copy --from` before the build, or by one line in the host's nix.conf
    (`trusted-substituters`), which is lab-machine's keeper's to change.
 4. **The hand-built kernels are not reproducible as they stand.** z21's kernel (= out-z20/Image.gz, sha256
-   455fa721...) says `Linux version 7.3.0-00004-ge123d3bff47d-dirty (mll@grig) (clang version 23.1.5, LLD
+   455fa721...) says `Linux version 7.3.0-00004-ge123d3bff47d-dirty (mll@labhost) (clang version 23.1.5, LLD
    23.1.5) #1 SMP PREEMPT Thu Nov 19 00:11:57 CET 2026`: timestamp, user, host, a -dirty tree (the lab's dts
    and a Makefile line copied in) and the host's rolling Arch clang are all in the bytes.
    Rebuild with those knobs set (KBUILD_BUILD_TIMESTAMP/USER/HOST, the same .config, the same commit):
    **Not equal, and every difference is a named, unrecorded input.** Run 1 (`git clone --shared` of the
    kernel clone at e123d3bff, the same Makefile line, out-z20/.config - `olddefconfig` left it the same -,
-   KBUILD_BUILD_TIMESTAMP="Thu Nov 19 00:11:57 CET 2026", USER mll, HOST grig, clang 23.1.5, 5.5 min on 12
+   KBUILD_BUILD_TIMESTAMP="Thu Nov 19 00:11:57 CET 2026", USER mll, HOST labhost, clang 23.1.5, 5.5 min on 12
    cores): Image.gz ab02ca9b..., 6,747,133 of 43,391,488 uncompressed bytes differ. Cause 1: build-kernel.sh
    runs make with `DTC_FLAGS=-@`, which also gives the built-in imx8mp hdmi overlay its __symbols__ - an
    environment variable, not in any record of the image. Run 2 (incremental, DTC_FLAGS=-@ added): Image.gz

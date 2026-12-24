@@ -67,6 +67,6 @@ latest.jsonl
 [   22.799544] localhost.localdomain systemd[1]: Finished NetworkManager-wait-online.service - Network Manager Wait Online.
 [   22.821720] localhost.localdomain systemd[1]: Reached target network-online.target - Network is Online.
 [   23.120612] localhost.localdomain sshd[369]: Server listening on 0.0.0.0 port 22.
-[   23.740859] localhost.localdomain dnsmasq-dhcp[383]: DHCPACK(usb0) 172.16.44.2 ba:14:5c:14:57:a1
+[   23.740859] localhost.localdomain dnsmasq-dhcp[383]: DHCPACK(usb0) 172.16.44.2 00:00:5e:00:53:13
 [   24.074747] localhost.localdomain systemd[1]: Started dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.
 off after 111.7 s
