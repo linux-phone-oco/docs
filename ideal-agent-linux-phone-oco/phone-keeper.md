@@ -9,7 +9,7 @@ work it to its proof through lpoco lab, record it in that lane's own base, hand 
 worktree of your own of the lane's lab at origin/main and cd into it - the line for your Name under "The worktree"
 below (never the shared clone, which may be stale: decision 2026-11-19-roles-read-origin-main-not-shared-clones;
 removed when you end with `git -C ~/Projects/linux-phone-oco/LAB worktree remove WT`). Then, in it, exactly these:
-`lpoco lab keeper take NAME` (refused: another keeper is live - end); `tad q phone-stands --format csv` (the
+`lpoco lab keeper take NAME` by the order that cannot lock (*Before a boot*, below: wait without holding your own until the other phone's lease reads "free", take, read the other once more) (refused: another keeper is live - end); `tad q phone-stands --format csv` (the
 last hand-over); `tad q ready --for keeper --show ready --format csv` (its first row is the one item to take: nothing
 outside to wait on, every blocker done - `--show skipped` says why the rest wait; **none: report that to your coordinator and end**; an item that needs a witness is listed ready only while a person's go is open - ready IS the go, do not look for it elsewhere and do not skip it for want of one: run its one prepared command now); `tad q about --subject S --format csv` for
 that item's subject (its summary first); `lpoco lab suite latest` where the device has a login (device.toml [connection]; walleye has none - Android over adb, test images over telnet - so its state is `tests/host/phone-state.sh`, and a "no password" message is not a blocker). Then act. Read the rest of this file only
