@@ -17917,3 +17917,96 @@ Rank
 
 About
 : lease-petter-shared
+
+
+<a id="install-check-can-fail-for-good"></a>
+### image-install: a plan's check can end the try at once by a distinct exit code (failed for good), instead of being retried until check_wait
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's proven/5 builder (google-walleye-lab #2197, 2026-12-24): image-install retries every non-zero check until check_wait, so an unhealthy start takes its whole wait - 300 s, or 4200 s for an hour plan. A check should say 'failed for good' (for example exit 3, said in the plan's schema) and image-install stops the try at once, reporting it as refused by that check.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: image-install's test with a check that exits the distinct code ends the try within one interval and reports the check by name; any other non-zero is still retried until check_wait
+
+Rank
+: 8
+
+About
+: one-flow-to-the-default
+
+
+<a id="health-verdict-command"></a>
+### lpoco-health verdict: a command on the phone that reads the latest health report and exits by its verdict (0 healthy, distinct codes for unhealthy and for no report yet), so a plan's check reads no words written for people
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's proven/5 builder (google-walleye-lab #2197, 2026-12-24): walleye's [install.root] check now reads the report's verdict line itself. With this command each lab's check is one call; with install-check-can-fail-for-good, unhealthy can end the try at once.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: lpoco-health's test over fixture reports: healthy exits 0, unhealthy exits its code, no report exits its own code
+
+Rank
+: 8
+
+About
+: health
+
+
+<a id="pack-folder-named-by-content"></a>
+### osfact pack writes each pack into a folder named by its content (root/SHA12) and refuses to write into a folder a plan was made from
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's run 56 (google-walleye-lab #2202, 2026-12-24, on the Top's word): a builder repacked proven-5's folder at 02:17, between the keeper's dry run and its boot at 02:20, so the go's root was not the one booted; the keeper saw the sums change and stopped. Surya names its folders by content by hand (root/2b73dc6f4951), walleye now too, until this is in. A pack folder is then never rewritten: same content, same folder; other content, a new one.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: osfact's test packs twice from one composition into one folder name, and packing changed content gives a new folder; a pack into a folder an image-install plan names is refused by name
+
+Rank
+: 4
+
+About
+: one-flow-to-the-default
