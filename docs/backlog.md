@@ -15122,7 +15122,7 @@ Opened
 : 2026-12-12
 
 Proof
-: on the lab machine: a canary file ~/.config/devlab/canary/password made mode 600, then chmod 644, shows exactly one added row for it in osctrl's result logs for node grig within the hourly interval, and chmod 600 back shows one removed row
+: on the lab machine: a canary file ~/.config/devlab/canary/password made mode 600, then chmod 644, shows exactly one added row for it in osctrl's result logs for node labhost within the hourly interval, and chmod 600 back shows one removed row
 
 About
 : lab-host-health
