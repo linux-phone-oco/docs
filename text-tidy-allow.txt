@@ -1,3 +1,6 @@
-# Values `text-tidy check` passes, each with its reason: VALUE  # reason
-192.168.2.15  # Halium's documented address of its initrd's telnet
-192.168.2.1  # the host side in the same Halium guide
+# What `text-tidy check` passes: KIND COUNT PATH  # reason
+private-ipv4 3 data/sources.json  # Halium's documented addresses of its initrd's telnet
+private-ipv4 3 docs/sources.md  # the same, on the rendered page
+public-ipv4 2 research/osfact-boot-and-pack/2026-12-03/measure-3.out  # package versions, four numbers
+serial 1 data/backlog.json  # a phone's fastboot serial in an item's text, until docs item a-units-own-values-stand-in-a-private-file
+serial 1 docs/backlog.md  # the same, on the rendered page
