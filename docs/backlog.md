@@ -18814,3 +18814,31 @@ Rank
 
 About
 : one-flow-to-the-default
+
+
+<a id="osfact-package-files-for-apk"></a>
+### osfact takes a lab's own package file into an Alpine root: [package_files.alpine.NAME] file and sha256, as it does a .deb
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: PURPOSE: a phone's own programs reach its root the same way on every base, from the lab that makes them, held to a sum - without the tool's public repository carrying one phone's programs. From walleye's coordinator 2026-12-24: after the three shared modem programs are published (item lab-built-programs-into-an-alpine-root), walleye's proven/6 is still held by its OWN programs - walleye-modem-online (two services, a Rust program), its firmware links, its glass-health read - because an Alpine root takes a lab-built program only from a signed apk repository. DECIDED by lab-tools' owner with walleye's coordinator asked: decision 2026-12-23-a-package-file-of-the-lab-is-said-in-device-toml already says this case (a package that is only a file in the lab: device.toml gives file and sha256, no source of the root names it, an image holding one that may not be shared says so) and is built for .deb only; the same key for apk, the package made in the lab as its device .debs are (lpoco layer packs both forms), added from the file held to its sum - the sum is the trust, no key of ours signs a lab's file. REJECTED: device packages in lab-tools' signed apk repository (it would hold one phone's programs, and each change would wait on a signing and a public upload no agent runs); for the three SHARED programs the repository stays right (two phones can want them, others' sources). To weigh: how apk adds a local unsigned file reproducibly (--allow-untrusted for that file alone, or a local repository made for the pack and signed with a key made for the pack and thrown away - the kept-packages decision 2026-12-23-kept-packages-become-a-repository-when-used has a form), and that an upgrade on the phone cannot replace it from a repository. Holds walleye's proven/6: rank asked of orchestration.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: an osfact test from a device.toml: [package_files.alpine.NAME] with file and sha256 puts the package into a packed Alpine root, compose lists it and verify knows it; a file whose sha256 differs, a name a source of the root also carries, and a missing file are each refused by name; twice equal
+
+About
+: typed-system-relations
