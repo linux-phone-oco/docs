@@ -17323,10 +17323,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: done
 
 Note
-: From the Top 2026-12-23, on reading lab-tools #885; the hole image-install/README.md names (Coming from osfact's install): a plan made before a change in device.toml still runs, since run now holds a plan only to its images' sha256. For a tool that writes to a phone that is a stale way back or a stale partition name, run without a word. The Top's proposal: the plan names the declaration it came from - its path, and the sha256 of the values it read ([install], [boot] back_wait, [device]) - and run now refuses when that file is there and reads differently, saying make the plan again; where the file is not there it says so and goes on. Same kind as fastboot-asks-the-product: ask before the write; the Top asks for a rank next to it (orchestration's to set). To weigh in the design: the plan file is byte for byte what osfact wrote (image-install/tests/before_the_cut.rs), so the new key is a new version of the plan's form; the sum is over the values read, not the file's bytes, so a comment or another table's change does not refuse a run. Walleye moves to image-install by an item of its own; surya designs on it now.
+: Done 2026-12-24: lab-tools #911 (main dbdd229c), released as image-install 0.2.0 (#912, tag image-install-v0.2.0; image-install-x86_64 sha256 80a68c24ebd594e0dae49130e0a59e76040f3ff05acfa66a3758766918b71350, read back against its .sha256, its schema names values_sha256). A plan made by image-install plan carries [install.declaration]: path (absolute; a relative one is refused at read) and values_sha256, the sha256 of [device], [boot] back_wait and [install] as the file writes them, as JSON with keys sorted - a comment, key order or another table's change refuses nothing; list order counts. run now, its dry run and check --plan refuse, before the images are read or the device touched, a plan whose declaration reads differently or no longer reads, saying make the plan again; a file that is not there, and a plan that names none (hand-made, or older), are said as not checked and run. Proof: image-install/tests/plan_names_its_declaration.rs, 13 tests from a device.toml and image-install plan, 11 of 12 seen failing first (a_run_after_the_way_back_changed_is_refused_before_the_device_and_says_make_the_plan_again); 226 image-install tests pass. An image-install older than 0.2.0 refuses the new plans (unknown table). Limits: the check is against the file the plan names, so a plan made from another copy that still exists passes; install.log does not say whether the plan was checked. For a plan that writes partitions a missing declaration becomes a refusal: with osfact-writes-a-phone-without-slots. Built by a builder subagent (Sonnet 5.6), reviewed by a programmer subagent, read by the owner. No phone run.
 
 Opened
 : 2026-12-23
@@ -17886,3 +17886,34 @@ Proof
 
 About
 : lpoco-host
+
+
+<a id="boot-waits-on-the-shared-usb"></a>
+### lpoco lab keeper takes the lab machine's USB as one shared resource: a boot or fastboot step of either phone waits while the other phone's lease is kept
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From walleye's and surya's coordinators (2026-12-23/24): both phones share the lab machine's USB, and their run messages crossed twice. Their stopgap is a paragraph in the phone-keeper brief (docs #1555): before any boot or fastboot step a keeper reads the other phone's lease with lpoco lab keeper status and boots only on free. That paragraph names the labs' paths, which a brief should not carry; once the tool refuses a boot by itself while the other lease is kept, the paragraph goes.
+
+Opened
+: 2026-12-23
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: lpoco lab keeper's test with two devices on one host refuses a boot of the one while the other's lease is kept, naming the holder, and lets it through when free
+
+Rank
+: 9
+
+About
+: lease-petter-shared

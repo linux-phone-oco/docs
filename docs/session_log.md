@@ -11658,3 +11658,27 @@ Rejected
 
 About
 : attended-ask-author-direct
+
+---
+
+
+<a id="2026-12-24-image-install-plan-names-its-declaration"></a>
+### A plan names its declaration
+
+Project
+: linux-phone-oco/lab-tools
+
+Entry date
+: 2026-12-24
+
+Done
+: Builder subagent built it on image-install (src/declaration.rs, install_tables::values_read); owner read the diff, rebased after lpoco 0.65.4, landed #911, read image-install 0.2.0's binary back against its sum.
+
+Considered
+: Summing the parsed types (a new optional field would then refuse every older plan); a top-level table; calling the key sha256 (it would be compared with sha256sum of the file).
+
+Rejected
+: Treating a plan with no such table as a previous form that is refused: walleye's hand-made plan would stop reading; it is said as not checked instead.
+
+About
+: image-install-plan-names-its-declaration
