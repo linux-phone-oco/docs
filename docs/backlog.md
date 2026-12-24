@@ -17736,7 +17736,7 @@ Status
 : open
 
 Note
-: Purpose: both phones move a proven composition onto storage by one shared, checked procedure, so the first write is gated by measured quality, not by a hand run. | Piece 6 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default. Built from rhizoid assemble, osfact pack, 96-composed-base.sh, lpoco-health, devlab judge, image-install, the lease petter, restart2, qbootctl for walleye's slot. Takes lease-petter-falls-back-to-a-choice as its fall-back (one rule on both phones). Waits for refactor-attended-lib-is-the-whole-runner (its step groups) and devlab-judges-against-n. | 2026-12-23: the first write's gate is quality, not the author's word (decision 2026-12-23-the-gate-to-the-first-write-is-quality, design section 15). The procedure checks points 1 (healthy, 0 fail, three starts, the hour with health at its end), 4 (the way back: its files on two devices with equal sums, its dry run listing exactly its writes) and 5 (the plan writes only named partitions, never boot chain, partition layout, calibration or radio) on every run, refusing by name; it names the runs that showed 2 (the write on a virtual machine's disks laid out as the phone's) and 3 (storage start and fall-back: good, failing, hanging root) and refuses when either is missing or older than the plan; 6 (both coordinators read the evidence) stays with them.
+: Purpose: both phones move a proven composition onto storage by one shared, checked procedure, so the first write is gated by measured quality, not by a hand run. | Piece 6 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default. Built from rhizoid assemble, osfact pack, 96-composed-base.sh, lpoco-health, devlab judge, image-install, the lease petter, restart2, qbootctl for walleye's slot. Takes lease-petter-falls-back-to-a-choice as its fall-back (one rule on both phones). Waits for refactor-attended-lib-is-the-whole-runner (its step groups) and devlab-judges-against-n. | 2026-12-23: the first write's gate is quality, not the author's word (decision 2026-12-23-the-gate-to-the-first-write-is-quality, design section 15). The procedure checks points 1 (healthy, 0 fail, three starts, the hour with health at its end), 4 (the way back: its files on two devices with equal sums, its dry run listing exactly its writes) and 5 (the plan writes only named partitions, never boot chain, partition layout, calibration or radio) on every run, refusing by name; it names the runs that showed 2 (the write on a virtual machine's disks laid out as the phone's) and 3 (storage start and fall-back: good, failing, hanging root) and refuses when either is missing or older than the plan; 6 (both coordinators read the evidence) stays with them. | WALLEYE'S SIDE, from walleye's coordinator 2026-12-24 on the Top's word, so the procedure is written once for both phones (ground: decision 2026-12-23-ram-boot-leaves-marks-refused-image-does-not and research fastboot-boot-slot-state, google-walleye-lab #2173). THE SLOTS: Android stays on slot b and is the fall-back, never written; our default goes to slot a only - boot_a and system_a (system_a holds the composed root since run 38). THE WRITE: fastboot flash boot_a, then the root to system_a, then fastboot set_active a. Walleye's ABL gives a new slot ONE try, not Qualcomm's 7; a refused image marks the then-current slot unbootable and keeps successful; ABL never sets successful itself. THE MARK: from the booted root, after the health verdict says healthy with 0 fail, qbootctl -m marks the current slot successful, then read back by fastboot getvar slot-successful:a after a reboot to fastboot; qbootctl is not packaged for walleye yet (wanted like the modem's three: item lab-built-programs-into-an-alpine-root). RAM BOOTS: only while the current slot is marked successful, never between set_active and the mark (item ram-boot-slot-rules). THE PUT-BACK after a refused or unhealthy N: fastboot set_active b and the mark on b - two writes, both named in the plan. WHAT THE VIRTUAL MACHINE MUST SHOW for a phone with slots: set_active, the one try spent, a refused image making the slot unbootable and the fall-back to b, the mark only after a healthy verdict, a RAM boot refused while the current slot is unmarked, and the put-back's two writes - each step refused by name when out of order. SURYA'S SIDE (no slots) is surya-lab procedures/first-write.md: boot first then userdata, each by name, the first block last, the self-starting boot image restarting to fastboot by the word (root finder, the petter's fall-back and guard, [boot] fall_back).
 
 Opened
 : 2026-12-23
@@ -18656,6 +18656,161 @@ Device
 
 Proof
 : tests of lpoco-manifest, devlab and image-install from a device.toml that names only serial_env: with the unit's private file the serial is read from it and the bootloader is asked the product before anything is sent; with no file, or one that lacks the value, each tool refuses by name and says how to set it; a device.toml that holds a serial is refused; text-tidy check passes on both labs with no public line
+
+About
+: one-flow-to-the-default
+
+
+<a id="install-root-per-base"></a>
+### [install.root] can be declared per base (Alpine, Debian), each with its own check, tmpfs size and push wait
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: a phone carries an Alpine and a Debian candidate side by side, each judged and started with its own measured numbers, without one base's settings bending the other's. From walleye's Debian root builder (google-walleye-lab #2222, 2026-12-24): [install.root] is one per device, so both bases share one check, tmpfs size (1024 MiB now) and push wait (180 s).
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: lpoco-manifest's and image-install's tests read a device with [install.root.alpine] and [install.root.debian] and plan each with its own check, size and wait; one table alone still reads as today
+
+Rank
+: 5
+
+About
+: one-flow-to-the-default
+
+
+<a id="package-from-another-suite"></a>
+### A device or part can take a package from another Debian suite (forky beside trixie) by name, pinned, instead of .deb files kept in the lab
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: a newer library a phone needs comes the distribution's way, named and pinned, not as files a lab carries and forgets. From walleye's Debian root builder (#2222): neard needs two newer libnl libraries, so three forky packages are pinned as files today.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: osfact's test composes a trixie root with one package named from forky at a pinned version; the root carries it, apt's pin limits forky to it, and osfact verify --root passes
+
+Rank
+: 6
+
+About
+: one-flow-to-the-default
+
+
+<a id="health-last-verdict-any-init"></a>
+### lpoco-health reports its last verdict the same way on OpenRC and on systemd
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: one way to ask a phone how its last health run went, whatever the base, so plans and the judge read one answer. From walleye's Debian root builder (#2222): lpoco-health can't report its last verdict the same way on OpenRC and systemd. Beside health-verdict-command (rank 8).
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: the verdict's test on an OpenRC-shaped and a systemd-shaped fixture root reads the same last verdict and exit code
+
+Rank
+: 8
+
+About
+: health
+
+
+<a id="arm64-emulator-outside-a-build"></a>
+### The arm64 emulator (qemu user) is reachable outside a build's work folder, so a lab's test or check can run an arm64 root's program
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: a lab proves an arm64 root's programs on the host the same way the build does, without reaching into a build's folder. From walleye's Debian root builder (#2222): the arm64 emulator is reachable only inside a build's work folder.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: a lab-tools command prints the emulator's path (or runs a program under it) from any folder, and a test runs an arm64 busybox --help through it
+
+Rank
+: 7
+
+About
+: one-flow-to-the-default
+
+
+<a id="attended-reexports-the-manifest"></a>
+### lpoco-attended re-exports the lpoco-manifest (and osfact reader) it is built with, so a lab's steps crate pins lpoco-attended alone and never a second, disagreeing manifest
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: one pin per tool in a lab - a lab can never hold two manifest versions that disagree, and its attended bump moves the manifest with it. Found 2026-12-24 by orchestration from walleye's closed bump google-walleye-lab #2189 and walleye's Debian builder (#2222): walleye's procedures/steps/Cargo.toml pins lpoco-attended 0.47.49 and, separately, osfact at lpoco-manifest-v0.70.1, which refuses [boot] hand_over, so walleye's Debian tool keeps its own copy of device.toml; the lock then carries osfact 0.61.1 and 0.59.1 side by side. rhizoid moves each pin to its latest alone, so the two can only agree by chance (attended 0.47.52 names manifest 0.71.3, the latest is 0.71.4). surya's crate has the same double pin (its lpoco-manifest edge). With the re-export, both labs drop their second pin.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: a fixture lab crate depending on lpoco-attended alone reads device.toml through lpoco_attended::manifest and osfact's reader; its Cargo.lock holds one osfact and one lpoco-manifest
+
+Rank
+: 4
 
 About
 : one-flow-to-the-default
