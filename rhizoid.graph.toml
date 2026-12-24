@@ -167,24 +167,52 @@ gate = ["cargo", "check", "--manifest-path", "procedures/steps/Cargo.toml"]
 also = ["procedures/steps/Cargo.lock"]
 followers = ["linux-phone-oco/surya-lab"]
 
-# surya-lab's osfact pin (device.toml [procedures.surya-pack-root]: osfact, osfact_sha256, distribution_sha256) has
-# no edge on purpose, as walleye's is held (surya's coordinator, 2026-12-23): it moves once, to the release with
-# [[boot.start]] and [package_files], and never past osfact's landing 4 unread - on surya's word, made by orchestration
-# with rhizoid, never by hand. It stays out of the graph while rhizoid does not move osfact_sha256 and
-# distribution_sha256 beside it (rhizoid 0.5.0's copies move #:schema lines only). The edge each on-purpose bump runs
-# with, in orchestration's worktree only (dry-run current at 0.57.0 on rhizoid 0.5.0, 2026-12-23):
-#   [[tool]] name = "osfact", source = "linux-phone-oco/lab-tools", tag_prefix = "osfact-v", pin = "device.toml",
-#   key = "procedures.surya-pack-root.osfact", value = "{version}",
-#   copies = [{ file = "parts/**/*.toml", line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/osfact-v{version}/osfact/schema/part.schema.json' }],
-#   followers = ["linux-phone-oco/surya-lab"]
-# The glob takes every part surya adds; the two sums are set by surya's builder on the bump's branch.
-# surya-lab's image-install pin (device.toml [procedures.surya-pack-root]: image_install, image_install_sha256;
-# declared by surya-lab #573 at 0.1.0) is held the same way, out of the graph: no timer moves it before surya's
-# Debian start from memory has run (surya's coordinator, 2026-12-23), and rhizoid does not move the sum beside it.
-# The edge an on-purpose bump runs with, in orchestration's worktree only:
-#   [[tool]] name = "image-install", source = "linux-phone-oco/lab-tools", tag_prefix = "image-install-v",
-#   pin = "device.toml", key = "procedures.surya-pack-root.image_install", value = "{version}",
-#   followers = ["linux-phone-oco/surya-lab"]
+# surya-lab's osfact and image-install pins (device.toml [procedures.surya-pack-root]) are listed with their sums but moved
+# only on surya's word (surya's coordinator, 2026-12-24): they decide what surya's root is made of and how it is written,
+# so each move is packed and tried like any other change. moved_by "surya-word" keeps them off the hourly bump while status
+# checks the sums every hour; an on-purpose `rhizoid bump now --only linux-phone-oco/surya-lab` with moved_by set to
+# rhizoid-bump in a scratch copy moves version and sums in one commit (rhizoid 0.7.0's sha256 field). The parts' #:schema
+# lines move with the pin as copies; surya-lab marks data/** and docs/** as rhizoid-records (#662).
+[[tool]]
+name = "osfact"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "osfact-v"
+pin = "device.toml"
+key = "procedures.surya-pack-root.osfact"
+value = "{version}"
+copies = [{ file = "parts/**/*.toml", line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/osfact-v{version}/osfact/schema/part.schema.json' }]
+sha256 = [
+  { key = "procedures.surya-pack-root.osfact_sha256", asset = "osfact-x86_64" },
+  { key = "procedures.surya-pack-root.distribution_sha256", path = "osfact/distributions/debian/distribution.toml" },
+  { key = "procedures.surya-pack-root.awake_sha256", path = "parts/health/awake.toml" },
+  { key = "procedures.surya-pack-root.suite_sha256", path = "parts/health/suite.toml" },
+  { key = "procedures.surya-pack-root.console_sha256", path = "parts/console/readable.toml" },
+]
+moved_by = "surya-word"
+followers = ["linux-phone-oco/surya-lab"]
+
+[[tool]]
+name = "image-install"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "image-install-v"
+pin = "device.toml"
+key = "procedures.surya-pack-root.image_install"
+value = "{version}"
+sha256 = [{ key = "procedures.surya-pack-root.image_install_sha256", asset = "image-install-x86_64" }]
+moved_by = "surya-word"
+followers = ["linux-phone-oco/surya-lab"]
+
+# idealkb's own rhizoid pin (bin/install-rhizoid.sh: version and sha256), held here as idealkb has no graph of its own
+# (rhizoid's coordinator, 2026-12-24); the hourly bump moves both in one commit
+[[tool]]
+name = "rhizoid"
+source = "git-rhizoid/rhizoid"
+tag_prefix = "v"
+pin = "bin/install-rhizoid.sh"
+line = 'version="${RHIZOID_VERSION:-{version}}"'
+sha256 = [{ line = 'sha="${RHIZOID_SHA256:-{sha256}}"', asset = "rhizoid-x86_64-unknown-linux-gnu" }]
+moved_by = "rhizoid-bump"
+followers = ["grenudi/ideal-knowledge-base"]
 
 [[tool]]
 name = "lpoco-attended"
