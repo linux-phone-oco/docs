@@ -18556,3 +18556,50 @@ Proof
 
 About
 : typed-system-relations
+
+
+<a id="root-finder-says-the-word"></a>
+### lpoco-root-finder: the word coming over the port is its own exit status, so an init does not enter a root the lab said no to
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Without --restart, the word on the port only ends the finder's wait and it exits by its verdict, 0 for a root: the init would enter the root although the lab said bootloader, the moment the way out of a restart loop rests on. 'The word came' gets its own exit code; the init then restarts by the word. A small piece after root-finder-released. Needed before surya's image D is written (surya-lab research surya-default-boot-proofs, proof 5).
+
+Opened
+: 2026-12-24
+
+Proof
+: root-finder tests (the word over the port gives its own status without --restart); one start from memory with a root of ours present: the word sent, fastboot reached, the root not entered, first in a virtual machine
+
+
+<a id="suite-says-an-error-that-repeats-without-end"></a>
+### The health suite says when an error repeats itself without end in this boot's kernel log
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: a passed hour should mean the phone is quiet, not only that each check passed. From surya's coordinator 2026-12-24, no hurry: surya's base passed its hour with 0 fail while the kernel wrote 910 error lines of one kind, a driver asking for its missing firmware every four seconds; only a person counting saw it. It costs battery and log space, hides new errors, and names a missing piece. What: over this boot's kernel log, error lines and worse are grouped by their words with the numbers taken out; a kind that keeps coming at a steady pace long after the start fails; a burst at the start does not; a kind a lab declares as a known gap stays named as one. surya has a first form in its own part (surya-lab #640, no-error-without-end) to take over or replace; when the suite's is released surya drops its own. The captured logs are masked before they become fixtures (text-tidy). Unranked: orchestration's.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: the check against three captured kernel logs: one kind of error line coming at a steady pace long after the start fails, named with its count and pace; a burst at the start does not; a kind the lab declares as a known gap stays named as one
+
+About
+: health
