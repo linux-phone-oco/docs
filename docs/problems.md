@@ -591,3 +591,22 @@ Countermeasure
 
 Kind
 : unclear
+
+
+<a id="attended-ask-in-window-leans-on-time"></a>
+### attended-ask-in-window-leans-on-time
+
+Project
+: linux-phone-oco/lab-tools
+
+What
+: lpoco-attended's test ask_in_window failed once inside make land-check on 2026-12-24 with the machine at load 56 (a landing of a health change that does not touch attended), and passed alone on the same branch minutes later, 7 of 7 in 27 s. A test that leans on time, not on what it waits for: under a busy hour it stops landings that have nothing to do with it. Not read yet which of its seven cases failed, nor which wait is a fixed time. Countermeasure wanted: each wait in it ends by what it waits on (a file, a line, a process), with a bound that is only a last net.
+
+Seen
+: 2026-12-24
+
+By
+: lab-tools owner
+
+Kind
+: unclear

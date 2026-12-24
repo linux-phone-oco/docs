@@ -115,7 +115,7 @@ Status
 : open
 
 Note
-: Kernel patch on linux-phone-oco/linux branch fix/tas2562-i2s-slot-length (one commit, compiles for arm64, verified on surya as a module built from the exact v7.1_rc3 source). Send to sm7150-mainline and to ALSA upstream (alsa-devel, the TAS2562 maintainers), signed off by the user. Branch fix/tas2562-i2s-slot-length pushed to linux-phone-oco/linux 2026-11-10 (it had stayed local); patch 0001 in the upstream queue.
+: Purpose: the tas2562 slot-length fix proven on surya reaches upstream, so every phone with this amplifier gets it without our fork. | Kernel patch on linux-phone-oco/linux branch fix/tas2562-i2s-slot-length (one commit, compiles for arm64, verified on surya as a module built from the exact v7.1_rc3 source). Send to sm7150-mainline and to ALSA upstream (alsa-devel, the TAS2562 maintainers), signed off by the user. Branch fix/tas2562-i2s-slot-length pushed to linux-phone-oco/linux 2026-11-10 (it had stayed local); patch 0001 in the upstream queue.
 
 Opened
 : 2026-11-09
@@ -137,7 +137,7 @@ Status
 : open
 
 Note
-: surya-lab ucm/Xiaomi/surya/HiFi.conf: two channels, top amplifier (0x4d) left, bottom (0x4c) right. For alsa-ucm-conf (Xiaomi/surya), once the kernel fix is accepted or at least posted.
+: Purpose: surya's stereo speakers work from alsa-ucm-conf itself, so any distribution on surya gets both speakers without our copy. | surya-lab ucm/Xiaomi/surya/HiFi.conf: two channels, top amplifier (0x4d) left, bottom (0x4c) right. For alsa-ucm-conf (Xiaomi/surya), once the kernel fix is accepted or at least posted.
 
 Opened
 : 2026-11-09
@@ -206,7 +206,7 @@ Status
 : open
 
 Note
-: The user's idea: a shared board for the org, like the one the retired lab-agent kept. Later.
+: Purpose: the author and every agent see at a glance what each linux-phone-oco place is doing, waits on and does next, without asking a session. Much of it is now read off the work (tad q next, tad q ready, docs' composed pages and the face graph); what a board would add beyond those is not known yet. | The user's idea: a shared board for the org, like the one the retired lab-agent kept. Later.
 
 Opened
 : 2026-11-09
@@ -244,7 +244,7 @@ Status
 : open
 
 Note
-: See plasma-silent. Reproduce: set the Digital Volume Control, read page 2 registers 0x0c-0x0f live with i2cget. Then a driver fix (write through, or restore on power-up) and a report. Fixed 2026-11-10 (three faults: write order, a short and corrupt table, the defaults table): linux-phone-oco/linux PR #2, branch fix/tas2562-volume; patch 0002 in ~/Projects/linux-phone-oco/upstream-queue/linux on the lab machine - to send with the slot-length patch when the user decides.
+: Purpose: the tas2562 volume fix reaches upstream, so volume writes reach the chips on every phone with this driver, not only on our fork. | See plasma-silent. Reproduce: set the Digital Volume Control, read page 2 registers 0x0c-0x0f live with i2cget. Then a driver fix (write through, or restore on power-up) and a report. Fixed 2026-11-10 (three faults: write order, a short and corrupt table, the defaults table): linux-phone-oco/linux PR #2, branch fix/tas2562-volume; patch 0002 in ~/Projects/linux-phone-oco/upstream-queue/linux on the lab machine - to send with the slot-length patch when the user decides.
 
 Opened
 : 2026-11-10
@@ -583,7 +583,7 @@ Status
 : open
 
 Note
-: A Stop hook (devlab guard stop) that refuses to end a turn while a place the session worked in holds changes not landed: the places are read off the transcript (the cwd of its Bash calls and the files it edited), each checked with git status and its branch against origin/main. Waits on: telling what the session worked in from the hook input alone, cheaply.
+: Purpose: no session ends a turn leaving changes unlanded, so work never sits forgotten in a worktree. | A Stop hook (devlab guard stop) that refuses to end a turn while a place the session worked in holds changes not landed: the places are read off the transcript (the cwd of its Bash calls and the files it edited), each checked with git status and its branch against origin/main. Waits on: telling what the session worked in from the hook input alone, cheaply.
 
 Opened
 : 2026-11-17
@@ -675,7 +675,7 @@ Status
 : open
 
 Note
-: surya-lab tests/automatic/checks.sh retired on 2026-11-17 (its decision 2026-11-17-the-lab-s-own-conveyor-retires); four of its checks are not yet in the phone suite: bt-sees-devices (a 6 s bluetoothctl scan; skip when none answers - generic, 70-bluetooth.sh), modem-ready for modem-calls and modem-sms as well as modem-data (the modem state once a SIM is in - generic, 60-modem.sh), the audio DSP crashes that came with a suspend counted apart (awk between PM: suspend entry and 2 s after exit - generic, 30-processors.sh), and speaker-stereo (the HiFi__Speaker sink is 2ch - surya own, tests/health, bring-up). The retired file is in surya-lab history before that decision.
+: Purpose: the four checks lost when surya-lab's checks.sh retired measure again, in the one suite every phone runs. | surya-lab tests/automatic/checks.sh retired on 2026-11-17 (its decision 2026-11-17-the-lab-s-own-conveyor-retires); four of its checks are not yet in the phone suite: bt-sees-devices (a 6 s bluetoothctl scan; skip when none answers - generic, 70-bluetooth.sh), modem-ready for modem-calls and modem-sms as well as modem-data (the modem state once a SIM is in - generic, 60-modem.sh), the audio DSP crashes that came with a suspend counted apart (awk between PM: suspend entry and 2 s after exit - generic, 30-processors.sh), and speaker-stereo (the HiFi__Speaker sink is 2ch - surya own, tests/health, bring-up). The retired file is in surya-lab history before that decision.
 
 Opened
 : 2026-11-17
@@ -804,7 +804,7 @@ Status
 : open
 
 Note
-: The microphone can be relied on when it is placed by the phone. Before any listening test the agent notifies its keeper and waits for his word; only then is the test run, with --placed, and counted. The tool refuses otherwise.
+: Purpose: a listening test counts only when the microphone is placed by the phone, so a pass means the sound was really heard. | The microphone can be relied on when it is placed by the phone. Before any listening test the agent notifies its keeper and waits for his word; only then is the test run, with --placed, and counted. The tool refuses otherwise.
 
 Opened
 : 2026-11-10
@@ -870,7 +870,7 @@ Status
 : open
 
 Note
-: Right after a reboot the room recorded at -240 dBFS (digital silence) and the tones still passed. devlab hear should refuse in that case.
+: Purpose: a microphone that recorded nothing fails the hearing test, instead of tones passing on digital silence. | Right after a reboot the room recorded at -240 dBFS (digital silence) and the tones still passed. devlab hear should refuse in that case.
 
 Opened
 : 2026-11-11
@@ -1127,7 +1127,7 @@ Status
 : open
 
 Note
-: devlab reads a running phone (compatible, sound cards, signal processors, inputs) and proposes its device.toml, [health] included - the onboarding step of the device-template design (linux-phone-oco/docs backlog device-template, point 6).
+: Purpose: a new phone's device.toml starts from what the running phone reports, so onboarding is a proposal to review, not a file typed by hand. | devlab reads a running phone (compatible, sound cards, signal processors, inputs) and proposes its device.toml, [health] included - the onboarding step of the device-template design (linux-phone-oco/docs backlog device-template, point 6).
 
 Opened
 : 2026-11-17
@@ -1503,7 +1503,7 @@ Status
 : open
 
 Note
-: sm7150-mainline/linux PR 60 (davinci, open since 2026-08) already carries the swr_tx_data mux, the TX wakeup IRQ, the port numbering and the capture DAI 1. Step: review and test it on surya, comment with surya's findings (ADC2 needs its own port, <2 3 4 5>, as pulpoff found; the codec node without pin states, linux-phone-oco/linux PR 4; the SoundWire addresses, PR 5), and send surya's device tree on top once it lands, through upstream-queue. Proof: the surya patches merged in sm7150-mainline, and a kernel built from it passes mic-hears-speaker and mic-top-hears-speaker.
+: Purpose: surya's microphones work from sm7150-mainline itself, by joining PR 60 rather than carrying a capture series of our own. | sm7150-mainline/linux PR 60 (davinci, open since 2026-08) already carries the swr_tx_data mux, the TX wakeup IRQ, the port numbering and the capture DAI 1. Step: review and test it on surya, comment with surya's findings (ADC2 needs its own port, <2 3 4 5>, as pulpoff found; the codec node without pin states, linux-phone-oco/linux PR 4; the SoundWire addresses, PR 5), and send surya's device tree on top once it lands, through upstream-queue. Proof: the surya patches merged in sm7150-mainline, and a kernel built from it passes mic-hears-speaker and mic-top-hears-speaker.
 
 Opened
 : 2026-11-17
@@ -2185,7 +2185,7 @@ Status
 : open
 
 Note
-: Decided 2026-11-17 (research-sensor-hub, decision 2026-11-17-sensors-registry-kept-current). After sensors-without-crash. Offer: firmware-xiaomi-surya (sm7150-mainline) and pmaports install the sensor configs at mtime 1230768000 (or hexagonrpcd reports a fixed mtime for served configs), which may also end davinci's ADSP loop (#3871, #4674); a comment on hexagonrpc #19/#29 with surya's finding; iio-sensor-proxy !409 confirmed on SM7150. Messages upstream go out in the author's name: his word first.
+: Purpose: surya's sensors work from upstream packages, and the same fix may end davinci's ADSP loop, so neither phone carries our copy of the configs. | Decided 2026-11-17 (research-sensor-hub, decision 2026-11-17-sensors-registry-kept-current). After sensors-without-crash. Offer: firmware-xiaomi-surya (sm7150-mainline) and pmaports install the sensor configs at mtime 1230768000 (or hexagonrpcd reports a fixed mtime for served configs), which may also end davinci's ADSP loop (#3871, #4674); a comment on hexagonrpc #19/#29 with surya's finding; iio-sensor-proxy !409 confirmed on SM7150. Messages upstream go out in the author's name: his word first.
 
 Opened
 : 2026-11-17
@@ -2258,7 +2258,7 @@ Status
 : open
 
 Note
-: Housekeeping (ideal-agent practice 45) measures the bytes a fresh session reads per role (scripts/start-weight). Next: a table or named record for the measurement (role, bytes, date), filed by the patrol, and a line per role on the face beside its budget.
+: Purpose: each role's start weight shows on the face beside its budget, so a start that grows too heavy is seen before it slows every session. | Housekeeping (ideal-agent practice 45) measures the bytes a fresh session reads per role (scripts/start-weight). Next: a table or named record for the measurement (role, bytes, date), filed by the patrol, and a line per role on the face beside its budget.
 
 Opened
 : 2026-11-17
@@ -2412,7 +2412,7 @@ Status
 : in-progress
 
 Note
-: Landed 2026-11-17: lab-tools #75, #77 (compat names), package default (next); put on surya by the keeper, runs gathered (docs #213). Open: the surya-lab checks call the new names (keeper repointing); then drop the devlab-health compat names; try the first switch on the phone (lpoco-health off TEST --reason ...); upstream: revisit when pmOS has system tests.
+: Purpose: every phone is measured by one health suite, its checks called by their new names and switchable with a reason, so the devlab-health compat names can go. | Landed 2026-11-17: lab-tools #75, #77 (compat names), package default (next); put on surya by the keeper, runs gathered (docs #213). Open: the surya-lab checks call the new names (keeper repointing); then drop the devlab-health compat names; try the first switch on the phone (lpoco-health off TEST --reason ...); upstream: revisit when pmOS has system tests.
 
 Opened
 : 2026-11-17
@@ -2469,7 +2469,7 @@ Status
 : in-progress
 
 Note
-: Seeded 2026-11-17: six upstreams, nine items (sxmo profile sent; tas2562 x2, WCD series, UCM, pd-mapper, tqftpserv, PR 60 comment as drafts); patches and messages copied into upstream/UPSTREAM/ITEM/. Next: the author's word moves a draft to ready; the surya coordinator writes the deep-sleep upstream plan as items. upstream-queue/README stays a copy until it is retired.
+: Purpose: every upstream and outgoing patch is a record agents can ask, so drafts move to sent on the author's word and nothing lives only in upstream-queue. | Seeded 2026-11-17: six upstreams, nine items (sxmo profile sent; tas2562 x2, WCD series, UCM, pd-mapper, tqftpserv, PR 60 comment as drafts); patches and messages copied into upstream/UPSTREAM/ITEM/. Next: the author's word moves a draft to ready; the surya coordinator writes the deep-sleep upstream plan as items. upstream-queue/README stays a copy until it is retired.
 
 Opened
 : 2026-11-17
@@ -2488,7 +2488,7 @@ Status
 : open
 
 Note
-: Wanted before the first part that needs clean-room observation (display panel init is the likely first). Ask the ikb session to add a spec record (fields from research 2026-11-17-cleanroom-agents); first trial on a part surya already solved. Not needed for the first kernel.
+: Purpose: what a clean-room observer learns is kept as evidence a writer can cite, ready before the first part (likely the display panel) needs it. | Wanted before the first part that needs clean-room observation (display panel init is the likely first). Ask the ikb session to add a spec record (fields from research 2026-11-17-cleanroom-agents); first trial on a part surya already solved. Not needed for the first kernel.
 
 Opened
 : 2026-11-17
@@ -2510,7 +2510,7 @@ Status
 : in-progress
 
 Note
-: 2026-11-17 keeper-6: two floor tests (adsp stopped; adsp+cdsp+modem stopped) still gave cxsd 0, aosd 0, ddr 0 - the DSP is not what holds the SoC (research 2026-11-17-adsp-stopped-cx-aosd-ddr-stay-0). Left here only: does the ADSP firmware fill its own qcom_stats entry (not known yet). The cause of no CX/AOSS sleep is on the Apps/AOSS side: next is sleep-cluster-params.
+: Purpose: the phone's SoC reaches deep sleep when nothing plays; what is left here is whether the ADSP firmware fills its own sleep stat. | 2026-11-17 keeper-6: two floor tests (adsp stopped; adsp+cdsp+modem stopped) still gave cxsd 0, aosd 0, ddr 0 - the DSP is not what holds the SoC (research 2026-11-17-adsp-stopped-cx-aosd-ddr-stay-0). Left here only: does the ADSP firmware fill its own qcom_stats entry (not known yet). The cause of no CX/AOSS sleep is on the Apps/AOSS side: next is sleep-cluster-params.
 
 Opened
 : 2026-11-17
@@ -2647,7 +2647,7 @@ Status
 : open
 
 Note
-: No phone. In lab-tools health/suite/checks/base/90-sleep.sh: read ddr Count and the DDR LPM stat too, and name the rung reached (cluster S2 usage, cxsd, aosd, ddr). Today a pass needs cxsd or aosd and the detail lacks ddr and the cpuidle usage; the check stays failing after a suspend until the floor is reached - it is the feature's failing test.
+: Purpose: the sleep check names which power rung a suspend missed, so deep-sleep work sees how far it got; it is the feature's failing test. | No phone. In lab-tools health/suite/checks/base/90-sleep.sh: read ddr Count and the DDR LPM stat too, and name the rung reached (cluster S2 usage, cxsd, aosd, ddr). Today a pass needs cxsd or aosd and the detail lacks ddr and the cpuidle usage; the check stays failing after a suspend until the floor is reached - it is the feature's failing test.
 
 Opened
 : 2026-11-17
@@ -2776,7 +2776,7 @@ Status
 : open
 
 Note
-: Open: proposal is docs:ID in text and a local components list in the device base seeded from docs; decide with the first device base. Owner: idealkb (ikb) with docs.
+: Purpose: a device base's rows can name a docs component or feature, so progress joins across bases; idealkb (ikb) and docs decide it together. | Open: proposal is docs:ID in text and a local components list in the device base seeded from docs; decide with the first device base. Owner: idealkb (ikb) with docs.
 
 Opened
 : 2026-11-17
@@ -3342,7 +3342,7 @@ Status
 : open
 
 Note
-: 2026-11-18, lab-tools-builder: part (2b) done (lab-tools #146, main 9b0cd88): an enabled devlab-watch@ unit that is not running (systemctl --user is-active exits 3) is started by prepare; plan names it. Proof: host/tests/plan.rs an_enabled_but_stopped_watcher_is_started_and_a_running_one_is_left (seen failing first). Open: a probe that cannot run proposes nothing, silently. 2026-11-18, lab-tools-builder: part (6b) done (lab-tools #144, main 74c8b29): device.toml [[host.gadget]] net_address = "a.b.c.d/n" (IPv4 CIDR, needs net_name; a net_name twice in one device refused) adds the host's address on the phone's USB net as a link config for the manager the host runs, detected from /run: NetworkManager keyfile /etc/NetworkManager/system-connections/NAME.nmconnection (mode 0600, then nmcli connection reload) when /run/NetworkManager exists, else systemd-networkd /etc/systemd/network/70-NAME.network (then networkctl reload) when /run/systemd/netif exists, else plan names that none runs and writes nothing. Planned in the diff, written only by prepare now. Proof: host/tests/plan.rs a_named_usb_network_gets_the_hosts_link_config_in_the_format_of_the_manager_it_runs_and_only_with_the_verb (seen failing first: unknown field net_address). Limits: the NM directory is root-only, so an existing keyfile is unreadable to the lab user and is rewritten at each prepare (same content); manager and mode are inferred from the destination prefix in root_commands/file_mode, not carried on FileChange (reviewer's tidy-up). Earlier: parts (2),(3),(4),(5),(6 stable name) done (#133,#140,#138,#136,#142). Open: lab group for headless (lab.toml gadget_group exists, not defaulted); a linked but stopped devlab-watch@ unit is not restarted; lab-machine setup/devlab-watch.sh to remove once prepare ran on the lab; health/build.sh could read targets from the declaration; devlab could use the stable name/address once a device declares one; no device declares net_address yet, so no lab proof on a phone. 2026-11-24, lab-tools-builder: the silent probe is done, lab-tools #408 (released v0.48.12, #409, with lpoco-manifest 0.48.0 via #407): a watcher whose 'systemctl --user is-active' cannot tell (no systemctl, no user bus: any exit but 0 and 3) is said 'not measured' in plan and prepare, neither started nor taken for running (watch_plan returns the unknown instances). Proof host/tests/plan.rs a_watcher_whose_state_cannot_be_read_is_said_not_measured_not_taken_for_running (seen failing first). Still open (each its own part): lab group for headless (lab.toml gadget_group exists, not defaulted); lab-machine setup/devlab-watch.sh to remove once prepare ran on the lab (lab-machine's builder); health/build.sh reading targets from the declaration; devlab using the stable name/address once a device declares one (none declares net_address, so no lab proof on a phone). 2026-11-24, lab-tools-builder: (a) done, lab-tools #411 (released v0.48.13, #412): without gadget_group in lab.toml the nodes get the lab user's primary group (passwd gid -> /etc/group) with MODE 0660, so a headless host reaches them without a seat's uaccess; a declared gadget_group wins; a user whose group is unknown gets none and plan says 'gadget group: none declared ...'. Proof host/tests/plan.rs without_a_gadget_group_the_lab_users_own_primary_group_is_the_default (seen failing first) + 2 more, lib.rs primary_group test. (b) done, same PR: 'lpoco host targets' prints the declared cross targets once, one a line; health/build.sh with no argument builds for each of them (a given target is the only one built; none declared and none given is refused). Proof host/tests/plan.rs targets_names_each_declared_cross_target..., host/tests/build_script.rs (3, seen failing first). (c) NOT DONE, checks failed: the lab runs lpoco 0.48.11, not 0.48.12/13 - follow's last round: 'cannot fetch ...releases (HTTP 403)'. Cause read: gh on the lab is logged in only through the GH_TOKEN environment variable (gh auth status: '(GH_TOKEN)'), which the follow service's environment lacks, so follow asks api.github.com anonymously and the shared address is rate limited (curl without a token now: 403). The lab-machine setup/devlab-watch.sh is therefore left. Also plan shows only devlab-watch@surya-lab declared and running; walleye's lab declares no watch. Next: follow must not depend on a token it cannot get - a conditional request (If-None-Match; a 304 does not count against the rate limit) or a stored gh login (the author's); a build item for the follow item. devlab's stable address waits for a device that declares net_address. 2026-11-24, lab-tools-builder: (c) done after the hand step and the git-tag follow: the lab runs lpoco 0.48.14 (host, layer too), follow says up to date, host check exits 0, plan shows the watcher template 'as declared, nothing to do' and devlab-watch@surya-lab active. setup/devlab-watch.sh was already gone from lab-machine; what was left of the old setup, setup/systemd/devlab-watch@.service, is byte for byte the unit prepare installs (watch_unit_text): removed in grenudi/lab-machine #127 (read back from main: no devlab-watch file left). Still open: devlab using the stable name/address once a device declares net_address (none does).
+: Purpose: the lab machine is prepared by lpoco host alone - headless group, watchers, cross targets, host commands, NCM - so no host piece is set up by hand. | 2026-11-18, lab-tools-builder: part (2b) done (lab-tools #146, main 9b0cd88): an enabled devlab-watch@ unit that is not running (systemctl --user is-active exits 3) is started by prepare; plan names it. Proof: host/tests/plan.rs an_enabled_but_stopped_watcher_is_started_and_a_running_one_is_left (seen failing first). Open: a probe that cannot run proposes nothing, silently. 2026-11-18, lab-tools-builder: part (6b) done (lab-tools #144, main 74c8b29): device.toml [[host.gadget]] net_address = "a.b.c.d/n" (IPv4 CIDR, needs net_name; a net_name twice in one device refused) adds the host's address on the phone's USB net as a link config for the manager the host runs, detected from /run: NetworkManager keyfile /etc/NetworkManager/system-connections/NAME.nmconnection (mode 0600, then nmcli connection reload) when /run/NetworkManager exists, else systemd-networkd /etc/systemd/network/70-NAME.network (then networkctl reload) when /run/systemd/netif exists, else plan names that none runs and writes nothing. Planned in the diff, written only by prepare now. Proof: host/tests/plan.rs a_named_usb_network_gets_the_hosts_link_config_in_the_format_of_the_manager_it_runs_and_only_with_the_verb (seen failing first: unknown field net_address). Limits: the NM directory is root-only, so an existing keyfile is unreadable to the lab user and is rewritten at each prepare (same content); manager and mode are inferred from the destination prefix in root_commands/file_mode, not carried on FileChange (reviewer's tidy-up). Earlier: parts (2),(3),(4),(5),(6 stable name) done (#133,#140,#138,#136,#142). Open: lab group for headless (lab.toml gadget_group exists, not defaulted); a linked but stopped devlab-watch@ unit is not restarted; lab-machine setup/devlab-watch.sh to remove once prepare ran on the lab; health/build.sh could read targets from the declaration; devlab could use the stable name/address once a device declares one; no device declares net_address yet, so no lab proof on a phone. 2026-11-24, lab-tools-builder: the silent probe is done, lab-tools #408 (released v0.48.12, #409, with lpoco-manifest 0.48.0 via #407): a watcher whose 'systemctl --user is-active' cannot tell (no systemctl, no user bus: any exit but 0 and 3) is said 'not measured' in plan and prepare, neither started nor taken for running (watch_plan returns the unknown instances). Proof host/tests/plan.rs a_watcher_whose_state_cannot_be_read_is_said_not_measured_not_taken_for_running (seen failing first). Still open (each its own part): lab group for headless (lab.toml gadget_group exists, not defaulted); lab-machine setup/devlab-watch.sh to remove once prepare ran on the lab (lab-machine's builder); health/build.sh reading targets from the declaration; devlab using the stable name/address once a device declares one (none declares net_address, so no lab proof on a phone). 2026-11-24, lab-tools-builder: (a) done, lab-tools #411 (released v0.48.13, #412): without gadget_group in lab.toml the nodes get the lab user's primary group (passwd gid -> /etc/group) with MODE 0660, so a headless host reaches them without a seat's uaccess; a declared gadget_group wins; a user whose group is unknown gets none and plan says 'gadget group: none declared ...'. Proof host/tests/plan.rs without_a_gadget_group_the_lab_users_own_primary_group_is_the_default (seen failing first) + 2 more, lib.rs primary_group test. (b) done, same PR: 'lpoco host targets' prints the declared cross targets once, one a line; health/build.sh with no argument builds for each of them (a given target is the only one built; none declared and none given is refused). Proof host/tests/plan.rs targets_names_each_declared_cross_target..., host/tests/build_script.rs (3, seen failing first). (c) NOT DONE, checks failed: the lab runs lpoco 0.48.11, not 0.48.12/13 - follow's last round: 'cannot fetch ...releases (HTTP 403)'. Cause read: gh on the lab is logged in only through the GH_TOKEN environment variable (gh auth status: '(GH_TOKEN)'), which the follow service's environment lacks, so follow asks api.github.com anonymously and the shared address is rate limited (curl without a token now: 403). The lab-machine setup/devlab-watch.sh is therefore left. Also plan shows only devlab-watch@surya-lab declared and running; walleye's lab declares no watch. Next: follow must not depend on a token it cannot get - a conditional request (If-None-Match; a 304 does not count against the rate limit) or a stored gh login (the author's); a build item for the follow item. devlab's stable address waits for a device that declares net_address. 2026-11-24, lab-tools-builder: (c) done after the hand step and the git-tag follow: the lab runs lpoco 0.48.14 (host, layer too), follow says up to date, host check exits 0, plan shows the watcher template 'as declared, nothing to do' and devlab-watch@surya-lab active. setup/devlab-watch.sh was already gone from lab-machine; what was left of the old setup, setup/systemd/devlab-watch@.service, is byte for byte the unit prepare installs (watch_unit_text): removed in grenudi/lab-machine #127 (read back from main: no devlab-watch file left). Still open: devlab using the stable name/address once a device declares net_address (none does).
 
 Opened
 : 2026-11-17
@@ -4241,7 +4241,7 @@ Status
 : in-progress
 
 Note
-: Lane coordinator upstreams-coordinator started 2026-11-18. Forks: grenudi/sxmo-utils (mirror of sr.ht ~mil/sxmo-utils), grenudi/linux (fork of sm7150-mainline/linux). Where each series stands: sxmo series of 3 (lab 6432ef9, tagged lab-20261118.1 for the apk) - apk asked of orchestration (lab-tools sxmo-utils-lab-apk), then surya-lab surya-sxmo-suspend-series; kernel RFC of 4 (grenudi/linux topic/pmic-wdt-wake-in-suspend e123d3bff) - surya-lab surya-kernel-pmic-wdt then surya-pmic-wdt-proof (also blocked by surya-unreachable-after-try4), google-walleye-lab walleye-kernel-pmic-wdt then walleye-pmic-wdt-proof; both asked of surya-coordinator and walleye-coordinator. Retired: deviceprofile/xiaomi-surya deleted on the fork (its profile files equal upstream 1fd7822). Not done: the fork's master is 303c755, behind upstream 1fd7822 (a push to master is refused by the guard; left to orchestration). Next: on each proof's pass, prepare the exact send (format-patch, cover letter, get_maintainer; kernel with Assisted-by: LLM and the author's Signed-off-by) for the author's word through the Top Coordinator. 2026-11-18 walleye (google-walleye-lab PR 236, image z9): the PMIC watchdog bit 20 s after arming, but the bite powered the phone off rather than restarting it, so a hand power cycle was needed. Walleye decision 2026-11-18-walleye-no-pmic-bite-until-reset-type; research lab PR 238. The series writes S2_CTL=0x07 (hard reset) once at probe, with no S2 EN clear, wait or read-back. The kernel series is not mailable until a fix makes the bite restart; that fix joins the series as a patch of its own. The wake-in-suspend half still waits on walleye suspending at all. 2026-11-18 the sxmo lab apk is out (lab-tools PRs 168/169/172, docs #499): sxmo-utils 1.18.1_p20261118-r0 and 18 subpackages are in the lab-tools aarch64 index, built from lab-20261118.1. surya-sxmo-suspend-series asked of surya-coordinator (install as sxmo-utils@lab; proofs suspend-retry-backs-off, sensors-after-suspend). For each new lab tag on grenudi/sxmo-utils, this lane also pushes the matching sxmo-utils-v tag in lab-tools by hand, which starts the apk build. 2026-11-18 ~17:50Z: surya went silent (no USB, no address) after the sxmo-utils@lab install (surya-lab surya-silent-after-sxmo-apk). The sxmo series is held, with no mail, until the keeper's reading is in. The lane's packaging read: the NM and polkit rootfs files equal Alpine 3.24 r4's (sha512); post-install scripts only print; udev rules unchanged since 1.18.1. Differences: -common no longer pulls modemmanager, mmsd-tng or vvmd (edge r5 layout); scripts are master 1fd7822, 51 commits beyond 1.18.1, plus ours. Sent to surya-coordinator. Hold lifted 2026-11-18: surya-lab PR 262 read the silence as a cable event (usb0 carrier down 15:36-17:47Z, the author had unplugged it; no suspend or reboot). ModemManager and sxmo-utils@lab are installed, NetworkManager did not take usb0, and the suite is healthy (44 pass, 0 fail, 6 not measured: no SIM). The sxmo series is not implicated. Next: surya's attended suspend proofs (suspend-retry-backs-off, sensors-after-suspend) with the fuse armed; on a pass, the send is prepared for the author's word. 2026-11-18: walleye parked its PON register items (lab PR 272). The lane researched the reset type itself (research pmic-wdt-reset-type) and added kernel patch 5/5, f5bb57d27 on grenudi/linux: set the S2 type with S2 disabled, then read it back. Surya was asked to build its kernel from f5bb57d27 and to read S2_CTL before an attended bite. research/upstream-forks/2026-11-18/patches/linux still holds the 4-patch export: it is regenerated at send time. 2026-11-18 surya's PON read (surya-lab PR 269, kernel at e123d3bff, before /dev/watchdog0 was opened): S2_CTL 0x856 = 0x07, S2_CTL2 0x857 = 0x00 (S2 not enabled at rest), 0x85a = 0x07. So on pm6150 the type write lands even without 5/5. Surya's attended bite tests the type itself; a restart there clears the gen2 path on pm6150. Walleye's 'written while S2 runs' cause stays open for walleye. Next: surya rebuilds at f5bb57d27 with dyndbg, then the attended read and bite. 2026-11-18 18:55Z surya on f5bb57d27 (pmicwdt+ #4, dyndbg on): probe OK; firmware's original S2_CTL = 0x01 (warm reset); the driver set 0x07 and the read-back passed. So 5/5 works on pm6150 (not yet bitten). Hazard sent to surya-coordinator: on this kernel the PMIC wdt is /dev/watchdog0, and surya-lab sleep/way-back.sh hardcodes watchdog0 as the APSS fuse, so the fuse would arm the device under test. way-back.sh should pick by identity (surya-lab's to fix); pmic-wdt-way-back.sh already does. 2026-11-18 18:57Z surya's PMIC bite RESTARTED the phone (pass: pmic-wdt-bites on pm6150; surya-lab PR 276). Finding: S2 stays enabled across the bite restart, so the next boot (calls+, no pm8916_wdt) looped every ~35 s until a full power-off from eOS recovery (surya-lab PR 278). Added patch 6/6, 8b2283da3: stop on reboot and unregister (LLVM W=1 and checkpatch clean, untested on hardware). A bite itself can't be cleared by a driver: after a bite, the next boot must carry pm8916_wdt. Rule suggested to surya; the cover letter must say it. Series at 6 patches; still to prove: pmic-wdt-wakes-in-suspend (surya), and walleye's bite on 8b2283da3 (parked). 2026-11-19: inventory of what we carry (docs #566): nothing is mailable without the author's SoB; nearest are tas2562 slot length, PMIC wdt gen2, walleye dts (dt checks: #568, #573, #576). The clk.c boot warning is cleared from the series: display-side, item dsi-pll-lock-failed-sm7150 (#594). sxmo series WITHDRAWN: SourceHut's terms bar LLM-written content (#580); author's yes to 2026-11-19-hardware-test-layer (#586); grenudi/sxmo-utils archived, surya back on Nura's sxmo-utils; no longer waiting on surya's sxmo proofs; the author may send his own patches by hand. Still held: PMIC wdt series, for pmic-wdt-wakes-in-suspend (surya) and walleye's bite at 8b2283da3 (parked). dt-check: lab-tools v0.22.1, image publish pending. 2026-11-19 05:40: PMIC wdt gen2 v1 prepared on next-20261118 (docs #604, research/upstream-forks/2026-11-19/pmic-wdt-gen2-v1/ with SEND-NOTES): 6 patches, fixes first (reset type with S2 disabled, Fixes 066951ca33ce; stop on reboot), binding with pm6150+pm8998 fallback, gen2 driver, pm8998 and pm6150 dts nodes; suspend patch and wakeup-source left for a later series. W=1, checkpatch (only SoB missing), dt_binding_check and CHECK_DTBS with nodes enabled: clean. Assisted-by dropped (next rejects it); disclosure sentence in each changelog and the cover letter. Waits on: the author's re-author + SoB and his word; walleye's test of patch 1 on PM8998 is the one hardware gap the cover letter names. The old 4-patch export of 2026-11-18 is removed. 2026-11-19: the author on gen2 v1: "Yes, test first" - unsent until a Pixel 2 bite with patches 1 and 2 shows a restart (walleye queues it attended for his next lab visit); then the cover letter's testing paragraph is updated and it goes back to him.
+: Purpose: one lane coordinator carries every fork and outgoing series towards upstream, so no patch waits without an owner. | Lane coordinator upstreams-coordinator started 2026-11-18. Forks: grenudi/sxmo-utils (mirror of sr.ht ~mil/sxmo-utils), grenudi/linux (fork of sm7150-mainline/linux). Where each series stands: sxmo series of 3 (lab 6432ef9, tagged lab-20261118.1 for the apk) - apk asked of orchestration (lab-tools sxmo-utils-lab-apk), then surya-lab surya-sxmo-suspend-series; kernel RFC of 4 (grenudi/linux topic/pmic-wdt-wake-in-suspend e123d3bff) - surya-lab surya-kernel-pmic-wdt then surya-pmic-wdt-proof (also blocked by surya-unreachable-after-try4), google-walleye-lab walleye-kernel-pmic-wdt then walleye-pmic-wdt-proof; both asked of surya-coordinator and walleye-coordinator. Retired: deviceprofile/xiaomi-surya deleted on the fork (its profile files equal upstream 1fd7822). Not done: the fork's master is 303c755, behind upstream 1fd7822 (a push to master is refused by the guard; left to orchestration). Next: on each proof's pass, prepare the exact send (format-patch, cover letter, get_maintainer; kernel with Assisted-by: LLM and the author's Signed-off-by) for the author's word through the Top Coordinator. 2026-11-18 walleye (google-walleye-lab PR 236, image z9): the PMIC watchdog bit 20 s after arming, but the bite powered the phone off rather than restarting it, so a hand power cycle was needed. Walleye decision 2026-11-18-walleye-no-pmic-bite-until-reset-type; research lab PR 238. The series writes S2_CTL=0x07 (hard reset) once at probe, with no S2 EN clear, wait or read-back. The kernel series is not mailable until a fix makes the bite restart; that fix joins the series as a patch of its own. The wake-in-suspend half still waits on walleye suspending at all. 2026-11-18 the sxmo lab apk is out (lab-tools PRs 168/169/172, docs #499): sxmo-utils 1.18.1_p20261118-r0 and 18 subpackages are in the lab-tools aarch64 index, built from lab-20261118.1. surya-sxmo-suspend-series asked of surya-coordinator (install as sxmo-utils@lab; proofs suspend-retry-backs-off, sensors-after-suspend). For each new lab tag on grenudi/sxmo-utils, this lane also pushes the matching sxmo-utils-v tag in lab-tools by hand, which starts the apk build. 2026-11-18 ~17:50Z: surya went silent (no USB, no address) after the sxmo-utils@lab install (surya-lab surya-silent-after-sxmo-apk). The sxmo series is held, with no mail, until the keeper's reading is in. The lane's packaging read: the NM and polkit rootfs files equal Alpine 3.24 r4's (sha512); post-install scripts only print; udev rules unchanged since 1.18.1. Differences: -common no longer pulls modemmanager, mmsd-tng or vvmd (edge r5 layout); scripts are master 1fd7822, 51 commits beyond 1.18.1, plus ours. Sent to surya-coordinator. Hold lifted 2026-11-18: surya-lab PR 262 read the silence as a cable event (usb0 carrier down 15:36-17:47Z, the author had unplugged it; no suspend or reboot). ModemManager and sxmo-utils@lab are installed, NetworkManager did not take usb0, and the suite is healthy (44 pass, 0 fail, 6 not measured: no SIM). The sxmo series is not implicated. Next: surya's attended suspend proofs (suspend-retry-backs-off, sensors-after-suspend) with the fuse armed; on a pass, the send is prepared for the author's word. 2026-11-18: walleye parked its PON register items (lab PR 272). The lane researched the reset type itself (research pmic-wdt-reset-type) and added kernel patch 5/5, f5bb57d27 on grenudi/linux: set the S2 type with S2 disabled, then read it back. Surya was asked to build its kernel from f5bb57d27 and to read S2_CTL before an attended bite. research/upstream-forks/2026-11-18/patches/linux still holds the 4-patch export: it is regenerated at send time. 2026-11-18 surya's PON read (surya-lab PR 269, kernel at e123d3bff, before /dev/watchdog0 was opened): S2_CTL 0x856 = 0x07, S2_CTL2 0x857 = 0x00 (S2 not enabled at rest), 0x85a = 0x07. So on pm6150 the type write lands even without 5/5. Surya's attended bite tests the type itself; a restart there clears the gen2 path on pm6150. Walleye's 'written while S2 runs' cause stays open for walleye. Next: surya rebuilds at f5bb57d27 with dyndbg, then the attended read and bite. 2026-11-18 18:55Z surya on f5bb57d27 (pmicwdt+ #4, dyndbg on): probe OK; firmware's original S2_CTL = 0x01 (warm reset); the driver set 0x07 and the read-back passed. So 5/5 works on pm6150 (not yet bitten). Hazard sent to surya-coordinator: on this kernel the PMIC wdt is /dev/watchdog0, and surya-lab sleep/way-back.sh hardcodes watchdog0 as the APSS fuse, so the fuse would arm the device under test. way-back.sh should pick by identity (surya-lab's to fix); pmic-wdt-way-back.sh already does. 2026-11-18 18:57Z surya's PMIC bite RESTARTED the phone (pass: pmic-wdt-bites on pm6150; surya-lab PR 276). Finding: S2 stays enabled across the bite restart, so the next boot (calls+, no pm8916_wdt) looped every ~35 s until a full power-off from eOS recovery (surya-lab PR 278). Added patch 6/6, 8b2283da3: stop on reboot and unregister (LLVM W=1 and checkpatch clean, untested on hardware). A bite itself can't be cleared by a driver: after a bite, the next boot must carry pm8916_wdt. Rule suggested to surya; the cover letter must say it. Series at 6 patches; still to prove: pmic-wdt-wakes-in-suspend (surya), and walleye's bite on 8b2283da3 (parked). 2026-11-19: inventory of what we carry (docs #566): nothing is mailable without the author's SoB; nearest are tas2562 slot length, PMIC wdt gen2, walleye dts (dt checks: #568, #573, #576). The clk.c boot warning is cleared from the series: display-side, item dsi-pll-lock-failed-sm7150 (#594). sxmo series WITHDRAWN: SourceHut's terms bar LLM-written content (#580); author's yes to 2026-11-19-hardware-test-layer (#586); grenudi/sxmo-utils archived, surya back on Nura's sxmo-utils; no longer waiting on surya's sxmo proofs; the author may send his own patches by hand. Still held: PMIC wdt series, for pmic-wdt-wakes-in-suspend (surya) and walleye's bite at 8b2283da3 (parked). dt-check: lab-tools v0.22.1, image publish pending. 2026-11-19 05:40: PMIC wdt gen2 v1 prepared on next-20261118 (docs #604, research/upstream-forks/2026-11-19/pmic-wdt-gen2-v1/ with SEND-NOTES): 6 patches, fixes first (reset type with S2 disabled, Fixes 066951ca33ce; stop on reboot), binding with pm6150+pm8998 fallback, gen2 driver, pm8998 and pm6150 dts nodes; suspend patch and wakeup-source left for a later series. W=1, checkpatch (only SoB missing), dt_binding_check and CHECK_DTBS with nodes enabled: clean. Assisted-by dropped (next rejects it); disclosure sentence in each changelog and the cover letter. Waits on: the author's re-author + SoB and his word; walleye's test of patch 1 on PM8998 is the one hardware gap the cover letter names. The old 4-patch export of 2026-11-18 is removed. 2026-11-19: the author on gen2 v1: "Yes, test first" - unsent until a Pixel 2 bite with patches 1 and 2 shows a restart (walleye queues it attended for his next lab visit); then the cover letter's testing paragraph is updated and it goes back to him.
 
 Opened
 : 2026-11-18
@@ -4521,7 +4521,7 @@ Status
 : open
 
 Note
-: Reshaped again: template-drift.sh now reads the template, idealkb and docs (TEMPLATE IDEALKB DOCS) and keeps classified and one-source; the lab checks are graph-drift's. To run in the template's CI it needs clones or tags of idealkb and docs at the template's two pins (git fetch of the two repositories' tags); the check itself can be the same script, seeded as a made-once file or kept in docs and run from there.
+: Purpose: the template's classified check runs on every template change, so a new lab never inherits drift that is found only later. | Reshaped again: template-drift.sh now reads the template, idealkb and docs (TEMPLATE IDEALKB DOCS) and keeps classified and one-source; the lab checks are graph-drift's. To run in the template's CI it needs clones or tags of idealkb and docs at the template's two pins (git fetch of the two repositories' tags); the check itself can be the same script, seeded as a made-once file or kept in docs and run from there.
 
 Opened
 : 2026-11-18
@@ -4860,7 +4860,7 @@ Status
 : open
 
 Note
-: Today: image pack/check/swap/bisect, initramfs build, lab fastboot, flash, provision, suite. Gaps: UART, banner, shell, dmesg map, PMIC, charger, storage. Each gap filled becomes its own item.
+: Purpose: each bring-up step shows which lpoco command does it or that none does yet, so gaps become items and bringup-step-runner has its helpers. | Today: image pack/check/swap/bisect, initramfs build, lab fastboot, flash, provision, suite. Gaps: UART, banner, shell, dmesg map, PMIC, charger, storage. Each gap filled becomes its own item.
 
 Opened
 : 2026-11-18
@@ -4888,7 +4888,7 @@ Status
 : open
 
 Note
-: 2026-11-19, orchestration: built by decision 2026-11-19-procedures-chain-small-device-agnostic-steps - steps are small device-agnostic library functions keyed to bring-up step ids, values from device.toml/[layer]; a lane's file only chains them; one step type for lpoco-attended and bringup-step-runner.
+: Purpose: a device's ready bring-up steps run in order by one runner, with steps that change the phone queued to its keeper, so a lane's file only chains steps. | 2026-11-19, orchestration: built by decision 2026-11-19-procedures-chain-small-device-agnostic-steps - steps are small device-agnostic library functions keyed to bring-up step ids, values from device.toml/[layer]; a lane's file only chains them; one step type for lpoco-attended and bringup-step-runner.
 
 Opened
 : 2026-11-18
@@ -5006,7 +5006,7 @@ Status
 : in-progress
 
 Note
-: Decided 2026-11-18-device-layer-from-docs (research base-graph-measured, base-graph-world). graph-drift.sh: 36 FAIL today. Steps: device-layer-in-docs, docs-own-statements-up, docs-tables-idealkb-part, graph-drift-daily, tad-pins-every-base, lpoco-pin-follows (lab-tools), fork-tracking-job, template-follows-docs and template-classifies-its-files (device-template), surya-follows-template, walleye-follows-template; idealkb's side as upstream items idealkb-slice-from-prefix, idealkb-skip-unchanged-slice, idealkb-own-needs-item, idealkb-exit3-sends-up; git-rhizoid's scope as rhizoid-scope-every-edge.
+: Purpose: every file, change and row moves between our repositories by a tool and is checked both ways, so no copy drifts (graph-drift.sh: 36 FAIL when filed). | Decided 2026-11-18-device-layer-from-docs (research base-graph-measured, base-graph-world). graph-drift.sh: 36 FAIL today. Steps: device-layer-in-docs, docs-own-statements-up, docs-tables-idealkb-part, graph-drift-daily, tad-pins-every-base, lpoco-pin-follows (lab-tools), fork-tracking-job, template-follows-docs and template-classifies-its-files (device-template), surya-follows-template, walleye-follows-template; idealkb's side as upstream items idealkb-slice-from-prefix, idealkb-skip-unchanged-slice, idealkb-own-needs-item, idealkb-exit3-sends-up; git-rhizoid's scope as rhizoid-scope-every-edge.
 
 Opened
 : 2026-11-18
@@ -5053,7 +5053,7 @@ Status
 : open
 
 Note
-: Decision 2026-11-18-device-layer-from-docs (4). decision.sql lacks --supersedes/--amends/--scope/--tracked-by since idealkb 0.14.0 (this decision set them with ikb set). What docs adds (--project, a place per row) is the likely item: a base holding several places' records.
+: Purpose: docs keeps no record statements of its own beside idealkb's, so fixes made in idealkb reach docs at the follow. | Decision 2026-11-18-device-layer-from-docs (4). decision.sql lacks --supersedes/--amends/--scope/--tracked-by since idealkb 0.14.0 (this decision set them with ikb set). What docs adds (--project, a place per row) is the likely item: a base holding several places' records.
 
 Opened
 : 2026-11-18
@@ -5103,7 +5103,7 @@ Status
 : open
 
 Note
-: Decision 2026-11-18-device-layer-from-docs (5). Read-only, needs gh and the clones it reads (or fetches).
+: Purpose: drift between our repositories is found every day and handed to the edge's owner, instead of waiting for someone to run graph-drift.sh. | Decision 2026-11-18-device-layer-from-docs (5). Read-only, needs gh and the clones it reads (or fetches).
 
 Opened
 : 2026-11-18
@@ -5172,7 +5172,7 @@ Status
 : open
 
 Note
-: Decision 2026-11-18-device-layer-from-docs (6); the upstreams lane's. grenudi/sxmo-utils master is 4 behind sr.ht today.
+: Purpose: each fork stays current with its upstream and drops topics upstream already carries, so our patches always apply to upstream as it is. | Decision 2026-11-18-device-layer-from-docs (6); the upstreams lane's. grenudi/sxmo-utils master is 4 behind sr.ht today.
 
 Opened
 : 2026-11-18
@@ -5840,7 +5840,7 @@ Status
 : open
 
 Note
-: Since 2026-12-22 no phone of ours moves to or stays on Nura or Mobian, so their two triggers are gone; Alpine's matters for walleye's first base. Before: Decision 2026-11-19-base-distro names them. Next: re-check at Nura's next release (end of 2026) or when #697 closes, whichever is first. 2026-12-23: walleye stays Alpine first until its Debian root reports no worse (decision 2026-12-22-surya-debian-first-a-clean-replacement stands), so Alpine's AI policy still matters for walleye; surya is Debian. Re-check at #697's close.
+: Purpose: we notice in time if Alpine's AI policy reopens which base walleye runs, rechecked at Nura's next release or when council #697 closes. | Since 2026-12-22 no phone of ours moves to or stays on Nura or Mobian, so their two triggers are gone; Alpine's matters for walleye's first base. Before: Decision 2026-11-19-base-distro names them. Next: re-check at Nura's next release (end of 2026) or when #697 closes, whichever is first. 2026-12-23: walleye stays Alpine first until its Debian root reports no worse (decision 2026-12-22-surya-debian-first-a-clean-replacement stands), so Alpine's AI policy still matters for walleye; surya is Debian. Re-check at #697's close.
 
 Opened
 : 2026-11-19
@@ -6102,7 +6102,7 @@ Status
 : open
 
 Note
-: A lab phone on USB stays awake unless a test asks, in every layer; the bluetooth-not-up gate stays for allow-autosleep runs. Retire the stale devlab-usb-awake declaration with host-check-stale-pieces (surya-lab). Proof: awake-wakelock-held passes; scripts/workarounds no longer lists it.
+: Purpose: staying awake on USB reads as the lab's chosen policy, so the workaround list holds only real workarounds and nobody retires the policy as a stopgap. | A lab phone on USB stays awake unless a test asks, in every layer; the bluetooth-not-up gate stays for allow-autosleep runs. Retire the stale devlab-usb-awake declaration with host-check-stale-pieces (surya-lab). Proof: awake-wakelock-held passes; scripts/workarounds no longer lists it.
 
 Opened
 : 2026-11-19
@@ -6260,7 +6260,7 @@ Status
 : in-progress
 
 Note
-: Researched 2026-11-19 (agnostic-layer-how-it-stands); decision 2026-11-19-device-layer-declared-once waits on the author's word; then the items about agnostic-layer, first lpoco-layer-pack's failing test | 2026-12-23 (the Top): the wait on the author's word falls - his direction since says it twice over (Debian on surya, plain Alpine on walleye, shared parts named and not copied: decisions 2026-11-24-plain-alpine-not-nura, 2026-12-23-the-default-is-the-newest-proven-composition), and lpoco layer pack builds and serves both (lpoco-layer-pack, lpoco-layer-pack-device-debs-whole, lab-tools #902). Decision 2026-11-19-device-layer-declared-once is taken. What is really left: layer-apk-via-nfpm (in progress), layer-test-in-lab-tools, layer-install-test-per-distro, layer-archlinux-on-pacman-lane (when asked); done when those are.
+: Purpose: each phone's hardware support is described once and installs on any base, so Debian on surya and Alpine on walleye share it without copies. | Researched 2026-11-19 (agnostic-layer-how-it-stands); decision 2026-11-19-device-layer-declared-once waits on the author's word; then the items about agnostic-layer, first lpoco-layer-pack's failing test | 2026-12-23 (the Top): the wait on the author's word falls - his direction since says it twice over (Debian on surya, plain Alpine on walleye, shared parts named and not copied: decisions 2026-11-24-plain-alpine-not-nura, 2026-12-23-the-default-is-the-newest-proven-composition), and lpoco layer pack builds and serves both (lpoco-layer-pack, lpoco-layer-pack-device-debs-whole, lab-tools #902). Decision 2026-11-19-device-layer-declared-once is taken. What is really left: layer-apk-via-nfpm (in progress), layer-test-in-lab-tools, layer-install-test-per-distro, layer-archlinux-on-pacman-lane (when asked); done when those are.
 
 Opened
 : 2026-11-19
@@ -6346,6 +6346,9 @@ Project
 Status
 : open
 
+Note
+: Purpose: the layer's apk and deb test runs in lab-tools' own CI, so lpoco-layer-pack is held to it and layer-install-test-per-distro builds on it.
+
 Opened
 : 2026-11-19
 
@@ -6422,7 +6425,7 @@ Status
 : in-progress
 
 Note
-: 2026-11-25, lab-tools-builder: slice 1 done, lab-tools #441 (main 00b1598): the nfpm apk was left without -rN in .PKGINFO pkgver (file named -r0), so an index made from it named a file apk could not find; the layer now says release 0 to nfpm for apk (APK_RELEASE). Proof: layer/tests/pack.rs an_apk_says_its_release... (seen failing first) and packages_in_containers.rs an_unsigned_nfpm_apk_signed_in_a_container_installs_from_a_signed_repository_without_allow_untrusted (ignored, docker): nfpm packs unsigned; a fresh alpine:3.24 container with the key runs abuild-sign on the apk, apk index, abuild-sign on the index; a second clean 3.24 root trusting only the public key installs by name at 0.1.0-r0 (6/6 container tests pass). OPEN, the conveyor's (linux-package-distribution-oco/conveyor alpine.yml, another owner): it takes an APKBUILD only; it must take a prebuilt unsigned apk, sign it in the signing container, add it to the index and run the page's install line; then the proof 'installs from the published repository' can be run. Not changed here.
+: Purpose: our own packages reach Alpine phones from the signed published repository; the layer test, the deb lane and the packaged site wait on it. | 2026-11-25, lab-tools-builder: slice 1 done, lab-tools #441 (main 00b1598): the nfpm apk was left without -rN in .PKGINFO pkgver (file named -r0), so an index made from it named a file apk could not find; the layer now says release 0 to nfpm for apk (APK_RELEASE). Proof: layer/tests/pack.rs an_apk_says_its_release... (seen failing first) and packages_in_containers.rs an_unsigned_nfpm_apk_signed_in_a_container_installs_from_a_signed_repository_without_allow_untrusted (ignored, docker): nfpm packs unsigned; a fresh alpine:3.24 container with the key runs abuild-sign on the apk, apk index, abuild-sign on the index; a second clean 3.24 root trusting only the public key installs by name at 0.1.0-r0 (6/6 container tests pass). OPEN, the conveyor's (linux-package-distribution-oco/conveyor alpine.yml, another owner): it takes an APKBUILD only; it must take a prebuilt unsigned apk, sign it in the signing container, add it to the index and run the page's install line; then the proof 'installs from the published repository' can be run. Not changed here.
 
 Opened
 : 2026-11-19
@@ -6461,6 +6464,9 @@ Project
 Status
 : open
 
+Note
+: Purpose: our debs are published in a signed apt repository, so Debian roots install our packages as Alpine ones do; osfact-deb-publish-kept-and-repository waits on it.
+
 Opened
 : 2026-11-19
 
@@ -6492,6 +6498,9 @@ Project
 Status
 : open
 
+Note
+: Purpose: a device on Fedora gets our packages from a signed rpm repository; nothing needs it until a device asks for Fedora.
+
 Opened
 : 2026-11-19
 
@@ -6522,6 +6531,9 @@ Project
 
 Status
 : open
+
+Note
+: Purpose: a device on Arch gets our packages from our pacman repository; nothing needs it until a device asks for Arch.
 
 Opened
 : 2026-11-19
@@ -6617,6 +6629,9 @@ Project
 Status
 : open
 
+Note
+: Purpose: we know at source whether each upstream of the device layer takes AI-assisted contributions, before any of our patches is offered there.
+
 Opened
 : 2026-11-19
 
@@ -6638,6 +6653,9 @@ Project
 
 Status
 : open
+
+Note
+: Purpose: packaging a device layer is a bring-up step in the catalogue, so each lab's step list shows whether its layer is packaged and by which helper.
 
 Opened
 : 2026-11-19
@@ -6724,7 +6742,7 @@ Status
 : open
 
 Note
-: The author, with his yes to decision 2026-11-19-device-layer-declared-once ('ok, sounds good'), on how it stays organized (through the Top Coordinator, 2026-11-19): CI per change builds each phone's packages in every enabled format and installs them into a clean container of that distribution; the phone's health suite runs after installing from each repository.
+: Purpose: a phone's packages are known to install and pass the health suite on every enabled distribution before any phone gets them, as the author agreed. | The author, with his yes to decision 2026-11-19-device-layer-declared-once ('ok, sounds good'), on how it stays organized (through the Top Coordinator, 2026-11-19): CI per change builds each phone's packages in every enabled format and installs them into a clean container of that distribution; the phone's health suite runs after installing from each repository.
 
 Opened
 : 2026-11-19
@@ -7019,7 +7037,7 @@ Status
 : open
 
 Note
-: Decision 2026-11-19-chip-knowledge-upstream-first-docs-indexes-by-part (3) and 2026-11-19-procedures-chain-small-device-agnostic-steps: one Step type for lpoco-attended and the runner. Board values (bus, address) from device.toml, chip values (driver name, id register and value) from docs' chips row; reading only, never writing the chip. Today the same check lives as walleye-only shell in google-walleye-lab tests/health/base/amp-present.sh.
+: Purpose: any board checks that its chips are present and bound by one library step, in place of walleye-only shell such as amp-present.sh. | Decision 2026-11-19-chip-knowledge-upstream-first-docs-indexes-by-part (3) and 2026-11-19-procedures-chain-small-device-agnostic-steps: one Step type for lpoco-attended and the runner. Board values (bus, address) from device.toml, chip values (driver name, id register and value) from docs' chips row; reading only, never writing the chip. Today the same check lives as walleye-only shell in google-walleye-lab tests/health/base/amp-present.sh.
 
 Opened
 : 2026-11-19
@@ -7044,7 +7062,7 @@ Status
 : open
 
 Note
-: Decision 2026-11-19-chip-knowledge-upstream-first-docs-indexes-by-part (1): the order upstream reads (docs.kernel.org devicetree/bindings/submitting-patches). Runs on a topic branch of fork-linux; checks only, sends nothing.
+: Purpose: a chip's series is checked in the order upstream reads before anything is sent; chip-series-in-fork-linux waits on it. | Decision 2026-11-19-chip-knowledge-upstream-first-docs-indexes-by-part (1): the order upstream reads (docs.kernel.org devicetree/bindings/submitting-patches). Runs on a topic branch of fork-linux; checks only, sends nothing.
 
 Opened
 : 2026-11-19
@@ -7069,7 +7087,7 @@ Status
 : open
 
 Note
-: For the upstreams lane. DRV2624: write the YAML binding (ti,drv2624: the LRA properties porthole's driver reads), keep porthole's driver with Giuseppe Maggio's authorship, our changes as commits on top, then a dts patch per board (taimen, walleye). TAS2557: carry Boiano's v3 unchanged and test it on walleye; a reply on the list is the author's, in his name. Nothing is sent by an agent.
+: Purpose: walleye's haptics and amplifier chips go upstream as clean series with their authors kept, checked by lpoco-chip-series-check before anything is sent. | For the upstreams lane. DRV2624: write the YAML binding (ti,drv2624: the LRA properties porthole's driver reads), keep porthole's driver with Giuseppe Maggio's authorship, our changes as commits on top, then a dts patch per board (taimen, walleye). TAS2557: carry Boiano's v3 unchanged and test it on walleye; a reply on the list is the author's, in his name. Nothing is sent by an agent.
 
 Opened
 : 2026-11-19
@@ -7097,7 +7115,7 @@ Status
 : open
 
 Note
-: Only once a second lab writes chips (decision 2026-11-19-chip-knowledge-upstream-first-docs-indexes-by-part rejected a join table until then); the shape follows feed-device-parts and feed-device-steps.
+: Purpose: each chip's row shows which boards carry it, from the device bases' own claims, once a second lab writes chips. | Only once a second lab writes chips (decision 2026-11-19-chip-knowledge-upstream-first-docs-indexes-by-part rejected a join table until then); the shape follows feed-device-parts and feed-device-steps.
 
 Opened
 : 2026-11-19
@@ -7368,7 +7386,7 @@ Status
 : in-progress
 
 Note
-: 2026-11-23, lab-tools-builder: host side landed (lab-tools #370): the try hook writes 'initramfs start, uptime' to test-boot.stage before any sleep, then every 10 s uptime and the last kernel lines until PID 1 is systemd; the ESP is mounted per write, never held; it leaves when the root is gone; lpoco-lab kernel log reads the stage file. Proof: devlab/src/kernel.rs the_hook_writes_its_stage_line_before_it_sleeps_and_beats_until_systemd_runs, the_hook_leaves_quietly_when_the_initramfs_root_is_gone, the_hook_saves_the_log_and_reboots_when_systemd_never_runs (seen failing first; host sh, not busybox ash). Open: one keeper try of a held-initramfs kernel leaves the heartbeat on the ESP (surya lane, phone); hook never run under busybox sh; no release PR existed.
+: Purpose: a test kernel that hangs or loses its start still leaves on the ESP how far it got, so the keeper's try says where it stopped. | 2026-11-23, lab-tools-builder: host side landed (lab-tools #370): the try hook writes 'initramfs start, uptime' to test-boot.stage before any sleep, then every 10 s uptime and the last kernel lines until PID 1 is systemd; the ESP is mounted per write, never held; it leaves when the root is gone; lpoco-lab kernel log reads the stage file. Proof: devlab/src/kernel.rs the_hook_writes_its_stage_line_before_it_sleeps_and_beats_until_systemd_runs, the_hook_leaves_quietly_when_the_initramfs_root_is_gone, the_hook_saves_the_log_and_reboots_when_systemd_never_runs (seen failing first; host sh, not busybox ash). Open: one keeper try of a held-initramfs kernel leaves the heartbeat on the ESP (surya lane, phone); hook never run under busybox sh; no release PR existed.
 
 Opened
 : 2026-11-19
@@ -7942,7 +7960,7 @@ Status
 : in-progress
 
 Note
-: Part done 2026-11-20 (orchestration): ideal-agent-linux-phone-oco/README.md, read by every role at start, now says a prepared series, cover letter and send notes live in upstream/DESTINATION/ITEM/ (--file auto) and research keeps only the material. Left: records/upstream-item.sql refusing a --file outside upstream/, and AGENTS.md's recording line - both ship from ideal-knowledge-base, sent to its owner by orchestration.
+: Purpose: a prepared series always lives in upstream/DESTINATION/ITEM/, so no series is sent from or lost in research or elsewhere. | Part done 2026-11-20 (orchestration): ideal-agent-linux-phone-oco/README.md, read by every role at start, now says a prepared series, cover letter and send notes live in upstream/DESTINATION/ITEM/ (--file auto) and research keeps only the material. Left: records/upstream-item.sql refusing a --file outside upstream/, and AGENTS.md's recording line - both ship from ideal-knowledge-base, sent to its owner by orchestration.
 
 Opened
 : 2026-11-20
@@ -8185,7 +8203,7 @@ Status
 : in-progress
 
 Note
-: Root cleared 2026-11-23 by the steward: it holds the eight clones only. Left: the kernel clone's move in one walleye builder change with its 155 paths (decision 2026-11-23-structure-lab-machine-homes); lab.toml [clones] names linux (orchestration). Which clone is a fork, and of what, is git-rhizoid's graph, not [clones] (decision 2026-11-23-structure-git-flows-run-on-rhizoid).
+: Purpose: ~/Projects/linux-phone-oco shows only clones, so everything else has one named home that sessions find. | Root cleared 2026-11-23 by the steward: it holds the eight clones only. Left: the kernel clone's move in one walleye builder change with its 155 paths (decision 2026-11-23-structure-lab-machine-homes); lab.toml [clones] names linux (orchestration). Which clone is a fork, and of what, is git-rhizoid's graph, not [clones] (decision 2026-11-23-structure-git-flows-run-on-rhizoid).
 
 Opened
 : 2026-11-23
@@ -8513,7 +8531,7 @@ Status
 : open
 
 Note
-: Split from phone-declared-transport 2026-11-23: its host-side proof passes on lab-tools main v0.44.8 (cargo test --workspace, all ok). Left: reboot bootloader on busybox/Android per transport, telnet root = sh, Phone::at ignores addr for telnet/adb, adb serial from [fastboot] may differ from adb's; none of it is shown without a real phone.
+: Purpose: the declared transports are shown to work on a real phone, since their small gaps cannot be seen without one. | Split from phone-declared-transport 2026-11-23: its host-side proof passes on lab-tools main v0.44.8 (cargo test --workspace, all ok). Left: reboot bootloader on busybox/Android per transport, telnet root = sh, Phone::at ignores addr for telnet/adb, adb serial from [fastboot] may differ from adb's; none of it is shown without a real phone.
 
 Opened
 : 2026-11-23
@@ -8793,7 +8811,7 @@ Status
 : open
 
 Note
-: The cache is a Nix file:// directory on the lab host; content-addressed paths need no signing key (measured: an untrusted user restored z21 from an unsigned file:// cache). From another machine: nix copy --from ssh://LAB (or harmonia over HTTP should it be needed). trusted-substituters in nix.conf is the host keeper's change and optional. Waits on the author: which second machine, and whether the lab host's store is opened to it over ssh. (decision 2026-11-23-image-recipes-on-nix-fixed-output-paths; research image-recipes-how-it-stands)
+: Purpose: a second machine uses the lab's built images without rebuilding them; it waits on the author's choice of that machine. | The cache is a Nix file:// directory on the lab host; content-addressed paths need no signing key (measured: an untrusted user restored z21 from an unsigned file:// cache). From another machine: nix copy --from ssh://LAB (or harmonia over HTTP should it be needed). trusted-substituters in nix.conf is the host keeper's change and optional. Waits on the author: which second machine, and whether the lab host's store is opened to it over ssh. (decision 2026-11-23-image-recipes-on-nix-fixed-output-paths; research image-recipes-how-it-stands)
 
 Opened
 : 2026-11-23
@@ -9136,7 +9154,7 @@ Status
 : open
 
 Note
-: Walleye runs its own CLI (google-walleye-lab #1034). Surya still documents bare 'lpoco-attended run attended-session' and is paused; it gets walleye's bin/attended shape when it resumes. Then remove the binary and its .before-0.45.4 copy with both leases free.
+: Purpose: only each lab's own pinned lpoco-attended is used, so no run picks up the host's stale bare binary. | Walleye runs its own CLI (google-walleye-lab #1034). Surya still documents bare 'lpoco-attended run attended-session' and is paused; it gets walleye's bin/attended shape when it resumes. Then remove the binary and its .before-0.45.4 copy with both leases free.
 
 Opened
 : 2026-11-24
@@ -9855,7 +9873,7 @@ Status
 : in-progress
 
 Note
-: Native and foreign (aarch64 on x86_64) real builds proven on CI (lab-tools #705, #707, job osfact-deb): the emulator is Debian's qemu-user .deb, pinned (1:10.0.13+ds-0+deb13u1), unpacked by ar x + data.tar.xz, now only usr/bin/qemu-aarch64 (lab-tools #709, Fetch.only; one file of a tar.gz is refused); mmdebstrap runs with --skip=check/qemu for a foreign root; two arm64 builds the same bytes. Earlier: openssh-server's postinst makes random ssh host keys (distro made_at_first_boot removes them; the lab's first boot must prove sshd-keygen.service makes them); debugfs cat does not follow /etc/os-release's link. Left: (1) walleye's pack with distributions/debian (the item's proof, walleye_two_distros.rs Debian half): needs walleye's device layer and kernel as .deb parts (google-walleye-config), a walleye-lane item; (3) pin durability: deb.debian.org's pool keeps the current revision only, so the first qemu security update makes the pin a 404 - take snapshot.debian.org URLs or accept the churn; (4) keyring by package, our own deb repository, the firmware unit check on the booted Debian root.
+: Purpose: osfact builds Debian roots rootless and the same twice, for every phone; osfact-walleye-two-distros waits on it. | Native and foreign (aarch64 on x86_64) real builds proven on CI (lab-tools #705, #707, job osfact-deb): the emulator is Debian's qemu-user .deb, pinned (1:10.0.13+ds-0+deb13u1), unpacked by ar x + data.tar.xz, now only usr/bin/qemu-aarch64 (lab-tools #709, Fetch.only; one file of a tar.gz is refused); mmdebstrap runs with --skip=check/qemu for a foreign root; two arm64 builds the same bytes. Earlier: openssh-server's postinst makes random ssh host keys (distro made_at_first_boot removes them; the lab's first boot must prove sshd-keygen.service makes them); debugfs cat does not follow /etc/os-release's link. Left: (1) walleye's pack with distributions/debian (the item's proof, walleye_two_distros.rs Debian half): needs walleye's device layer and kernel as .deb parts (google-walleye-config), a walleye-lane item; (3) pin durability: deb.debian.org's pool keeps the current revision only, so the first qemu security update makes the pin a 404 - take snapshot.debian.org URLs or accept the churn; (4) keyring by package, our own deb repository, the firmware unit check on the booted Debian root.
 
 Opened
 : 2026-11-27
@@ -9929,7 +9947,7 @@ Status
 : open
 
 Note
-: Decision steps 1-3. The command osfact pack now (file system by mke2fs -d under fakeroot, built twice; boot.img; install.toml with each output's sha256; the line install: osfact install now OUT ...) and osfact install now (the plan's steps by transport; android-dd and fastboot first). Then remove the #[ignore] of the two tests if the CI runner can carry their tools, else keep them run by the lab host. Release osfact-v0.1.0 (release = false off).
+: Purpose: walleye gets an installable Alpine and Debian image from one declaration, each with its install command; osfact-ensure-fixed-output builds on it. | Decision steps 1-3. The command osfact pack now (file system by mke2fs -d under fakeroot, built twice; boot.img; install.toml with each output's sha256; the line install: osfact install now OUT ...) and osfact install now (the plan's steps by transport; android-dd and fastboot first). Then remove the #[ignore] of the two tests if the CI runner can carry their tools, else keep them run by the lab host. Release osfact-v0.1.0 (release = false off).
 
 Opened
 : 2026-11-27
@@ -9963,7 +9981,7 @@ Status
 : open
 
 Note
-: Decision step 4: images stay named by what they are (2026-11-23-image-recipes-on-nix-fixed-output-paths). An [images.NAME] recipe kind osfact = { profile, parts } that ensure builds in the sandbox; the labs' rootfs images ([images.alpine-rootfs-vN]) then come from it.
+: Purpose: the labs' rootfs images come from osfact by recipe and are named by their sha256, so an image is what its name says on any machine. | Decision step 4: images stay named by what they are (2026-11-23-image-recipes-on-nix-fixed-output-paths). An [images.NAME] recipe kind osfact = { profile, parts } that ensure builds in the sandbox; the labs' rootfs images ([images.alpine-rootfs-vN]) then come from it.
 
 Opened
 : 2026-11-27
@@ -9997,7 +10015,7 @@ Status
 : open
 
 Note
-: Decision step 5; condition written in lab-tools osfact/docs/README.md. Waits on the condition, not on work: a user outside linux-phone-oco builds an image with it, or it serves a device that is not a phone, or the author says so. Then git filter-repo --path osfact/, its own CI and release, lab-tools depends on it by tag.
+: Purpose: osfact stands as its own project once a user outside linux-phone-oco or a non-phone device uses it, with lab-tools depending on it by tag. | Decision step 5; condition written in lab-tools osfact/docs/README.md. Waits on the condition, not on work: a user outside linux-phone-oco builds an image with it, or it serves a device that is not a phone, or the author says so. Then git filter-repo --path osfact/, its own CI and release, lab-tools depends on it by tag.
 
 Opened
 : 2026-11-27
@@ -10090,7 +10108,7 @@ Status
 : in-progress
 
 Note
-: Slice 1 landed (lab-tools #527); slice 2 landed (#533): check --device refuses what pack refuses (device.arch, boot.back_wait, boot.partition_size with avb_footer, a missing or malformed [boot]) through one function, relations::packable, that pack calls too. Left: (1) walleye's device.toml pins the schema in its #:schema line (its lane's change) and an unknown [device]/[install] key marked an error in lpoco-manifest's schema built from osfact's types without its reader refusing them; (2) a file kind for the parts; (3) osfact check before every pack build and in CI; (4) argenv cannot say required per subcommand, so pack and rootfs refuse a missing --device/--distro/--parts in main.rs: ask argenv for it. Seen: attended's test a_call_that_outlasts_the_limit_is_cut_and_fails_its_step_naming_the_limit (2 s call limit) failed once in CI under load, passed on re-run: a timing test to widen.
+: Purpose: a mistake in a device or part file is refused by osfact check against its schema before a pack, not found in a failed build or on the phone. | Slice 1 landed (lab-tools #527); slice 2 landed (#533): check --device refuses what pack refuses (device.arch, boot.back_wait, boot.partition_size with avb_footer, a missing or malformed [boot]) through one function, relations::packable, that pack calls too. Left: (1) walleye's device.toml pins the schema in its #:schema line (its lane's change) and an unknown [device]/[install] key marked an error in lpoco-manifest's schema built from osfact's types without its reader refusing them; (2) a file kind for the parts; (3) osfact check before every pack build and in CI; (4) argenv cannot say required per subcommand, so pack and rootfs refuse a missing --device/--distro/--parts in main.rs: ask argenv for it. Seen: attended's test a_call_that_outlasts_the_limit_is_cut_and_fails_its_step_naming_the_limit (2 s call limit) failed once in CI under load, passed on re-run: a timing test to widen.
 
 Opened
 : 2026-11-28
@@ -10906,7 +10924,7 @@ Status
 : open
 
 Note
-: The first instance of ideal-agent's a-repeated-stop-gates-the-next-run (the author's turn, session log 2026-11-28-author-agents-look-around-unprompted). Orchestration's (queries/ are orchestration's: AGENTS.md); it reads the lanes' run records (test_runs / the device bases' runs) for the last two stops of an item at the same step, and a research row about that item or step newer than the last stop; tad q ready --for keeper lists such an item as not ready with 'two stops at STEP: research the stop first (look-around-first, At a stop)'. After the current walleye cut.
+: Purpose: a phone item that stopped twice at the same step is not run a third time before someone looks wider, as the author asked of agents. | The first instance of ideal-agent's a-repeated-stop-gates-the-next-run (the author's turn, session log 2026-11-28-author-agents-look-around-unprompted). Orchestration's (queries/ are orchestration's: AGENTS.md); it reads the lanes' run records (test_runs / the device bases' runs) for the last two stops of an item at the same step, and a research row about that item or step newer than the last stop; tad q ready --for keeper lists such an item as not ready with 'two stops at STEP: research the stop first (look-around-first, At a stop)'. After the current walleye cut.
 
 Opened
 : 2026-11-28
@@ -11008,7 +11026,7 @@ Status
 : in-progress
 
 Note
-: Part 1 landed (lab-tools #553): a profile's [[enable]] links services into runlevels; the fixture profile installs and enables udev, udev-trigger, udev-settle, udev-postmount, dbus, sshd, modemmanager, rmtfs, tqftpserv (real root built twice, same bytes, links read with debugfs). Remaining, own items: alpine-pd-mapper-packaged, alpine-neard-packaged, alpine-test-root-usb0-network; then walleye's own profile takes the same [[enable]] (its lane) and the on-phone rc-status proof.
+: Purpose: an Alpine root osfact packs starts the services a phone needs - network, ssh, modem - by OpenRC, so walleye's Alpine root works from osfact alone. | Part 1 landed (lab-tools #553): a profile's [[enable]] links services into runlevels; the fixture profile installs and enables udev, udev-trigger, udev-settle, udev-postmount, dbus, sshd, modemmanager, rmtfs, tqftpserv (real root built twice, same bytes, links read with debugfs). Remaining, own items: alpine-pd-mapper-packaged, alpine-neard-packaged, alpine-test-root-usb0-network; then walleye's own profile takes the same [[enable]] (its lane) and the on-phone rc-status proof.
 
 Opened
 : 2026-11-28
@@ -11185,7 +11203,7 @@ Status
 : open
 
 Note
-: Upstreams lane. Design: research lore-tracking-design-2026-11-29.
+: Purpose: the lore searches and message-ids we watch are written down in one file, so lore-watch-reader knows what to fetch. | Upstreams lane. Design: research lore-tracking-design-2026-11-29.
 
 Opened
 : 2026-11-29
@@ -11207,7 +11225,7 @@ Status
 : open
 
 Note
-: For orchestration (schema, records/, queries/). Design: research lore-tracking-design-2026-11-29. Until it lands, the tracking writes ikb research rows 'lore: TITLE'.
+: Purpose: no kernel or bring-up item is started while an upstream thread on its subject is unread; lore-watch-reader writes into this record. | For orchestration (schema, records/, queries/). Design: research lore-tracking-design-2026-11-29. Until it lands, the tracking writes ikb research rows 'lore: TITLE'.
 
 Opened
 : 2026-11-29
@@ -11235,7 +11253,7 @@ Status
 : open
 
 Note
-: Design: docs research lore-tracking-design-2026-11-29. Until built, the daily run is an agent with its own web tools.
+: Purpose: new lore messages on the patches we watch reach the base each day through a tool, not through an agent browsing with its own web tools. | Design: docs research lore-tracking-design-2026-11-29. Until built, the daily run is an agent with its own web tools.
 
 Opened
 : 2026-11-29
@@ -11362,7 +11380,7 @@ Status
 : in-progress
 
 Note
-: Host part landed (lab-tools #555): osfact's profile has a [[file]] table; the Alpine fixture profile writes /etc/network/interfaces (usb0 172.16.43.1/24, networking in boot) and a dnsmasq lease of 172.16.43.2 (no router, no DNS, runs as root: no install script adds its user), dnsmasq in default. Left: (1) walleye's own profile in google-walleye-lab takes the same [[file]]/[[enable]] entries, its coordinator's; (2) the on-phone proof, ssh over USB, for the keeper; (3) the ignored live build rootfs_apk should assert etc/network/interfaces, and the profile's [[file]] paths be checked at read (review of #555, not done).
+: Purpose: a packed Alpine root is reachable over the USB cable by its own networking, so the lab can ssh in; alpine-test-root-runs-its-services waits on it. | Host part landed (lab-tools #555): osfact's profile has a [[file]] table; the Alpine fixture profile writes /etc/network/interfaces (usb0 172.16.43.1/24, networking in boot) and a dnsmasq lease of 172.16.43.2 (no router, no DNS, runs as root: no install script adds its user), dnsmasq in default. Left: (1) walleye's own profile in google-walleye-lab takes the same [[file]]/[[enable]] entries, its coordinator's; (2) the on-phone proof, ssh over USB, for the keeper; (3) the ignored live build rootfs_apk should assert etc/network/interfaces, and the profile's [[file]] paths be checked at read (review of #555, not done).
 
 Opened
 : 2026-11-29
@@ -11653,7 +11671,7 @@ Status
 : in-progress
 
 Note
-: lab-tools part landed (#609, main 91d2553): a part's [ramdisk] (modules, file, link), compose joins them, osfact ramdisk now --release writes ramdisk.spec and early-modules.list; proof osfact/tests/ramdisk_from_parts.rs (core+display parts = the hand display ramdisk's spec and list, from captures). Left, walleye's lane: add [ramdisk] to its parts, display-load reads /early-modules.list (hand one: /display-modules.list), build the images from the generated spec, retire build/initramfs-osfact-display, -nfc, -display-nfc; after the next osfact release.
+: Purpose: an image's ramdisk follows from the parts it holds, so adding a part to walleye needs no new hand-made ramdisk. | lab-tools part landed (#609, main 91d2553): a part's [ramdisk] (modules, file, link), compose joins them, osfact ramdisk now --release writes ramdisk.spec and early-modules.list; proof osfact/tests/ramdisk_from_parts.rs (core+display parts = the hand display ramdisk's spec and list, from captures). Left, walleye's lane: add [ramdisk] to its parts, display-load reads /early-modules.list (hand one: /display-modules.list), build the images from the generated spec, retire build/initramfs-osfact-display, -nfc, -display-nfc; after the next osfact release.
 
 Opened
 : 2026-11-30
@@ -12037,7 +12055,7 @@ Status
 : open
 
 Note
-: Design section 7, left out of osfact-part-unit (its item words do not name them). A variant adds parts or leaves out the distribution's own; without of a part another kept part needs is refused; pack with several --device writes OUT/DISTRIBUTION@DEVICE/.
+: Purpose: one distribution serves several devices and variants without copies, writing one image per device in a single pack. | Design section 7, left out of osfact-part-unit (its item words do not name them). A variant adds parts or leaves out the distribution's own; without of a part another kept part needs is refused; pack with several --device writes OUT/DISTRIBUTION@DEVICE/.
 
 Opened
 : 2026-11-30
@@ -12062,7 +12080,7 @@ Status
 : open
 
 Note
-: Design sections 3 and 9, left out of osfact-part-unit because they read other bases: docs' component list, the lab's kernel/topics.toml, health/suite/checks, test_results. Give osfact check these as files or lists it is handed (no docs dependency in osfact).
+: Purpose: a device part naming a component, topic, health check or proven run that does not exist is refused by osfact check before it is packed. | Design sections 3 and 9, left out of osfact-part-unit because they read other bases: docs' component list, the lab's kernel/topics.toml, health/suite/checks, test_results. Give osfact check these as files or lists it is handed (no docs dependency in osfact).
 
 Opened
 : 2026-11-30
@@ -12286,7 +12304,7 @@ Status
 : open
 
 Note
-: From walleye (google-walleye-lab #1653, item walleye-nfc-init-insmod-errno, 2026-12-01): ramdisk.spec made /lib/modules after its children, the kernel's cpio unpack skipped the five NFC module files, insmod got ENOENT and init printed only 'failed' (bringup/src/init.sh). Keeper run 15 (#1649) spent a phone boot on it. Walleye now checks its own spec on the host (procedures/steps ramdisk_spec).
+: Purpose: a ramdisk spec mistake is refused on the host and a failed insmod says why, so no phone boot is spent finding it. | From walleye (google-walleye-lab #1653, item walleye-nfc-init-insmod-errno, 2026-12-01): ramdisk.spec made /lib/modules after its children, the kernel's cpio unpack skipped the five NFC module files, insmod got ENOENT and init printed only 'failed' (bringup/src/init.sh). Keeper run 15 (#1649) spent a phone boot on it. Walleye now checks its own spec on the host (procedures/steps ramdisk_spec).
 
 Opened
 : 2026-12-01
@@ -12491,7 +12509,7 @@ Status
 : open
 
 Note
-: Decision 2026-12-01-bringup-on-the-composed-base (point 4). Lifted from walleye-touch-guided-test (google-walleye-lab) once its run passes on the phone (2026-11-19-procedures-chain-small-device-agnostic-steps: a lane's step moves to the library when proven and a second use comes). The tty and connection come from device.toml; ask_author by ntfy stays for 'the run is ready'.
+: Purpose: guided tests like walleye's touch test ask a person on the phone's own screen through one shared step any lab can use. | Decision 2026-12-01-bringup-on-the-composed-base (point 4). Lifted from walleye-touch-guided-test (google-walleye-lab) once its run passes on the phone (2026-11-19-procedures-chain-small-device-agnostic-steps: a lane's step moves to the library when proven and a second use comes). The tty and connection come from device.toml; ask_author by ntfy stays for 'the run is ready'.
 
 Opened
 : 2026-12-01
@@ -13030,7 +13048,7 @@ Status
 : open
 
 Note
-: Orchestration, 2026-12-02: the place and the signing key are not new asks of the author - our apk repository is already signed and published by the conveyor (linux-package-distribution-oco: signing container, pages). A signed deb repository is the conveyor's deb lane (row conveyor-deb-lane); this row waits on it. The kept pin copies go where the conveyor publishes.
+: Purpose: a finished Debian root installs our packages from our signed repository, and the pinned debs it is built from stay fetchable. | Orchestration, 2026-12-02: the place and the signing key are not new asks of the author - our apk repository is already signed and published by the conveyor (linux-package-distribution-oco: signing container, pages). A signed deb repository is the conveyor's deb lane (row conveyor-deb-lane); this row waits on it. The kept pin copies go where the conveyor publishes.
 
 Split from osfact-deb-pins-keyring-repository (lab-tools #713). (1) Upload the pinned debs (qemu-user, debian-archive-keyring) where kept = points (decide the place: pages of lab-tools or a release). (2) Publish a signed deb repository as alpine/v3.24/lab-tools is for apk (needs a signing key: a secret, the author's call). (3) Known limit from review: our key sits in the --keyring dir, visible to apt only while mmdebstrap runs (mmdebstrap(1) --keyring); the finished root lists our repository but may not trust it - add [signed-by=/etc/apt/keyrings/NAME] to the source line and copy the key into the root, proved on CI. (4) The keyring's pool component is the first listed repository: name it if a profile orders them otherwise.
 
@@ -13218,7 +13236,7 @@ Status
 : open
 
 Note
-: Opened 2026-12-02 from research agents-route-around-the-model and decision 2026-12-02-ask-the-model-raise-the-gap (grenudi/ideal-agent): the relation 'a file only OpenRC reads' lives today as a regex in walleye's tests/host/osfact-debian-profile.sh; it belongs in the init adapter (initsys), beside the wiring it already models.
+: Purpose: osfact refuses a file only another init reads, so walleye's regex test can ask osfact instead (walleye-profile-tests-ask-osfact waits on it). | Opened 2026-12-02 from research agents-route-around-the-model and decision 2026-12-02-ask-the-model-raise-the-gap (grenudi/ideal-agent): the relation 'a file only OpenRC reads' lives today as a regex in walleye's tests/host/osfact-debian-profile.sh; it belongs in the init adapter (initsys), beside the wiring it already models.
 
 Opened
 : 2026-12-02
@@ -13268,7 +13286,7 @@ Status
 : open
 
 Note
-: Opened 2026-12-02 from research agents-route-around-the-model and decision 2026-12-02-ask-the-model-raise-the-gap (grenudi/ideal-agent): surya-builder's brief says 'no new Python or shell logic' (3 logic scripts since 2026-11-19), walleye-builder's 'any program in Rust' (109). Decisions 2026-11-17-health-checks-shell-and-rust ('shell for readings') and 2026-11-18-workarounds-read-as-one (point 4) were read as a carve-out. Orchestration's to decide and land.
+: Purpose: builders read the briefs and decisions as meant - tests and logic in Rust, shell only for phone-side readings and glue - not as a shell carve-out. | Opened 2026-12-02 from research agents-route-around-the-model and decision 2026-12-02-ask-the-model-raise-the-gap (grenudi/ideal-agent): surya-builder's brief says 'no new Python or shell logic' (3 logic scripts since 2026-11-19), walleye-builder's 'any program in Rust' (109). Decisions 2026-11-17-health-checks-shell-and-rust ('shell for readings') and 2026-11-18-workarounds-read-as-one (point 4) were read as a carve-out. Orchestration's to decide and land.
 
 Opened
 : 2026-12-02
@@ -13380,7 +13398,7 @@ Status
 : in-progress
 
 Note
-: The first piece is on main, for the programs that set an interface's address: lab-tools #858 (main fa69d1de), released as osfact 0.53.0. Decision 2026-12-23-a-part-says-an-address-the-distribution-who-sets-it. It settles the first case without a reads_by word: a part that says an address places no file.
+: Purpose: a part's file that the distribution installs no reader for is refused by check, not placed silently in a root where nothing reads it. | The first piece is on main, for the programs that set an interface's address: lab-tools #858 (main fa69d1de), released as osfact 0.53.0. Decision 2026-12-23-a-part-says-an-address-the-distribution-who-sets-it. It settles the first case without a reads_by word: a part that says an address places no file.
 Proof 2026-12-23, offline on the lab machine: a real Debian root with the part, verify --root says networkd is enabled and its wait-online unit masked; walleye's present device.toml and parts compose on Alpine unchanged.
 Left: reads_by for files of any other program. Look first whether a second case has come; walleye's osfact-debian-profile.sh step 5 can ask osfact once walleye takes this release.
 Looked 2026-12-23 on main of lab-tools (c626e13b), google-walleye-lab and surya-lab: no second case has come. Every [[file]] a part places has its reader in that part's own packages or in lpoco-health's package: etc/dnsmasq.conf beside packages = [dnsmasq], etc/lpoco-health/health.env and the device checks, root/.ssh/authorized_keys, surya's usr/lib/sysctl.d. The proof still names etc/network/interfaces, which no part places since #858: write a new proof when a case comes.
@@ -13541,7 +13559,7 @@ Status
 : open
 
 Note
-: After osfact's: lpoco, lpoco-attended, devlab, health, manifest, layer, bringup, host, tone, ffs-acm (the workspace members). Each its things and relations and its asking surface (library, command with structured output); a tool with nothing to ask says so - a gap for its owner (practice 26).
+: Purpose: agents ask each lab-tools tool what it models instead of reading its code, and a tool with nothing to ask shows as a gap for its owner (practice 26). | After osfact's: lpoco, lpoco-attended, devlab, health, manifest, layer, bringup, host, tone, ffs-acm (the workspace members). Each its things and relations and its asking surface (library, command with structured output); a tool with nothing to ask says so - a gap for its owner (practice 26).
 
 Opened
 : 2026-12-02
@@ -13752,7 +13770,7 @@ Status
 : open
 
 Note
-: From grenudi/one-research row tools-table-is-the-catalogue-of-owners (decision 2026-12-02-one-is-the-join-among-owners). The tools table (docs #1204, #1207) is where each owner says what it owns; today its models and ask are prose and the osfact row carries a stale version (osfact-v0.30.2; latest osfact-v0.31.1). Make ask a command with a declared answer that a check runs; take every version out of the rows (asked of the release or rhizoid's graph). Before lab-tools-tools-records, so the other tools are recorded in the checked form. The check's form follows docs-record-tests-form if it lands first.
+: Purpose: anyone finds who owns what and asks it by a checked command, with no stale versions in the rows; lab-tools-tools-records waits on it. | From grenudi/one-research row tools-table-is-the-catalogue-of-owners (decision 2026-12-02-one-is-the-join-among-owners). The tools table (docs #1204, #1207) is where each owner says what it owns; today its models and ask are prose and the osfact row carries a stale version (osfact-v0.30.2; latest osfact-v0.31.1). Make ask a command with a declared answer that a check runs; take every version out of the rows (asked of the release or rhizoid's graph). Before lab-tools-tools-records, so the other tools are recorded in the checked form. The check's form follows docs-record-tests-form if it lands first.
 
 Opened
 : 2026-12-02
@@ -13814,7 +13832,7 @@ Status
 : open
 
 Note
-: From grenudi/one-research row device-facts-as-rows: a device's hardware facts (the panel's 62x110 mm, which driver bound which node) as rows the tools ask, read on the device. Later: nothing can join such rows to osfact's composition until tad joins another owner's answer (one-research row tad-joins-another-owners-answer, the tad-engine builder's). Precedents: Barrelfish's SKB, osquery table specs, dt-schema, Nura's deviceinfo_schema.toml; a contribution to Nura is the author's word (question nura-deviceinfo-contribution).
+: Purpose: tools ask a device's measured hardware facts as rows, instead of each reading devicetree and udev by itself. | From grenudi/one-research row device-facts-as-rows: a device's hardware facts (the panel's 62x110 mm, which driver bound which node) as rows the tools ask, read on the device. Later: nothing can join such rows to osfact's composition until tad joins another owner's answer (one-research row tad-joins-another-owners-answer, the tad-engine builder's). Precedents: Barrelfish's SKB, osquery table specs, dt-schema, Nura's deviceinfo_schema.toml; a contribution to Nura is the author's word (question nura-deviceinfo-contribution).
 
 Opened
 : 2026-12-02
@@ -14110,7 +14128,7 @@ Status
 : open
 
 Note
-: Left by osfact-systemd-root-first-boot-applies-presets (lab-tools #757): the build step that applies the image's preset was proven on a debian:trixie container capture and in a dry run, never on a root osfact built - the lab host has no mmdebstrap, and CI's real deb build is of the shipped distribution alone, which composes no service and so has no preset file. Next: CI's real build (osfact/tests/rootfs_deb.rs, the ignored one, or a second one beside it) builds a Debian root from a composition with at least one service, twice the same bytes, and osfact verify --root passes on it.
+: Purpose: the step that applies an image's service presets is proven on a real Debian root osfact built, not only on a container capture. | Left by osfact-systemd-root-first-boot-applies-presets (lab-tools #757): the build step that applies the image's preset was proven on a debian:trixie container capture and in a dry run, never on a root osfact built - the lab host has no mmdebstrap, and CI's real deb build is of the shipped distribution alone, which composes no service and so has no preset file. Next: CI's real build (osfact/tests/rootfs_deb.rs, the ignored one, or a second one beside it) builds a Debian root from a composition with at least one service, twice the same bytes, and osfact verify --root passes on it.
 Since 2026-12-23 verify also says whether a file can be run (lab-tools #860), and no real build on CI runs verify --root yet: let the composition hold one executable [[file]] and one that is not.
 
 Opened
@@ -14269,7 +14287,7 @@ Status
 : open
 
 Note
-: Decision 2026-12-03-the-phone-s-framebuffer-is-also-recorded-as-video (the author's addition, research phone-screen-capture-over-usb-with-video). Reuse lpoco-lab-screen-snapshot's fb0 reader and format; read at an interval for a duration or to the run's end, encode on the host, write the rate reached. Not known yet: the rate walleye's link gives raw and compressed. A second row, not part of the snapshot: its own measure and proof, and the snapshot lands first.
+: Purpose: a run's results carry a video of what the phone's screen showed, for agents and people to read back, as the author added. | Decision 2026-12-03-the-phone-s-framebuffer-is-also-recorded-as-video (the author's addition, research phone-screen-capture-over-usb-with-video). Reuse lpoco-lab-screen-snapshot's fb0 reader and format; read at an interval for a duration or to the run's end, encode on the host, write the rate reached. Not known yet: the rate walleye's link gives raw and compressed. A second row, not part of the snapshot: its own measure and proof, and the snapshot lands first.
 
 Opened
 : 2026-12-03
@@ -14585,7 +14603,7 @@ Status
 : open
 
 Note
-: Not covered by the Rust land (ideal-agent 0.3.111, checked 2026-12-09 in src/land/github.rs): a check stuck in_progress is looked at only once the watch passes LAND_STUCK_AFTER (3 x usual + 120 s). A run already completed is then re-run without a cancel (tests/land/stuck.rs, case 8), but not on the first poll, and land does not say each minute what it waits on. The work moved with land: it is made in grenudi/ideal-agent src/land/github.rs, with a case in tests/land/stuck.rs: a completed run with a job in_progress re-run on the first poll, before LAND_STUCK_AFTER.
+: Purpose: land ends as soon as GitHub's run is done and says each minute what it waits on, so its wait is never taken for a hang. | Not covered by the Rust land (ideal-agent 0.3.111, checked 2026-12-09 in src/land/github.rs): a check stuck in_progress is looked at only once the watch passes LAND_STUCK_AFTER (3 x usual + 120 s). A run already completed is then re-run without a cancel (tests/land/stuck.rs, case 8), but not on the first poll, and land does not say each minute what it waits on. The work moved with land: it is made in grenudi/ideal-agent src/land/github.rs, with a case in tests/land/stuck.rs: a completed run with a job in_progress re-run on the first poll, before LAND_STUCK_AFTER.
 
 Opened
 : 2026-12-07
@@ -14793,7 +14811,7 @@ Status
 : open
 
 Note
-: Asked by grenudi/ideal-agent (item data-schemas-owners; decision 2026-12-08-a-data-file-names-its-generated-schema, taken by the author on 2026-12-08) for the software-engineering canon's practice schema-from-the-types - read it there by id; what to copy is ideal-agent's skill write-code-by-the-canon, schema.md. lab-tools already keeps the practice for osfact parts and device.toml (osfact/tests/schema.rs, manifest/tests/schema.rs). Left, as research data-schemas measured on 2026-12-08: 18 of 19 osfact install plans and 3 composition JSON (written by osfact pack.rs and distro.rs) and surya-lab's device.toml written by bringup (propose.rs) name no schema - the writer writes the line, at its release tag; 31 files pin osfact's schemas at main (part 20, distro 8, declaration 2, install 1) - pins move to the lpoco-lab tag, as device.toml's do (item device-toml-schema-line-moved-by-rhizoid). ideal-agent's land guard (0.3.106) refuses a new data file naming none; a changed one is said, not refused.
+: Purpose: every data file lab-tools writes names its generated schema, so readers and editors check it by its types, as the canon's schema-from-the-types asks. | Asked by grenudi/ideal-agent (item data-schemas-owners; decision 2026-12-08-a-data-file-names-its-generated-schema, taken by the author on 2026-12-08) for the software-engineering canon's practice schema-from-the-types - read it there by id; what to copy is ideal-agent's skill write-code-by-the-canon, schema.md. lab-tools already keeps the practice for osfact parts and device.toml (osfact/tests/schema.rs, manifest/tests/schema.rs). Left, as research data-schemas measured on 2026-12-08: 18 of 19 osfact install plans and 3 composition JSON (written by osfact pack.rs and distro.rs) and surya-lab's device.toml written by bringup (propose.rs) name no schema - the writer writes the line, at its release tag; 31 files pin osfact's schemas at main (part 20, distro 8, declaration 2, install 1) - pins move to the lpoco-lab tag, as device.toml's do (item device-toml-schema-line-moved-by-rhizoid). ideal-agent's land guard (0.3.106) refuses a new data file naming none; a changed one is said, not refused.
 
 Opened
 : 2026-12-08
@@ -14877,7 +14895,7 @@ Status
 : open
 
 Note
-: Gap left by lab-tools #783 (2026-12-09, checks declared once): pr-title.yml was dropped because land checks the PR title, but its per-commit subject check for PRs not opened by land went with it. The builder reported it.
+: Purpose: PRs not opened by land still get every commit subject checked, as they did before pr-title.yml was dropped. | Gap left by lab-tools #783 (2026-12-09, checks declared once): pr-title.yml was dropped because land checks the PR title, but its per-commit subject check for PRs not opened by land went with it. The builder reported it.
 
 Opened
 : 2026-12-09
@@ -14908,7 +14926,7 @@ Status
 : open
 
 Note
-: Seen 2026-12-09 by the lab-tools checks-declared-once builder (#783): health/build.sh uses a stale devlab-cross toolchain (1.99.1 vs host 1.100.1); the Makefile self-heals, build.sh does not.
+: Purpose: health binaries built by build.sh match the Makefile's, made with the toolchain the lab pins. | Seen 2026-12-09 by the lab-tools checks-declared-once builder (#783): health/build.sh uses a stale devlab-cross toolchain (1.99.1 vs host 1.100.1); the Makefile self-heals, build.sh does not.
 
 Opened
 : 2026-12-09
@@ -14967,7 +14985,7 @@ Status
 : open
 
 Note
-: Handed 2026-12-09 by b-or-o--builder--one-research--owner on the Top's word: one-research backlog host-timers-replace-cron (rank 5 there; tad q row --id host-timers-replace-cron in grenudi/one-research). GitHub cron jobs (gathers, feeds, Pages refresh, watchers) become lpoco host timers; a pause is a declared record ([pause] in lab.toml) that prepare and plan read. Folds lpoco-host-prepare-keeps-a-paused-timer. The row stays recorded in one-research too: tell its owner when it lands. Related: lab-machine-clone-moved (one-research rank 6, lab-machine's builder) may bring lab-tools a half, lpoco's default lab.toml path.
+: Purpose: the lab's scheduled jobs run as host timers that a declared pause holds, instead of GitHub cron jobs a pause must stop by hand. | Handed 2026-12-09 by b-or-o--builder--one-research--owner on the Top's word: one-research backlog host-timers-replace-cron (rank 5 there; tad q row --id host-timers-replace-cron in grenudi/one-research). GitHub cron jobs (gathers, feeds, Pages refresh, watchers) become lpoco host timers; a pause is a declared record ([pause] in lab.toml) that prepare and plan read. Folds lpoco-host-prepare-keeps-a-paused-timer. The row stays recorded in one-research too: tell its owner when it lands. Related: lab-machine-clone-moved (one-research rank 6, lab-machine's builder) may bring lab-tools a half, lpoco's default lab.toml path.
 
 Opened
 : 2026-12-09
@@ -15029,7 +15047,7 @@ Status
 : in-progress
 
 Note
-: Research system-health-and-osquery-2026-12-12 and its decisions of 2026-12-12 set the path: the lab machine's own state read through osquery as the lab user (one-research's first reader), our Rust only where osquery lacks; history in osctrl, read on ask. Next: host-leftovers (lab-tools), then lab-integrity-schedule (Lighthouse). 2026-12-23 (the Top's word): what is osctrl's moves to grenudi/contributing-jmpsec-osctrl; the osquery part stays here.
+: Purpose: anyone can ask what the lab machine runs, what was left running and what changed, as they can of a phone. | Research system-health-and-osquery-2026-12-12 and its decisions of 2026-12-12 set the path: the lab machine's own state read through osquery as the lab user (one-research's first reader), our Rust only where osquery lacks; history in osctrl, read on ask. Next: host-leftovers (lab-tools), then lab-integrity-schedule (Lighthouse). 2026-12-23 (the Top's word): what is osctrl's moves to grenudi/contributing-jmpsec-osctrl; the osquery part stays here.
 
 Opened
 : 2026-12-12
@@ -15051,7 +15069,7 @@ Status
 : open
 
 Note
-: Decision 2026-12-12-leftovers-are-a-query-of-the-lab-host: osquery's systemd_units sees only the system manager (459 units on 2026-12-12, none of lpoco-host-*.timer, plasma-health or systemd-run --user tries). A small Rust reader (zbus, org.freedesktop.systemd1 on the user bus) answers id, active state, sub state, last trigger and result. For the lab-tools builder.
+: Purpose: the lab user's own units and timers are seen as rows, which host-leftovers needs since osquery sees only the system manager's units. | Decision 2026-12-12-leftovers-are-a-query-of-the-lab-host: osquery's systemd_units sees only the system manager (459 units on 2026-12-12, none of lpoco-host-*.timer, plasma-health or systemd-run --user tries). A small Rust reader (zbus, org.freedesktop.systemd1 on the user bus) answers id, active state, sub state, last trigger and result. For the lab-tools builder.
 
 Opened
 : 2026-12-12
@@ -15082,7 +15100,7 @@ Status
 : open
 
 Note
-: Decision 2026-12-12-leftovers-are-a-query-of-the-lab-host. Rows: listening sockets of the lab user's processes, run-* system units, the lab user's units and timers (host-user-units-read), docker containers, tmpfs RAM disks, agent worktrees, long-lived processes outside any unit; each names what it is and the owner it claims. System side through osqueryi --json selects kept in lab-tools (decision 2026-12-12-health-facts-land-as-a-named-select-history-stays-in-osctrl), deserialized in Rust; no ps/ss/docker text parsed. Patrol then reads it instead of looking by hand (ideal-agent's patrol role). Measured 2026-12-12: 24 listeners, 17 transient units, 10 containers, 140 worktrees.
+: Purpose: anyone can ask whether the lab machine is clean, each running leftover named with the owner it claims, instead of hunting for them by hand. | Decision 2026-12-12-leftovers-are-a-query-of-the-lab-host. Rows: listening sockets of the lab user's processes, run-* system units, the lab user's units and timers (host-user-units-read), docker containers, tmpfs RAM disks, agent worktrees, long-lived processes outside any unit; each names what it is and the owner it claims. System side through osqueryi --json selects kept in lab-tools (decision 2026-12-12-health-facts-land-as-a-named-select-history-stays-in-osctrl), deserialized in Rust; no ps/ss/docker text parsed. Patrol then reads it instead of looking by hand (ideal-agent's patrol role). Measured 2026-12-12: 24 listeners, 17 transient units, 10 containers, 140 worktrees.
 
 Opened
 : 2026-12-12
@@ -15138,7 +15156,7 @@ Status
 : in-progress
 
 Note
-: Research packaging-the-distribution-way-2026-12-12 and its decisions of 2026-12-12. Next: health-device-package (lab-tools), then host-system-files-as-a-package (lab-tools).
+: Purpose: what we install configures itself as its package manager expects, so nothing on a phone or the host depends on a setup script run over ssh. | Research packaging-the-distribution-way-2026-12-12 and its decisions of 2026-12-12. Next: health-device-package (lab-tools), then host-system-files-as-a-package (lab-tools).
 
 Opened
 : 2026-12-12
@@ -15160,7 +15178,7 @@ Status
 : open
 
 Note
-: Decision 2026-12-12-a-phone-s-health-suite-arrives-as-packages-only. Today devlab/src/suite.rs lays the checks and health.env with tar as root and runs systemctl enable over ssh. For the lab-tools builder; then suite put shrinks to repository + apk add/apt install of lpoco-health and DEVICE-health.
+: Purpose: a phone's own checks arrive as a package like everything else, so suite put stops laying files as root and enabling timers over ssh. | Decision 2026-12-12-a-phone-s-health-suite-arrives-as-packages-only. Today devlab/src/suite.rs lays the checks and health.env with tar as root and runs systemctl enable over ssh. For the lab-tools builder; then suite put shrinks to repository + apk add/apt install of lpoco-health and DEVICE-health.
 
 Opened
 : 2026-12-12
@@ -15189,6 +15207,9 @@ Project
 
 Status
 : open
+
+Note
+: Purpose: the health suite reaches a phone only as packages from our repository (decision 2026-12-12-a-phone-s-health-suite-arrives-as-packages-only), with nothing laid by hand.
 
 Opened
 : 2026-12-12
@@ -15222,7 +15243,7 @@ Status
 : open
 
 Note
-: Decision 2026-12-12-the-lab-host-s-system-files-are-a-package-its-tools-stay-pinned. The tools stay with follow at their pins.
+: Purpose: the lab machine's system files arrive as one Arch package under /usr/lib, so prepare no longer writes /etc as root. | Decision 2026-12-12-the-lab-host-s-system-files-are-a-package-its-tools-stay-pinned. The tools stay with follow at their pins.
 
 Opened
 : 2026-12-12
@@ -15523,7 +15544,7 @@ Status
 : open
 
 Note
-: Origin: grenudi/rust-ide-one #36 (the C step) and #38. Filed only. rust-ide-compdb --objtree O --write FILE exists in rust-ide-one. The author's wait (kernel-ide after UFS properly done, 2026-12-03) is met: step 1 (run 35) and step 2 (run 38, google-walleye-lab #1948) both passed on the phone; walleye cleared its own kernel-ide rows on the same reading (#1950).
+: Purpose: kernel worktrees get compile_commands.json after every build, so rust-ide-one's tools can read the kernel's C. | Origin: grenudi/rust-ide-one #36 (the C step) and #38. Filed only. rust-ide-compdb --objtree O --write FILE exists in rust-ide-one. The author's wait (kernel-ide after UFS properly done, 2026-12-03) is met: step 1 (run 35) and step 2 (run 38, google-walleye-lab #1948) both passed on the phone; walleye cleared its own kernel-ide rows on the same reading (#1950).
 
 Opened
 : 2026-12-03
@@ -15551,7 +15572,7 @@ Status
 : open
 
 Note
-: Origin: grenudi/rust-ide-one #38 and #39 (decisions 2026-12-03-kernel-tools-by-when-they-help, 2026-12-03-kernel-is-a-pack-of-the-one-composition; pack kernel). Filed only; starts after rust-ide-one's item kernel-checks-in-the-table lands rust-ide-check. The run record feeds the Assisted-by trailer (decision 2026-12-03-kernel-trailers-assisted-by). The pack holds how a check runs; lab-tools runs it, as it runs rust-ide-compdb. UFS part of the wait met 2026-12-13: step 1 (run 35) and step 2 (run 38, google-walleye-lab #1948) passed on the phone.
+: Purpose: every kernel series we send upstream has passed the checks reviewers run, with a run record naming the tools for its Assisted-by trailer. | Origin: grenudi/rust-ide-one #38 and #39 (decisions 2026-12-03-kernel-tools-by-when-they-help, 2026-12-03-kernel-is-a-pack-of-the-one-composition; pack kernel). Filed only; starts after rust-ide-one's item kernel-checks-in-the-table lands rust-ide-check. The run record feeds the Assisted-by trailer (decision 2026-12-03-kernel-trailers-assisted-by). The pack holds how a check runs; lab-tools runs it, as it runs rust-ide-compdb. UFS part of the wait met 2026-12-13: step 1 (run 35) and step 2 (run 38, google-walleye-lab #1948) passed on the phone.
 
 Opened
 : 2026-12-03
@@ -15722,7 +15743,7 @@ Status
 : open
 
 Note
-: Follow-up of rust-script-cache-owned (lab-tools #815, docs #1377): the tests now keep their cache under the target folder, but the labs' procedures still fill ~/.cache/rust-script with no bound. Clearing the existing 122 GB is the lab machine's (its owner's), not this item's.
+: Purpose: the labs' procedures stop filling the lab machine's disk without bound (122 GB so far). | Follow-up of rust-script-cache-owned (lab-tools #815, docs #1377): the tests now keep their cache under the target folder, but the labs' procedures still fill ~/.cache/rust-script with no bound. Clearing the existing 122 GB is the lab machine's (its owner's), not this item's.
 
 Opened
 : 2026-12-20
@@ -15806,7 +15827,7 @@ Status
 : open
 
 Note
-: Opened 2026-12-20 by builder--our-tools--refactor-to-the-canon from the review of refactor-devlab-command-tree-typed-three-times: cli.rs holds the contract! inputs, the environment, the Given reader and row types, the whole TREE and usage rendering. Split: command/kernel.rs etc. with each group's Cmd and rows; contract and env in one file; Given, rows and usage in another; help order kept by an explicit group list. Not into kernel.rs and the like (the lower modules would import the top's words). Behaviour unchanged; the transcript and parse pins hold it. Waits on that branch landing.
+: Purpose: each lpoco-lab command group reads and changes in its own file, so a builder no longer works through one 1500-line cli.rs. | Opened 2026-12-20 by builder--our-tools--refactor-to-the-canon from the review of refactor-devlab-command-tree-typed-three-times: cli.rs holds the contract! inputs, the environment, the Given reader and row types, the whole TREE and usage rendering. Split: command/kernel.rs etc. with each group's Cmd and rows; contract and env in one file; Given, rows and usage in another; help order kept by an explicit group list. Not into kernel.rs and the like (the lower modules would import the top's words). Behaviour unchanged; the transcript and parse pins hold it. Waits on that branch landing.
 
 Opened
 : 2026-12-20
@@ -15834,7 +15855,7 @@ Status
 : open
 
 Note
-: 2026-12-20, builder--our-tools--refactor-to-the-canon: ready to land - branch builder/refactor-attended-lib-is-the-whole-runner (lab-tools 148adb10, on main 45587fac; attended/ only). lib.rs 1544 -> 81 lines; 27 golden runs (stdout, stderr, exit 0/1/2/3/130/143, log lines) captured from the old code pass; 211 tests pass after rebase; device repos' names unchanged; programmer-reviewed, its must-fix in. Follow-up: attended-state-owned-by-its-modules. Answers remark-lab-tools-attended-lib-is-the-whole-runner. Rank 11.
+: Purpose: lpoco-attended's runner reads as purpose modules a builder can change one at a time, and promote-procedure takes its step groups from them. | 2026-12-20, builder--our-tools--refactor-to-the-canon: ready to land - branch builder/refactor-attended-lib-is-the-whole-runner (lab-tools 148adb10, on main 45587fac; attended/ only). lib.rs 1544 -> 81 lines; 27 golden runs (stdout, stderr, exit 0/1/2/3/130/143, log lines) captured from the old code pass; 211 tests pass after rebase; device repos' names unchanged; programmer-reviewed, its must-fix in. Follow-up: attended-state-owned-by-its-modules. Answers remark-lab-tools-attended-lib-is-the-whole-runner. Rank 11.
 
 Opened
 : 2026-12-20
@@ -15862,7 +15883,7 @@ Status
 : open
 
 Note
-: Opened 2026-12-20 from the review of refactor-attended-lib-is-the-whole-runner: STATE holds fields whose owners are bounds (deadline), group (groups), window (window) and run (n, seen, from_reached, skipped, step), reached by about 20 repeated lock calls; bounds -> config -> way_back -> bounds is a cycle (way_back needs only config().name, bounds only CONFIG's export - move name and export into state, set once in procedure); group pokes way_back::PENDING directly (way_back::owe and close_group as its surface); lib.rs's pub(crate) use shims go once steps.rs imports from the owners; run_step (~180 lines) splits. Behaviour unchanged; the 27 golden runs hold it. Waits on that branch landing.
+: Purpose: lpoco-attended's run state lives with the modules that use it and its module cycle is gone, so each module can be changed and tested by itself. | Opened 2026-12-20 from the review of refactor-attended-lib-is-the-whole-runner: STATE holds fields whose owners are bounds (deadline), group (groups), window (window) and run (n, seen, from_reached, skipped, step), reached by about 20 repeated lock calls; bounds -> config -> way_back -> bounds is a cycle (way_back needs only config().name, bounds only CONFIG's export - move name and export into state, set once in procedure); group pokes way_back::PENDING directly (way_back::owe and close_group as its surface); lib.rs's pub(crate) use shims go once steps.rs imports from the owners; run_step (~180 lines) splits. Behaviour unchanged; the 27 golden runs hold it. Waits on that branch landing.
 
 Opened
 : 2026-12-20
@@ -15890,7 +15911,7 @@ Status
 : in-progress
 
 Note
-: Paused 2026-12-20 at the author's word (all lanes finish what is in hand, then pause); nothing building. Hand-over, builder--our-tools--refactor-to-the-canon: remark maps landed - lab-tools remark-lab-tools-map (docs #1374), tad remark-tad-map (tad-engine #170), argenv remark-argenv-map (argenv #82). Landed: tad #171-#174, #176, #177; argenv #83-#87; lab-tools #819, #822 (by its owner). Filed, waiting for the lab-tools owner to land: refactor-host-main-is-an-amalgam (7), refactor-devlab-command-tree-typed-three-times (10), refactor-attended-lib-is-the-whole-runner (11) - their worktrees stay until then. Next, in order: refactor-bringup-five-jobs-one-crate (12; ask orchestration first - kernel-gate-in-lab-tools may claim bringup), tad remark-tad-field-types-are-strings, argenv remark-argenv-check-rules-typed-three-times and its gap-* items, then the follow-ups devlab-cli-split-by-command-group, attended-state-owned-by-its-modules, tad check-reports-an-unreadable-table, tad statements-path-wrappers-removed (after ikb-statements-through-base). Ways that held: one programmer subagent builds at a time with a separate reviewer; pins captured from the old code before every move; a behaviour change is its own commit with a decision; lab-tools refactors are pushed branches its owner lands. | 2026-12-23 (the Top): the pause of 2026-12-20 is over - the author has let every lane go on since 2026-12-22. What holds it now is the week's budget, not his word: after 2026-12-27 18:00. Its first piece, the attended lib (refactor-attended-lib-is-the-whole-runner), has its place in lab-tools' order (rank 6). | 2026-12-24 (the Top): the weekly brake is off (the author has a reset in hand); the budget wait falls, the refactor goes on now, attended lib first.
+: Purpose: lab-tools, tad and argenv read and change by the software canon, every layer a top, so a builder finds each concern in one place. | Paused 2026-12-20 at the author's word (all lanes finish what is in hand, then pause); nothing building. Hand-over, builder--our-tools--refactor-to-the-canon: remark maps landed - lab-tools remark-lab-tools-map (docs #1374), tad remark-tad-map (tad-engine #170), argenv remark-argenv-map (argenv #82). Landed: tad #171-#174, #176, #177; argenv #83-#87; lab-tools #819, #822 (by its owner). Filed, waiting for the lab-tools owner to land: refactor-host-main-is-an-amalgam (7), refactor-devlab-command-tree-typed-three-times (10), refactor-attended-lib-is-the-whole-runner (11) - their worktrees stay until then. Next, in order: refactor-bringup-five-jobs-one-crate (12; ask orchestration first - kernel-gate-in-lab-tools may claim bringup), tad remark-tad-field-types-are-strings, argenv remark-argenv-check-rules-typed-three-times and its gap-* items, then the follow-ups devlab-cli-split-by-command-group, attended-state-owned-by-its-modules, tad check-reports-an-unreadable-table, tad statements-path-wrappers-removed (after ikb-statements-through-base). Ways that held: one programmer subagent builds at a time with a separate reviewer; pins captured from the old code before every move; a behaviour change is its own commit with a decision; lab-tools refactors are pushed branches its owner lands. | 2026-12-23 (the Top): the pause of 2026-12-20 is over - the author has let every lane go on since 2026-12-22. What holds it now is the week's budget, not his word: after 2026-12-27 18:00. Its first piece, the attended lib (refactor-attended-lib-is-the-whole-runner), has its place in lab-tools' order (rank 6). | 2026-12-24 (the Top): the weekly brake is off (the author has a reset in hand); the budget wait falls, the refactor goes on now, attended lib first.
 
 Opened
 : 2026-12-20
@@ -15940,7 +15961,7 @@ Status
 : open
 
 Note
-: For the template's owner; seen by the steward 2026-12-22, not changed there. README: "for a phone running postmarketOS" and "lpoco lab flash now IMAGE BOOTLOADER" describe the older way. A lab today declares parts/ and [[composition]] in device.toml, and osfact packs the image (google-walleye-lab is the example). "Surya is the first phone made this way" holds for the manifest only. The map has no parts/ line and lists procedures/, kernel/, tools/ and research/, which the template itself does not carry: say that a lab adds them. device.toml's comment "the postmarketOS codename" goes with it.
+: Purpose: a new phone's lab starts from the way labs work today - osfact, parts, a kernel list - not from the older flash way. | For the template's owner; seen by the steward 2026-12-22, not changed there. README: "for a phone running postmarketOS" and "lpoco lab flash now IMAGE BOOTLOADER" describe the older way. A lab today declares parts/ and [[composition]] in device.toml, and osfact packs the image (google-walleye-lab is the example). "Surya is the first phone made this way" holds for the manifest only. The map has no parts/ line and lists procedures/, kernel/, tools/ and research/, which the template itself does not carry: say that a lab adds them. device.toml's comment "the postmarketOS codename" goes with it.
 
 Opened
 : 2026-12-22
@@ -16224,7 +16245,7 @@ Status
 : open
 
 Note
-: Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 8. First distro's use of initsys, part's of ramdisk and composition's of pack are turned round.
+: Purpose: osfact's stages show in its folders, each using only those above it, as decision 2026-12-23-osfact-makes-images-image-install-installs-them designs. | Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 8. First distro's use of initsys, part's of ramdisk and composition's of pack are turned round.
 
 Opened
 : 2026-12-23
@@ -16249,7 +16270,7 @@ Status
 : open
 
 Note
-: Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 9.
+: Purpose: the boot image format lives in one crate that lpoco-bringup takes, as landing 9 of decision 2026-12-23-osfact-makes-images-image-install-installs-them designs. | Design: decision 2026-12-23-osfact-makes-images-image-install-installs-them, its page's landing 9.
 
 Opened
 : 2026-12-23
@@ -16274,7 +16295,7 @@ Status
 : open
 
 Note
-: One job in two places. It stays while walleye is pinned to osfact 0.46.0.
+: Purpose: partitions are written by image-install alone, so walleye's procedures use one checked writer instead of two. | One job in two places. It stays while walleye is pinned to osfact 0.46.0.
 
 Opened
 : 2026-12-23
@@ -16358,7 +16379,7 @@ Status
 : open
 
 Note
-: Seen 2026-12-23 in the code, not met in practice: lpoco-lab holds STATE/phone.lock for each change (decision 2026-11-17-the-phone-is-held); osfact's install changes the same phone and never names it, and no taker was found in lpoco-attended or walleye's steps. Next: with image-install-is-a-tool, declare the lock's path and meaning as a format, and image-install takes it; a test holds the lock and sees the install wait or refuse.
+: Purpose: no two tools change one phone at once; image-install waits on the lab's lock instead of writing beside a change already running. | Seen 2026-12-23 in the code, not met in practice: lpoco-lab holds STATE/phone.lock for each change (decision 2026-11-17-the-phone-is-held); osfact's install changes the same phone and never names it, and no taker was found in lpoco-attended or walleye's steps. Next: with image-install-is-a-tool, declare the lock's path and meaning as a format, and image-install takes it; a test holds the lock and sees the install wait or refuse.
 
 Opened
 : 2026-12-23
@@ -16380,7 +16401,7 @@ Status
 : open
 
 Note
-: Seen 2026-12-23: devlab/src/flash.rs bakes files and services into a copy of a finished image, then writes it by fastboot; it is surya's only writer ([flash] in its device.toml). lpoco-lab kernel also packs a ramdisk of its own. Next: only once image-install can write surya's storage and osfact makes surya's image; until then flash stays.
+: Purpose: one tool makes images and one writes them, so surya's writes go through image-install's checks instead of flash baking a copy of its own. | Seen 2026-12-23: devlab/src/flash.rs bakes files and services into a copy of a finished image, then writes it by fastboot; it is surya's only writer ([flash] in its device.toml). lpoco-lab kernel also packs a ramdisk of its own. Next: only once image-install can write surya's storage and osfact makes surya's image; until then flash stays.
 
 Opened
 : 2026-12-23
@@ -16446,7 +16467,7 @@ Status
 : open
 
 Note
-: From the Top 2026-12-23, beside template-tables-toml-not-own: only a check, docs' reason for owning the file stands; ikb 0.12.3 names the gap.
+: Purpose: docs' own tables.toml is known to hold every table idealkb gives, so docs misses none of composed_pages, turns or hardware. | From the Top 2026-12-23, beside template-tables-toml-not-own: only a check, docs' reason for owning the file stands; ikb 0.12.3 names the gap.
 
 Opened
 : 2026-12-23
@@ -16490,7 +16511,7 @@ Status
 : open
 
 Note
-: From surya's step 8 (surya-lab #515, 2026-12-23): phone put exists, its opposite does not, so the read-off carries bytes as base64 through phone root and does its own hashing (surya-lab procedures/steps/src/read_off.rs). Wanted: bytes to a new local file, mode 600, sha256 taken on both sides, a refusal when they differ. Also from there: lpoco lab fastboot boot takes the serial only from the manifest, so a first visit to a phone, whose serial is just being read, needs a copy of device.toml with it written in.
+: Purpose: a lab reads files and partitions off a phone with one checked command, instead of carrying base64 through phone root and hashing by itself. | From surya's step 8 (surya-lab #515, 2026-12-23): phone put exists, its opposite does not, so the read-off carries bytes as base64 through phone root and does its own hashing (surya-lab procedures/steps/src/read_off.rs). Wanted: bytes to a new local file, mode 600, sha256 taken on both sides, a refusal when they differ. Also from there: lpoco lab fastboot boot takes the serial only from the manifest, so a first visit to a phone, whose serial is just being read, needs a copy of device.toml with it written in.
 
 Opened
 : 2026-12-23
@@ -16772,7 +16793,7 @@ Status
 : open
 
 Note
-: From surya's small image (surya-lab #527), none of them blocking: (1) the ramdisk's spec and /modules.list are not made from a declaration: surya writes them in procedures/steps/src/ramdisk.rs, walleye by hand; look first at osfact-ramdisk-from-parts, which may be the home. (2) image check reads qcom,msm-id but not qcom,board-id, by which the bootloader also chooses. (3) no emulated start of a kernel and ramdisk; surya's run is its research surya-small-image-emulated. (4) the gadget is ECM only; surya's old system raises NCM with the same kernel, and surya takes ECM first.
+: Purpose: a small bring-up image is made and checked by lpoco bringup from declarations, so surya and walleye stop writing ramdisk specs and checks by hand. | From surya's small image (surya-lab #527), none of them blocking: (1) the ramdisk's spec and /modules.list are not made from a declaration: surya writes them in procedures/steps/src/ramdisk.rs, walleye by hand; look first at osfact-ramdisk-from-parts, which may be the home. (2) image check reads qcom,msm-id but not qcom,board-id, by which the bootloader also chooses. (3) no emulated start of a kernel and ramdisk; surya's run is its research surya-small-image-emulated. (4) the gadget is ECM only; surya's old system raises NCM with the same kernel, and surya takes ECM first.
 
 Opened
 : 2026-12-23
@@ -16845,7 +16866,7 @@ Status
 : open
 
 Note
-: From the review of lab-tools #860, 2026-12-23, none of it a fault in a root made today. Composed.File.mode is a string that only verify.rs reads as a number: a composition file (--composition) with a mode that is none becomes one failed line per file, where composition::read should refuse the file by name. With it: osfact/README.md's root-file row says a file "can be run only where the composition's mode says so"; the check asks both ways, so "exactly where". tests/verify_root.rs, debian_root writes its files without a mode.
+: Purpose: a bad mode in a composition file is refused once, by name, when it is read, not as one failed line per file in verify. | From the review of lab-tools #860, 2026-12-23, none of it a fault in a root made today. Composed.File.mode is a string that only verify.rs reads as a number: a composition file (--composition) with a mode that is none becomes one failed line per file, where composition::read should refuse the file by name. With it: osfact/README.md's root-file row says a file "can be run only where the composition's mode says so"; the check asks both ways, so "exactly where". tests/verify_root.rs, debian_root writes its files without a mode.
 FIRST TEST, failing: composition::read refuses a composition whose file has mode "rwx", naming the file and the mode.
 
 Opened
@@ -16868,7 +16889,7 @@ Status
 : open
 
 Note
-: Seen by b-lt-o 2026-12-23: failed once in land's local check at load ~15 on 12 threads, passed five runs after and on the retry. Not known yet: whether it waits on a wall clock or on a stand-in's timing; read the test first. In osfact's redesign claim: for b-of-it-2 or between its landings.
+: Purpose: osfact's test gives the same outcome under load as alone, so land's local check never fails a sound change by timing. | Seen by b-lt-o 2026-12-23: failed once in land's local check at load ~15 on 12 threads, passed five runs after and on the retry. Not known yet: whether it waits on a wall clock or on a stand-in's timing; read the test first. In osfact's redesign claim: for b-of-it-2 or between its landings.
 
 Opened
 : 2026-12-23
@@ -17386,7 +17407,7 @@ Status
 : open
 
 Note
-: Seen 2026-12-23 when walleye's step feed was re-run: feed-device-steps said dropped: linux-phone-oco/google-walleye-lab claims display-boots-any-order, steps docs does not know. Next: read walleye's claim and its run; if it is a generic step, add it to bringup_steps with its edges; otherwise tell walleye's coordinator which step it is.
+: Purpose: walleye's display step stops being dropped by the step feed, so it counts in docs' progress under a step docs knows. | Seen 2026-12-23 when walleye's step feed was re-run: feed-device-steps said dropped: linux-phone-oco/google-walleye-lab claims display-boots-any-order, steps docs does not know. Next: read walleye's claim and its run; if it is a generic step, add it to bringup_steps with its edges; otherwise tell walleye's coordinator which step it is.
 
 Opened
 : 2026-12-23
@@ -17436,7 +17457,7 @@ Status
 : in-progress
 
 Note
-: Design on paper first, together with the layout of a phone's lab (they are the same question: what is the phone's fact, what is shared). To answer:
+: Purpose: every phone reaches a new default by the same checked flow, with what is each phone's own and what is shared said once, so labs stop keeping copies. | Design on paper first, together with the layout of a phone's lab (they are the same question: what is the phone's fact, what is shared). To answer:
 (a) A table of both labs: each part and step of the flow, shared / its own / missing, with why. Known: console/readable missing on surya; core, usb-access and health twice; no [lists.proven] on surya; walleye's proven checks as shell copies per tag (walleye-proven-image-checks-one-tool).
 (b) Surya's proven/1: which topics and parts it starts with, one part at a time from today's root.
 (c) Promotion as one tool or one procedure for every phone: what 'stable' means in numbers (starts, hours, no check worse than N), who counts it (lpoco-health and the watch), what it writes (tag N+1, the composition's runs, the kept packages) and what it refuses.
@@ -17528,7 +17549,7 @@ Status
 : open
 
 Note
-: From surya's coordinator 2026-12-23, after the author's ruling that a composition keeps nothing across starts (decision 2026-12-23-a-composition-depends-on-no-outer-state) and the Top's on the clock; it holds for every phone. systemd 257 (src/core/clock-warp.c) starts the clock at the maximum of its built-in epoch, the mtime of /usr/lib/clock-epoch and timesync's kept file; surya's first Debian start said 2026-04-13, Debian's package build date. Wanted: osfact writes /usr/lib/clock-epoch with the snapshot's date as mtime - a declared date, equal in both packs; not the fixed 2026-01-01 it gives other files, and not the time of packing. For an init other than systemd: whatever that one reads, or said as not carried. Touches osfact (the redesign's claim): agree the files with the osfact builder. Before surya is written to its storage; it blocks no run.
+: Purpose: a phone's clock never starts earlier than its root's own declared date, so its reports rest on that date and not on a package's build date. | From surya's coordinator 2026-12-23, after the author's ruling that a composition keeps nothing across starts (decision 2026-12-23-a-composition-depends-on-no-outer-state) and the Top's on the clock; it holds for every phone. systemd 257 (src/core/clock-warp.c) starts the clock at the maximum of its built-in epoch, the mtime of /usr/lib/clock-epoch and timesync's kept file; surya's first Debian start said 2026-04-13, Debian's package build date. Wanted: osfact writes /usr/lib/clock-epoch with the snapshot's date as mtime - a declared date, equal in both packs; not the fixed 2026-01-01 it gives other files, and not the time of packing. For an init other than systemd: whatever that one reads, or said as not carried. Touches osfact (the redesign's claim): agree the files with the osfact builder. Before surya is written to its storage; it blocks no run.
 
 Opened
 : 2026-12-23
@@ -17684,7 +17705,7 @@ Status
 : open
 
 Note
-: Piece 4 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default (now, before Sunday). Judge: 3 cold starts from memory, one up 60 minutes with its health read at the end and compared with N's, no check of N's baseline worse, the part's own checks pass, no warning outside known_warnings; refuses by name more than one unproven part, a run not from memory, fewer starts or less time, a regression, a read-back that differs. | 2026-12-23 (the Top, from walleye's run 54: UNHEALTHY, 10 of 42 failing, counted as passed by 'the same as N'): a composition is proven only if its own report says healthy with 0 fail; what is not there yet is a known gap declared in the lab's manifest naming its item; a known gap whose check starts to pass is reported so it is taken off. 'No check worse than N' stands beside that. Design section 14.
+: Purpose: a candidate composition replaces proven N only when measured no worse than N, so promote-procedure can judge it without a person reading reports. | Piece 4 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default (now, before Sunday). Judge: 3 cold starts from memory, one up 60 minutes with its health read at the end and compared with N's, no check of N's baseline worse, the part's own checks pass, no warning outside known_warnings; refuses by name more than one unproven part, a run not from memory, fewer starts or less time, a regression, a read-back that differs. | 2026-12-23 (the Top, from walleye's run 54: UNHEALTHY, 10 of 42 failing, counted as passed by 'the same as N'): a composition is proven only if its own report says healthy with 0 fail; what is not there yet is a known gap declared in the lab's manifest naming its item; a known gap whose check starts to pass is reported so it is taken off. 'No check worse than N' stands beside that. Design section 14.
 
 Opened
 : 2026-12-23
@@ -17715,7 +17736,7 @@ Status
 : open
 
 Note
-: Piece 6 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default. Built from rhizoid assemble, osfact pack, 96-composed-base.sh, lpoco-health, devlab judge, image-install, the lease petter, restart2, qbootctl for walleye's slot. Takes lease-petter-falls-back-to-a-choice as its fall-back (one rule on both phones). Waits for refactor-attended-lib-is-the-whole-runner (its step groups) and devlab-judges-against-n. | 2026-12-23: the first write's gate is quality, not the author's word (decision 2026-12-23-the-gate-to-the-first-write-is-quality, design section 15). The procedure checks points 1 (healthy, 0 fail, three starts, the hour with health at its end), 4 (the way back: its files on two devices with equal sums, its dry run listing exactly its writes) and 5 (the plan writes only named partitions, never boot chain, partition layout, calibration or radio) on every run, refusing by name; it names the runs that showed 2 (the write on a virtual machine's disks laid out as the phone's) and 3 (storage start and fall-back: good, failing, hanging root) and refuses when either is missing or older than the plan; 6 (both coordinators read the evidence) stays with them.
+: Purpose: both phones move a proven composition onto storage by one shared, checked procedure, so the first write is gated by measured quality, not by a hand run. | Piece 6 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default. Built from rhizoid assemble, osfact pack, 96-composed-base.sh, lpoco-health, devlab judge, image-install, the lease petter, restart2, qbootctl for walleye's slot. Takes lease-petter-falls-back-to-a-choice as its fall-back (one rule on both phones). Waits for refactor-attended-lib-is-the-whole-runner (its step groups) and devlab-judges-against-n. | 2026-12-23: the first write's gate is quality, not the author's word (decision 2026-12-23-the-gate-to-the-first-write-is-quality, design section 15). The procedure checks points 1 (healthy, 0 fail, three starts, the hour with health at its end), 4 (the way back: its files on two devices with equal sums, its dry run listing exactly its writes) and 5 (the plan writes only named partitions, never boot chain, partition layout, calibration or radio) on every run, refusing by name; it names the runs that showed 2 (the write on a virtual machine's disks laid out as the phone's) and 3 (storage start and fall-back: good, failing, hanging root) and refuses when either is missing or older than the plan; 6 (both coordinators read the evidence) stays with them.
 
 Opened
 : 2026-12-23
@@ -17749,7 +17770,7 @@ Status
 : open
 
 Note
-: Piece 9 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default, moved before surya's hardware parts by the Top's reading. Then each lab drops its copy (a step of its own, by its builder). | 2026-12-24 (the Top): its pieces are no-storage, words-to-the-kernel-log, lab/usb-access with key-only ssh, and Debian's timers off; now, in parallel with the other lab-tools work.
+: Purpose: both labs take these parts from one place instead of keeping their own copies, before surya's touch and sound parts are built on them. | Piece 9 of decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default, moved before surya's hardware parts by the Top's reading. Then each lab drops its copy (a step of its own, by its builder). | 2026-12-24 (the Top): its pieces are no-storage, words-to-the-kernel-log, lab/usb-access with key-only ssh, and Debian's timers off; now, in parallel with the other lab-tools work. | 2026-12-24: piece 1 (Debian's timers off, parts/stays-as-built.toml) built; no-storage and words-to-the-kernel-log go to osfact/distributions/debian/parts/ as files; usb-access's one shape waits on part-file-names-a-declared-value.
 
 Opened
 : 2026-12-23
@@ -17761,7 +17782,7 @@ Device
 : xiaomi-surya
 
 Proof
-: osfact check passes and both labs' packs are equal before and after
+: osfact check passes and both labs' packs are equal before and after, but for lab/usb-access, which stays each lab's copy until part-file-names-a-declared-value lands
 
 Rank
 : 8
@@ -17880,6 +17901,9 @@ Opened
 
 Proof
 : it needs no phone: a devlab test whose stand-in phone is a child that prints the 256 byte values once - phone root's standard output, to a pipe, is those 256 bytes (sha256 40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880, as surya's phone counted them); fails today with 512 bytes
+
+Rank
+: 6
 
 About
 : lpoco-host
@@ -18019,7 +18043,7 @@ Status
 : open
 
 Note
-: From walleye's builders (2026-12-24), blocks walleye's proven/6 (the modem userland as a part). [package_files] is deb-only (osfact/src/apk.rs has no takes_package_files; pkgformat.rs refuses it) and a part's [[file]] is text only. Alpine 3.24 lacks what runs 42-46 used: rmtfs 1.3-r0 without the fsg_oem patch (the modem dies at 40 s without it; upstream draft rmtfs-fsg-oem-for-wahoo), tqftpserv 1.1.1-r0 without the short-WRQ fix 9ef11c0 (eb4b9a0 or later wanted), diag-router not packaged. Ways: (a) osfact [package_files] for apk; (b) rmtfs-fsg-oem, tqftpserv and diag-router in lab-tools' signed apk repository, as neard is. Owner decides which fits, records the decision with what was rejected.
+: From walleye's builders (2026-12-24), blocks walleye's proven/6 (the modem userland as a part). [package_files] is deb-only (osfact/src/apk.rs has no takes_package_files; pkgformat.rs refuses it) and a part's [[file]] is text only. Alpine 3.24 lacks what runs 42-46 used: rmtfs 1.3-r0 without the fsg_oem patch (the modem dies at 40 s without it; upstream draft rmtfs-fsg-oem-for-wahoo), tqftpserv 1.1.1-r0 without the short-WRQ fix 9ef11c0 (eb4b9a0 or later wanted), diag-router not packaged. Ways: (a) osfact [package_files] for apk; (b) rmtfs-fsg-oem, tqftpserv and diag-router in lab-tools' signed apk repository, as neard is. Owner decides which fits, records the decision with what was rejected. | 2026-12-24 (walleye, google-walleye-lab #2210): it also blocks walleye's glass health check, a small Rust program (tools/walleye-glass-health) the Alpine root cannot take either; its three generic signs may instead move into lpoco-health (item dpu-display-health-check), leaving only walleye's power-mode read here.
 
 Opened
 : 2026-12-24
@@ -18095,6 +18119,9 @@ Device
 Proof
 : a suite test: each check that reads a network identity, run against a stand-in that has one, prints a line that does not hold it; and a check over the suite's own files that no check prints one
 
+Rank
+: 6
+
 About
 : health
 
@@ -18123,5 +18150,194 @@ Device
 Proof
 : a devlab test: gather with a stand-in phone writes the report under the state folder (~/.local/state/devlab/DEVICE/reports) and nothing under the lab's tests/results; a second gather --land commits no report again; host check's stale-pieces reading finds the report in the state folder
 
+Rank
+: 3
+
 About
 : lpoco-host
+
+
+<a id="health-check-timeout-kills-its-group"></a>
+### lpoco-health's 120 s limit ends a check's whole process group and closes its output, so a program stuck on a wedged device cannot hang the suite
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: one stuck check costs its own 120 s and a fail by name, never the whole health report. From walleye (google-walleye-lab #2210, 2026-12-24), read from the code, not reproduced: at the limit lpoco-health kills only the check's sh; a child stuck on a wedged display can keep the output pipe open and hang the suite.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: the suite's test with a check whose child sleeps holding stdout open ends at the limit, reports that check as failed by timeout, and runs the next check
+
+Rank
+: 6
+
+About
+: health
+
+
+<a id="dpu-display-health-check"></a>
+### A shared lpoco-health check for Qualcomm phones on the DPU display driver: the encoder's vsync rate, underruns and DSI error counts read from debugfs while lit
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: the display's health is measured on every Qualcomm DPU phone by one shared check instead of a person's look or a copy per lab (shared is named, never copied). From walleye's glass health check (google-walleye-lab #2210, 2026-12-24): vsync rate, underruns and DSI error signs hold for any msm DPU phone, surya included; only the panel's power mode (DCS 0x0A) stays walleye's. Needs debugfs mounted in the root. Also answers lab-built-programs-into-an-alpine-root for those three signs, as a shell check in lpoco-health needs no program of the lab's.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: the check's test on fixture debugfs trees (a healthy vsync rate, a rising underrun count, a DSI error) gives pass, fail and fail by name, and not known when debugfs is absent; then it passes on walleye and surya lit
+
+Rank
+: 5
+
+About
+: health
+
+
+<a id="part-file-names-a-declared-value"></a>
+### osfact: a part's file names a value the device declares (usb0's address, the lab's key from device.toml); osfact fills it at compose and osfact check knows it
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: one shared lab/usb-access part serves every phone with the phone's own values, instead of a copy per lab that drifts (shared is named, never copied). Raised by lab-tools' owner's builder of shared-parts-before-hardware (2026-12-24): osfact has no way for a part to take the phone's values from device.toml, so usb-access cannot be one shape; until this lands usb-access stays each lab's copy. The builder's final report names exactly what the part needs and the real differences between the two labs' usb-access.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: not written: osfact's test composes one usb-access part for two fixture devices with different usb0 addresses and keys, each root's file carries its own device's values, and osfact check refuses a part naming a value the device does not declare
+
+Rank
+: 4
+
+About
+: one-flow-to-the-default
+
+
+<a id="test-runs-carry-the-clock"></a>
+### test_runs (and the filers that write them) carry a report's clock fields - clock, clock_source, clock_set_at - so a run stamped by the clock's floor is not filed looking measured, in docs, device-template and so the labs
+
+Project
+: linux-phone-oco/docs
+
+Status
+: open
+
+Note
+: Purpose: a run's date is read as measured only when it was; a floor-stamped run shows as such (measured-not-claimed). From lab-tools' owner (2026-12-24): lpoco-health's reports now carry clock, clock_source, clock_set_at (lpoco-health-report-says-what-its-clock-rests-on), but the filers' test_runs/test_results drop them. docs' tables.toml is orchestration's; device-template's schema follows, then each lab by its own template pin.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: not written: a filer's test files a fixture report with clock_source floor and the test_runs row carries clock_source floor and its clock_set_at; tad check refuses a run row with a clock and no clock_source
+
+Rank
+: 5
+
+About
+: health
+
+
+<a id="phone-runs-start-outside-the-agents-slice"></a>
+### What runs a phone (lpoco-attended's programs, the procedures, image-install) starts in a scope of its own in app.slice, outside the agents' CPU pin
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: a phone run renews its lease every 20 s and must never be starved by agents' builds; the agents' pin keeps the desk usable, the phone run keeps its time. From lab-machine (lab-machine #361: every agent process is pinned to CPUs 3-5,9-11 by systemd/agents.slice; the exception is in lab-machine's README, #362). The one line, in the tool that starts such a run: systemd-run --user --scope --slice=app.slice --quiet -- COMMAND ARGS... (all 12 CPUs, normal priority). Widening the affinity with taskset is not enough: agents.slice's cpuset holds whatever a task asks. devlab-watch already runs outside it. Until this is in, the lane coordinators set it by hand at each run.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: a test that starts lpoco-attended's run and image-install through their launch path and reads /proc/self/cgroup and Cpus_allowed_list inside: app.slice and 0-11, never agents.slice
+
+Rank
+: 2
+
+About
+: lease-petter-shared
+
+
+<a id="captured-text-is-masked-when-it-is-taken"></a>
+### Captured text is masked when it is taken: one save function for every capture step, through text-tidy
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: PURPOSE: what the tools take off a phone is evidence anyone may read - exact where it is evidence, and never something that identifies the phone, its owner or the lab's network. From surya's coordinator 2026-12-24, written by surya's builder after tracing the cause on the author's word. CAUSE: text read off a phone or the lab machine was kept and committed as it came, by five ways - (1) health checks put identities into their detail line and gather --land files reports as they are, the largest part (reports-carry-no-addresses and gather-keeps-reports-in-the-lab-machines-state cure it); (2) kernel logs and journals committed whole as research material by hand, virtual machines' output among them; (3) procedures' own captures, whose mask knows only the serial given on the command line; (4) fixtures cut from real logs and host command output; (5) records written by hand that quote one. CURE: one masking function in one home, the crate text-tidy (lab-tools #918: find, StandIns::mask; its check uses the same, so both agree on what a value is), called where the text is taken: the health suite when a check's line is written, gather before anything is filed, and the ONE save function every capture step uses (bringup, devlab, attended). The same value gets the same stand-in on one lab machine; the map is the key and stays there, mode 600. Raw logs stay on the lab machine's disk; git gets the masked excerpt that is needed. Names (host, network) are lines in the map. The CI check is the last net. THIS ROW is the save function and the capture steps; the suite and gather are the two rows named above. Public words stay plain and carry no example values. Also from there: lab-tools itself holds values the check refuses, in tests, docs and a schema; whether any is real is looked at once #918 is in, by kind and file, none quoted.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: a capture holding made-up values in each written form goes through the save function and through gather: text-tidy check passes on what was written, the raw values are nowhere in the tracked result, two captures of one value carry one stand-in, and the raw copy is outside the repository
+
+Rank
+: 6
+
+About
+: health
