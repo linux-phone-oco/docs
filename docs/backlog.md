@@ -18603,3 +18603,59 @@ Proof
 
 About
 : health
+
+
+<a id="template-from-the-one-layout"></a>
+### device-template made from the one lab layout both labs reached (design section 9), so a new phone's lab starts as walleye's and surya's are now; its stale rendered pages go with it
+
+Project
+: linux-phone-oco/device-template
+
+Status
+: open
+
+Note
+: Purpose: the next phone starts from what works today, not from November's shape, and finds the facts/tools/history split and the one flow ready. Waits on surya's S1 and S2 (walleye's W1-W4 landed 2026-12-24: #2213, #2217, #2220, #2211; device.toml 926 lines). Walleye's notes for it: the plans stay under research/ because CI reads them there; proven-images.toml keeps the keys the manifest has no place for (topics, plans) - so the template carries both until the manifest takes those keys. Takes in template-stale-rendered-pages and device-template-says-osfact.
+
+Opened
+: 2026-12-24
+
+Waits
+: surya's layout steps S1 and S2 landed
+
+Proof
+: not written: a new lab made from the template passes its own CI with the one layout (README Map, device.toml facts plus N/N-1/candidate, parts/, kernel/, procedures/, tests/ without results, research/), and template-drift finds no stale page
+
+Rank
+: 5
+
+About
+: one-flow-to-the-default
+
+
+<a id="a-units-own-values-stand-in-a-private-file"></a>
+### device.toml holds a phone model's facts only: a unit's own values (its serial first) stand in one private file on the lab machine that every tool reads the same way
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: PURPOSE: device.toml is the facts of a phone MODEL, so that anybody with the same model can take the lab as it is; a serial is the fact of one single unit on one desk, so it does not belong there. DECIDED by the Top 2026-12-24 (his to settle; a serial leads to no person and no place, and has been open for weeks: no harm to repair, history stays), on a question lab-tools' owner raised from the review of text-tidy (#918): device.toml names only the variable (serial_env); the unit's own values - the serial, and whatever else belongs to one unit: a panel variant, calibration paths - stand in ONE private file on the lab machine (mode 600, never in a repository) that all tools read the same way; a missing one is refused by name with how to set it. The safety that the right phone is spoken to stays whole: the serial from the private file AND the product asked of the bootloader (item fastboot-asks-the-product). REJECTED: keeping the serial in device.toml behind text-tidy's public line for good (it makes one unit's fact part of the model's facts); masking it where the tools read it (a tool must address the phone by it). WHEN: with the layout (design section 8), before device-template is made from the result, as one item for lpoco-manifest, devlab, image-install and both labs; NOT before the no-slots write. UNTIL THEN: text-tidy lands narrowed (public for kind serial only, a tracked regular file, one printed line per declaration, the README plain that it publishes the value), with one public serial line per lab whose reason names this item as its end. Unranked: orchestration's.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: tests of lpoco-manifest, devlab and image-install from a device.toml that names only serial_env: with the unit's private file the serial is read from it and the bootloader is asked the product before anything is sent; with no file, or one that lacks the value, each tool refuses by name and says how to set it; a device.toml that holds a serial is refused; text-tidy check passes on both labs with no public line
+
+About
+: one-flow-to-the-default
