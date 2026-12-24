@@ -203,10 +203,10 @@ Project
 : linux-phone-oco/docs
 
 Status
-: open
+: done
 
 Note
-: Purpose: the author and every agent see at a glance what each linux-phone-oco place is doing, waits on and does next, without asking a session. Much of it is now read off the work (tad q next, tad q ready, docs' composed pages and the face graph); what a board would add beyond those is not known yet. | The user's idea: a shared board for the org, like the one the retired lab-agent kept. Later.
+: Purpose: the author and every agent see at a glance what each linux-phone-oco place is doing, waits on and does next, without asking a session. Much of it is now read off the work (tad q next, tad q ready, docs' composed pages and the face graph); what a board would add beyond those is not known yet. | The user's idea: a shared board for the org, like the one the retired lab-agent kept. Later. | Closed 2026-12-24 into grenudi/one-overview (the Top's word): the overview now shows most of his idea of 2026-11-09 - every project and tool, what it is for, where it lives, what it uses. What it lacks - what each place is doing now, waits on and does next (read off each base's tad q next and how-it-stands rows) - is sent to one-overview's owner through the Top; this row ends here.
 
 Opened
 : 2026-11-09
@@ -16635,10 +16635,10 @@ Project
 : linux-phone-oco/lab-tools
 
 Status
-: open
+: in-progress
 
 Note
-: Later, holds nothing up (surya's coordinator 2026-12-23): surya needs it only if its bootloader refuses a start from memory.
+: Needed now, for the default boot image (surya-lab item surya-starts-from-boot). Written on lab-tools branch builder/lease-petter-falls-back-to-a-choice, one commit, NOT landed: --fall-back restart|bootloader and --hard-limit none. Proof: lease-petter/tests (line.rs; handover.rs in QEMU, where a fall back from the emptied ramdisk restarts with the command bootloader). On a phone: not run; planned in surya-lab research surya-default-boot-proofs.
 
 Opened
 : 2026-12-23
@@ -17919,7 +17919,7 @@ Status
 : open
 
 Note
-: From walleye's and surya's coordinators (2026-12-23/24): both phones share the lab machine's USB, and their run messages crossed twice. Their stopgap is a paragraph in the phone-keeper brief (docs #1555): before any boot or fastboot step a keeper reads the other phone's lease with lpoco lab keeper status and boots only on free. That paragraph names the labs' paths, which a brief should not carry; once the tool refuses a boot by itself while the other lease is kept, the paragraph goes.
+: From walleye's and surya's coordinators (2026-12-23/24): both phones share the lab machine's USB, and their run messages crossed twice. Their stopgap is a paragraph in the phone-keeper brief (docs #1555): before any boot or fastboot step a keeper reads the other phone's lease with lpoco lab keeper status and boots only on free. That paragraph names the labs' paths, which a brief should not carry; once the tool refuses a boot by itself while the other lease is kept, the paragraph goes. | 2026-12-24 (walleye's and surya's coordinators): the brief's first wording could lock - each keeper held its own lease while waiting for the other's, for ever (walleye's did, while surya's stretch ran). The brief now says the order that cannot lock: wait for the other free without holding yours, take yours, read the other again; both taken, surya gives back and walleye goes. The clean cure is this item: ONE lock on the USB itself, taken before a boot and held for the run, so there is no second lease to read.
 
 Opened
 : 2026-12-23
@@ -17931,7 +17931,7 @@ Device
 : google-walleye
 
 Proof
-: not written: lpoco lab keeper's test with two devices on one host refuses a boot of the one while the other's lease is kept, naming the holder, and lets it through when free
+: not written: lpoco lab keeper's test with two devices on one host refuses a boot of the one while the other's lease is kept, naming the holder, and lets it through when free; and two keepers started at once on one host never both hold while waiting: one runs, the other waits on the one USB lock
 
 Rank
 : 9
@@ -18312,6 +18312,25 @@ About
 : lease-petter-shared
 
 
+<a id="root-finder-released"></a>
+### lpoco-root-finder: a static program an image runs before it enters a root says whether the partition of a name holds a root of ours, reading only
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: in-progress
+
+Note
+: On lab-tools branch builder/root-finder-crate, commit 91465233 (amended after an independent review), NOT landed: lab-tools' owner lands. Answer: one JSON line of schema/report.schema.json; exit 0 root, 1 no root, 2 unread, 3 ours and written to. surya-lab's image that shows the way to fastboot runs the earlier build (finder 724ee3a5) until a release; then surya's copy of the crate goes and its steps name the tag.
+
+Opened
+: 2026-12-24
+
+Proof
+: root-finder/tests (captured superblock and partition-table bytes, the program run with its port), and surya's image rehearsed in a virtual machine
+
+
 <a id="captured-text-is-masked-when-it-is-taken"></a>
 ### Captured text is masked when it is taken: one save function for every capture step, through text-tidy
 
@@ -18338,6 +18357,127 @@ Proof
 
 Rank
 : 6
+
+About
+: health
+
+
+<a id="firmware-mount-ro-noload"></a>
+### The firmware service mounts the phone's ext4 partitions read-only with noload, so a dirty journal is never replayed onto them
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: the phone's own partitions (firmware, calibration, radio) are never written - not even by a journal replay on a read-only mount (a bound of decision 2026-12-23-the-gate-to-the-first-write-is-quality, point 5). From walleye's proven/6 builder (google-walleye-lab #2216, 2026-12-24): the firmware service mounts ext4 ro without noload, so a dirty journal can still be replayed on the partition.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: the part's test mounts a fixture ext4 image with a dirty journal through the service's mount line and its sha256 is unchanged after; osfact check refuses an ro ext4 mount of a phone partition without noload
+
+Rank
+: 2
+
+About
+: health
+
+
+<a id="composed-base-counts-a-part-once"></a>
+### 96-composed-base counts a part and the parts it brings with it (qcom/modem-userland under modem) as one unproven change
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: N plus ONE change means one change as the person thinks of it, so a part that brings its own userland is not refused as two unproven parts. From walleye's proven/6 builder (google-walleye-lab #2216, 2026-12-24): composed-base counts qcom/modem-userland as a second unproven part beside modem, though it is the modem part's userland. Holds walleye's proven/6.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: the check's test passes a composition adding modem with its required qcom/modem-userland as one change, and still refuses two parts that are each unproven on their own
+
+Rank
+: 3
+
+About
+: one-flow-to-the-default
+
+
+<a id="proven-root-pins-stay-fetchable"></a>
+### A proven root's package pins stay fetchable: the packages a proven root was packed from are kept by the lab machine, and a pack that adds packages can still use --kept for the rest
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: Purpose: a proven composition can be packed again byte for byte at any time, so N and N-1 stay real fall-backs and proofs stay reproducible. From walleye's proven/6 builder (google-walleye-lab #2216, 2026-12-24): a pack that adds packages cannot use --kept, and Alpine's mirror no longer serves proven-5's busybox 1.37.0-r32, so a proven root's pins cannot all be fetched again.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: google-walleye
+
+Proof
+: not written: osfact's test packs a composition adding one package with --kept for the rest, from a kept store holding a package the mirror no longer serves, and the root equals the proven one but for the added package
+
+Rank
+: 4
+
+About
+: one-flow-to-the-default
+
+
+<a id="console-readable-masks-debians-console-setup-rule"></a>
+### console/readable on Debian masks console-setup-linux's udev rule, so no start logs an error for a script nobody writes
+
+Project
+: linux-phone-oco/lab-tools
+
+Status
+: open
+
+Note
+: From surya's coordinator 2026-12-24; small, no hurry (surya runs with one known error line until then). The part takes Debian's console-setup-linux. That package also installs /usr/lib/udev/rules.d/90-console-setup.rules, which at each vtconsole add runs /etc/console-setup/cached_setup_font.sh. Debian splits the rule from the script: setupcon --save writes it, and setupcon is in console-setup (or console-setup-mini), which the part does not take - so every start logs an error. Where the package is chosen the part hides the rule: a file of the same name in /etc/udev/rules.d, empty or a link to /dev/null (udev(7)). Read in trixie's console-setup-linux 1.242~deb13u1 and in surya's packed tree; the package's two services already skip themselves. Unranked: orchestration's to rank.
+
+Opened
+: 2026-12-24
+
+Needs
+: build
+
+Device
+: xiaomi-surya
+
+Proof
+: a start of a Debian root with the part: no udevd error naming cached_setup_font.sh, and console-readable still passes; only where the package is Debian's
 
 About
 : health

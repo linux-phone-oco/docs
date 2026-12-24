@@ -610,3 +610,22 @@ By
 
 Kind
 : unclear
+
+
+<a id="install-slot-start-test-leans-on-time"></a>
+### install-slot-start-test-leans-on-time
+
+Project
+: linux-phone-oco/lab-tools
+
+What
+: image-install's test install_slot_start::a_mount_the_image_refuses_stops_the_entry_at_that_line_with_its_status failed once inside make land-check on 2026-12-24 at load 40 with the host swapping (a landing that changed only attended's tests): the stand-in's ops ended after 'adb shell id -u', before the overlay mount it looks for. Main's CI was green on the same tree and the test passed in two earlier local runs the same night. The second test that night to stop a landing it has nothing to do with (the first: attended-ask-in-window-leans-on-time). Not diagnosed: which wait or order in the stand-in depends on the machine being quick.
+
+Seen
+: 2026-12-24
+
+By
+: lab-tools owner
+
+Kind
+: unclear

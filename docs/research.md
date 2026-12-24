@@ -5428,28 +5428,6 @@ About
 : our-tools-refactor-to-the-canon
 
 
-<a id="orchestration-how-it-stands"></a>
-### orchestration-how-it-stands
-
-Brief
-: Lanes paused again 2026-12-20 on the author's word, each after a natural finish. lab-tools at rest: osfact 0.46.0, four host/devlab refactors in; walleye on osfact 0.44.0, run 41 done.
-
-Project
-: linux-phone-oco/docs
-
-Date
-: 2026-12-20
-
-Question
-: Where does orchestration's work stand, for a renewed o-lpoco-o--orchestrator--linux-phone-oco--owner to take it up without the old session's context?
-
-Found
-: Role: linux-phone-oco's one lasting owner (o-lpoco-o--orchestrator--linux-phone-oco--owner); reports to c-t-o--coordinator--top--owner (local_12b18c70). Owns docs' base and briefs, rhizoid.graph.toml, lab-tools' queue ranks. Session local_83bfb8b1. PAUSED 2026-12-20 by the author's turn (finish what is in hand, then pause; earlier the same day: work in parallel where lanes don't collide). Sessions: lab-tools owner b-lt-o--builder--lab-tools--owner = local_a1d01640 (at rest; lab-tools' AGENTS.md: only its owner lands there); refactor owner b-ot-rttc--builder--our-tools--refactor-to-the-canon = local_83a854e7 (the Top's, refactors lab-tools then tad then argenv to the canon; prepares one reviewed branch per refactor, pushed unlanded, filed as a docs row --project lab-tools, landed by b-lt-o; asks orchestration which crates are claimed before each branch); walleye coordinator lc-w-o--lane-coordinator--walleye--owner = local_8317062f (paused, phone on Android slot b, run 41 gwl #2003); lab-machine owner b-lm-o = local_de72f782 (holds quiet windows until host-quiet-window exists; rhizoid-bump.timer held 15:07 UTC for walleye's run, restart asked on walleye's end line). Landed 2026-12-20, lab-tools: rust-script-cache-owned #815; osfact-packs-a-start-left-to-itself #817 (osfact 0.43.0); osfact-way-back-from-the-image-shell #824 (0.44.0); osfact-image-proves-its-started-slot #832 (0.45.0); manifest-names-an-image-s-root-sum #834 (0.46.0, lpoco-manifest 0.66.0, lpoco-* 0.61.6); e2fsprogs second source #825; refactors host timers #819, host lib #822, host main #827, devlab #830. Walleye pins by rhizoid: osfact 0.43.0 #1983, 0.44.0 #1998; lpoco-bringup/lab 0.60.10, 0.61.2 (#1985, #1986, #2000, #2002); the timer did #1987-#1989. Walleye's pin moves only on its coordinator's word (reviewed dry-run texts of the fall-back and step 2 are checked on each bump). On resume: walleye's osfact 0.44.0 -> 0.46.0 on its word; its follow-ups (declare started_slot and root_sha256 in device.toml, move steps_rootfs_sha256 out of tests/host/proven-images.toml). lab-tools queue: 4 kernel-gate-in-lab-tools (waits on rust-ide-one's kernel-checks-in-the-table, open; rust-ide-one builder card task_6952cdc6 proposed, not started - kernel-checks-in-the-table first, then kernel-b4-config-verb, kernel-check-tool, kernel-cocci-named-check), 5 awake-not-a-workaround, 8 host-quiet-window, 9 rust-script-cache-bounded-for-procedures (122 GB ~/.cache/rust-script unbounded), 11 refactor-attended-lib-is-the-whole-runner (branch at 148adb10, ready to land), 12 refactor-bringup-five-jobs-one-crate (not cut, paused), 13 devlab-cli-split-by-command-group, 14 attended-state-owned-by-its-modules. Open in lab-tools, not taken: #836 rhizoid bump lpoco-manifest 0.65.10 (behind 0.66.0), #795 host-timers-pause (open since 2026-12-09). Ways: name each builder by ikb name at its start, set medium effort; the app refuses session starts on a turn another session's message began - propose a card or ask the Top. Pins: rhizoid bump now --fetch --only FOLLOWER from a docs worktree, land each rhizoid/bump/* from its own worktree (rebase first). Signs: ikb backlog --needs build refuses an item with no device, so lab-tools refactor rows borrow --device google-walleye. Not known yet: a phone run of osfact's way back, started_slot and root_sha256.
-
-About
-: agent-folder
-
-
 <a id="lore-2026-12-21-daily"></a>
 ### lore-2026-12-21-daily
 
@@ -5967,3 +5945,25 @@ WAYS learned this night: a docs record cut from a stale read worktree conflicts 
 
 About
 : osfact-boot-and-pack
+
+
+<a id="orchestration-how-it-stands"></a>
+### orchestration-how-it-stands
+
+Brief
+: 2026-12-24: all lanes go on in parallel (the brake is off); one flow and one lab layout decided; lab-tools' owner renewed; purpose kept at ~/.local/state/ideal-agent/purposes/
+
+Project
+: linux-phone-oco/docs
+
+Date
+: 2026-12-24
+
+Question
+: How does linux-phone-oco's orchestration stand, for whoever takes it next?
+
+Found
+: Purpose: ~/.local/state/ideal-agent/purposes/o-lpoco-o--orchestrator--linux-phone-oco--owner.md (read it first; ways in core.md, ideal-agent 0.3.131). State 2026-12-24: decision 2026-12-23-one-lab-layout-and-the-flow-to-the-default (design research/bringup/2026-12-23/one-flow-and-lab-layout.md, sections 13-15 win: one petter fall-back; healthy with 0 fail, gaps by item; the first write's gate is quality, decision 2026-12-23-the-gate-to-the-first-write-is-quality). lab-tools' owner b-lt-o (local_f6a2f3eb, renewed 2026-12-23 from lab-tools-how-it-stands) works the ranked order by builder subagents: phone-runs-start-outside-the-agents-slice and image-install-plan-names-its-declaration/osfact-writes-a-phone-without-slots (2), gather-keeps-reports-in-the-lab-machines-state and lab-built-programs-into-an-alpine-root (3), pack-folder-named-by-content, part-file-names-a-declared-value, console-readable-on-debian (4), devlab-judges-against-n, dpu-display-health-check, outside-login-check (5), the refactor and the rest (6+); shared-parts-before-hardware in work (usb-access waits on declared values). Walleye: migration landed (#2177), proven/5 charger next, W1-W4 by its builders. Surya: Debian from memory proven (37 pass), proven/1 base-only on rhizoid 0.5.2, S1-S2 by its builder. Graph: no edge held (walleye's three restored after run 54; surya's lpoco edges back; surya's osfact and image-install stay off the timers, bumped on purpose). Every open row says its purpose (docs #1564-1567). Next for orchestration: device-template from W1-W4 and S1-S2 once landed; org-board closed into one-overview; test-runs-carry-the-clock (docs, rank 5). Renewal: at 150k after a batch or 250k, as the owner title.
+
+About
+: agent-folder
