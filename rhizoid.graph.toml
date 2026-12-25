@@ -199,6 +199,44 @@ sha256 = [{ key = "procedures.surya-pack-root.image_install_sha256", asset = "im
 moved_by = "surya-word"
 followers = ["linux-phone-oco/surya-lab"]
 
+# surya-lab's other surya-word pins, added 2026-12-25 on surya's coordinator's word (the first write's chain): the
+# lease petter in the small image (its version on device.toml's comment line, its sum the release asset), the osfact
+# library the steps take (its tag also written in a comment of device.toml, a copy), and lpoco-root-finder in the steps
+# and in tests/write-on-virtual-disks (a copy). moved_by "surya-word": listed and checked, moved only on surya's word.
+[[tool]]
+name = "lpoco-lease-petter"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "lpoco-lease-petter-v"
+pin = "device.toml"
+line = '# The petter: lab-tools release lpoco-lease-petter-v{version}. restart2: tag lpoco-ffs-acm-v0.62.10, pinned to that one'
+sha256 = [{ key = "procedures.surya-pack-small-image.petter_sha256", asset = "lpoco-lease-petter-aarch64-unknown-linux-gnu" }]
+moved_by = "surya-word"
+followers = ["linux-phone-oco/surya-lab"]
+
+[[tool]]
+name = "osfact-library"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "osfact-v"
+pin = "procedures/steps/Cargo.toml"
+key = "dependencies.osfact.tag"
+value = "osfact-v{version}"
+copies = [{ file = "device.toml", line = "# osfact-v{version}; it moves to image-install's by item surya-osfact-landing-4.)" }]
+also = ["procedures/steps/Cargo.lock"]
+moved_by = "surya-word"
+followers = ["linux-phone-oco/surya-lab"]
+
+[[tool]]
+name = "lpoco-root-finder"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "lpoco-root-finder-v"
+pin = "procedures/steps/Cargo.toml"
+key = "dependencies.lpoco-root-finder.tag"
+value = "lpoco-root-finder-v{version}"
+copies = [{ file = "tests/write-on-virtual-disks/Cargo.toml", line = 'lpoco-root-finder = { git = "https://github.com/linux-phone-oco/lab-tools", tag = "lpoco-root-finder-v{version}" }' }]
+also = ["procedures/steps/Cargo.lock", "tests/write-on-virtual-disks/Cargo.lock"]
+moved_by = "surya-word"
+followers = ["linux-phone-oco/surya-lab"]
+
 # idealkb's own rhizoid pin (bin/install-rhizoid.sh: version and sha256), held here as idealkb has no graph of its own
 # (rhizoid's coordinator, 2026-12-24); the hourly bump moves both in one commit
 [[tool]]
