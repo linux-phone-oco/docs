@@ -96,17 +96,14 @@ line = 'version="${LPOCO_BRINGUP_VERSION:-{version}}"'
 followers = ["linux-phone-oco/google-walleye-lab"]
 # osfact and image-install as walleye's install scripts install them: a line of each script (restored 2026-12-23
 # after walleye's image-install migration landed, google-walleye-lab #2177; image-install's edge new then)
-# HELD 2026-12-24 by walleye's coordinator: osfact's release with pack-folder-named-by-content breaks walleye's pack steps
-# (pack.sh.txt, plans.sh.txt, walleye-proven-image's root/<12 hex> lookup). That bump comes to walleye as an open branch made
-# on purpose by orchestration; it lands with the steps moved to the path osfact prints, proven by dry runs and 8b06d486, never
-# during a phone run. Restore by taking "# held: " off this edge once that bump has landed.
-# held: [[tool]]
-# held: name = "osfact"
-# held: source = "linux-phone-oco/lab-tools"
-# held: tag_prefix = "osfact-v"
-# held: pin = "bin/install-osfact.sh"
-# held: line = 'version="${OSFACT_VERSION:-{version}}"'
-# held: followers = ["linux-phone-oco/google-walleye-lab"]
+# osfact held 2026-12-24 for pack-folder-named-by-content; restored 2026-12-25 after google-walleye-lab #2278 (f81efa4e)
+[[tool]]
+name = "osfact"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "osfact-v"
+pin = "bin/install-osfact.sh"
+line = 'version="${OSFACT_VERSION:-{version}}"'
+followers = ["linux-phone-oco/google-walleye-lab"]
 
 [[tool]]
 name = "image-install"
