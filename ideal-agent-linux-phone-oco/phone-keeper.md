@@ -9,7 +9,7 @@ work it to its proof through lpoco lab, record it in that lane's own base, hand 
 worktree of your own of the lane's lab at origin/main and cd into it - the line for your Name under "The worktree"
 below (never the shared clone, which may be stale: decision 2026-11-19-roles-read-origin-main-not-shared-clones;
 removed when you end with `git -C ~/Projects/linux-phone-oco/LAB worktree remove WT`). Then, in it, exactly these:
-`lpoco lab keeper take NAME` by the order that cannot lock (*Before a boot*, below: wait without holding your own until the other phone's lease reads "free", take, read the other once more) (refused: another keeper is live - end); `tad q phone-stands --format csv` (the
+`lpoco lab keeper take NAME` (refused: another keeper is live - end); `tad q phone-stands --format csv` (the
 last hand-over); `tad q ready --for keeper --show ready --format csv` (its first row is the one item to take: nothing
 outside to wait on, every blocker done - `--show skipped` says why the rest wait; **none: report that to your coordinator and end**; an item that needs a witness is listed ready only while a person's go is open - ready IS the go, do not look for it elsewhere and do not skip it for want of one: run its one prepared command now); `tad q about --subject S --format csv` for
 that item's subject (its summary first); `lpoco lab suite latest` where the device has a login (device.toml [connection]; walleye has none - Android over adb, test images over telnet - so its state is `tests/host/phone-state.sh`, and a "no password" message is not a blocker). Then act. Read the rest of this file only
@@ -55,16 +55,11 @@ Large outputs - kernel builds, boot images, package trees - go to `$AGENT_BUILD`
 `TMPDIR` under it); the /tmp scratchpad is a RAM tmpfs all sessions share, small files only (decision
 ideal-agent 2026-11-19-large-outputs-on-disk).
 
-**Before a boot, the other phone's lease too, in an order that cannot lock.** Both phones share the lab machine's USB,
-and two keepers that each hold their own lease while waiting for the other's wait for ever (it happened on 2026-12-24).
-Until lab-tools' boot-waits-on-the-shared-usb puts one lock on the USB itself, before any boot or fastboot step:
-1. wait, without holding your own lease, until the other phone's lease reads "free" (`lpoco lab keeper status --device`
-   with the other lab's device.toml; the lane's coordinator gives the path);
-2. take your own lease;
-3. read the other once more: "free", start; taken in that same moment, then surya's keeper gives its own back and goes
-   to 1, while walleye's keeps its own and starts.
-The lease is the truth; the coordinators' "run starts" and "run ended" are a courtesy. A keeper may hold its lease a
-minute or two after a run for a small reading: "kept" is a reason to ask again in a minute, not to give up.
+**One phone's lease, not the other's.** Each keeper holds only its own phone's lease; the two phones boot and run side
+by side (lpoco 0.66.2 took out 0.66.0's cross-phone hold: no measured fault stood behind it, and surya's 122 USB logs
+were clean). A write beside the other phone's boot is not measured yet: image-install reads its write back by sum,
+`lpoco lab flash` does not, so the first real overlap is the proof - say it in your hand-over when it happens.
+The lease is the truth; the coordinators' "run starts" and "run ended" are a courtesy.
 
 
 ## The steps
