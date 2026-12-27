@@ -146,13 +146,15 @@ tag_prefix = "lpoco-attended-v"
 pin = "procedures/steps/Cargo.toml"
 key = "dependencies.lpoco-attended.tag"
 value = "lpoco-attended-v{version}"
-gate = ["cargo", "check", "--manifest-path", "procedures/steps/Cargo.toml"]
-also = ["procedures/steps/Cargo.lock"]
+gate = ["sh", "-c", "cargo check --manifest-path procedures/steps/Cargo.toml && cargo check --manifest-path tests/write-on-virtual-disks/Cargo.toml"]
+also = ["procedures/steps/Cargo.lock", "tests/write-on-virtual-disks/Cargo.lock"]
 followers = ["linux-phone-oco/surya-lab"]
 
 # surya-lab's steps crate names lpoco-manifest by its tag too (surya-lab #538): it must agree with the one
 # lpoco-attended's own dependency names, so the cargo check gate refuses a bump that runs ahead of lpoco-attended's,
 # and the bump comes again once lpoco-attended's release names the same manifest
+# surya-lab: tests/write-on-virtual-disks reads steps by path with its own lock; the gate checks it too, so its lock moves
+# with the pin (rhizoid's owner 2026-12-28: also names what the gate may change; #733 left it at 0.71.11)
 [[tool]]
 name = "lpoco-manifest"
 source = "linux-phone-oco/lab-tools"
@@ -160,8 +162,8 @@ tag_prefix = "lpoco-manifest-v"
 pin = "procedures/steps/Cargo.toml"
 key = "dependencies.lpoco-manifest.tag"
 value = "lpoco-manifest-v{version}"
-gate = ["cargo", "check", "--manifest-path", "procedures/steps/Cargo.toml"]
-also = ["procedures/steps/Cargo.lock"]
+gate = ["sh", "-c", "cargo check --manifest-path procedures/steps/Cargo.toml && cargo check --manifest-path tests/write-on-virtual-disks/Cargo.toml"]
+also = ["procedures/steps/Cargo.lock", "tests/write-on-virtual-disks/Cargo.lock"]
 followers = ["linux-phone-oco/surya-lab"]
 
 # surya-lab's osfact and image-install pins (device.toml [procedures.surya-pack-root]) are listed with their sums but moved
