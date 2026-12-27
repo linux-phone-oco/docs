@@ -49,7 +49,7 @@ Recorded as ideal-agent's record-the-work says; linux-phone's part:
 
 - **One database.** All linux-phone records - decision, research, backlog, session log, concept, source,
   milestone - go into this repository's tables through its named records, each naming its place:
-  `tad r decision --project surya-lab ...`. `tad statements` lists every record and query with its
+  `ikb decision --project surya-lab ...`. `tad statements` lists every record and query with its
   parameters; a missing one is added to `records/` alongside the work that needs it.
 - **What goes upstream lives in upstream/.** A prepared series, its cover letter and its send notes go in
   `upstream/DESTINATION/ITEM/` (`ikb upstream-item ... --file auto`); `research/` keeps only the material behind

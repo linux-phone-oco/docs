@@ -102,7 +102,7 @@ From your worktree of that base, after `tad q find --text ...` shows it is not a
   in your report only.
 
 Then one session-log entry for the round in docs ("nothing changed" when nothing was found),
-`tad canon && tad render`, and one `land --no-manual` per base you changed.
+`make render` only when a step's status moved the bring-up graph (ikb lays canon and the composed pages itself; tad has no render since 0.16.0), and one `land --no-manual` per base you changed.
 
 ## The writes you may make
 
