@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.2](https://github.com/linux-phone-oco/docs/compare/v0.23.1...v0.23.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* **schema:** declare composed_pages in docs' own tables.toml, for tad 0.20.0's check ([#1649](https://github.com/linux-phone-oco/docs/issues/1649)) ([cc2a64a](https://github.com/linux-phone-oco/docs/commit/cc2a64ac042bace9f99238fbc2a2e70dd414ddf7))
+
 ## [0.23.1](https://github.com/linux-phone-oco/docs/compare/v0.23.0...v0.23.1) (2026-12-24)
 
 
