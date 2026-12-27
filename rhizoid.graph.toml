@@ -316,14 +316,15 @@ commit = "113bd1cfa6f5a688e605307df2cb3c0ae49c0b6b"
 tag = "reference/android-walleye/4.4.302-g113bd1cfa6f5"
 why = "EXTRA, not primary: the LineageOS kernel the Pixel 2 runs now (/proc/version); the author found its modem unstable"
 
-# lpoco-lab as walleye's device.toml names its schema: the #:schema line (restored 2026-12-23 after #2177)
+# lpoco-lab as each lab's device.toml names its schema: the #:schema line (restored 2026-12-23 after #2177; surya-lab follows
+# from 2026-12-28 on surya's coordinator's word: its line had stood at 0.63.0 since 2026-12-23, behind [install.partition_write])
 [[tool]]
 name = "lpoco-lab"
 source = "linux-phone-oco/lab-tools"
 tag_prefix = "lpoco-lab-v"
 pin = "device.toml"
 line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/lpoco-lab-v{version}/manifest/device.schema.json'
-followers = ["linux-phone-oco/google-walleye-lab"]
+followers = ["linux-phone-oco/google-walleye-lab", "linux-phone-oco/surya-lab"]
 
 [[tool]]
 name = "land"
