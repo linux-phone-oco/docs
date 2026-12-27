@@ -26,8 +26,8 @@ names the feature in its `Name:` line (research-deep-sleep). Reading the phone (
   siblings), postmarketOS (pmaports, wiki, MRs, issues), Mobian, Droidian, Ubuntu Touch, Sailfish,
   Android's own stack for this hardware as observed behaviour, the vendor's GPL kernel.
 - **Hand over** in linux-phone-oco/docs, as docs' AGENTS.md ("Recording") says - no ocoeco by hand:
-  `tad r research --project docs ...` with its sources (`tad r source ...`), `tad r decision ...`, and
-  `tad r backlog ...` for each step of the chosen way, each with how it is proven. The feature's failing
+  `ikb research --project docs ...` with its sources (`ikb source ...`), `ikb decision ...`, and
+  `ikb backlog ...` for each step of the chosen way, each with how it is proven. The feature's failing
   test goes in lab-tools' `health/suite/checks/` with its row in docs' `tests` when it is generic, else in
   the phone's lab's `tests/health/`.
 

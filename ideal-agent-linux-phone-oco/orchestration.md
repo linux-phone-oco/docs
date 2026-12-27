@@ -35,11 +35,11 @@ Recorded as record-the-work says and landed as land-a-change says; here (docs' d
 - **One database, docs.** Every linux-phone record lives in linux-phone-oco/docs' tables, each row naming
   its place (`--project lab-tools`, `surya-lab`, `device-template`, `sxmo-deviceprofiles`, `docs`). Write it
   with docs' named records, in a worktree of docs, alongside the work when the work is in docs:
-  `tad r decision --project surya-lab --id ... --decision ... --why ... --rejected ...`, `tad r research ...`,
-  `tad r backlog ...`, `tad r backlog-status ...`, `tad r session-log ...`; read with
+  `ikb decision --project surya-lab --id ... --decision ... --why ... --rejected ...`, `ikb research ...`,
+  `ikb backlog ...`, `ikb backlog-status ...`, `ikb session-log ...`; read with
   `tad q backlog|decisions|research [--project ...]`. `tad statements` lists them all with their parameters.
   A missing record or query is a new file in docs' `records/` or `queries/` - no release of tad. Then
-  `tad canon && tad render` before landing.
+  `make render` before landing only when a step's status moved the bring-up graph (ikb lays canon and the composed pages itself).
 - **Landing**: commit and `land --no-manual`, signed by AGENT_NAME (from the Name line); the face reads where
   each hand stands off the commits. One commit per branch, with a conventional title: `land` titles a pull
   request of several commits after its branch.
