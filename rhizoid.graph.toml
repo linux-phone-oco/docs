@@ -282,7 +282,7 @@ follower = "grenudi/lab-machine"
 file = "lab.toml"
 table = "tools"
 git_only = false
-unpinned = { nfpm = "its asset name holds the version, so tag and asset move together - one edge cannot move both yet", tad = "pinned by hand for now; an edge comes with lab-machine item host-tad-follows", shellcheck = "its asset name holds the version, as nfpm's does - one edge cannot move tag and asset yet", oco-work = "not known yet: no living repository to pin it to" }
+unpinned = { nfpm = "its asset name holds the version, so tag and asset move together - one edge cannot move both yet", shellcheck = "its asset name holds the version, as nfpm's does - one edge cannot move tag and asset yet", oco-work = "not known yet: no living repository to pin it to" }
 
 [[pins]]
 follower = "linux-phone-oco/google-walleye-lab"
@@ -350,6 +350,20 @@ tag_prefix = "v"
 pin = "lab.toml"
 key = "tools.land.version"
 rev_key = "tools.land.rev"
+followers = ["grenudi/lab-machine"]
+
+# grig's own tad (lab.toml [tools.tad]), the release the bases' bin/install-tad.sh moves to; asked by lab-machine's owner
+# (backlog host-tad-pin-edge) after it lagged twice without a sign. Shown by status only: the table moves four fields
+# together (tag, asset, member, sha256 of the versioned asset) and an edge moves one key, so the move waits on rhizoid
+# (asked of its lane). Moved by hand meanwhile, on the word of lab-machine's owner.
+[[tool]]
+name = "tad"
+source = "creation-guidelines/tad-engine"
+tag_prefix = "tad-v"
+pin = "lab.toml"
+key = "tools.tad.tag"
+value = "tad-v{version}"
+moved_by = "lab-machine-word"
 followers = ["grenudi/lab-machine"]
 
 # lpoco-bringup as surya's packer names it: [procedures.surya-pack-small-image] bringup, the version the images are made
