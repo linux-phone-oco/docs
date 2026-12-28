@@ -326,7 +326,22 @@ source = "linux-phone-oco/lab-tools"
 tag_prefix = "lpoco-lab-v"
 pin = "device.toml"
 line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/lpoco-lab-v{version}/manifest/device.schema.json'
-followers = ["linux-phone-oco/google-walleye-lab", "linux-phone-oco/surya-lab"]
+followers = ["linux-phone-oco/google-walleye-lab"]
+
+# surya-lab's own edge: the same #:schema line stands in its old-system.device.toml and write.toml, so they move with the
+# pin as copies (surya's coordinator, 2026-12-28: bump refused "one copy of several" and the line stood at 0.66.10).
+# walleye has neither file, and its tests/fixtures/device-toml/ are kept old on purpose, so the copies are surya's alone.
+[[tool]]
+name = "lpoco-lab"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "lpoco-lab-v"
+pin = "device.toml"
+line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/lpoco-lab-v{version}/manifest/device.schema.json'
+copies = [
+  { file = "old-system.device.toml", line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/lpoco-lab-v{version}/manifest/device.schema.json' },
+  { file = "write.toml", line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/lpoco-lab-v{version}/manifest/device.schema.json' },
+]
+followers = ["linux-phone-oco/surya-lab"]
 
 [[tool]]
 name = "land"
