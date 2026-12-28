@@ -105,6 +105,8 @@ source = "linux-phone-oco/lab-tools"
 tag_prefix = "osfact-v"
 pin = "bin/install-osfact.sh"
 line = 'version="${OSFACT_VERSION:-{version}}"'
+# held for walleye's first write (walleye's coordinator, 2026-12-28, the Top agreeing): moved only on walleye's word until it says the write is done
+moved_by = "walleye-word"
 followers = ["linux-phone-oco/google-walleye-lab"]
 
 [[tool]]
@@ -332,7 +334,18 @@ source = "linux-phone-oco/lab-tools"
 tag_prefix = "lpoco-lab-v"
 pin = "device.toml"
 line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/lpoco-lab-v{version}/manifest/device.schema.json'
-followers = ["linux-phone-oco/google-walleye-lab", "linux-phone-oco/surya-lab"]
+followers = ["linux-phone-oco/surya-lab"]
+
+# walleye's lpoco-lab, split from the edge above to be held for walleye's first write (walleye's coordinator, 2026-12-28,
+# the Top agreeing): moved only on walleye's word until it says the write is done; then it joins the edge above again
+[[tool]]
+name = "lpoco-lab"
+source = "linux-phone-oco/lab-tools"
+tag_prefix = "lpoco-lab-v"
+pin = "device.toml"
+line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/lpoco-lab-v{version}/manifest/device.schema.json'
+moved_by = "walleye-word"
+followers = ["linux-phone-oco/google-walleye-lab"]
 
 [[tool]]
 name = "land"
