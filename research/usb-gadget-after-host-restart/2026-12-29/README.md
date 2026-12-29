@@ -15,7 +15,9 @@ folder outside it, LOGS any folder:
     timeout 15m target/x86_64-unknown-linux-gnu/release/gadget-suspend-test \
         --kernel OUT/arch/x86/boot/bzImage --vmlinux OUT/vmlinux --logs LOGS
 
-Exit 0 when every scenario's traffic arrives, 1 when one fails, 2 when the test could not run.
+Exit 0 when every scenario's traffic arrives, 1 when one fails or its result line is missing, 2 when the
+test could not run: the guest did not get to its end, or in the two fault scenarios the trace shows no
+connect after a suspend without a resume between. `cargo test` checks these verdicts on captured lines.
 
 | scenario | what the guest does |
 |---|---|

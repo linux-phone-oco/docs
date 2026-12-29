@@ -48,6 +48,23 @@ impl Scenario {
     fn from_name(name: &str) -> Option<Self> {
         Self::ALL.into_iter().find(|s| s.name() == name)
     }
+
+    /// The traffic the guest tries, by the label of its `RESULT` line; each must arrive both ways.
+    fn results(self) -> &'static [&'static str] {
+        match self {
+            Self::ResetWhileSuspended => &["after-reset", "after-resume-alone"],
+            Self::UnplugWhileSuspended => &["after-replug"],
+            Self::SuspendResume => &["after-resume"],
+            Self::SuspendWithTraffic => &["before-suspend", "after-resume"],
+            Self::Replug => &["before-replug", "after-replug"],
+        }
+    }
+
+    /// Whether the run means something only if the gadget was suspended and then connected with
+    /// no resume between.
+    fn sets_up_the_fault(self) -> bool {
+        matches!(self, Self::ResetWhileSuspended | Self::UnplugWhileSuspended)
+    }
 }
 
 contract! {
