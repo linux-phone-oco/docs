@@ -164,6 +164,7 @@ key = "dependencies.lpoco-manifest.tag"
 value = "lpoco-manifest-v{version}"
 gate = ["sh", "-c", "cargo check --manifest-path procedures/steps/Cargo.toml && cargo check --manifest-path tests/write-on-virtual-disks/Cargo.toml"]
 also = ["procedures/steps/Cargo.lock", "tests/write-on-virtual-disks/Cargo.lock"]
+moved_by = "lab-tools-word"
 followers = ["linux-phone-oco/surya-lab"]
 
 # surya-lab's osfact and image-install pins (device.toml [procedures.surya-pack-root]) are listed with their sums but moved
@@ -262,6 +263,9 @@ gate = ["cargo", "check", "--manifest-path", "procedures/steps/Cargo.toml"]
 also = ["procedures/steps/Cargo.lock"]
 followers = ["linux-phone-oco/google-walleye-lab"]
 
+# lpoco-manifest edges held (moved_by lab-tools-word) from 2026-12-29 on lab-tools owner's word: a-phones-day-by-itself
+# brings two manifest releases (health fields, link fields); the labs and lpoco-attended move once, to the later, by
+# an on-purpose bump when he says the manifest carries all of it; then moved_by goes back to rhizoid-bump
 # lpoco-attended names lpoco-manifest by its released tag, not a path (lab-tools #342); manifest is tagged only when
 # manifest/ changes (lab-tools #344), so a bump here is a real change
 [[tool]]
@@ -273,6 +277,7 @@ key = "dependencies.lpoco-manifest.tag"
 value = "lpoco-manifest-v{version}"
 gate = ["cargo", "test", "--manifest-path", "attended/Cargo.toml"]
 also = ["Cargo.lock"]
+moved_by = "lab-tools-word"
 followers = ["linux-phone-oco/lab-tools"]
 
 # every key of these tables is a pin some edge must cover, or is named here as unpinned with why (rhizoid status
