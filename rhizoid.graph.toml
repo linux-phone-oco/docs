@@ -137,6 +137,9 @@ patches = "integration"
 added = "import"
 upstream = "sm7150-mainline/linux"
 
+# surya-lab's lpoco-attended, lpoco-lab and lpoco-bringup edges held (moved_by surya-word) from 2026-12-29 on surya's
+# coordinator's word: surya's two root writes and the three starts after them run with the rehearsal's versions; back to
+# rhizoid-bump on its word that they are done (its other edges are surya-word already; lpoco-manifest is held for lab-tools too)
 # lpoco-attended as a Cargo git dependency of a lab's attended steps: the tag holds more than the version, a bump
 # must build (cargo check, which also rewrites that crate's own Cargo.lock), and the lock goes in with the pin
 [[tool]]
@@ -148,6 +151,7 @@ key = "dependencies.lpoco-attended.tag"
 value = "lpoco-attended-v{version}"
 gate = ["sh", "-c", "cargo check --manifest-path procedures/steps/Cargo.toml && cargo check --manifest-path tests/write-on-virtual-disks/Cargo.toml"]
 also = ["procedures/steps/Cargo.lock", "tests/write-on-virtual-disks/Cargo.lock"]
+moved_by = "surya-word"
 followers = ["linux-phone-oco/surya-lab"]
 
 # surya-lab's steps crate names lpoco-manifest by its tag too (surya-lab #538): it must agree with the one
@@ -346,6 +350,7 @@ copies = [
   { file = "old-system.device.toml", line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/lpoco-lab-v{version}/manifest/device.schema.json' },
   { file = "write.toml", line = '#:schema https://raw.githubusercontent.com/linux-phone-oco/lab-tools/lpoco-lab-v{version}/manifest/device.schema.json' },
 ]
+moved_by = "surya-word"
 followers = ["linux-phone-oco/surya-lab"]
 
 [[tool]]
@@ -383,4 +388,5 @@ pin = "device.toml"
 key = "procedures.surya-pack-small-image.bringup"
 value = "{version}"
 gate = ["procedures/repack-proven-equal.rs"]
+moved_by = "surya-word"
 followers = ["linux-phone-oco/surya-lab"]
