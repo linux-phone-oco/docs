@@ -254,6 +254,8 @@ sha256 = [{ line = 'sha="${RHIZOID_SHA256:-{sha256}}"', asset = "rhizoid-x86_64-
 moved_by = "rhizoid-bump"
 followers = ["grenudi/ideal-knowledge-base"]
 
+# walleye's lpoco-attended edge held (walleye-word) 2026-12-29 on walleye's coordinator's word: run 89 (GO 23) runs on
+# the day's pins; on its "run ended" the edge goes back to rhizoid-bump, with walleye's on-purpose bump in the same move
 [[tool]]
 name = "lpoco-attended"
 source = "linux-phone-oco/lab-tools"
@@ -263,6 +265,7 @@ key = "dependencies.lpoco-attended.tag"
 value = "lpoco-attended-v{version}"
 gate = ["cargo", "check", "--manifest-path", "procedures/steps/Cargo.toml"]
 also = ["procedures/steps/Cargo.lock"]
+moved_by = "walleye-word"
 followers = ["linux-phone-oco/google-walleye-lab"]
 
 # lpoco-manifest edges were held (lab-tools-word) 2026-12-29 while a-phones-day-by-itself brought two manifest releases;
