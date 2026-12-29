@@ -1,0 +1,12 @@
+[package]
+name = "gadget-suspend-test"
+version = "0.1.0"
+edition = "2021"
+license = "0BSD"
+publish = false
+
+[dependencies]
+argenv-resolve = "0.6"
+libc = "0.2"
+
+[workspace]
