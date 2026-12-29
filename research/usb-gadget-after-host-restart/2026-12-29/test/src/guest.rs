@@ -243,17 +243,17 @@ fn arrives(from: &str, to: &str, to_mac: [u8; 6]) -> io::Result<bool> {
     Ok(false)
 }
 
-fn traffic(when: &str) -> Step {
+/// Keeps the result line for the end, when the console is quiet.
+fn traffic(when: &str, results: &mut Vec<String>) -> Step {
     let (gadget, host) = links_up()?;
     let to_host = arrives(&gadget, &host, HOST_MAC)?;
     let to_gadget = arrives(&host, &gadget, GADGET_MAC)?;
     let word = |ok| if ok { "ok" } else { "FAIL" };
-    let _ = writeln!(
-        io::stdout(),
+    results.push(format!(
         "RESULT {when} gadget-to-host={} host-to-gadget={}",
         word(to_host),
         word(to_gadget)
-    );
+    ));
     Ok(())
 }
 
@@ -280,7 +280,7 @@ fn send_into_real_suspend() -> Step {
     resume_bus()
 }
 
-fn run(scenario: Scenario) -> Step {
+fn run(scenario: Scenario, results: &mut Vec<String>) -> Step {
     host_binds_no_interface_driver()?;
     plug_in_ecm_gadget()?;
     match scenario {
@@ -288,41 +288,49 @@ fn run(scenario: Scenario) -> Step {
             suspend_bus()?;
             reset_bus_without_resume()?;
             bind_host_driver()?;
-            traffic("after-reset")?;
+            traffic("after-reset", results)?;
             mend_by_resume_alone()?;
-            traffic("after-resume-alone")
+            traffic("after-resume-alone", results)
         }
         Scenario::UnplugWhileSuspended => {
             suspend_bus()?;
             unplug()?;
             plug_again()?;
             bind_host_driver()?;
-            traffic("after-replug")
+            traffic("after-replug", results)
         }
         Scenario::SuspendResume => {
             suspend_bus()?;
             resume_bus()?;
             bind_host_driver()?;
-            traffic("after-resume")
+            traffic("after-resume", results)
         }
         Scenario::SuspendWithTraffic => {
             bind_host_driver()?;
-            traffic("before-suspend")?;
+            traffic("before-suspend", results)?;
             send_into_real_suspend()?;
-            traffic("after-resume")
+            traffic("after-resume", results)
         }
         Scenario::Replug => {
             bind_host_driver()?;
-            traffic("before-replug")?;
+            traffic("before-replug", results)?;
             unplug()?;
             plug_again()?;
             bind_host_driver()?;
-            traffic("after-replug")
+            traffic("after-replug", results)
         }
     }
 }
 
+/// No kernel message on the console from here on, so that none cuts a line the runner judges by.
+fn quiet_console() {
+    if let Err(e) = write("/proc/sys/kernel/printk", "1") {
+        say(&format!("ERROR {e}"));
+    }
+}
+
 pub fn init() -> ! {
+    let mut results = Vec::new();
     let outcome = (|| {
         mount_all()?;
         let cmdline = read("/proc/cmdline");
@@ -340,8 +348,12 @@ pub fn init() -> ! {
             ));
         };
         watch(offsets)?;
-        run(scenario)
+        run(scenario, &mut results)
     })();
+    quiet_console();
+    for line in results {
+        let _ = writeln!(io::stdout(), "{line}");
+    }
     if let Err(e) = outcome {
         say(&format!("ERROR {e}"));
     }
